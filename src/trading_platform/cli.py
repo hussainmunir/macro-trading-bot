@@ -1,0 +1,129 @@
+"""Command-line interface for the Autonomous Multi-Agent Trading System."""
+
+from pathlib import Path
+
+import typer
+from rich.console import Console
+from rich.table import Table
+
+from trading_platform.config.settings import load_config
+from trading_platform.data.quality import DataQualityValidator
+from trading_platform.data.replay import (
+    export_fixture_jsonl,
+    generate_synthetic_candles,
+    read_fixture_jsonl,
+)
+
+app = typer.Typer(
+    name="trading-platform",
+    help="Autonomous Multi-Agent Trading System with Deterministic Risk Enforcement",
+    no_args_is_help=True,
+)
+data_app = typer.Typer(help="Market data commands", no_args_is_help=True)
+config_app = typer.Typer(help="Configuration management", no_args_is_help=True)
+
+app.add_typer(data_app, name="data")
+app.add_typer(config_app, name="config")
+console = Console()
+
+
+@config_app.command("validate")
+def validate_config(
+    config_path: Path = typer.Option(
+        Path("config/paper.yaml"),
+        "--config",
+        "-c",
+        help="Path to YAML configuration file",
+    ),
+) -> None:
+    """Validate configuration file and enforce safety parameters."""
+    try:
+        cfg = load_config(config_path)
+        console.print(
+            f"[bold green][OK][/bold green] Configuration at [bold]{config_path}[/bold] is valid."
+        )
+        console.print(f"  * Environment: [cyan]{cfg.app.environment}[/cyan]")
+        console.print(f"  * Trading Mode: [cyan]{cfg.app.trading_mode.value}[/cyan]")
+        console.print(f"  * Live Enabled: [cyan]{cfg.execution.live_enabled}[/cyan]")
+        console.print(
+            f"  * Require Risk Approval: [cyan]{cfg.execution.require_risk_approval}[/cyan]"
+        )
+    except Exception as e:
+        console.print(f"[bold red][ERROR] Configuration validation failed:[/bold red] {e}")
+        raise typer.Exit(code=1) from e
+
+
+@data_app.command("generate-fixture")
+def generate_fixture(
+    output_path: Path = typer.Option(
+        Path("tests/fixtures/sample_market.jsonl"),
+        "--output",
+        "-o",
+        help="Output fixture file path",
+    ),
+    candles: int = typer.Option(60, "--candles", "-n", help="Number of candles to generate"),
+    symbol: str = typer.Option("BTC-USDT", "--symbol", "-s", help="Instrument symbol"),
+) -> None:
+    """Generate synthetic deterministic market data fixture."""
+    events = generate_synthetic_candles(
+        instrument_id=symbol,
+        num_candles=candles,
+    )
+    export_fixture_jsonl(events, output_path)
+    console.print(f"[bold green][OK][/bold green] Generated {len(events)} events to {output_path}")
+
+
+@data_app.command("replay")
+def replay_fixture(
+    fixture_path: Path = typer.Option(
+        Path("tests/fixtures/sample_market.jsonl"),
+        "--fixture",
+        "-f",
+        help="Path to fixture JSONL file",
+    ),
+    max_age_ms: int = typer.Option(
+        0,
+        "--max-age-ms",
+        help="Max age threshold in ms (0 to disable freshness check in replay)",
+    ),
+) -> None:
+    """Replay market fixture data and validate quality, continuity, and value integrity."""
+    if not fixture_path.exists():
+        console.print(f"[bold red][ERROR] Fixture file does not exist:[/bold red] {fixture_path}")
+        raise typer.Exit(code=1)
+
+    console.print(f"[bold blue]Replaying fixture:[/bold blue] {fixture_path}")
+    events = list(read_fixture_jsonl(fixture_path))
+
+    validator = DataQualityValidator(max_age_ms=max_age_ms if max_age_ms > 0 else 999999999)
+    report = validator.validate_stream(events)
+
+    table = Table(title="Data Quality Assessment Report")
+    table.add_column("Metric", style="cyan")
+    table.add_column("Value", style="bold")
+
+    status_color = (
+        "green"
+        if report.status.value == "valid"
+        else ("yellow" if report.status.value == "warning" else "red")
+    )
+    table.add_row("Status", f"[{status_color}]{report.status.value.upper()}[/{status_color}]")
+    table.add_row("Total Events", str(report.total_events))
+    table.add_row("Valid Events", str(report.valid_events))
+    table.add_row("Duplicates", str(report.duplicate_count))
+    table.add_row("Out of Order", str(report.out_of_order_count))
+    table.add_row("Gaps Detected", str(report.gap_count))
+    table.add_row("Invalid Values", str(report.invalid_value_count))
+
+    console.print(table)
+
+    if report.issues:
+        console.print(f"\n[bold yellow]Issues Found ({len(report.issues)}):[/bold yellow]")
+        for issue in report.issues[:10]:
+            console.print(f"  * {issue}")
+        if len(report.issues) > 10:
+            console.print(f"  ... and {len(report.issues) - 10} more.")
+
+
+if __name__ == "__main__":
+    app()

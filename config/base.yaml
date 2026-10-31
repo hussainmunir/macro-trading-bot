@@ -1,0 +1,41 @@
+app:
+  environment: development
+  trading_mode: simulation
+  timezone_storage: UTC
+
+execution:
+  live_enabled: false
+  allow_withdrawals: false
+  max_submission_retries: 0
+  require_risk_approval: true
+  freeze_on_reconciliation_mismatch: true
+
+data:
+  max_age_ms: 10000
+  reject_incomplete_windows: true
+  reject_unknown_instrument_metadata: true
+
+agents:
+  enabled: true
+  allow_tool_code_execution: false
+  max_retries: 2
+  max_concurrent_runs: 4
+  fail_closed_on_invalid_output: true
+
+learning:
+  auto_promote: false
+  allow_live_policy_mutation: false
+  require_walk_forward: true
+  require_holdout: true
+
+risk:
+  policy_version: "0.1.0"
+  require_stop_or_explicit_exit_policy: true
+  block_on_stale_data: true
+  block_on_unknown_position_state: true
+  global_kill_switch: false
+  max_position_notional_usd: 200.0
+  max_total_exposure_usd: 500.0
+  max_daily_loss_usd: 20.0
+  max_drawdown_percent: 5.0
+  min_expected_edge_bps: 10.0
