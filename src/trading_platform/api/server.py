@@ -1,8 +1,9 @@
-"""FastAPI REST API control plane, health endpoints, and operator controls."""
-
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from trading_platform.config.settings import PlatformSettings
@@ -14,6 +15,17 @@ app = FastAPI(
     version="0.1.0",
     docs_url="/docs",
 )
+
+static_dir = Path(__file__).parent.parent / "ui" / "static"
+if static_dir.exists():
+    app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def get_dashboard() -> FileResponse:
+    """Serve the operator web dashboard."""
+    return FileResponse(static_dir / "index.html")
+
 
 settings = PlatformSettings()
 kill_switch = KillSwitch()

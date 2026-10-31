@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autonomous Trading Platform — Operator Cockpit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <span class="brand-title">Macro Trading Bot</span>
+      <span class="brand-tag">Autonomous Core</span>
+    </div>
+
+    <div class="header-status">
+      <span class="badge-mode" id="mode-badge">MODE: <span id="mode-display">PAPER</span></span>
+      <span style="font-family: var(--font-mono); font-size: 13px;" id="clock-display">--:--:-- UTC</span>
+      <button id="kill-btn" class="btn-kill">🚨 TRIGGER KILL SWITCH</button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <button class="nav-link active" data-target="view-overview">📊 Dashboard Overview</button>
+      <button class="nav-link" data-target="view-agents">🧠 Agent Research Team</button>
+      <button class="nav-link" data-target="view-risk">🛡️ Risk Engine Limits</button>
+      <button class="nav-link" data-target="view-experiments">🧪 Experiment Registry</button>
+    </aside>
+
+    <!-- Main Views -->
+    <main class="main-content">
+      
+      <!-- Tab 1: Overview Cockpit -->
+      <section id="view-overview" class="tab-content active">
+        <!-- Key Metrics Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-title">Available Cash</span>
+            <span class="metric-value" id="cash-display">$1,000.00</span>
+            <span class="metric-sub">USDT Collateral</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Operating Mode</span>
+            <span class="metric-value" id="env-display">Paper (Sim)</span>
+            <span class="metric-sub">Live Trading Disabled</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Kill Switch Status</span>
+            <span class="metric-value" id="kill-status-text" style="font-size: 18px; color: #10b981;">Normal Operations</span>
+            <span class="metric-sub">Deterministic Protection</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Data Quality Gate</span>
+            <span class="metric-value" style="color: #10b981;">VALID</span>
+            <span class="metric-sub">Max Age &lt; 5000ms</span>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid: Positions & Activity -->
+        <div class="dashboard-grid">
+          <!-- Positions Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">💼 Active Positions</h2>
+              <span class="status-badge status-approved">Real-time Feed</span>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Instrument</th>
+                  <th>Side</th>
+                  <th>Quantity</th>
+                  <th>Est. Value</th>
+                </tr>
+              </thead>
+              <tbody id="positions-body">
+                <tr><td colspan="4" style="text-align: center; color: var(--text-muted);">No open positions (Flat)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Execution & Risk Controls Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">⚡ Operational Controls</h2>
+            </div>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+              The platform executes trades only after passing the deterministic Risk Engine and specialist agent consensus.
+            </p>
+            <div class="action-box">
+              <a href="/docs" target="_blank" class="btn-action" style="text-decoration: none; text-align: center;">Interactive API Docs</a>
+              <button class="btn-secondary" onclick="fetchBalancesAndPositions()">Refresh State</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Agent Research Team -->
+      <section id="view-agents" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">🧠 Autonomous Research Specialists</h2>
+          </div>
+          <p style="font-size: 14px; color: var(--text-muted);">
+            Specialist agents analyze market data and propose trade setups. The Independent Critic adversarially reviews every candidate setup before routing it to the risk engine.
+          </p>
+          <table class="data-table" style="margin-top: 16px;">
+            <thead>
+              <tr>
+                <th>Agent Role</th>
+                <th>Authority</th>
+                <th>Responsibility</th>
+                <th>Model Provider</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Market Regime Agent</strong></td>
+                <td><span class="status-badge status-approved">Context Only</span></td>
+                <td>Classifies trending, ranging, high volatility, and illiquid regimes.</td>
+                <td>Deterministic / LLM</td>
+              </tr>
+              <tr>
+                <td><strong>Technical / Quant Analyst</strong></td>
+                <td><span class="status-badge status-approved">Proposal</span></td>
+                <td>Evaluates SMA crossovers, RSI, ATR, and multi-timeframe returns.</td>
+                <td>Deterministic / LLM</td>
+              </tr>
+              <tr>
+                <td><strong>Independent Critic</strong></td>
+                <td><span class="status-badge status-rejected">Adversarial Veto</span></td>
+                <td>Identifies trade flaws and conflicting signals. Fails closed to NO_TRADE.</td>
+                <td>Adversarial Prompt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 3: Risk Engine Limits -->
+      <section id="view-risk" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">🛡️ Deterministic Risk Parameters</h2>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Risk Rule</th>
+                <th>Threshold</th>
+                <th>Action On Breach</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Max Position Notional</td>
+                <td>$200.00 USD</td>
+                <td>Proposal Rejected</td>
+              </tr>
+              <tr>
+                <td>Max Portfolio Exposure</td>
+                <td>$500.00 USD</td>
+                <td>Proposal Rejected</td>
+              </tr>
+              <tr>
+                <td>Max Daily Loss Stop</td>
+                <td>$20.00 USD</td>
+                <td>Trading Paused for Day</td>
+              </tr>
+              <tr>
+                <td>Max Consecutive Losses</td>
+                <td>3 Trades</td>
+                <td>Cool-down Circuit Breaker</td>
+              </tr>
+              <tr>
+                <td>Mandatory Stop Policy</td>
+                <td>Required on all proposals</td>
+                <td>Proposal Rejected</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 4: Experiment Registry -->
+      <section id="view-experiments" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">🧪 Offline Learning &amp; Walk-Forward Registry</h2>
+          </div>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">
+            Experiments track train vs. out-of-sample holdout test performance. Live policies are never modified online automatically; promotions require formal walk-forward validation and human operator release sign-off.
+          </p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
