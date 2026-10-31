@@ -24,11 +24,11 @@ Based on the [Autonomous Multi-Agent Trading System Specification](../autonomous
   - [x] Event-driven replay simulator with fee, spread, slippage, and stop gap modeling.
   - [x] Backtest reporting engine net of all costs.
 
-- [ ] **Phase 3: Risk Engine & Order State Machine**
-  - [ ] Deterministic risk engine with limits (exposure, max drawdown, cooldown, min edge).
-  - [ ] Persistent kill switch.
-  - [ ] Idempotent order execution state machine.
-  - [ ] Paper trading venue adapter with reconciliation.
+- [x] **Phase 3: Risk Engine & Order State Machine**
+  - [x] Deterministic risk engine with limits (exposure, max drawdown, cooldown, min edge).
+  - [x] Persistent kill switch across restarts.
+  - [x] Idempotent order execution state machine.
+  - [x] Paper trading venue adapter with reconciliation.
 
 - [ ] **Phase 4: Agent Research Workflow**
   - [ ] Provider-agnostic LLM adapter with structured JSON outputs.
