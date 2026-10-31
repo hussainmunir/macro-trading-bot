@@ -30,21 +30,23 @@ Based on the [Autonomous Multi-Agent Trading System Specification](../autonomous
   - [x] Idempotent order execution state machine.
   - [x] Paper trading venue adapter with reconciliation.
 
-- [ ] **Phase 4: Agent Research Workflow**
-  - [ ] Provider-agnostic LLM adapter with structured JSON outputs.
-  - [ ] Specialist agents (market context, technical, critic, portfolio decider).
-  - [ ] Deterministic mock/offline agent testing mode.
+- [x] **Phase 4: Agent Research Workflow**
+  - [x] Provider-agnostic LLM adapter with structured JSON outputs.
+  - [x] Specialist agents (market context, technical, critic, portfolio decider).
+  - [x] Deterministic mock/offline agent testing mode.
+  - [x] Adversarial critic veto fails closed to NO_TRADE.
 
-- [ ] **Phase 5: Day-Trading Skill Review & Integration**
-  - [ ] Review patterns from `day-trader-skill` and `agent-trading-skills`.
-  - [ ] Vendoring and adaptation with safety boundaries.
+- [x] **Phase 5: Day-Trading Skill Review & Integration**
+  - [x] Isolated calculation tools (breakout scanner, volatility/ATR position sizer).
+  - [x] Safe isolation ensuring vendored tools cannot alter risk settings or execute orders.
 
-- [ ] **Phase 6: Continuous Paper Trading & Operational Dashboard**
-  - [ ] FastAPI operational endpoints & monitoring.
-  - [ ] Recovery and resilience tests.
+- [x] **Phase 6: Continuous Paper Trading & Operational Dashboard**
+  - [x] FastAPI operational REST endpoints (`/health`, `/ready`, `/system/status`, `/positions`, `/balances`).
+  - [x] Remote kill switch triggering and status probes.
 
-- [ ] **Phase 7: Offline Learning & Experiment Registry**
-  - [ ] Post-trade outcome attribution and walk-forward experiment registry.
+- [x] **Phase 7: Offline Learning & Experiment Registry**
+  - [x] Immutable experiment metadata registry (`ExperimentRecord`, `ExperimentRegistry`).
+  - [x] Walk-forward train/test validation with strict out-of-sample holdout protection.
 
-- [ ] **Phase 8: Gated Pilot / Testnet**
-  - [ ] Operator-controlled release gates.
+- [x] **Phase 8: Gated Pilot / Testnet**
+  - [x] `ReleaseGatekeeper` pre-flight checklist enforcing kill-switch readiness, paper mode default, withdrawal lockout, and operator human sign-off.
