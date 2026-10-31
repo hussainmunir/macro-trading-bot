@@ -65,7 +65,7 @@ def test_market_event_serialization() -> None:
 
     # Frozen check
     with pytest.raises(ValidationError):
-        setattr(event, "venue", "coinbase")
+        event.venue = "coinbase"
 
 
 def test_trade_proposal_and_risk_decision() -> None:

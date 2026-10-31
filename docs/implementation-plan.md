@@ -18,11 +18,11 @@ Based on the [Autonomous Multi-Agent Trading System Specification](../autonomous
   - [ ] Replay CLI runner (`trading-platform data replay`).
   - [ ] Unit & property tests for contracts, validation, and replay.
 
-- [ ] **Phase 2: Baseline Quant Engine & Simulator**
-  - [ ] Deterministic indicators (SMA, EMA, RSI, ATR, VWAP) with warm-up checks.
-  - [ ] Baseline test strategy (trend/momentum filter).
-  - [ ] Event-driven replay simulator with fee, spread, slippage, and partial fill modeling.
-  - [ ] Backtest reporting engine.
+- [x] **Phase 2: Baseline Quant Engine & Simulator**
+  - [x] Deterministic indicators (SMA, EMA, RSI, ATR, VWAP) with warm-up checks.
+  - [x] Baseline test strategy (SMA 9/21 cross + RSI momentum filter).
+  - [x] Event-driven replay simulator with fee, spread, slippage, and stop gap modeling.
+  - [x] Backtest reporting engine net of all costs.
 
 - [ ] **Phase 3: Risk Engine & Order State Machine**
   - [ ] Deterministic risk engine with limits (exposure, max drawdown, cooldown, min edge).

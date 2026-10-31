@@ -6,6 +6,7 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
+from trading_platform.common.models import Instrument, MarketType
 from trading_platform.config.settings import load_config
 from trading_platform.data.quality import DataQualityValidator
 from trading_platform.data.replay import (
@@ -13,6 +14,8 @@ from trading_platform.data.replay import (
     generate_synthetic_candles,
     read_fixture_jsonl,
 )
+from trading_platform.simulation.backtest import BacktestEngine
+from trading_platform.strategies.baseline import BaselineMomentumStrategy
 
 app = typer.Typer(
     name="trading-platform",
@@ -123,6 +126,66 @@ def replay_fixture(
             console.print(f"  * {issue}")
         if len(report.issues) > 10:
             console.print(f"  ... and {len(report.issues) - 10} more.")
+
+
+@app.command("backtest")
+def run_backtest(
+    fixture_path: Path = typer.Option(
+        Path("tests/fixtures/sample_market.jsonl"),
+        "--fixture",
+        "-f",
+        help="Path to historical fixture JSONL file",
+    ),
+    initial_cash: float = typer.Option(1000.0, "--cash", help="Initial starting cash in USD"),
+) -> None:
+    """Run event-driven backtest of baseline strategy over historical fixture data."""
+    if not fixture_path.exists():
+        console.print(f"[bold red][ERROR] Fixture file does not exist:[/bold red] {fixture_path}")
+        raise typer.Exit(code=1)
+
+    events = list(read_fixture_jsonl(fixture_path))
+    if not events:
+        console.print("[bold red][ERROR] Fixture contains zero events.[/bold red]")
+        raise typer.Exit(code=1)
+
+    inst = Instrument(
+        instrument_id="BTC-USDT",
+        venue="paper",
+        market_type=MarketType.CRYPTO_SPOT,
+        base_asset="BTC",
+        quote_asset="USDT",
+        tick_size=0.01,
+        lot_size=0.0001,
+        min_notional=10.0,
+        maker_fee_rate=0.001,
+        taker_fee_rate=0.001,
+    )
+
+    strategy = BaselineMomentumStrategy()
+    engine = BacktestEngine(instrument=inst, strategy=strategy, initial_cash=initial_cash)
+
+    summary = engine.run(events)
+
+    table = Table(title="Historical Backtest Results (Net of Costs)")
+    table.add_column("Metric", style="cyan")
+    table.add_column("Value", style="bold")
+
+    pnl_color = "green" if summary.net_pnl >= 0 else "red"
+    table.add_row("Initial Cash", f"${summary.initial_cash:.2f}")
+    table.add_row("Ending Cash", f"${summary.ending_cash:.2f}")
+    table.add_row("Total Trades", str(summary.total_trades))
+    table.add_row("Winning Trades", str(summary.winning_trades))
+    table.add_row("Losing Trades", str(summary.losing_trades))
+    table.add_row("Win Rate", f"{summary.win_rate:.1f}%")
+    table.add_row("Gross PnL", f"${summary.gross_pnl:.2f}")
+    table.add_row("Total Fees", f"${summary.total_fees:.2f}")
+    table.add_row("Net Realized PnL", f"[{pnl_color}]${summary.net_pnl:.2f}[/{pnl_color}]")
+    table.add_row(
+        "Max Drawdown", f"${summary.max_drawdown_usd:.2f} ({summary.max_drawdown_pct:.1f}%)"
+    )
+    table.add_row("Total Traded Volume", f"${summary.total_volume_traded:.2f}")
+
+    console.print(table)
 
 
 if __name__ == "__main__":
