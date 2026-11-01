@@ -14,6 +14,7 @@ from trading_platform.data.replay import (
     generate_synthetic_candles,
     read_fixture_jsonl,
 )
+from trading_platform.risk.kill_switch import KillSwitch
 from trading_platform.simulation.backtest import BacktestEngine
 from trading_platform.strategies.baseline import BaselineMomentumStrategy
 
@@ -24,9 +25,11 @@ app = typer.Typer(
 )
 data_app = typer.Typer(help="Market data commands", no_args_is_help=True)
 config_app = typer.Typer(help="Configuration management", no_args_is_help=True)
+risk_app = typer.Typer(help="Risk management and kill-switch controls", no_args_is_help=True)
 
 app.add_typer(data_app, name="data")
 app.add_typer(config_app, name="config")
+app.add_typer(risk_app, name="risk")
 console = Console()
 
 
@@ -180,12 +183,65 @@ def run_backtest(
     table.add_row("Gross PnL", f"${summary.gross_pnl:.2f}")
     table.add_row("Total Fees", f"${summary.total_fees:.2f}")
     table.add_row("Net Realized PnL", f"[{pnl_color}]${summary.net_pnl:.2f}[/{pnl_color}]")
-    table.add_row(
-        "Max Drawdown", f"${summary.max_drawdown_usd:.2f} ({summary.max_drawdown_pct:.1f}%)"
-    )
     table.add_row("Total Traded Volume", f"${summary.total_volume_traded:.2f}")
 
     console.print(table)
+
+
+@app.command("run")
+def run_service(
+    mode: str = typer.Option("paper", "--mode", "-m", help="Trading mode: paper or simulation"),
+    config_path: Path = typer.Option(
+        Path("config/paper.yaml"), "--config", "-c", help="Config YAML path"
+    ),
+    port: int = typer.Option(8000, "--port", "-p", help="Server port"),
+) -> None:
+    """Run paper trading platform and launch web GUI cockpit."""
+    import uvicorn
+
+    from trading_platform.api.server import app as fastapi_app
+
+    cfg = load_config(config_path)
+    console.print(
+        f"[bold green][OK][/bold green] Starting Trading Platform in "
+        f"[bold cyan]{mode.upper()}[/bold cyan] mode..."
+    )
+    console.print(f"  * Environment: [cyan]{cfg.app.environment}[/cyan]")
+    console.print(f"  * Live Enabled: [cyan]{cfg.execution.live_enabled}[/cyan]")
+    console.print(f"  * Web GUI Cockpit: [bold green]http://127.0.0.1:{port}/[/bold green]")
+    console.print(f"  * API Docs: [bold green]http://127.0.0.1:{port}/docs[/bold green]\n")
+
+    uvicorn.run(fastapi_app, host="127.0.0.1", port=port, log_level="info")
+
+
+@risk_app.command("kill-switch")
+def manage_kill_switch(
+    enable: bool = typer.Option(
+        False, "--enable", help="Activate persistent kill switch to stop all entries"
+    ),
+    disable: bool = typer.Option(
+        False, "--disable", help="Deactivate kill switch to resume operations"
+    ),
+    reason: str = typer.Option(
+        "Operator CLI command", "--reason", "-r", help="Reason for activation"
+    ),
+) -> None:
+    """Inspect or toggle global persistent kill switch."""
+    ks = KillSwitch()
+    if enable:
+        ks.activate(reason=reason)
+        console.print(f"[bold red][HALTED][/bold red] Kill switch ACTIVATED: {reason}")
+    elif disable:
+        ks.deactivate()
+        console.print("[bold green][RESUMED][/bold green] Kill switch DEACTIVATED.")
+    else:
+        active = ks.is_active()
+        status_str = (
+            "[bold red]ACTIVE[/bold red]" if active else "[bold green]INACTIVE[/bold green]"
+        )
+        console.print(f"Kill switch status: {status_str}")
+        if active:
+            console.print(f"Reason: {ks.get_reason()}")
 
 
 if __name__ == "__main__":
