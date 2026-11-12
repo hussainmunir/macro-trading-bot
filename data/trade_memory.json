@@ -1,0 +1,2568 @@
+{
+  "setup_stats": {
+    "OpeningRangeBreakout::DAY_TRADE_MOMENTUM": {
+      "wins": 1,
+      "losses": 16,
+      "consecutive_losses": 4,
+      "total_pnl": -5.88,
+      "cooldown_cycles": 0
+    },
+    "BearishBreakdown::DAY_TRADE_MOMENTUM": {
+      "wins": 981,
+      "losses": 471,
+      "consecutive_losses": 0,
+      "total_pnl": 801.41,
+      "cooldown_cycles": 0
+    },
+    "TrendContinuation::DAY_TRADE_MOMENTUM": {
+      "wins": 0,
+      "losses": 4,
+      "consecutive_losses": 3,
+      "total_pnl": -1.67,
+      "cooldown_cycles": 0
+    },
+    "BearishBreakdown::MEAN_REVERSION_RANGE": {
+      "wins": 1129,
+      "losses": 1659,
+      "consecutive_losses": 5,
+      "total_pnl": -934.48,
+      "cooldown_cycles": 0
+    },
+    "ManualOrExecution::MEAN_REVERSION_RANGE": {
+      "wins": 0,
+      "losses": 3,
+      "consecutive_losses": 2,
+      "total_pnl": -0.21,
+      "cooldown_cycles": 0
+    },
+    "TrendContinuation::MEAN_REVERSION_RANGE": {
+      "wins": 6,
+      "losses": 40,
+      "consecutive_losses": 2,
+      "total_pnl": -3.16,
+      "cooldown_cycles": 0
+    },
+    "BearishTrendContinuation::MEAN_REVERSION_RANGE": {
+      "wins": 17,
+      "losses": 64,
+      "consecutive_losses": 0,
+      "total_pnl": -0.58,
+      "cooldown_cycles": 0
+    },
+    "BearishTrendContinuation::BEARISH_TREND": {
+      "wins": 80,
+      "losses": 26,
+      "consecutive_losses": 2,
+      "total_pnl": 56.56,
+      "cooldown_cycles": 0
+    },
+    "BearishBreakdown::BEARISH_TREND": {
+      "wins": 1571,
+      "losses": 83,
+      "consecutive_losses": 2,
+      "total_pnl": 2405.92,
+      "cooldown_cycles": 0
+    },
+    "OpeningRangeBreakout::MEAN_REVERSION_RANGE": {
+      "wins": 4,
+      "losses": 45,
+      "consecutive_losses": 11,
+      "total_pnl": -23.77,
+      "cooldown_cycles": 0
+    },
+    "OpeningRangeBreakout::BULLISH_TREND": {
+      "wins": 2,
+      "losses": 9,
+      "consecutive_losses": 7,
+      "total_pnl": -15.53,
+      "cooldown_cycles": 0
+    },
+    "TrendContinuation::BULLISH_TREND": {
+      "wins": 2,
+      "losses": 3,
+      "consecutive_losses": 3,
+      "total_pnl": -0.17,
+      "cooldown_cycles": 0
+    },
+    "ValueAreaHighRejection::MEAN_REVERSION_RANGE": {
+      "wins": 0,
+      "losses": 5,
+      "consecutive_losses": 5,
+      "total_pnl": -0.64,
+      "cooldown_cycles": 0
+    },
+    "BollingerMeanReversionLong::MEAN_REVERSION_RANGE": {
+      "wins": 116,
+      "losses": 305,
+      "consecutive_losses": 213,
+      "total_pnl": -103.43,
+      "cooldown_cycles": 0
+    },
+    "MACDMomentumAccelerationLong::MEAN_REVERSION_RANGE": {
+      "wins": 1,
+      "losses": 25,
+      "consecutive_losses": 23,
+      "total_pnl": -22.08,
+      "cooldown_cycles": 0
+    },
+    "ValueAreaLowRejection::MEAN_REVERSION_RANGE": {
+      "wins": 18,
+      "losses": 42,
+      "consecutive_losses": 2,
+      "total_pnl": -8.29,
+      "cooldown_cycles": 0
+    },
+    "MACDMomentumAccelerationShort::MEAN_REVERSION_RANGE": {
+      "wins": 10,
+      "losses": 12,
+      "consecutive_losses": 3,
+      "total_pnl": -5.16,
+      "cooldown_cycles": 0
+    },
+    "BollingerMeanReversionLong::BULLISH_TREND": {
+      "wins": 4,
+      "losses": 13,
+      "consecutive_losses": 8,
+      "total_pnl": -4.24,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_InverseHeadAndShoulders::MEAN_REVERSION_RANGE": {
+      "wins": 6,
+      "losses": 9,
+      "consecutive_losses": 0,
+      "total_pnl": -0.45,
+      "cooldown_cycles": 0
+    },
+    "MACDMomentumAccelerationLong::BULLISH_TREND": {
+      "wins": 0,
+      "losses": 7,
+      "consecutive_losses": 7,
+      "total_pnl": -1.85,
+      "cooldown_cycles": 0
+    },
+    "MACDMomentumAccelerationShort::BEARISH_TREND": {
+      "wins": 1,
+      "losses": 24,
+      "consecutive_losses": 21,
+      "total_pnl": -41.22,
+      "cooldown_cycles": 0
+    },
+    "VWAPMeanReversionSnapbackLong::BEARISH_TREND": {
+      "wins": 2778,
+      "losses": 356,
+      "consecutive_losses": 2,
+      "total_pnl": 3524.86,
+      "cooldown_cycles": 0
+    },
+    "BollingerMeanReversionShort::BULLISH_TREND": {
+      "wins": 1914,
+      "losses": 308,
+      "consecutive_losses": 0,
+      "total_pnl": 87.8,
+      "cooldown_cycles": 0
+    },
+    "BollingerMeanReversionLong::DAY_TRADE_MOMENTUM": {
+      "wins": 61,
+      "losses": 109,
+      "consecutive_losses": 12,
+      "total_pnl": -38.72,
+      "cooldown_cycles": 0
+    },
+    "VWAPMeanReversionSnapbackLong::DAY_TRADE_MOMENTUM": {
+      "wins": 921,
+      "losses": 125,
+      "consecutive_losses": 2,
+      "total_pnl": 996.9,
+      "cooldown_cycles": 0
+    },
+    "BollingerMeanReversionShort::DAY_TRADE_MOMENTUM": {
+      "wins": 702,
+      "losses": 38,
+      "consecutive_losses": 0,
+      "total_pnl": 147.58,
+      "cooldown_cycles": 0
+    },
+    "BollingerMeanReversionShort::MEAN_REVERSION_RANGE": {
+      "wins": 6,
+      "losses": 13,
+      "consecutive_losses": 3,
+      "total_pnl": -6.29,
+      "cooldown_cycles": 0
+    },
+    "VWAPMeanReversionSnapbackShort::BULLISH_TREND": {
+      "wins": 1058,
+      "losses": 40,
+      "consecutive_losses": 2,
+      "total_pnl": 801.72,
+      "cooldown_cycles": 0
+    },
+    "VWAPMeanReversionSnapbackShort::DAY_TRADE_MOMENTUM": {
+      "wins": 360,
+      "losses": 20,
+      "consecutive_losses": 4,
+      "total_pnl": 263.84,
+      "cooldown_cycles": 2
+    },
+    "VWAPMeanReversionSnapbackShort::MEAN_REVERSION_RANGE": {
+      "wins": 12,
+      "losses": 13,
+      "consecutive_losses": 7,
+      "total_pnl": 0.95,
+      "cooldown_cycles": 0
+    },
+    "BollingerMeanReversionLong::BEARISH_TREND": {
+      "wins": 23,
+      "losses": 53,
+      "consecutive_losses": 21,
+      "total_pnl": -19.67,
+      "cooldown_cycles": 0
+    },
+    "VWAPMeanReversionSnapbackLong::MEAN_REVERSION_RANGE": {
+      "wins": 1,
+      "losses": 4,
+      "consecutive_losses": 4,
+      "total_pnl": -0.89,
+      "cooldown_cycles": 0
+    },
+    "MACDMomentumAccelerationShort::DAY_TRADE_MOMENTUM": {
+      "wins": 0,
+      "losses": 7,
+      "consecutive_losses": 7,
+      "total_pnl": -15.75,
+      "cooldown_cycles": 0
+    },
+    "SuperTrendMicroScalpShort::BULLISH_TREND": {
+      "wins": 528,
+      "losses": 512,
+      "consecutive_losses": 3,
+      "total_pnl": -172.52,
+      "cooldown_cycles": 1
+    },
+    "SuperTrendMicroScalpLong::BEARISH_TREND": {
+      "wins": 0,
+      "losses": 3,
+      "consecutive_losses": 3,
+      "total_pnl": -3.86,
+      "cooldown_cycles": 0
+    },
+    "SuperTrendMicroScalpShort::MEAN_REVERSION_RANGE": {
+      "wins": 433,
+      "losses": 6,
+      "consecutive_losses": 0,
+      "total_pnl": 131.51,
+      "cooldown_cycles": 0
+    },
+    "SuperTrendMicroScalpShort::DAY_TRADE_MOMENTUM": {
+      "wins": 266,
+      "losses": 178,
+      "consecutive_losses": 1,
+      "total_pnl": -40.32,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_HeadAndShoulders::MEAN_REVERSION_RANGE": {
+      "wins": 12,
+      "losses": 32,
+      "consecutive_losses": 2,
+      "total_pnl": 3.06,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_DescendingTriangle::MEAN_REVERSION_RANGE": {
+      "wins": 0,
+      "losses": 14,
+      "consecutive_losses": 14,
+      "total_pnl": -4.22,
+      "cooldown_cycles": 0
+    },
+    "SuperTrendMicroScalpLong::MEAN_REVERSION_RANGE": {
+      "wins": 13,
+      "losses": 25,
+      "consecutive_losses": 1,
+      "total_pnl": -25.52,
+      "cooldown_cycles": 0
+    },
+    "SuperTrendMicroScalpLong::BULLISH_TREND": {
+      "wins": 0,
+      "losses": 3,
+      "consecutive_losses": 3,
+      "total_pnl": -0.32,
+      "cooldown_cycles": 0
+    },
+    "SuperTrendMicroScalpLong::DAY_TRADE_MOMENTUM": {
+      "wins": 5,
+      "losses": 6,
+      "consecutive_losses": 1,
+      "total_pnl": -7.04,
+      "cooldown_cycles": 0
+    },
+    "MACDMomentumAccelerationLong::DAY_TRADE_MOMENTUM": {
+      "wins": 0,
+      "losses": 4,
+      "consecutive_losses": 4,
+      "total_pnl": -5.34,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_HeadAndShoulders::BULLISH_TREND": {
+      "wins": 8,
+      "losses": 6,
+      "consecutive_losses": 4,
+      "total_pnl": 10.24,
+      "cooldown_cycles": 0
+    },
+    "TTMSqueezeShort::MEAN_REVERSION_RANGE": {
+      "wins": 3,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -1.48,
+      "cooldown_cycles": 0
+    },
+    "TTMSqueezeShort::DAY_TRADE_MOMENTUM": {
+      "wins": 1,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -0.82,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_DoubleTop::BEARISH_TREND": {
+      "wins": 2,
+      "losses": 6,
+      "consecutive_losses": 4,
+      "total_pnl": 3.1,
+      "cooldown_cycles": 0
+    },
+    "MACDMomentumAccelerationLong::BEARISH_TREND": {
+      "wins": 0,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -8.14,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_HeadAndShoulders::BEARISH_TREND": {
+      "wins": 2,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": 1.0,
+      "cooldown_cycles": 0
+    },
+    "TTMSqueezeShort::BEARISH_TREND": {
+      "wins": 2,
+      "losses": 4,
+      "consecutive_losses": 2,
+      "total_pnl": -2.14,
+      "cooldown_cycles": 0
+    },
+    "BearishTrendContinuation::DAY_TRADE_MOMENTUM": {
+      "wins": 25,
+      "losses": 2,
+      "consecutive_losses": 0,
+      "total_pnl": 21.61,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_BullFlag::BEARISH_TREND": {
+      "wins": 0,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -0.16,
+      "cooldown_cycles": 0
+    },
+    "ValueAreaLowRejection::BEARISH_TREND": {
+      "wins": 8,
+      "losses": 6,
+      "consecutive_losses": 6,
+      "total_pnl": 1.7,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_DoubleTop::MEAN_REVERSION_RANGE": {
+      "wins": 0,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -0.96,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_DoubleBottom::BEARISH_TREND": {
+      "wins": 0,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -0.08,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_DescendingTriangle::BULLISH_TREND": {
+      "wins": 0,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -0.7,
+      "cooldown_cycles": 0
+    },
+    "MACDMomentumAccelerationShort::BULLISH_TREND": {
+      "wins": 6,
+      "losses": 12,
+      "consecutive_losses": 10,
+      "total_pnl": -4.08,
+      "cooldown_cycles": 2
+    },
+    "ValueAreaHighRejection::BULLISH_TREND": {
+      "wins": 2,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": 1.82,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_DoubleTop::BULLISH_TREND": {
+      "wins": 0,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -0.36,
+      "cooldown_cycles": 0
+    },
+    "ValueAreaHighRejection::BEARISH_TREND": {
+      "wins": 4,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -2.06,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_AscendingTriangle::DAY_TRADE_MOMENTUM": {
+      "wins": 0,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -6.02,
+      "cooldown_cycles": 0
+    },
+    "TTMSqueezeLong::DAY_TRADE_MOMENTUM": {
+      "wins": 4,
+      "losses": 10,
+      "consecutive_losses": 8,
+      "total_pnl": -14.72,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_InverseHeadAndShoulders::DAY_TRADE_MOMENTUM": {
+      "wins": 0,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -3.08,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_HeadAndShoulders::DAY_TRADE_MOMENTUM": {
+      "wins": 6,
+      "losses": 0,
+      "consecutive_losses": 0,
+      "total_pnl": 7.86,
+      "cooldown_cycles": 0
+    },
+    "ValueAreaHighRejection::DAY_TRADE_MOMENTUM": {
+      "wins": 0,
+      "losses": 4,
+      "consecutive_losses": 4,
+      "total_pnl": -6.92,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_DescendingTriangle::DAY_TRADE_MOMENTUM": {
+      "wins": 4,
+      "losses": 0,
+      "consecutive_losses": 0,
+      "total_pnl": 1.68,
+      "cooldown_cycles": 0
+    },
+    "ValueAreaLowRejection::DAY_TRADE_MOMENTUM": {
+      "wins": 2,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": 0.48,
+      "cooldown_cycles": 0
+    },
+    "TTMSqueezeLong::BEARISH_TREND": {
+      "wins": 4,
+      "losses": 4,
+      "consecutive_losses": 4,
+      "total_pnl": -10.88,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_InverseHeadAndShoulders::BEARISH_TREND": {
+      "wins": 2,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -3.14,
+      "cooldown_cycles": 0
+    },
+    "VWAPMeanReversionSnapbackShort::BEARISH_TREND": {
+      "wins": 2,
+      "losses": 0,
+      "consecutive_losses": 0,
+      "total_pnl": 0.22,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_DescendingTriangle::BEARISH_TREND": {
+      "wins": 0,
+      "losses": 4,
+      "consecutive_losses": 4,
+      "total_pnl": -1.5,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_AscendingTriangle::BEARISH_TREND": {
+      "wins": 0,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -2.98,
+      "cooldown_cycles": 0
+    },
+    "BollingerMeanReversionShort::BEARISH_TREND": {
+      "wins": 4,
+      "losses": 0,
+      "consecutive_losses": 0,
+      "total_pnl": 5.26,
+      "cooldown_cycles": 0
+    },
+    "VWAPMeanReversionSnapbackLong::BULLISH_TREND": {
+      "wins": 0,
+      "losses": 2,
+      "consecutive_losses": 2,
+      "total_pnl": -0.3,
+      "cooldown_cycles": 0
+    },
+    "ChartPattern_DoubleBottom::DAY_TRADE_MOMENTUM": {
+      "wins": 2,
+      "losses": 0,
+      "consecutive_losses": 0,
+      "total_pnl": 4.02,
+      "cooldown_cycles": 0
+    }
+  },
+  "episodic_reflections": {
+    "LONG::BULLISH_TREND::OVERBOUGHT::UPPER_EXT::COUNTER_HTF": {
+      "failures": 1,
+      "successes": 0,
+      "lesson": "Avoid LONG in BULLISH_TREND with OVERBOUGHT (RSI 72), UPPER_EXT (%B 0.90), COUNTER_HTF: Stopped/exited via STOP_LOSS (-1.50%)."
+    },
+    "LONG::MEAN_REVERSION_RANGE::MID_RSI::MID_BB::HTF_ALIGNED": {
+      "failures": 77,
+      "successes": 36,
+      "lesson": "Avoid LONG in MEAN_REVERSION_RANGE with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via STOP_LOSS_HIT ($653.89 <= SL $653.95) (-0.05%)."
+    },
+    "LONG::BULLISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED": {
+      "failures": 12,
+      "successes": 2,
+      "lesson": "Avoid LONG in BULLISH_TREND with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via STOP_LOSS_HIT ($86.64 <= SL $86.65) (-0.10%)."
+    },
+    "SHORT::BEARISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED": {
+      "failures": 5,
+      "successes": 47,
+      "lesson": "Avoid SHORT in BEARISH_TREND with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($0.17 >= SL $0.17) (-1.92%)."
+    },
+    "LONG::MEAN_REVERSION_RANGE::MID_RSI::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 4,
+      "successes": 0,
+      "lesson": "Avoid LONG in MEAN_REVERSION_RANGE with MID_RSI (RSI 60), UPPER_EXT (%B 0.88), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-0.29%)."
+    },
+    "LONG::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 3,
+      "successes": 0,
+      "lesson": "Avoid LONG in BULLISH_TREND with MID_RSI (RSI 59), UPPER_EXT (%B 0.86), HTF_ALIGNED: Stopped/exited via STOP_LOSS (-0.16%)."
+    },
+    "LONG::MEAN_REVERSION_RANGE::OVERSOLD::LOWER_EXT::HTF_ALIGNED": {
+      "failures": 235,
+      "successes": 117,
+      "lesson": "Avoid LONG in MEAN_REVERSION_RANGE with OVERSOLD (RSI 35), LOWER_EXT (%B -0.25), HTF_ALIGNED: Stopped/exited via STOP_LOSS (-0.18%)."
+    },
+    "SHORT::BEARISH_TREND::MID_RSI::LOWER_EXT::HTF_ALIGNED": {
+      "failures": 3,
+      "successes": 1,
+      "lesson": "Avoid SHORT in BEARISH_TREND with MID_RSI (RSI 41), LOWER_EXT (%B 0.05), HTF_ALIGNED: Stopped/exited via TRAILING_STOP (+0.04%)."
+    },
+    "SHORT::MEAN_REVERSION_RANGE::MID_RSI::MID_BB::HTF_ALIGNED": {
+      "failures": 29,
+      "successes": 22,
+      "lesson": "Win verified on SHORT in MEAN_REVERSION_RANGE with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    "SHORT::BEARISH_TREND::OVERSOLD::MID_BB::HTF_ALIGNED": {
+      "failures": 1,
+      "successes": 1574,
+      "lesson": "Avoid SHORT in BEARISH_TREND with OVERSOLD (RSI 27), MID_BB (%B 0.17), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-0.17%)."
+    },
+    "SHORT::MEAN_REVERSION_RANGE::MID_RSI::LOWER_EXT::HTF_ALIGNED": {
+      "failures": 219,
+      "successes": 1551,
+      "lesson": "Avoid SHORT in MEAN_REVERSION_RANGE with MID_RSI (RSI 41), LOWER_EXT (%B 0.10), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-1.21%)."
+    },
+    "LONG::BEARISH_TREND::OVERSOLD::LOWER_EXT::HTF_ALIGNED": {
+      "failures": 0,
+      "successes": 2779,
+      "lesson": "Win verified on LONG in BEARISH_TREND with OVERSOLD (RSI 28), LOWER_EXT (%B 0.11), HTF_ALIGNED: Hold until target."
+    },
+    "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 0,
+      "successes": 1769,
+      "lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    "SHORT::BULLISH_TREND::OVERBOUGHT::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 147,
+      "successes": 146,
+      "lesson": "Avoid SHORT in BULLISH_TREND with OVERBOUGHT (RSI 69), UPPER_EXT (%B 1.16), HTF_ALIGNED: Stopped/exited via STOP_LOSS (-0.77%)."
+    },
+    "LONG::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED": {
+      "failures": 8,
+      "successes": 996,
+      "lesson": "Win verified on LONG in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED": {
+      "failures": 0,
+      "successes": 2338,
+      "lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    "SHORT::MEAN_REVERSION_RANGE::OVERBOUGHT::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 3,
+      "successes": 1,
+      "lesson": "Avoid SHORT in MEAN_REVERSION_RANGE with OVERBOUGHT (RSI 71), UPPER_EXT (%B 1.18), HTF_ALIGNED: Stopped/exited via STOP_LOSS (-0.32%)."
+    },
+    "LONG::BEARISH_TREND::OVERSOLD::MID_BB::HTF_ALIGNED": {
+      "failures": 3,
+      "successes": 0,
+      "lesson": "Avoid LONG in BEARISH_TREND with OVERSOLD (RSI 31), MID_BB (%B 0.20), HTF_ALIGNED: Stopped/exited via STOP_LOSS (-0.51%)."
+    },
+    "SHORT::MEAN_REVERSION_RANGE::MID_RSI::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 4,
+      "successes": 2,
+      "lesson": "Avoid SHORT in MEAN_REVERSION_RANGE with MID_RSI (RSI 62), UPPER_EXT (%B 1.13), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-1.42%)."
+    },
+    "SHORT::MEAN_REVERSION_RANGE::OVERBOUGHT::MID_BB::HTF_ALIGNED": {
+      "failures": 3,
+      "successes": 12,
+      "lesson": "Avoid SHORT in MEAN_REVERSION_RANGE with OVERBOUGHT (RSI 67), MID_BB (%B 0.84), HTF_ALIGNED: Stopped/exited via TRAILING_STOP (+0.01%)."
+    },
+    "LONG::BULLISH_TREND::OVERBOUGHT::MID_BB::HTF_ALIGNED": {
+      "failures": 3,
+      "successes": 0,
+      "lesson": "Avoid LONG in BULLISH_TREND with OVERBOUGHT (RSI 71), MID_BB (%B 0.72), HTF_ALIGNED: Stopped/exited via STOP_LOSS (-0.43%)."
+    },
+    "LONG::MEAN_REVERSION_RANGE::OVERBOUGHT::MID_BB::HTF_ALIGNED": {
+      "failures": 3,
+      "successes": 0,
+      "lesson": "Avoid LONG in MEAN_REVERSION_RANGE with OVERBOUGHT (RSI 66), MID_BB (%B 0.84), HTF_ALIGNED: Stopped/exited via STOP_LOSS (-0.23%)."
+    },
+    "SHORT::BULLISH_TREND::OVERBOUGHT::MID_BB::HTF_ALIGNED": {
+      "failures": 2,
+      "successes": 1056,
+      "lesson": "Avoid SHORT in BULLISH_TREND with OVERBOUGHT (RSI 65), MID_BB (%B 0.75), HTF_ALIGNED: Stopped/exited via STOP_LOSS (-0.85%)."
+    },
+    "LONG::BEARISH_TREND::MID_RSI::LOWER_EXT::HTF_ALIGNED": {
+      "failures": 12,
+      "successes": 24,
+      "lesson": "Avoid LONG in BEARISH_TREND with MID_RSI (RSI 40), LOWER_EXT (%B 0.13), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-1.09%)."
+    },
+    "LONG::MEAN_REVERSION_RANGE::MID_RSI::LOWER_EXT::HTF_ALIGNED": {
+      "failures": 14,
+      "successes": 5,
+      "lesson": "Avoid LONG in MEAN_REVERSION_RANGE with MID_RSI (RSI 35), LOWER_EXT (%B -0.11), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-0.33%)."
+    },
+    "LONG::BULLISH_TREND::OVERBOUGHT::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 3,
+      "successes": 0,
+      "lesson": "Avoid LONG in BULLISH_TREND with OVERBOUGHT (RSI 66), UPPER_EXT (%B 0.87), HTF_ALIGNED: Stopped/exited via TRAILING_STOP (+0.05%)."
+    },
+    "LONG::MEAN_REVERSION_RANGE::OVERSOLD::MID_BB::HTF_ALIGNED": {
+      "failures": 1,
+      "successes": 0,
+      "lesson": "Avoid LONG in MEAN_REVERSION_RANGE with OVERSOLD (RSI 34), MID_BB (%B 0.20), HTF_ALIGNED: Stopped/exited via TRAILING_STOP (+0.07%)."
+    },
+    "LONG::BULLISH_TREND::MID_RSI::LOWER_EXT::HTF_ALIGNED": {
+      "failures": 3,
+      "successes": 0,
+      "lesson": "Avoid LONG in BULLISH_TREND with MID_RSI (RSI 57), LOWER_EXT (%B -0.05), HTF_ALIGNED: Stopped/exited via STOP_LOSS (-0.35%)."
+    },
+    "SHORT::BULLISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED": {
+      "failures": 14,
+      "successes": 541,
+      "lesson": "Avoid SHORT in BULLISH_TREND with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($0.07 >= SL $0.07) (-0.96%)."
+    },
+    "LONG::BEARISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED": {
+      "failures": 8,
+      "successes": 10,
+      "lesson": "Avoid LONG in BEARISH_TREND with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via STOP_LOSS_HIT ($9.91 <= SL $9.92) (-1.10%)."
+    },
+    "SHORT::MEAN_REVERSION_RANGE::OVERSOLD::LOWER_EXT::HTF_ALIGNED": {
+      "failures": 2,
+      "successes": 2,
+      "lesson": "Win verified on SHORT in MEAN_REVERSION_RANGE with OVERSOLD (RSI 23), LOWER_EXT (%B 0.06), HTF_ALIGNED: Hold until target."
+    },
+    "SHORT::MEAN_REVERSION_RANGE::OVERSOLD::MID_BB::HTF_ALIGNED": {
+      "failures": 3,
+      "successes": 0,
+      "lesson": "Avoid SHORT in MEAN_REVERSION_RANGE with OVERSOLD (RSI 30), MID_BB (%B 0.22), HTF_ALIGNED: Stopped/exited via STOP_LOSS (-0.45%)."
+    },
+    "LONG::BULLISH_TREND::OVERSOLD::LOWER_EXT::HTF_ALIGNED": {
+      "failures": 6,
+      "successes": 2,
+      "lesson": "Avoid LONG in BULLISH_TREND with OVERSOLD (RSI 27), LOWER_EXT (%B -0.09), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-0.10%)."
+    },
+    "SHORT::BULLISH_TREND::MID_RSI::LOWER_EXT::HTF_ALIGNED": {
+      "failures": 2,
+      "successes": 3,
+      "lesson": "Avoid SHORT in BULLISH_TREND with MID_RSI (RSI 45), LOWER_EXT (%B -0.10), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-0.11%)."
+    },
+    "SHORT::BEARISH_TREND::OVERSOLD::LOWER_EXT::HTF_ALIGNED": {
+      "failures": 3,
+      "successes": 0,
+      "lesson": "Avoid SHORT in BEARISH_TREND with OVERSOLD (RSI 31), LOWER_EXT (%B 0.05), HTF_ALIGNED: Stopped/exited via STOP_LOSS (-9.58%)."
+    },
+    "LONG::MEAN_REVERSION_RANGE::OVERBOUGHT::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 3,
+      "successes": 1,
+      "lesson": "Avoid LONG in MEAN_REVERSION_RANGE with OVERBOUGHT (RSI 67), UPPER_EXT (%B 0.91), HTF_ALIGNED: Stopped/exited via TRAILING_STOP (+0.07%)."
+    },
+    "SHORT::BULLISH_TREND::OVERSOLD::MID_BB::HTF_ALIGNED": {
+      "failures": 0,
+      "successes": 1,
+      "lesson": "Win verified on SHORT in BULLISH_TREND with OVERSOLD (RSI 35), MID_BB (%B 0.22), HTF_ALIGNED: Hold until target."
+    },
+    "LONG::BEARISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 2,
+      "successes": 2,
+      "lesson": "Avoid LONG in BEARISH_TREND with MID_RSI (RSI 57), UPPER_EXT (%B 0.96), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-1.10%)."
+    },
+    "LONG::BEARISH_TREND::OVERBOUGHT::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 1,
+      "successes": 0,
+      "lesson": "Avoid LONG in BEARISH_TREND with OVERBOUGHT (RSI 66), UPPER_EXT (%B 1.08), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-0.10%)."
+    },
+    "SHORT::BEARISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 0,
+      "successes": 6,
+      "lesson": "Win verified on SHORT in BEARISH_TREND with MID_RSI (RSI 62), UPPER_EXT (%B 1.08), HTF_ALIGNED: Hold until target."
+    },
+    "LONG::DAY_TRADE_MOMENTUM::MID_RSI::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 1,
+      "successes": 0,
+      "lesson": "Avoid LONG in DAY_TRADE_MOMENTUM with MID_RSI (RSI 53), UPPER_EXT (%B 0.86), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-1.20%)."
+    },
+    "LONG::DAY_TRADE_MOMENTUM::OVERBOUGHT::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 1,
+      "successes": 0,
+      "lesson": "Avoid LONG in DAY_TRADE_MOMENTUM with OVERBOUGHT (RSI 74), UPPER_EXT (%B 1.01), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-1.22%)."
+    },
+    "SHORT::DAY_TRADE_MOMENTUM::OVERBOUGHT::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 0,
+      "successes": 2,
+      "lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with OVERBOUGHT (RSI 68), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::UPPER_EXT::HTF_ALIGNED": {
+      "failures": 0,
+      "successes": 3,
+      "lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 64), UPPER_EXT (%B 0.91), HTF_ALIGNED: Hold until target."
+    },
+    "SHORT::DAY_TRADE_MOMENTUM::OVERSOLD::LOWER_EXT::HTF_ALIGNED": {
+      "failures": 0,
+      "successes": 1,
+      "lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with OVERSOLD (RSI 30), LOWER_EXT (%B -0.04), HTF_ALIGNED: Hold until target."
+    },
+    "LONG::DAY_TRADE_MOMENTUM::OVERSOLD::LOWER_EXT::HTF_ALIGNED": {
+      "failures": 1,
+      "successes": 0,
+      "lesson": "Avoid LONG in DAY_TRADE_MOMENTUM with OVERSOLD (RSI 27), LOWER_EXT (%B 0.06), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-1.20%)."
+    },
+    "SHORT::DAY_TRADE_MOMENTUM::OVERBOUGHT::MID_BB::HTF_ALIGNED": {
+      "failures": 1,
+      "successes": 0,
+      "lesson": "Avoid SHORT in DAY_TRADE_MOMENTUM with OVERBOUGHT (RSI 67), MID_BB (%B 0.84), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-0.12%)."
+    }
+  },
+  "trade_logs": [
+    {
+      "instrument_id": "NEAR-USDT",
+      "setup_name": "ChartPattern_HeadAndShoulders",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.21,
+      "pnl_pct": 0.29,
+      "exit_reason": "MAX_HOLDING_TIME_RECYCLED_GREEN",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "NEAR-USDT",
+      "setup_name": "ChartPattern_HeadAndShoulders",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.21,
+      "pnl_pct": 0.29,
+      "exit_reason": "MANUAL_OR_FILL_EXIT",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "ADA-USDT",
+      "setup_name": "ValueAreaHighRejection",
+      "regime": "BEARISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": -2.38,
+      "pnl_pct": -1.92,
+      "exit_reason": "SHORT_STOP_LOSS_HIT ($0.17 >= SL $0.17)",
+      "is_win": false,
+      "situation_signature": "SHORT::BEARISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Avoid SHORT in BEARISH_TREND with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($0.17 >= SL $0.17) (-1.92%)."
+    },
+    {
+      "instrument_id": "ADA-USDT",
+      "setup_name": "ValueAreaHighRejection",
+      "regime": "BEARISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": -2.38,
+      "pnl_pct": -1.92,
+      "exit_reason": "MANUAL_OR_FILL_EXIT",
+      "is_win": false,
+      "situation_signature": "SHORT::BEARISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Avoid SHORT in BEARISH_TREND with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-1.92%)."
+    },
+    {
+      "instrument_id": "DOGE-USDT",
+      "setup_name": "MACDMomentumAccelerationShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": -2.87,
+      "pnl_pct": -0.96,
+      "exit_reason": "SHORT_STOP_LOSS_HIT ($0.07 >= SL $0.07)",
+      "is_win": false,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Avoid SHORT in BULLISH_TREND with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($0.07 >= SL $0.07) (-0.96%)."
+    },
+    {
+      "instrument_id": "DOGE-USDT",
+      "setup_name": "MACDMomentumAccelerationShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": -2.87,
+      "pnl_pct": -0.96,
+      "exit_reason": "MANUAL_OR_FILL_EXIT",
+      "is_win": false,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Avoid SHORT in BULLISH_TREND with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-0.96%)."
+    },
+    {
+      "instrument_id": "HG-COPPER",
+      "setup_name": "VWAPMeanReversionSnapbackShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": -0.14,
+      "pnl_pct": -0.11,
+      "exit_reason": "SHORT_STOP_LOSS_HIT ($6.19 >= SL $6.19)",
+      "is_win": false,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Avoid SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($6.19 >= SL $6.19) (-0.11%)."
+    },
+    {
+      "instrument_id": "HG-COPPER",
+      "setup_name": "VWAPMeanReversionSnapbackShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": -0.14,
+      "pnl_pct": -0.11,
+      "exit_reason": "MANUAL_OR_FILL_EXIT",
+      "is_win": false,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Avoid SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-0.11%)."
+    },
+    {
+      "instrument_id": "BNB-USDT",
+      "setup_name": "ValueAreaLowRejection",
+      "regime": "MEAN_REVERSION_RANGE",
+      "direction": "LONG",
+      "realized_pnl": -0.04,
+      "pnl_pct": -0.05,
+      "exit_reason": "STOP_LOSS_HIT ($653.89 <= SL $653.95)",
+      "is_win": false,
+      "situation_signature": "LONG::MEAN_REVERSION_RANGE::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Avoid LONG in MEAN_REVERSION_RANGE with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via STOP_LOSS_HIT ($653.89 <= SL $653.95) (-0.05%)."
+    },
+    {
+      "instrument_id": "BNB-USDT",
+      "setup_name": "ValueAreaLowRejection",
+      "regime": "MEAN_REVERSION_RANGE",
+      "direction": "LONG",
+      "realized_pnl": -0.04,
+      "pnl_pct": -0.05,
+      "exit_reason": "MANUAL_OR_FILL_EXIT",
+      "is_win": false,
+      "situation_signature": "LONG::MEAN_REVERSION_RANGE::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Avoid LONG in MEAN_REVERSION_RANGE with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-0.05%)."
+    },
+    {
+      "instrument_id": "SOL-USDT",
+      "setup_name": "ValueAreaLowRejection",
+      "regime": "MEAN_REVERSION_RANGE",
+      "direction": "LONG",
+      "realized_pnl": 0.07,
+      "pnl_pct": 0.09,
+      "exit_reason": "STOP_LOSS_HIT ($81.48 <= SL $81.50)",
+      "is_win": true,
+      "situation_signature": "LONG::MEAN_REVERSION_RANGE::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on LONG in MEAN_REVERSION_RANGE with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "SOL-USDT",
+      "setup_name": "ValueAreaLowRejection",
+      "regime": "MEAN_REVERSION_RANGE",
+      "direction": "LONG",
+      "realized_pnl": 0.07,
+      "pnl_pct": 0.09,
+      "exit_reason": "MANUAL_OR_FILL_EXIT",
+      "is_win": true,
+      "situation_signature": "LONG::MEAN_REVERSION_RANGE::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on LONG in MEAN_REVERSION_RANGE with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113595548577418,
+      "pnl_pct": 0.16542910315113876,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113595548577418,
+      "pnl_pct": 0.16542910315113876,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113595548577418,
+      "pnl_pct": 0.16542910315113876,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113595548577418,
+      "pnl_pct": 0.16542910315113876,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113595548577418,
+      "pnl_pct": 0.16542910315113876,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113595548577418,
+      "pnl_pct": 0.16542910315113876,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113595548577418,
+      "pnl_pct": 0.16542910315113876,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113595548577418,
+      "pnl_pct": 0.16542910315113876,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113595548577418,
+      "pnl_pct": 0.16542910315113876,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113591011299004,
+      "pnl_pct": 0.16542908048461155,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113591011299004,
+      "pnl_pct": 0.16542908048461155,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113591011299004,
+      "pnl_pct": 0.16542908048461155,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113591011299004,
+      "pnl_pct": 0.16542908048461155,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113591011299004,
+      "pnl_pct": 0.16542908048461155,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113591011299004,
+      "pnl_pct": 0.16542908048461155,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113591011299004,
+      "pnl_pct": 0.16542908048461155,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113591011299004,
+      "pnl_pct": 0.16542908048461155,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113591011299004,
+      "pnl_pct": 0.16542908048461155,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113591011299004,
+      "pnl_pct": 0.16542908048461155,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113591011299004,
+      "pnl_pct": 0.16542908048461155,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113591011299004,
+      "pnl_pct": 0.16542908048461155,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113586497380764,
+      "pnl_pct": 0.1654290579347829,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113586497380764,
+      "pnl_pct": 0.1654290579347829,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113586497380764,
+      "pnl_pct": 0.1654290579347829,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113586497380764,
+      "pnl_pct": 0.1654290579347829,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113586497380764,
+      "pnl_pct": 0.1654290579347829,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113586497380764,
+      "pnl_pct": 0.1654290579347829,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113586497380764,
+      "pnl_pct": 0.1654290579347829,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113586497380764,
+      "pnl_pct": 0.1654290579347829,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113586497380764,
+      "pnl_pct": 0.1654290579347829,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593465186397,
+      "pnl_pct": 0.16542909274330503,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593465186397,
+      "pnl_pct": 0.16542909274330503,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593465186397,
+      "pnl_pct": 0.16542909274330503,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593465186397,
+      "pnl_pct": 0.16542909274330503,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593465186397,
+      "pnl_pct": 0.16542909274330503,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593465186397,
+      "pnl_pct": 0.16542909274330503,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593465186397,
+      "pnl_pct": 0.16542909274330503,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593465186397,
+      "pnl_pct": 0.16542909274330503,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593465186397,
+      "pnl_pct": 0.16542909274330503,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593465186397,
+      "pnl_pct": 0.16542909274330503,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593465186397,
+      "pnl_pct": 0.16542909274330503,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593465186397,
+      "pnl_pct": 0.16542909274330503,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593079588263,
+      "pnl_pct": 0.16542909081700258,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593079588263,
+      "pnl_pct": 0.16542909081700258,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593079588263,
+      "pnl_pct": 0.16542909081700258,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593079588263,
+      "pnl_pct": 0.16542909081700258,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593079588263,
+      "pnl_pct": 0.16542909081700258,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593079588263,
+      "pnl_pct": 0.16542909081700258,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593079588263,
+      "pnl_pct": 0.16542909081700258,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593079588263,
+      "pnl_pct": 0.16542909081700258,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113593079588263,
+      "pnl_pct": 0.16542909081700258,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113536846021424,
+      "pnl_pct": 0.1654288098953669,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.1711353684602535,
+      "pnl_pct": 0.16542880989538652,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.1711353684602535,
+      "pnl_pct": 0.16542880989538652,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113536846021424,
+      "pnl_pct": 0.1654288098953669,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.1711353684602535,
+      "pnl_pct": 0.16542880989538652,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.1711353684602535,
+      "pnl_pct": 0.16542880989538652,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113536846021424,
+      "pnl_pct": 0.1654288098953669,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.1711353684602535,
+      "pnl_pct": 0.16542880989538652,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.1711353684602535,
+      "pnl_pct": 0.16542880989538652,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113536846021424,
+      "pnl_pct": 0.1654288098953669,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.1711353684602535,
+      "pnl_pct": 0.16542880989538652,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.1711353684602535,
+      "pnl_pct": 0.16542880989538652,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113460220316148,
+      "pnl_pct": 0.16542842710231875,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113460220316148,
+      "pnl_pct": 0.16542842710231875,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113460220316148,
+      "pnl_pct": 0.16542842710231875,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113460220316148,
+      "pnl_pct": 0.16542842710231875,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113460220316148,
+      "pnl_pct": 0.16542842710231875,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113460220316148,
+      "pnl_pct": 0.16542842710231875,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113460220316148,
+      "pnl_pct": 0.16542842710231875,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113460220316148,
+      "pnl_pct": 0.16542842710231875,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113460220316148,
+      "pnl_pct": 0.16542842710231875,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113489756066017,
+      "pnl_pct": 0.16542857465175637,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113489756066017,
+      "pnl_pct": 0.16542857465175637,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113489756066017,
+      "pnl_pct": 0.16542857465175637,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113489756066017,
+      "pnl_pct": 0.16542857465175637,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113489756066017,
+      "pnl_pct": 0.16542857465175637,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113489756066017,
+      "pnl_pct": 0.16542857465175637,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113489756066017,
+      "pnl_pct": 0.16542857465175637,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113489756066017,
+      "pnl_pct": 0.16542857465175637,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113489756066017,
+      "pnl_pct": 0.16542857465175637,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113489756066017,
+      "pnl_pct": 0.16542857465175637,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113489756066017,
+      "pnl_pct": 0.16542857465175637,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113489756066017,
+      "pnl_pct": 0.16542857465175637,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113451023089912,
+      "pnl_pct": 0.1654283811564543,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113451023089912,
+      "pnl_pct": 0.1654283811564543,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113451023089912,
+      "pnl_pct": 0.1654283811564543,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113451023089912,
+      "pnl_pct": 0.1654283811564543,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113451023089912,
+      "pnl_pct": 0.1654283811564543,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113451023089912,
+      "pnl_pct": 0.1654283811564543,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113451023089912,
+      "pnl_pct": 0.1654283811564543,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113451023089912,
+      "pnl_pct": 0.1654283811564543,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113451023089912,
+      "pnl_pct": 0.1654283811564543,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113395204220197,
+      "pnl_pct": 0.16542810230648866,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113395204220197,
+      "pnl_pct": 0.16542810230648866,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113395204220197,
+      "pnl_pct": 0.16542810230648866,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113395204220197,
+      "pnl_pct": 0.16542810230648866,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113395204220197,
+      "pnl_pct": 0.16542810230648866,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113395204220197,
+      "pnl_pct": 0.16542810230648866,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "direction": "SHORT",
+      "realized_pnl": 0.17,
+      "pnl_pct": 0.17,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113395204220197,
+      "pnl_pct": 0.16542810230648866,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113395204220197,
+      "pnl_pct": 0.16542810230648866,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "BollingerMeanReversionShort",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": 0.17113395204220197,
+      "pnl_pct": 0.16542810230648866,
+      "exit_reason": "TRAILING_STOP",
+      "is_win": true,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 63), UPPER_EXT (%B 1.10), HTF_ALIGNED: Hold until target."
+    },
+    {
+      "instrument_id": "NEAR-USDT",
+      "setup_name": "ChartPattern_HeadAndShoulders",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": -0.94,
+      "pnl_pct": -0.38,
+      "exit_reason": "SHORT_STOP_LOSS_HIT ($3.41 >= SL $3.40)",
+      "is_win": false,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Avoid SHORT in BULLISH_TREND with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($3.41 >= SL $3.40) (-0.38%)."
+    },
+    {
+      "instrument_id": "NEAR-USDT",
+      "setup_name": "ChartPattern_HeadAndShoulders",
+      "regime": "BULLISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": -0.94,
+      "pnl_pct": -0.38,
+      "exit_reason": "MANUAL_OR_FILL_EXIT",
+      "is_win": false,
+      "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Avoid SHORT in BULLISH_TREND with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Stopped/exited via MANUAL_OR_FILL_EXIT (-0.38%)."
+    }
+  ]
+}

@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Autonomous Trading Platform — Operator Cockpit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=20261107_12">
 </head>
+
 <body>
 
   <!-- Top Navigation Header -->
@@ -19,10 +23,19 @@
       <span class="brand-tag">Autonomous Core</span>
     </div>
 
-    <div class="header-status">
+    <div class="header-status" style="display: flex; align-items: center; gap: 8px;">
+      <!-- Service Control Action Group: Restart / Pause / Stop -->
+      <div class="service-controls-group" style="display: flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.04); padding: 3px 8px; border-radius: var(--radius-sm); border: 1px solid rgba(255, 255, 255, 0.08);">
+        <button id="btn-service-restart" class="btn-service btn-service-restart" title="Restart feeds, WebSocket streams, and scanner">🔄 RESTART</button>
+        <button id="btn-service-pause" class="btn-service btn-service-pause" title="Pause or resume auto trading without cancelling open positions">⏸️ PAUSE</button>
+        <button id="btn-service-stop" class="btn-service btn-service-stop" title="Emergency Stop: Halt bot and engage risk lock">⏹️ STOP BOT</button>
+      </div>
+
+      <button id="auto-pilot-btn" class="btn-autopilot active" title="Toggle autonomous quant trading daemon">🤖
+        AUTO-PILOT: <span id="auto-pilot-state">ON (ACTIVE)</span></button>
       <span class="badge-mode" id="mode-badge">MODE: <span id="mode-display">PAPER</span></span>
       <span style="font-family: var(--font-mono); font-size: 13px;" id="clock-display">--:--:-- UTC</span>
-      <button id="kill-btn" class="btn-kill">🚨 TRIGGER KILL SWITCH</button>
+      <button id="kill-btn" class="btn-kill">🚨 KILL SWITCH</button>
     </div>
   </header>
 
@@ -30,123 +43,1350 @@
   <div class="app-container">
     <!-- Sidebar Navigation -->
     <aside class="sidebar">
-      <button class="nav-link active" data-target="view-overview">📊 Dashboard Overview</button>
+      <button class="nav-link active" data-target="view-overview">📊 Dashboard &amp; Charts</button>
+      <button class="nav-link" data-target="view-positions">💼 Trade History &amp; Positions</button>
+      <button class="nav-link" data-target="view-settings">⚙️ Trading Settings</button>
       <button class="nav-link" data-target="view-agents">🧠 Agent Research Team</button>
       <button class="nav-link" data-target="view-risk">🛡️ Risk Engine Limits</button>
+      <button class="nav-link" data-target="view-market-feeds">📡 Section 25 Market Feeds</button>
       <button class="nav-link" data-target="view-experiments">🧪 Experiment Registry</button>
+      <a href="/backtest" target="_blank" class="nav-link"
+        style="text-decoration: none; color: #a5b4fc; background: rgba(99, 102, 241, 0.1); border: 1px dashed #6366f1; margin-top: 12px; display: block; text-align: center;">🔬
+        Open Backtest Lab &nearr;</a>
     </aside>
 
     <!-- Main Views -->
     <main class="main-content">
-      
-      <!-- Tab 1: Overview Cockpit -->
+
+      <!-- Tab 1: Overview Cockpit & Market Charts -->
       <section id="view-overview" class="tab-content active">
-        <!-- Key Metrics Cards -->
+        <!-- Key Metrics & Quant Telemetry Cards -->
         <div class="metrics-grid">
           <div class="metric-card">
             <span class="metric-title">Available Cash</span>
             <span class="metric-value" id="cash-display">$1,000.00</span>
-            <span class="metric-sub">USDT Collateral</span>
+            <span class="metric-sub">Deposit: $1,000.00 USDT</span>
           </div>
           <div class="metric-card">
-            <span class="metric-title">Operating Mode</span>
-            <span class="metric-value" id="env-display">Paper (Sim)</span>
-            <span class="metric-sub">Live Trading Disabled</span>
+            <span class="metric-title">Invested Money</span>
+            <span class="metric-value" id="invested-display" style="color: var(--accent-purple);">$0.00</span>
+            <span class="metric-sub" id="invested-sub">Active Open Positions</span>
           </div>
           <div class="metric-card">
-            <span class="metric-title">Kill Switch Status</span>
-            <span class="metric-value" id="kill-status-text" style="font-size: 18px; color: #10b981;">Normal Operations</span>
-            <span class="metric-sub">Deterministic Protection</span>
+            <span class="metric-title">Total Profit / P&amp;L</span>
+            <span class="metric-value" id="profit-display"
+              style="color: var(--accent-emerald); font-weight: 700;">+$0.00</span>
+            <span class="metric-sub" id="profit-sub">Realized: $0.00 | Open: $0.00</span>
           </div>
           <div class="metric-card">
-            <span class="metric-title">Data Quality Gate</span>
-            <span class="metric-value" style="color: #10b981;">VALID</span>
-            <span class="metric-sub">Max Age &lt; 5000ms</span>
+            <span class="metric-title">Total Portfolio Equity</span>
+            <span class="metric-value" id="equity-display" style="color: var(--accent-cyan);">$1,000.00</span>
+            <span class="metric-sub">Cash + Invested Capital</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Active Market Exposure</span>
+            <span class="metric-value" id="exposure-display">$0.00</span>
+            <span class="metric-sub" id="exposure-sub">Limit: $500.00 Max</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Live Unrealized P&amp;L</span>
+            <span class="metric-value" id="pnl-open-display" style="color: var(--accent-emerald);">$0.00 (+0.0%)</span>
+            <span class="metric-sub" id="pnl-open-sub">Active Positions P&amp;L</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Multi-Agent Consensus</span>
+            <span class="metric-value" id="dash-consensus-action"
+              style="font-size: 17px; color: var(--accent-emerald);">HOLD_AND_MONITOR</span>
+            <span class="metric-sub" id="dash-consensus-sub">Conviction Score: 0.0</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Market Regime (Turbulence)</span>
+            <span class="metric-value" id="dash-regime-text"
+              style="font-size: 16px; color: var(--accent-cyan);">BULLISH_TREND</span>
+            <span class="metric-sub" id="dash-regime-sub">Turbulence: 1.0x (Normal)</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Microstructure Toxicity (VPIN)</span>
+            <span class="metric-value" id="dash-toxicity-text"
+              style="font-size: 16px; color: var(--accent-emerald);">BALANCED</span>
+            <span class="metric-sub" id="dash-toxicity-sub">Adverse Selection: LOW</span>
           </div>
         </div>
 
-        <!-- Dashboard Grid: Positions & Activity -->
-        <div class="dashboard-grid">
-          <!-- Positions Panel -->
-          <div class="panel">
-            <div class="panel-header">
-              <h2 class="panel-title">💼 Active Positions</h2>
-              <span class="status-badge status-approved">Real-time Feed</span>
-            </div>
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Instrument</th>
-                  <th>Side</th>
-                  <th>Quantity</th>
-                  <th>Est. Value</th>
-                </tr>
-              </thead>
-              <tbody id="positions-body">
-                <tr><td colspan="4" style="text-align: center; color: var(--text-muted);">No open positions (Flat)</td></tr>
-              </tbody>
-            </table>
+        <!-- Market Selector & Live Price Bar -->
+        <div class="market-header-strip">
+          <div class="market-selector-group">
+            <span class="market-category-tag">CRYPTO:</span>
+            <button class="instrument-chip active" data-inst="BTC-USDT">BTC-USDT</button>
+            <button class="instrument-chip" data-inst="ETH-USDT">ETH-USDT</button>
+            <button class="instrument-chip" data-inst="SOL-USDT">SOL-USDT</button>
+
+            <span class="market-category-tag" style="margin-left: 6px;">FOREX:</span>
+            <button class="instrument-chip" data-inst="EUR-USD">EUR-USD</button>
+            <button class="instrument-chip" data-inst="GBP-USD">GBP-USD</button>
+            <button class="instrument-chip" data-inst="USD-JPY">USD-JPY</button>
+
+            <span class="market-category-tag" style="margin-left: 6px;">COMMODITIES:</span>
+            <button class="instrument-chip" data-inst="XAU-USD">GOLD</button>
+            <button class="instrument-chip" data-inst="WTI-CRUDE">CRUDE</button>
+            <button class="instrument-chip" data-inst="XAG-SILVER">SILVER</button>
+
+            <span class="market-category-tag" style="margin-left: 6px;">EQUITIES &amp; INDICES:</span>
+            <button class="instrument-chip" data-inst="SPY-INDEX">S&amp;P 500</button>
+            <button class="instrument-chip" data-inst="QQQ-TECH">NASDAQ (QQQ)</button>
+            <button class="instrument-chip" data-inst="NVDA-AI">NVDA (AI)</button>
+            <button class="instrument-chip" data-inst="AAPL-EQUITY">APPLE</button>
+            <button class="instrument-chip" data-inst="TSLA-AUTO">TESLA</button>
           </div>
 
-          <!-- Execution & Risk Controls Panel -->
-          <div class="panel">
-            <div class="panel-header">
-              <h2 class="panel-title">⚡ Operational Controls</h2>
+          <div class="market-stats-strip">
+            <div class="stat-item">
+              <span class="stat-label">Market Price</span>
+              <span class="stat-val up" id="live-price-val">$67,450.00</span>
             </div>
-            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
-              The platform executes trades only after passing the deterministic Risk Engine and specialist agent consensus.
-            </p>
-            <div class="action-box">
-              <a href="/docs" target="_blank" class="btn-action" style="text-decoration: none; text-align: center;">Interactive API Docs</a>
-              <button class="btn-secondary" onclick="fetchBalancesAndPositions()">Refresh State</button>
+            <div class="stat-item">
+              <span class="stat-label">24h Change</span>
+              <span class="stat-val up" id="live-change-val">+1.45%</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Fast SMA (9)</span>
+              <span class="stat-val" id="live-sma-fast">--</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Slow SMA (21)</span>
+              <span class="stat-val" id="live-sma-slow">--</span>
+            </div>
+            <button class="btn-action" id="btn-next-tick"
+              style="padding: 7px 14px; font-size: 12px; font-weight: 700; background: linear-gradient(135deg, #06b6d4, #a855f7);"
+              title="Simulate and project next AI prediction candle">🔮 Next Candle</button>
+            <button class="btn-secondary" id="btn-live-sync" style="padding: 7px 12px; font-size: 12px;"
+              title="Force sync real-time live market feed">🌐 Live Sync</button>
+          </div>
+        </div>
+
+        <!-- Trading Workspace: Interactive Chart + Order Ticket -->
+        <div class="trading-workspace">
+          <!-- Chart Panel -->
+          <div class="chart-panel">
+            <div class="chart-toolbar">
+              <div class="chart-symbol-title">
+                <span id="chart-symbol-label">BTC-USDT</span>
+                <!-- TradingView-style Multi-Timeframe Selector -->
+                <div class="timeframe-selector-group" id="chart-timeframe-controls">
+                  <button class="btn-timeframe active" data-tf="1m">1m</button>
+                  <button class="btn-timeframe" data-tf="5m">5m</button>
+                  <button class="btn-timeframe" data-tf="15m">15m</button>
+                  <button class="btn-timeframe" data-tf="1h">1h</button>
+                  <button class="btn-timeframe" data-tf="4h">4h</button>
+                  <button class="btn-timeframe" data-tf="1d">1D</button>
+                </div>
+                <span class="chart-timeframe-badge" id="chart-live-status-badge" style="color: var(--accent-emerald);">●
+                  LIVE FEED</span>
+                <!-- Zoom & Pan Controls -->
+                <div class="timeframe-selector-group chart-zoom-controls" style="margin-left: 8px;">
+                  <button class="btn-timeframe" id="btn-chart-zoom-in" title="Zoom In (or Scroll Wheel Up)">🔍
+                    +</button>
+                  <button class="btn-timeframe" id="btn-chart-zoom-out" title="Zoom Out (or Scroll Wheel Down)">🔍
+                    −</button>
+                  <button class="btn-timeframe" id="btn-chart-reset-view" title="Reset to Latest Candles">↺
+                    Reset</button>
+                </div>
+              </div>
+              <div
+                style="font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); display: flex; gap: 10px; align-items: center;">
+                <span class="chart-hint-label" style="opacity: 0.7; font-size: 11px;">🖱️ Drag to Pan | Scroll to
+                  Zoom</span>
+                <span>SMA(9) <span style="color:#06b6d4;">■</span></span>
+                <span>SMA(21) <span style="color:#f59e0b;">■</span></span>
+                <span style="color: #ec4899; font-weight: 600;">🔮 AI Prediction <span
+                    style="color:#ec4899;">■</span></span>
+              </div>
+            </div>
+
+            <!-- Canvas Chart -->
+            <div class="chart-wrapper">
+              <canvas id="market-chart" width="800" height="380"></canvas>
+            </div>
+          </div>
+
+          <!-- Order Ticket Widget -->
+          <div class="order-ticket">
+            <div class="order-tabs">
+              <button class="order-tab-btn buy active" id="tab-order-buy">BUY / LONG</button>
+              <button class="order-tab-btn sell" id="tab-order-sell">SELL / SHORT</button>
+            </div>
+
+            <div class="ticket-field">
+              <span class="ticket-label">
+                <span>Selected Instrument</span>
+                <span style="color: var(--accent-cyan);" id="ticket-selected-sym">BTC-USDT</span>
+              </span>
+            </div>
+
+            <div class="ticket-field">
+              <span class="ticket-label">
+                <span>Order Type</span>
+                <span>Paper / Instant Fill</span>
+              </span>
+              <div class="ticket-input-group">
+                <input type="text" class="ticket-input" value="MARKET EXECUTION" readonly
+                  style="color: var(--text-muted); font-size: 12px;">
+              </div>
+            </div>
+
+            <div class="ticket-field">
+              <span class="ticket-label">
+                <span>Trading Slot Size (USD)</span>
+                <span style="font-family: var(--font-mono); color: var(--accent-cyan);" id="ticket-slot-hint">Config:
+                  $50</span>
+              </span>
+              <div class="ticket-input-group">
+                <input type="number" step="5" min="10" max="500" class="ticket-input" id="input-order-usd" value="50">
+                <span class="ticket-addon">USDT</span>
+              </div>
+            </div>
+
+            <div class="ticket-field">
+              <span class="ticket-label">Quick Slot Presets</span>
+              <div class="quick-slots-row">
+                <button class="btn-slot" data-amount="25">$25</button>
+                <button class="btn-slot" data-amount="50">$50</button>
+                <button class="btn-slot" data-amount="100">$100</button>
+                <button class="btn-slot" data-amount="200">$200</button>
+              </div>
+            </div>
+
+            <div class="ticket-field" style="margin-top: 4px;">
+              <span class="ticket-label">
+                <span>Estimated Quantity</span>
+                <span style="font-family: var(--font-mono); color: var(--text-main);" id="ticket-est-qty">0.000741
+                  BTC</span>
+              </span>
+            </div>
+
+            <button class="btn-submit-order buy" id="btn-submit-order">PLACE BUY ORDER</button>
+          </div>
+        </div>
+
+        <!-- Dedicated Agent Market Research & Real-Time Trading Signal Pipeline -->
+        <div class="panel signal-pipeline-panel" style="margin-bottom: 24px;">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="pulse-dot pulse-cyan"></span>
+              <h2 class="panel-title" style="margin: 0; font-size: 16px;">🎯 Multi-Agent Research &amp; Trading Signal
+                Pipeline</h2>
+              <span class="status-badge status-approved" id="sig-pipeline-inst">BTC-USDT</span>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);"
+                id="sig-pipeline-time">Live Scan: Active</span>
+              <button class="btn-action" id="btn-pipeline-rescan" onclick="fetchSignalPipeline()"
+                style="padding: 6px 14px; font-size: 12px; font-weight: 700;">⚡ Re-Run Research &amp; Scan</button>
+            </div>
+          </div>
+
+          <!-- Signal Executive Hero Banner: Action Hub + Parameters Matrix -->
+          <div class="signal-hero-banner" id="sig-hero-banner">
+
+            <!-- Left Column: Action & Conviction Hub -->
+            <div class="signal-action-column">
+              <div class="sig-badge-group">
+                <span class="sig-type-pill buy" id="sig-type-badge">🟢 BUY / ACCUMULATE</span>
+                <span class="sig-action-pill" id="sig-action-badge">ACCUMULATE_ON_DIP</span>
+              </div>
+
+              <!-- Visual Conviction Meter -->
+              <div class="conviction-meter-box">
+                <div class="conviction-meter-header">
+                  <span>AI Consensus Conviction</span>
+                  <span id="sig-conviction-val" style="font-family: var(--font-mono); color: var(--accent-emerald);">3.0
+                    / 5.0 (60%)</span>
+                </div>
+                <div class="conviction-bar-track">
+                  <div class="conviction-bar-fill" id="sig-conviction-bar" style="width: 60%;"></div>
+                </div>
+              </div>
+
+              <!-- Quick One-Click Execute Signal Button -->
+              <button class="btn-quick-execute buy" id="btn-quick-execute" onclick="quickExecuteCurrentSignal()">
+                ⚡ Execute Signal ($50.00)
+              </button>
+            </div>
+
+            <!-- Right Column: Parameters Matrix & Rationale -->
+            <div class="signal-matrix-column">
+              <div class="sig-meta-grid">
+
+                <div class="sig-tile">
+                  <span class="sig-tile-label">Suggested Entry</span>
+                  <span class="sig-tile-val" id="sig-entry-val">$76,134.00</span>
+                  <span class="sig-tile-tag cyan" id="sig-entry-tag">Market Spot</span>
+                </div>
+
+                <div class="sig-tile">
+                  <span class="sig-tile-label">Stop Loss (SL)</span>
+                  <span class="sig-tile-val" id="sig-sl-val" style="color: var(--accent-red);">$75,753.33</span>
+                  <span class="sig-tile-tag red" id="sig-sl-tag">-0.50% / 1.5 ATR</span>
+                </div>
+
+                <div class="sig-tile">
+                  <span class="sig-tile-label">Take Profit (TP)</span>
+                  <span class="sig-tile-val" id="sig-tp-val" style="color: var(--accent-emerald);">$76,895.34</span>
+                  <span class="sig-tile-tag green" id="sig-tp-tag">+1.00% / 3.0 ATR</span>
+                </div>
+
+                <div class="sig-tile">
+                  <span class="sig-tile-label">Risk / Reward (R:R)</span>
+                  <span class="sig-tile-val" id="sig-rr-val" style="color: var(--accent-cyan);">2.0:1</span>
+                  <span class="sig-tile-tag cyan" id="sig-rr-tag">Positive EV</span>
+                </div>
+
+                <div class="sig-tile">
+                  <span class="sig-tile-label">Half-Kelly Size</span>
+                  <span class="sig-tile-val" id="sig-size-val" style="color: var(--accent-purple);">$50.00</span>
+                  <span class="sig-tile-tag purple" id="sig-size-tag">Growth Optimal</span>
+                </div>
+
+                <div class="sig-tile">
+                  <span class="sig-tile-label">Microstructure VPIN</span>
+                  <span class="sig-tile-val" id="sig-vpin-val" style="color: var(--accent-emerald);">0.14</span>
+                  <span class="sig-tile-tag green" id="sig-vpin-tag">Low Adverse Risk</span>
+                </div>
+
+              </div>
+
+              <!-- Consensus Rationale Strip -->
+              <div class="sig-rationale-strip">
+                <span class="sig-rationale-title">💬 Consensus Rationale:</span>
+                <span class="sig-rationale-body" id="sig-rationale-text">Synthesizing macro news catalysts, 15m trend
+                  crossovers, order flow imbalance, and Monte Carlo trade probability.</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Step-by-Step Research to Analysis Pipeline Stepper -->
+          <div class="pipeline-stepper-container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <h3 class="pipeline-stepper-title" style="margin-bottom: 0;">🔬 Operational Workflow: From Market Research
+                to Final Execution Signal</h3>
+              <div
+                style="display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--accent-cyan);">
+                <span class="scanner-spinner"></span>
+                <span id="pipeline-stream-state">Pipeline Stream: ACTIVE SYNC</span>
+              </div>
+            </div>
+
+            <!-- Animated Inter-Agent Communication Mesh & Data Bus -->
+            <div class="agent-mesh-canvas-container">
+              <!-- Live Floating Agent Avatar Badges with Interactive Pulse Rings -->
+              <div class="agent-avatar-bar">
+                <div class="agent-avatar-node" id="node-agent-1" title="Macro & News Intelligence Agent">
+                  <div class="agent-avatar-halo halo-cyan"></div>
+                  <div class="agent-avatar-icon">🌐</div>
+                  <div class="agent-avatar-info">
+                    <span class="agent-avatar-name">Macro Intel</span>
+                    <span class="agent-avatar-status" id="node-status-1">ANALYZING</span>
+                  </div>
+                  <div class="comm-data-pulse" id="comm-pulse-1"></div>
+                </div>
+
+                <div class="mesh-arrow-connector">
+                  <div class="data-particle-stream"></div>
+                  <span class="mesh-data-label">Catalysts</span>
+                </div>
+
+                <div class="agent-avatar-node" id="node-agent-2" title="Pattern & Breakout Scout">
+                  <div class="agent-avatar-halo halo-emerald"></div>
+                  <div class="agent-avatar-icon">📈</div>
+                  <div class="agent-avatar-info">
+                    <span class="agent-avatar-name">Tech Scout</span>
+                    <span class="agent-avatar-status" id="node-status-2">SCANNING</span>
+                  </div>
+                  <div class="comm-data-pulse" id="comm-pulse-2"></div>
+                </div>
+
+                <div class="mesh-arrow-connector">
+                  <div class="data-particle-stream"></div>
+                  <span class="mesh-data-label">Setup (ORB)</span>
+                </div>
+
+                <div class="agent-avatar-node" id="node-agent-3" title="Regime & Microstructure Toxicity Agent">
+                  <div class="agent-avatar-halo halo-purple"></div>
+                  <div class="agent-avatar-icon">🌪️</div>
+                  <div class="agent-avatar-info">
+                    <span class="agent-avatar-name">Regime/VPIN</span>
+                    <span class="agent-avatar-status" id="node-status-3">MEASURING</span>
+                  </div>
+                  <div class="comm-data-pulse" id="comm-pulse-3"></div>
+                </div>
+
+                <div class="mesh-arrow-connector">
+                  <div class="data-particle-stream"></div>
+                  <span class="mesh-data-label">Flow Depth</span>
+                </div>
+
+                <div class="agent-avatar-node" id="node-agent-4" title="Hummingbot Confluence Guard">
+                  <div class="agent-avatar-halo halo-emerald"></div>
+                  <div class="agent-avatar-icon">🛡️</div>
+                  <div class="agent-avatar-info">
+                    <span class="agent-avatar-name">HB Guard</span>
+                    <span class="agent-avatar-status" id="node-status-4">5/5 VERIFIED</span>
+                  </div>
+                  <div class="comm-data-pulse" id="comm-pulse-4"></div>
+                </div>
+
+                <div class="mesh-arrow-connector">
+                  <div class="data-particle-stream"></div>
+                  <span class="mesh-data-label">Strategies</span>
+                </div>
+
+                <div class="agent-avatar-node" id="node-agent-5" title="Half-Kelly & Triple Barrier Guard">
+                  <div class="agent-avatar-halo halo-amber"></div>
+                  <div class="agent-avatar-icon">⚖️</div>
+                  <div class="agent-avatar-info">
+                    <span class="agent-avatar-name">Kelly Sizing</span>
+                    <span class="agent-avatar-status" id="node-status-5">SIZED ($50)</span>
+                  </div>
+                  <div class="comm-data-pulse" id="comm-pulse-5"></div>
+                </div>
+
+                <div class="mesh-arrow-connector">
+                  <div class="data-particle-stream"></div>
+                  <span class="mesh-data-label">SL / TP Levels</span>
+                </div>
+
+                <div class="agent-avatar-node" id="node-agent-6"
+                  title="Consensus Orchestrator (Powered by Groq Qwen 27B)">
+                  <div class="agent-avatar-halo halo-glow"></div>
+                  <div class="agent-avatar-icon">🧠</div>
+                  <div class="agent-avatar-info">
+                    <span class="agent-avatar-name">Groq LPU AI</span>
+                    <span class="agent-avatar-status highlight" id="node-status-6">SYNTHESIZED</span>
+                  </div>
+                  <div class="comm-data-pulse" id="comm-pulse-6"></div>
+                </div>
+              </div>
+
+              <!-- SVG Animated Communication Bus with Glowing Flow Beams and Particle Packets -->
+              <div class="pipeline-bus-wrapper">
+                <svg class="pipeline-svg-stream" viewBox="0 0 1000 36" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="laserBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.2" />
+                      <stop offset="20%" stop-color="#06b6d4" stop-opacity="1" />
+                      <stop offset="45%" stop-color="#10b981" stop-opacity="1" />
+                      <stop offset="70%" stop-color="#8b5cf6" stop-opacity="1" />
+                      <stop offset="90%" stop-color="#ec4899" stop-opacity="1" />
+                      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.2" />
+                    </linearGradient>
+                    <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="3" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+                  <!-- Baseline static conduit path -->
+                  <line x1="20" y1="18" x2="980" y2="18" class="pipeline-svg-line-bg" />
+                  <!-- High-velocity data packet flow stream -->
+                  <line x1="20" y1="18" x2="980" y2="18" class="pipeline-svg-laser-pulse" filter="url(#glowEffect)" />
+
+                  <!-- Active Signal Travelling Packets -->
+                  <circle class="travel-packet" cx="80" cy="18" r="4.5" fill="#06b6d4">
+                    <animate attributeName="cx" from="80" to="920" dur="2.4s" repeatCount="indefinite" />
+                    <animate attributeName="opacity" values="0.2;1;1;0.2" dur="2.4s" repeatCount="indefinite" />
+                  </circle>
+                  <circle class="travel-packet" cx="80" cy="18" r="3" fill="#10b981">
+                    <animate attributeName="cx" from="80" to="920" dur="2.4s" begin="0.8s" repeatCount="indefinite" />
+                    <animate attributeName="opacity" values="0.2;1;1;0.2" dur="2.4s" begin="0.8s"
+                      repeatCount="indefinite" />
+                  </circle>
+                  <circle class="travel-packet" cx="80" cy="18" r="3.5" fill="#8b5cf6">
+                    <animate attributeName="cx" from="80" to="920" dur="2.4s" begin="1.6s" repeatCount="indefinite" />
+                    <animate attributeName="opacity" values="0.2;1;1;0.2" dur="2.4s" begin="1.6s"
+                      repeatCount="indefinite" />
+                  </circle>
+
+                  <!-- 6 Inter-Agent Synaptic Nodes -->
+                  <circle cx="83" cy="18" r="6" fill="#06b6d4" class="synaptic-node" />
+                  <circle cx="250" cy="18" r="6" fill="#10b981" class="synaptic-node" />
+                  <circle cx="416" cy="18" r="6" fill="#8b5cf6" class="synaptic-node" />
+                  <circle cx="583" cy="18" r="6" fill="#10b981" class="synaptic-node" />
+                  <circle cx="750" cy="18" r="6" fill="#f59e0b" class="synaptic-node" />
+                  <circle cx="917" cy="18" r="7" fill="#06b6d4" class="synaptic-node terminal-node" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Real-Time Inter-Agent Live Communication Log Strip -->
+            <div class="agent-comm-ticker" id="agent-comm-ticker">
+              <span class="ticker-label"><span class="comm-live-dot"></span> INTER-AGENT BUS:</span>
+              <span class="ticker-content" id="agent-comm-stream-text">
+                [Macro Intel ➔ Tech Scout]: Sentiment bullish (+0.25) | [Tech Scout ➔ Regime]: ORB Breakout triggered at
+                $74,815 | [Regime ➔ HB Guard]: Microstructure toxicity low (VPIN 0.14) | [HB Guard ➔ Kelly]: 5/5
+                strategies confirmed | [Kelly ➔ Groq AI]: Sized $50.00 position with 2.0:1 R:R | [Groq AI]: Consensus
+                EXECUTE confirmed.
+              </span>
+            </div>
+
+            <div class="pipeline-steps-grid" id="pipeline-steps-grid">
+
+              <!-- Step 1: Macro & News Intelligence -->
+              <div class="pipeline-step-card stage-passed" id="pipe-card-1">
+                <div class="pipeline-step-header">
+                  <span class="pipeline-step-num">STEP 1 OF 6</span>
+                  <span class="pipeline-live-scanner-tag verified" id="pipe-badge-1">VERIFIED ●</span>
+                </div>
+                <div class="pipeline-step-stage">🌐 Macro &amp; News Intelligence</div>
+                <div class="pipeline-step-agent">🤖 Macro Sentiment Agent</div>
+                <div class="pipeline-step-findings" id="pipe-find-1">Macro ETF inflows continue healthy accumulation;
+                  institutional filings indicate neutral-to-bullish positioning.</div>
+                <div class="pipeline-step-tags" id="pipe-tags-1">
+                  <span class="pipeline-step-tag">Sentiment: <strong id="pipe-tag-sentiment">NEUTRAL</strong></span>
+                  <span class="pipeline-step-tag">Score: <strong id="pipe-tag-score">+0.00</strong></span>
+                  <span class="pipeline-step-tag">Catalysts: <strong>VERIFIED</strong></span>
+                </div>
+              </div>
+
+              <!-- Step 2: Technical TA & Chart Pattern Recognition -->
+              <div class="pipeline-step-card stage-passed" id="pipe-card-2">
+                <div class="pipeline-step-header">
+                  <span class="pipeline-step-num">STEP 2 OF 6</span>
+                  <span class="pipeline-live-scanner-tag verified" id="pipe-badge-2">VERIFIED ●</span>
+                </div>
+                <div class="pipeline-step-stage">📐 Chart Patterns &amp; Technical TA</div>
+                <div class="pipeline-step-agent">🤖 Pattern &amp; Momentum Scout</div>
+                <div class="pipeline-step-findings" id="pipe-find-2">Scanning classical patterns (Double Top/Bottom,
+                  Head &amp; Shoulders, Flags, Triangles) and SMA/VWAP momentum.</div>
+                <div class="pipeline-step-tags" id="pipe-tags-2">
+                  <span class="pipeline-step-tag">Pattern: <strong id="pipe-tag-pattern"
+                      style="color: var(--accent-cyan);">None</strong></span>
+                  <span class="pipeline-step-tag">Target: <strong id="pipe-tag-pattern-target">--</strong></span>
+                  <span class="pipeline-step-tag">RSI(14): <strong id="pipe-tag-rsi">50.0</strong></span>
+                </div>
+              </div>
+
+              <!-- Step 3: Regime & Microstructure -->
+              <div class="pipeline-step-card stage-passed" id="pipe-card-3">
+                <div class="pipeline-step-header">
+                  <span class="pipeline-step-num">STEP 3 OF 6</span>
+                  <span class="pipeline-live-scanner-tag verified" id="pipe-badge-3">VERIFIED ●</span>
+                </div>
+                <div class="pipeline-step-stage">🌪️ Regime &amp; Order Flow (VPIN)</div>
+                <div class="pipeline-step-agent">🤖 Microstructure Toxicity Agent</div>
+                <div class="pipeline-step-findings" id="pipe-find-3">Flow toxicity evaluated via Volume-Synchronized
+                  Probability (VPIN). Order book depth balanced without toxic adverse selection.</div>
+                <div class="pipeline-step-tags" id="pipe-tags-3">
+                  <span class="pipeline-step-tag">Regime: <strong id="pipe-tag-regime">BULLISH_TREND</strong></span>
+                  <span class="pipeline-step-tag">VPIN: <strong id="pipe-tag-vpin">0.14</strong></span>
+                  <span class="pipeline-step-tag">Toxicity: <strong id="pipe-tag-tox">BALANCED</strong></span>
+                </div>
+              </div>
+
+              <!-- Step 4: Hummingbot Strategy Confluence -->
+              <div class="pipeline-step-card stage-passed" id="pipe-card-4">
+                <div class="pipeline-step-header">
+                  <span class="pipeline-step-num">STEP 4 OF 6</span>
+                  <span class="pipeline-live-scanner-tag verified" id="pipe-badge-4">VERIFIED ●</span>
+                </div>
+                <div class="pipeline-step-stage">🤖 Hummingbot Strategy Confluence</div>
+                <div class="pipeline-step-agent">🛡️ Pre-Trade Confluence Guard</div>
+                <div class="pipeline-step-findings" id="pipe-find-4">Calculates MACD+BB confluence, SuperTrend
+                  direction, Bollinger %B bandwidth, NATR volatility, and ADX momentum before opening any trade.</div>
+                <div class="pipeline-step-tags" id="pipe-tags-4">
+                  <span class="pipeline-step-tag">Strategies: <strong id="pipe-tag-hb-count">5/5 Passed</strong></span>
+                  <span class="pipeline-step-tag">Confluence: <strong id="pipe-tag-hb-pct">100%</strong></span>
+                  <span class="pipeline-step-tag">Loss Gate: <strong id="pipe-tag-hb-gate">AUTHORIZED</strong></span>
+                </div>
+              </div>
+
+              <!-- Step 5: Capital Sizing & Triple Barrier Brackets -->
+              <div class="pipeline-step-card stage-passed" id="pipe-card-5">
+                <div class="pipeline-step-header">
+                  <span class="pipeline-step-num">STEP 5 OF 6</span>
+                  <span class="pipeline-live-scanner-tag verified" id="pipe-badge-5">VERIFIED ●</span>
+                </div>
+                <div class="pipeline-step-stage">⚖️ Capital Sizing &amp; Triple Barriers</div>
+                <div class="pipeline-step-agent">🤖 Triple Barrier &amp; Half-Kelly Guard</div>
+                <div class="pipeline-step-findings" id="pipe-find-5">Calculated volatility-adjusted stop loss, take
+                  profit, trailing stops, and 45-minute time decay limit with Half-Kelly growth sizing.</div>
+                <div class="pipeline-step-tags" id="pipe-tags-5">
+                  <span class="pipeline-step-tag">Slot Sizing: <strong id="pipe-tag-slot">$50.00</strong></span>
+                  <span class="pipeline-step-tag">Time Limit: <strong id="pipe-tag-timelimit">45 min</strong></span>
+                  <span class="pipeline-step-tag">R:R Ratio: <strong id="pipe-tag-rr">2.0:1</strong></span>
+                </div>
+              </div>
+
+              <!-- Step 6: Consensus & Risk Guard -->
+              <div class="pipeline-step-card stage-passed" id="pipe-card-6">
+                <div class="pipeline-step-header">
+                  <span class="pipeline-step-num">STEP 6 OF 6</span>
+                  <span class="pipeline-live-scanner-tag verified" id="pipe-badge-6">FINAL DIRECTIVE ●</span>
+                </div>
+                <div class="pipeline-step-stage">🛡️ Consensus &amp; Risk Guard</div>
+                <div class="pipeline-step-agent">🤖 Risk Gate &amp; Consensus Guard</div>
+                <div class="pipeline-step-findings" id="pipe-find-6">All quantitative inputs synthesized into the final
+                  execution directive. Risk limits and exposure caps verified.</div>
+                <div class="pipeline-step-tags" id="pipe-tags-6">
+                  <span class="pipeline-step-tag">Directive: <strong
+                      id="pipe-tag-action">HOLD_AND_MONITOR</strong></span>
+                  <span class="pipeline-step-tag">Conviction: <strong id="pipe-tag-conv">0.0</strong></span>
+                  <span class="pipeline-step-tag">Veto Gate: <strong>CLEAR</strong></span>
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- Tab 2: Agent Research Team -->
-      <section id="view-agents" class="tab-content">
-        <div class="panel">
-          <div class="panel-header">
-            <h2 class="panel-title">🧠 Autonomous Research Specialists</h2>
+        <!-- Macro Economic Calendar & CVD Real-Time Stream Banner -->
+        <div class="card"
+          style="margin-bottom: 20px; padding: 14px 20px; background: linear-gradient(90deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95)); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="font-size: 20px;">🛡️</span>
+              <div>
+                <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">
+                  Macro Economic Calendar Shield</div>
+                <div id="macro-calendar-status"
+                  style="font-size: 13px; font-weight: 700; color: #34d399; font-family: var(--font-mono);">
+                  Economic calendar clear. No high-impact releases imminent.
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <div
+                style="background: rgba(15, 23, 42, 0.6); padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05);">
+                <span style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Next High-Impact
+                  Event:</span>
+                <strong id="macro-next-event-text"
+                  style="margin-left: 6px; font-size: 11px; color: #f59e0b; font-family: var(--font-mono);">USD Core CPI
+                  m/m (860m)</strong>
+              </div>
+
+              <div
+                style="background: rgba(15, 23, 42, 0.6); padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05);">
+                <span style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Real-Time CVD
+                  Flow:</span>
+                <strong id="macro-cvd-flow-text"
+                  style="margin-left: 6px; font-size: 11px; color: #38bdf8; font-family: var(--font-mono);">50% Buy /
+                  50% Sell (Neutral)</strong>
+              </div>
+
+              <div
+                style="background: rgba(15, 23, 42, 0.6); padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05);">
+                <span style="font-size: 10px; color: var(--text-muted); text-transform: uppercase;">Kalman Zero-Lag
+                  Trend:</span>
+                <strong id="macro-kalman-text"
+                  style="margin-left: 6px; font-size: 11px; color: #a78bfa; font-family: var(--font-mono);">BULLISH
+                  (+0.06%)</strong>
+              </div>
+
+              <div
+                style="background: rgba(15, 23, 42, 0.6); padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.25);">
+                <span style="font-size: 10px; color: #38bdf8; text-transform: uppercase;">🐋 Whale L/S &amp; Order
+                  Blocks:</span>
+                <strong id="macro-whale-text"
+                  style="margin-left: 6px; font-size: 11px; color: #34d399; font-family: var(--font-mono);">Whales Long
+                  (68.9%) | Support $73.8k</strong>
+              </div>
+            </div>
           </div>
-          <p style="font-size: 14px; color: var(--text-muted);">
-            Specialist agents analyze market data and propose trade setups. The Independent Critic adversarially reviews every candidate setup before routing it to the risk engine.
-          </p>
-          <table class="data-table" style="margin-top: 16px;">
+        </div>
+
+        <!-- 🌊 Liquidation Heatmap & Sweep Radar Visualizer -->
+        <div class="liquidation-heatmap-section" style="margin-bottom: 24px;">
+          <div class="card"
+            style="padding: 20px; background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(11, 19, 38, 0.98)); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 22px;">🌊</span>
+                <div>
+                  <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #f8fafc; letter-spacing: 0.5px;">
+                    INSTITUTIONAL LIQUIDATION HEATMAP &amp; SWEEP RADAR
+                  </h3>
+                  <span style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">
+                    Binance USD-M Futures Pools (10x, 25x, 50x, 100x) &bull; Modeled Stop-Hunt Defense
+                  </span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span class="pipeline-live-scanner-tag" id="liq-radar-badge"
+                  style="background: rgba(14, 165, 233, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); padding: 4px 10px; font-size: 11px; font-weight: 700; border-radius: 20px;">
+                  RADAR ACTIVE ●
+                </span>
+                <span id="liq-dominant-badge"
+                  style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); padding: 4px 10px; font-size: 11px; font-weight: 700; border-radius: 20px;">
+                  MAGNET: LONG SWEEP
+                </span>
+              </div>
+            </div>
+
+            <!-- Liquidity Overview Metrics Bar -->
+            <div
+              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px;">
+              <div
+                style="background: rgba(30, 41, 59, 0.6); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Total Open Interest
+                </div>
+                <div id="liq-metric-oi"
+                  style="font-size: 18px; font-weight: 800; color: #38bdf8; font-family: var(--font-mono); margin-top: 4px;">
+                  $7.35B</div>
+                <div style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">Binance USD-M Aggregate</div>
+              </div>
+
+              <div
+                style="background: rgba(30, 41, 59, 0.6); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Global Long / Short
+                  Ratio</div>
+                <div id="liq-metric-ls"
+                  style="font-size: 18px; font-weight: 800; color: #f59e0b; font-family: var(--font-mono); margin-top: 4px;">
+                  2.78x (73.6% L)</div>
+                <div style="font-size: 10px; color: #ef4444; margin-top: 2px;">Heavily skewed towards Longs</div>
+              </div>
+
+              <div
+                style="background: rgba(30, 41, 59, 0.6); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Magnet Sweep Target
+                </div>
+                <div id="liq-metric-target"
+                  style="font-size: 18px; font-weight: 800; color: #ec4899; font-family: var(--font-mono); margin-top: 4px;">
+                  $74,400.00</div>
+                <div id="liq-metric-dist" style="font-size: 10px; color: var(--text-muted); margin-top: 2px;">-0.80%
+                  away from current price</div>
+              </div>
+
+              <div
+                style="background: rgba(30, 41, 59, 0.6); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Algorithm Strategy
+                  Action</div>
+                <div id="liq-metric-action"
+                  style="font-size: 16px; font-weight: 800; color: #10b981; font-family: var(--font-mono); margin-top: 4px;">
+                  STAND_ASIDE_WAIT_SWEEP</div>
+                <div style="font-size: 10px; color: #38bdf8; margin-top: 2px;">Wait for sweep + reversal confirmation
+                </div>
+              </div>
+            </div>
+
+            <!-- Heatmap Visualization Canvas / Bars -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px;">
+              <!-- Short Liquidation Pools (Above Price - Upside Squeeze Targets) -->
+              <div
+                style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                  <span style="font-size: 12px; font-weight: 700; color: #10b981; text-transform: uppercase;">
+                    🔺 Short Liquidation Pools (Upside Squeeze)
+                  </span>
+                  <span id="liq-short-total-vol"
+                    style="font-size: 11px; font-family: var(--font-mono); color: var(--text-muted);">$1.94B
+                    Total</span>
+                </div>
+                <div id="liq-short-pools-container" style="display: flex; flex-direction: column; gap: 8px;">
+                  <!-- Dynamic short pools populated by JS -->
+                </div>
+              </div>
+
+              <!-- Long Liquidation Pools (Below Price - Downside Stop-Hunt Targets) -->
+              <div
+                style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 8px; padding: 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                  <span style="font-size: 12px; font-weight: 700; color: #ef4444; text-transform: uppercase;">
+                    🔻 Long Liquidation Pools (Downside Stop Hunt)
+                  </span>
+                  <span id="liq-long-total-vol"
+                    style="font-size: 11px; font-family: var(--font-mono); color: var(--text-muted);">$5.41B
+                    Total</span>
+                </div>
+                <div id="liq-long-pools-container" style="display: flex; flex-direction: column; gap: 8px;">
+                  <!-- Dynamic long pools populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Multi-Agent Live Terminal & Telemetry -->
+        <div class="agent-terminal" style="margin-bottom: 24px;">
+          <div class="agent-terminal-header">
+            <span class="terminal-title">
+              <span class="pulse-dot pulse-cyan"></span>
+              ⚡ AUTONOMOUS AGENT ACTIVITY &amp; EXECUTION STREAM
+            </span>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span class="agent-status-pill"><span class="pulse-dot"></span> SWARM ACTIVE</span>
+              <button class="btn-secondary" onclick="fetchAutonomousStatus()"
+                style="padding: 4px 10px; font-size: 11px;">Clear / Poll</button>
+            </div>
+          </div>
+          <div class="terminal-logs-window" id="agent-terminal-logs">
+            <div class="log-entry-row">
+              <span class="log-time">--:--:--</span>
+              <span class="log-event scan">AGENT_DAEMON</span>
+              <span class="log-detail">Autonomous Quant Engine initialized. Awaiting market trigger stream...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Open Positions Section in Overview -->
+        <div class="panel" style="margin-bottom: 24px;">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <h2 class="panel-title" style="margin: 0;">💼 Active Positions &amp; Portfolio Holdings</h2>
+              <span id="overview-pnl-badge" class="status-badge status-approved"
+                style="font-family: var(--font-mono); font-weight: 700;">Live P&amp;L: $0.00</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-secondary" onclick="fetchBalancesAndPositions()"
+                style="padding: 6px 12px; font-size: 12px;">🔄 Refresh</button>
+              <button class="btn-secondary" onclick="document.querySelector('[data-target=\'view-positions\']').click()"
+                style="padding: 6px 12px; font-size: 12px; color: var(--accent-cyan);">📊 View Full Trade History
+                &rarr;</button>
+            </div>
+          </div>
+          <table class="data-table">
             <thead>
               <tr>
-                <th>Agent Role</th>
-                <th>Authority</th>
-                <th>Responsibility</th>
-                <th>Model Provider</th>
+                <th>Instrument</th>
+                <th>Side</th>
+                <th>Quantity</th>
+                <th>Entry Price</th>
+                <th>Current Price</th>
+                <th>Unrealized P&amp;L ($ / %)</th>
+                <th>Target SL / TP</th>
+                <th>Market Value (USD)</th>
+                <th>Risk Management</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="positions-body">
               <tr>
-                <td><strong>Market Regime Agent</strong></td>
-                <td><span class="status-badge status-approved">Context Only</span></td>
-                <td>Classifies trending, ranging, high volatility, and illiquid regimes.</td>
-                <td>Deterministic / LLM</td>
+                <td colspan="9" style="text-align: center; color: var(--text-muted);">No open positions (Flat)</td>
               </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Realized Closed Trades Quick P&L in Overview -->
+        <div class="panel" style="margin-bottom: 24px;">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <h2 class="panel-title" style="margin: 0;">💰 Recent Realized Closed Trades</h2>
+              <span class="status-badge status-approved">Paper Ledger Audit</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-secondary" onclick="fetchTradeHistory()" style="padding: 6px 12px; font-size: 12px;">🔄
+                Refresh Trades</button>
+              <button class="btn-secondary" onclick="document.querySelector('[data-target=\'view-positions\']').click()"
+                style="padding: 6px 12px; font-size: 12px; color: var(--accent-cyan);">Full History Tab &rarr;</button>
+            </div>
+          </div>
+          <table class="data-table">
+            <thead>
               <tr>
-                <td><strong>Technical / Quant Analyst</strong></td>
-                <td><span class="status-badge status-approved">Proposal</span></td>
-                <td>Evaluates SMA crossovers, RSI, ATR, and multi-timeframe returns.</td>
-                <td>Deterministic / LLM</td>
+                <th>Open Time (Local)</th>
+                <th>Close Time (Local)</th>
+                <th>Instrument</th>
+                <th>Action</th>
+                <th>Quantity</th>
+                <th>Entry Price</th>
+                <th>Exit Price</th>
+                <th>Realized P&amp;L ($)</th>
+                <th>Return (%)</th>
+                <th>Exit Reason</th>
               </tr>
+            </thead>
+            <tbody id="trades-pnl-overview-body">
               <tr>
-                <td><strong>Independent Critic</strong></td>
-                <td><span class="status-badge status-rejected">Adversarial Veto</span></td>
-                <td>Identifies trade flaws and conflicting signals. Fails closed to NO_TRADE.</td>
-                <td>Adversarial Prompt</td>
+                <td colspan="10" style="text-align: center; color: var(--text-muted);">No completed round-trip trades
+                  yet.</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- Tab 3: Risk Engine Limits -->
+      <!-- Tab 2: Positions & Execution History -->
+      <section id="view-positions" class="tab-content">
+        <div class="panel" style="margin-bottom: 24px;">
+          <div class="panel-header">
+            <h2 class="panel-title">💼 Open Venue Positions</h2>
+            <span class="status-badge status-approved">Deterministic Paper Execution</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Instrument</th>
+                <th>Side</th>
+                <th>Quantity</th>
+                <th>Entry Price</th>
+                <th>Market Price</th>
+                <th>Unrealized P&amp;L ($ / %)</th>
+                <th>Target SL / TP</th>
+                <th>Notional Value</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="positions-mgmt-body">
+              <tr>
+                <td colspan="9" style="text-align: center; color: var(--text-muted);">No open positions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Performance PnL Summary Cards -->
+        <div class="metrics-grid" style="margin-bottom: 20px;">
+          <div class="metric-card">
+            <span class="metric-title">Live Open P&amp;L</span>
+            <span class="metric-value" id="pnl-unrealized-val" style="color: var(--accent-emerald);">$0.00
+              (+0.0%)</span>
+            <span class="metric-sub" id="pnl-unrealized-sub">Active Positions P&amp;L</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Total Realized P&amp;L</span>
+            <span class="metric-value" id="pnl-total-val" style="color: var(--accent-emerald);">$0.00</span>
+            <span class="metric-sub" id="pnl-total-sub">Net Profit / Loss</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Bot Win Rate</span>
+            <span class="metric-value" id="pnl-winrate-val" style="color: var(--accent-cyan);">0.0%</span>
+            <span class="metric-sub" id="pnl-winrate-sub">0 Wins / 0 Losses</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-title">Total Completed Trades</span>
+            <span class="metric-value" id="pnl-trades-count" style="color: var(--accent-purple);">0</span>
+            <span class="metric-sub">Round-trip executions</span>
+          </div>
+        </div>
+
+        <!-- Realized Closed Trades P&L Table -->
+        <div class="panel" style="margin-bottom: 24px;">
+          <div class="panel-header">
+            <h2 class="panel-title">💰 Bot Realized Profit &amp; Loss History</h2>
+            <button class="btn-secondary" onclick="fetchTradeHistory()" style="padding: 6px 12px; font-size: 12px;">🔄
+              Refresh Trades</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Open Time (Local)</th>
+                <th>Close Time (Local)</th>
+                <th>Instrument</th>
+                <th>Action</th>
+                <th>Quantity</th>
+                <th>Entry Price</th>
+                <th>Exit Price</th>
+                <th>Realized P&amp;L ($)</th>
+                <th>Return (%)</th>
+                <th>Exit Reason</th>
+              </tr>
+            </thead>
+            <tbody id="trades-pnl-body">
+              <tr>
+                <td colspan="10" style="text-align: center; color: var(--text-muted);">No completed round-trip trades
+                  yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Recent Execution & Audit Trail -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">📜 Order Execution &amp; Audit Trail</h2>
+            <span class="status-badge status-approved">Risk Guarded</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Order ID</th>
+                <th>Instrument</th>
+                <th>Side</th>
+                <th>Quantity</th>
+                <th>Avg Fill Price</th>
+                <th>Notional USD</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="orders-audit-body">
+              <tr>
+                <td colspan="8" style="text-align: center; color: var(--text-muted);">No recent orders placed in this
+                  session.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 3: Trading & Risk Settings Configuration -->
+      <section id="view-settings" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">⚙️ Configure Trading Settings &amp; Risk Limits</h2>
+            <span class="status-badge status-approved">Deterministic Safe Guards</span>
+          </div>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+            Adjust your automated trading slot sizing and strict risk engine thresholds below. These controls
+            immediately govern the order manager and risk gates.
+          </p>
+
+          <form id="trading-settings-form" style="margin-top: 10px;">
+            <div class="settings-form-grid">
+
+              <!-- MT4 / MT5 Broker Lot Sizing Card -->
+              <div class="settings-card"
+                style="border: 1px solid rgba(59, 130, 246, 0.4); background: rgba(30, 41, 59, 0.5);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span class="settings-card-title">📈 MT4 / MT5 Terminal Lot Sizing</span>
+                  <span class="status-badge status-approved" style="font-size:10px;">MetaTrader Sync</span>
+                </div>
+                <div class="settings-field">
+                  <label for="cfg-lot-mode">Sizing Mode</label>
+                  <select id="cfg-lot-mode"
+                    style="background:var(--bg-card);color:var(--text-main);border:1px solid var(--border-color);border-radius:6px;padding:8px;font-size:12px;">
+                    <option value="mt_lot" selected>MT4/MT5 Standard Lots (e.g. 0.20 lot)</option>
+                    <option value="usd_notional">USD Notional Cash Budget ($300)</option>
+                  </select>
+                  <span style="font-size: 11px; color: var(--text-subtle);">Switch between MT4/MT5 lot mode or fixed USD
+                    cash size.</span>
+                </div>
+                <div class="settings-field">
+                  <label for="cfg-default-lot">Default Trade Volume (Lots)</label>
+                  <input type="number" id="cfg-default-lot" step="0.01" min="0.01" max="50" value="0.20" required>
+                  <span style="font-size: 11px; color: var(--text-subtle);">Target volume executed per signal (e.g. 0.20
+                    lot = $800 Gold CFD).</span>
+                </div>
+                <div class="settings-field">
+                  <label for="cfg-min-lot">Minimum Broker Lot Size</label>
+                  <input type="number" id="cfg-min-lot" step="0.01" min="0.01" max="1.0" value="0.01" required>
+                  <span style="font-size: 11px; color: var(--text-subtle);">Minimum lot size enforced by your MT4/MT5
+                    broker (typically 0.01 or 0.10).</span>
+                </div>
+                <div class="settings-field">
+                  <label for="cfg-lot-step">Broker Lot Step Increment</label>
+                  <input type="number" id="cfg-lot-step" step="0.01" min="0.001" max="1.0" value="0.01" required>
+                  <span style="font-size: 11px; color: var(--text-subtle);">Lot rounding step (e.g. 0.01 allows 0.10,
+                    0.11; 0.10 allows 0.10, 0.20).</span>
+                </div>
+              </div>
+
+              <!-- Slot Sizing Card -->
+              <div class="settings-card">
+                <span class="settings-card-title">🎯 Risk &amp; Take Profit Ratios</span>
+                <div class="settings-field">
+                  <label for="cfg-slot-size">Fallback Trading Slot Size (USD)</label>
+                  <input type="number" id="cfg-slot-size" step="10" min="10" max="2000" required>
+                  <span style="font-size: 11px; color: var(--text-subtle);">Used when USD Notional mode is
+                    selected.</span>
+                </div>
+                <div class="settings-field">
+                  <label for="cfg-stop-loss">Default Stop Loss (%)</label>
+                  <input type="number" id="cfg-stop-loss" step="0.5" min="0.5" max="20" required>
+                  <span style="font-size: 11px; color: var(--text-subtle);">Mandatory deterministic stop distance for SL
+                    orders.</span>
+                </div>
+                <div class="settings-field">
+                  <label for="cfg-take-profit">Default Take Profit (%)</label>
+                  <input type="number" id="cfg-take-profit" step="0.5" min="1" max="50" required>
+                  <span style="font-size: 11px; color: var(--text-subtle);">Target profit distance for automated exit
+                    and TP orders.</span>
+                </div>
+                <div class="settings-field">
+                  <label for="cfg-min-conviction">🎯 Multi-Agent Conviction Hurdle (%)</label>
+                  <input type="number" id="cfg-min-conviction" step="1" min="50" max="99" value="55" required>
+                  <span style="font-size: 11px; color: var(--accent-emerald); font-weight:600;">System executes trades
+                    when multi-agent swarm reaches >= 55% consensus (quick in-out).</span>
+                </div>
+              </div>
+
+              <!-- Risk Limits Card -->
+              <div class="settings-card">
+                <span class="settings-card-title">🛡️ Capital Preservation Limits</span>
+                <div class="settings-field">
+                  <label for="cfg-max-notional">Max Position Notional (USD)</label>
+                  <input type="number" id="cfg-max-notional" step="25" min="20" max="5000" required>
+                  <span style="font-size: 11px; color: var(--text-subtle);">Hard cap on any single instrument
+                    exposure.</span>
+                </div>
+                <div class="settings-field">
+                  <label for="cfg-max-exposure">Max Total Portfolio Exposure (USD)</label>
+                  <input type="number" id="cfg-max-exposure" step="50" min="50" max="10000" required>
+                  <span style="font-size: 11px; color: var(--text-subtle);">Total gross market exposure across all
+                    positions.</span>
+                </div>
+                <div class="settings-field">
+                  <label for="cfg-max-daily-loss">Max Daily Loss Stop (USD)</label>
+                  <input type="number" id="cfg-max-daily-loss" step="5" min="5" max="500" required>
+                  <span style="font-size: 11px; color: var(--text-subtle);">Trading pauses automatically when
+                    reached.</span>
+                </div>
+                <div class="settings-field">
+                  <label for="cfg-max-drawdown">Max Allowed Drawdown (%)</label>
+                  <input type="number" id="cfg-max-drawdown" step="0.5" min="1" max="30" required>
+                  <span style="font-size: 11px; color: var(--text-subtle);">Peak-to-trough circuit breaker
+                    percentage.</span>
+                </div>
+              </div>
+
+              <!-- Market Universe Category Switches Card -->
+              <div class="settings-card"
+                style="border: 1px solid rgba(16, 185, 129, 0.4); background: rgba(6, 78, 59, 0.15);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span class="settings-card-title">🌐 Active Market Category Switches</span>
+                  <span class="status-badge status-approved" style="font-size:10px;">Market Routing</span>
+                </div>
+                <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">
+                  Toggle which asset classes the autonomous multi-agent engine is allowed to scan and execute trades on.
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                  <label
+                    style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; font-weight: 500;">
+                    <input type="checkbox" id="cfg-trade-crypto" checked
+                      style="width: 18px; height: 18px; accent-color: var(--accent-cyan);">
+                    <span>🪙 <strong>Cryptocurrency Markets</strong> (BTC, ETH, SOL, BNB, XRP, ADA, DOGE, AVAX, LINK,
+                      NEAR)</span>
+                  </label>
+
+                  <label
+                    style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; font-weight: 500;">
+                    <input type="checkbox" id="cfg-trade-forex"
+                      style="width: 18px; height: 18px; accent-color: var(--accent-emerald);">
+                    <span>💱 <strong>Forex Currencies</strong> (EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF,
+                      NZD/USD, EUR/GBP)</span>
+                  </label>
+
+                  <label
+                    style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; font-weight: 500;">
+                    <input type="checkbox" id="cfg-trade-commodities" checked
+                      style="width: 18px; height: 18px; accent-color: var(--accent-amber);">
+                    <span>🥇 <strong>Precious Metals &amp; Commodities</strong> (Gold XAU, Silver XAG, Copper HG, Crude
+                      Oil WTI)</span>
+                  </label>
+
+                  <label
+                    style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; font-weight: 500;">
+                    <input type="checkbox" id="cfg-trade-equities"
+                      style="width: 18px; height: 18px; accent-color: var(--accent-purple);">
+                    <span>📈 <strong>Global Indices &amp; Equities</strong> (SPY, QQQ, NVDA, AAPL, TSLA)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 20px; display: flex; gap: 12px; align-items: center;">
+              <button type="submit" class="btn-action">💾 Save Trading Settings</button>
+              <button type="button" class="btn-secondary" onclick="loadTradingSettings()">Reset to Active</button>
+              <span id="settings-saved-feedback"
+                style="font-size: 13px; color: var(--accent-emerald); font-weight: 600; display: none;">✓ Settings Saved
+                Successfully!</span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Tab 4: Agent Research Team & Trading Skills -->
+      <section id="view-agents" class="tab-content">
+        <!-- Live Skills Analysis Box -->
+        <div class="panel" style="margin-bottom: 24px;">
+          <div class="panel-header">
+            <h2 class="panel-title">⚡ Real-Time Day Trading Skills Analysis (<span
+                id="skill-target-inst">BTC-USDT</span>)</h2>
+            <button class="btn-secondary" onclick="loadSkillsAnalysis()" style="padding: 6px 12px; font-size: 12px;">🔄
+              Re-evaluate Skills</button>
+          </div>
+          <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 10px;"
+            id="skills-analysis-grid">
+            <div class="metric-card">
+              <span class="metric-title">Entry Setup (trader-entry)</span>
+              <span class="metric-value" id="skill-entry-setup"
+                style="font-size: 18px; color: var(--accent-cyan);">Evaluating...</span>
+              <span class="metric-sub" id="skill-entry-reason">Checking ORB &amp; VWAP</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-title">Exit Levels (trader-exit)</span>
+              <span class="metric-value" id="skill-exit-target"
+                style="font-size: 18px; color: var(--accent-emerald);">Evaluating...</span>
+              <span class="metric-sub" id="skill-exit-stop">Stop Loss distance</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-title">Monte Carlo Odds (trader-timemachine)</span>
+              <span class="metric-value" id="skill-win-rate"
+                style="font-size: 18px; color: var(--accent-amber);">--</span>
+              <span class="metric-sub" id="skill-ev-r">Expected Value (R)</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-title">Macro Sentiment (trader-news)</span>
+              <span class="metric-value" id="skill-news-sentiment"
+                style="font-size: 18px; color: var(--accent-cyan);">NEUTRAL</span>
+              <span class="metric-sub">Event &amp; Headline Flow</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-title">Regime &amp; Turbulence (trader-regime)</span>
+              <span class="metric-value" id="skill-regime"
+                style="font-size: 18px; color: var(--accent-cyan);">Evaluating...</span>
+              <span class="metric-sub" id="skill-regime-sub">Volatility Multiplier</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-title">Order Book Toxicity (trader-vpin)</span>
+              <span class="metric-value" id="skill-toxicity"
+                style="font-size: 18px; color: var(--accent-emerald);">Evaluating...</span>
+              <span class="metric-sub" id="skill-toxicity-sub">Flow Imbalance Ratio</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-title">Half-Kelly Sizing (trader-kelly)</span>
+              <span class="metric-value" id="skill-kelly"
+                style="font-size: 18px; color: var(--accent-purple);">Evaluating...</span>
+              <span class="metric-sub" id="skill-kelly-sub">Optimal Growth Allocation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Autonomous Agent Swarm Architecture Panel -->
+        <div class="panel" style="margin-bottom: 24px;">
+          <div class="panel-header">
+            <h2 class="panel-title">🤖 Active Autonomous Agent Swarm Fleet</h2>
+            <span class="status-badge status-approved">Decoupled Multi-Agent Network</span>
+          </div>
+          <p style="font-size: 14px; color: var(--text-muted);">
+            Each autonomous agent runs as an isolated heuristic or statistical micro-model. They independently evaluate
+            order flow, volatility regimes, macro sentiment, and mathematical risk before synthesizing into the
+            consensus directive.
+          </p>
+          <div class="agent-matrix-grid" style="margin-top: 14px;">
+            <!-- Agent 1: Technical & Pattern Scout -->
+            <div class="agent-node-card">
+              <div class="agent-node-header">
+                <span class="agent-node-name">👁️ Technical Pattern Scout</span>
+                <span class="agent-node-badge status-approved">ONLINE</span>
+              </div>
+              <p class="agent-node-body">
+                Monitors fast/slow SMA dynamics, 15m Opening Range Breakouts (ORB), Relative Strength Index (RSI), and
+                Volume Weighted Average Price (VWAP).
+              </p>
+              <div class="agent-node-meta">
+                <span>Model: Deterministic TA</span>
+                <span style="color: var(--accent-cyan);">Latency: &lt;1ms</span>
+              </div>
+            </div>
+
+            <!-- Agent 2: Microstructure & Order Flow Agent -->
+            <div class="agent-node-card">
+              <div class="agent-node-header">
+                <span class="agent-node-name">🌊 Flow &amp; Toxicity Agent</span>
+                <span class="agent-node-badge status-approved">ONLINE</span>
+              </div>
+              <p class="agent-node-body">
+                Calculates real-time Volume-Synchronized Probability of Toxicity (VPIN) and order book volume imbalance
+                to detect institutional spoofing or toxic adverse selection.
+              </p>
+              <div class="agent-node-meta">
+                <span>Model: VPIN Microstructure</span>
+                <span style="color: var(--accent-emerald);">Safety Veto: Active</span>
+              </div>
+            </div>
+
+            <!-- Agent 3: Regime & Turbulence Classifier -->
+            <div class="agent-node-card">
+              <div class="agent-node-header">
+                <span class="agent-node-name">🌪️ Macro Regime Classifier</span>
+                <span class="agent-node-badge status-approved">ONLINE</span>
+              </div>
+              <p class="agent-node-body">
+                Classifies market conditions into Bullish Trend, Bearish Trend, Mean-Reversion, or High Turbulence.
+                Dynamically scales portfolio risk multipliers from 0.0x to 1.2x.
+              </p>
+              <div class="agent-node-meta">
+                <span>Model: Statistical Regime</span>
+                <span style="color: var(--accent-amber);">Multiplier: Dynamic</span>
+              </div>
+            </div>
+
+            <!-- Agent 4: Monte Carlo Odds Machine -->
+            <div class="agent-node-card">
+              <div class="agent-node-header">
+                <span class="agent-node-name">🎲 Monte Carlo Time Machine</span>
+                <span class="agent-node-badge status-approved">ONLINE</span>
+              </div>
+              <p class="agent-node-body">
+                Simulates 10,000 synthetic geometric Brownian motion paths per trade setup to verify statistical edge
+                (EV &gt; 0) and true probability of hitting take-profit before stop-loss.
+              </p>
+              <div class="agent-node-meta">
+                <span>Model: 10,000 Paths GBM</span>
+                <span style="color: var(--accent-purple);">Edge Gate: Enforced</span>
+              </div>
+            </div>
+
+            <!-- Agent 5: Fractional Kelly Sizer -->
+            <div class="agent-node-card">
+              <div class="agent-node-header">
+                <span class="agent-node-name">⚖️ Fractional Kelly Sizer</span>
+                <span class="agent-node-badge status-approved">ONLINE</span>
+              </div>
+              <p class="agent-node-body">
+                Computes the Half-Kelly optimal bet fraction to maximize logarithmic capital growth while mitigating
+                drawdown risk, constrained by account slot and exposure caps.
+              </p>
+              <div class="agent-node-meta">
+                <span>Model: 0.5x Kelly Criterion</span>
+                <span style="color: var(--accent-cyan);">Cap: $200 USD</span>
+              </div>
+            </div>
+
+            <!-- Agent 6: Consensus Orchestrator & Risk Guard -->
+            <div class="agent-node-card">
+              <div class="agent-node-header">
+                <span class="agent-node-name">🛡️ Consensus &amp; Risk Guard</span>
+                <span class="agent-node-badge status-approved">ONLINE</span>
+              </div>
+              <p class="agent-node-body">
+                Acts as supreme voting aggregator. Enforces deterministic kill switch triggers, max daily loss limits,
+                and automatic stop-loss/take-profit liquidations.
+              </p>
+              <div class="agent-node-meta">
+                <span>Model: Deterministic Engine</span>
+                <span style="color: var(--accent-emerald);">Authority: Absolute</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11 Skills Catalog Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">🧰 Integrated 11 Day Trading Skills Catalog</h2>
+            <span class="status-badge status-approved">All Active &amp; Guarded</span>
+          </div>
+          <p style="font-size: 14px; color: var(--text-muted);">
+            These 11 specialized trading tools run pure deterministic math and screening logic on market feeds. Every
+            signal produced by these skills must clear the deterministic Risk Engine before any order is submitted.
+          </p>
+          <table class="data-table" style="margin-top: 16px;">
+            <thead>
+              <tr>
+                <th>Skill ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Capability Description</th>
+              </tr>
+            </thead>
+            <tbody id="skills-catalog-body">
+              <tr>
+                <td colspan="5" style="text-align:center; color: var(--text-muted);">Loading skills catalog...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 5: Risk Engine Limits -->
       <section id="view-risk" class="tab-content">
         <div class="panel">
           <div class="panel-header">
@@ -163,17 +1403,17 @@
             <tbody>
               <tr>
                 <td>Max Position Notional</td>
-                <td>$200.00 USD</td>
+                <td id="rule-max-pos">$200.00 USD</td>
                 <td>Proposal Rejected</td>
               </tr>
               <tr>
                 <td>Max Portfolio Exposure</td>
-                <td>$500.00 USD</td>
+                <td id="rule-max-exp">$500.00 USD</td>
                 <td>Proposal Rejected</td>
               </tr>
               <tr>
                 <td>Max Daily Loss Stop</td>
-                <td>$20.00 USD</td>
+                <td id="rule-max-loss">$20.00 USD</td>
                 <td>Trading Paused for Day</td>
               </tr>
               <tr>
@@ -191,21 +1431,179 @@
         </div>
       </section>
 
-      <!-- Tab 4: Experiment Registry -->
+      <!-- Tab 6: Experiment Registry & Adaptive Learning -->
       <section id="view-experiments" class="tab-content">
         <div class="panel">
           <div class="panel-header">
-            <h2 class="panel-title">🧪 Offline Learning &amp; Walk-Forward Registry</h2>
+            <h2 class="panel-title">🧠 Adaptive Trade Memory &amp; Mistake Prevention Engine</h2>
+            <span class="badge badge-success" id="learning-engine-status">ONLINE</span>
+          </div>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+            The bot actively tracks past trade outcomes across technical setups and market regimes. When a setup
+            experiences repeated losses or whipsaws in consolidation, the system automatically penalizes conviction or
+            triggers a temporary cooldown to prevent compounding losses.
+          </p>
+          <div class="kpi-grid"
+            style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 24px;">
+            <div class="kpi-card">
+              <div class="kpi-title">Tracked Setups</div>
+              <div class="kpi-value" id="tracked-setups-count">0</div>
+              <div class="kpi-subtext">Active attribution memories</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-title">Recorded Out-of-Sample Trades</div>
+              <div class="kpi-value" id="learning-total-trades">0</div>
+              <div class="kpi-subtext">Ingested for continuous learning</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-title">Active Setup Cooldowns</div>
+              <div class="kpi-value" id="active-cooldowns-count" style="color: var(--accent-amber);">0</div>
+              <div class="kpi-subtext">Vetoing repeated mistakes</div>
+            </div>
+          </div>
+          <h3 style="font-size: 15px; font-weight: 600; margin-bottom: 12px; color: var(--text-primary);">Setup
+            Attribution &amp; Performance Memory</h3>
+          <div class="table-container">
+            <table class="data-table" id="learning-stats-table">
+              <thead>
+                <tr>
+                  <th>Setup &amp; Regime</th>
+                  <th>Total Trades</th>
+                  <th>Win Rate</th>
+                  <th>Consecutive Losses</th>
+                  <th>Total PnL</th>
+                  <th>Learning State</th>
+                </tr>
+              </thead>
+              <tbody id="learning-stats-tbody">
+                <tr>
+                  <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 16px;">
+                    Recording live trade outcomes... Run autonomous trades to view setup memory.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top: 20px;">
+          <div class="panel-header">
+            <h2 class="panel-title">🧪 Offline Walk-Forward Validation Framework</h2>
           </div>
           <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">
-            Experiments track train vs. out-of-sample holdout test performance. Live policies are never modified online automatically; promotions require formal walk-forward validation and human operator release sign-off.
+            Experiments track train vs. out-of-sample holdout test performance. Live policies are never modified online
+            automatically; promotions require formal walk-forward validation and human operator release sign-off.
           </p>
+        </div>
+      </section>
+
+      <!-- Tab 7: Section 25 Market Feeds, Order Book & Telemetry -->
+      <section id="view-market-feeds" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">📡 Section 25 Provider Health &amp; Persistent Feeds</h2>
+            <button class="btn-secondary" id="refresh-feeds-btn" style="padding: 4px 10px; font-size: 12px;">🔄 Refresh
+              Telemetry</button>
+          </div>
+          <div class="table-container">
+            <table class="data-table" id="providers-health-table">
+              <thead>
+                <tr>
+                  <th>Provider ID</th>
+                  <th>Status</th>
+                  <th>Connected</th>
+                  <th>Messages</th>
+                  <th>Latency (p50 / p95)</th>
+                  <th>Errors / Disconnects</th>
+                  <th>Last Heartbeat</th>
+                </tr>
+              </thead>
+              <tbody id="providers-health-tbody">
+                <tr>
+                  <td colspan="7" style="text-align:center; padding: 16px; color: var(--text-muted);">Loading provider
+                    telemetry...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Order Book & Cross-Venue Dispersion -->
+        <div class="panel-grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+          <!-- Reconstructed L2 Order Book -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">📖 Reconstructed L2 Order Book (<span id="ob-instrument">BTC-USDT</span>)</h2>
+              <span id="ob-status-badge" class="badge-status badge-approved">SYNCHRONIZED</span>
+            </div>
+            <div
+              style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; margin-bottom: 12px; padding: 8px 12px; background: rgba(255,255,255,0.03); border-radius: 6px;">
+              <span>Spread: <strong id="ob-spread" style="color: var(--accent-amber);">--</strong></span>
+              <span>Mid-Price: <strong id="ob-mid" style="color: var(--accent-cyan);">--</strong></span>
+              <span>Microprice: <strong id="ob-micro" style="color: var(--accent-emerald);">--</strong></span>
+            </div>
+            <div class="table-container" style="max-height: 280px; overflow-y: auto;">
+              <table class="data-table" style="font-size: 12px;">
+                <thead>
+                  <tr>
+                    <th style="color: var(--accent-emerald);">Bid Price</th>
+                    <th>Bid Qty</th>
+                    <th style="color: var(--accent-rose);">Ask Price</th>
+                    <th>Ask Qty</th>
+                  </tr>
+                </thead>
+                <tbody id="orderbook-rows-tbody">
+                  <tr>
+                    <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 12px;">Connecting to
+                      depth stream...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Cross-Check Dispersion & Derivatives -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">⚖️ Cross-Venue Dispersion &amp; Derivatives</h2>
+            </div>
+
+            <div
+              style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+              <h4 style="margin: 0 0 10px 0; font-size: 13px; color: var(--text-muted);">Independent Cross-Check:
+                Binance vs. Coinbase</h4>
+              <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-family: var(--font-mono); font-size: 13px;">
+                <div>Binance Mid: <strong id="cc-binance-mid" style="color: var(--text-primary);">--</strong></div>
+                <div>Coinbase Mid: <strong id="cc-coinbase-mid" style="color: var(--text-primary);">--</strong></div>
+                <div>Dispersion: <strong id="cc-dispersion" style="color: var(--accent-emerald);">-- bps</strong></div>
+                <div>Status: <span id="cc-status" class="badge-status badge-approved">CONVERGENT</span></div>
+              </div>
+            </div>
+
+            <div
+              style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 16px;">
+              <h4 style="margin: 0 0 10px 0; font-size: 13px; color: var(--text-muted);">Derivatives Context (Binance
+                USD-M Futures)</h4>
+              <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-family: var(--font-mono); font-size: 13px;">
+                <div>Open Interest: <strong id="deriv-oi" style="color: var(--accent-cyan);">--</strong></div>
+                <div>OI Value (USD): <strong id="deriv-oi-usd" style="color: var(--accent-cyan);">--</strong></div>
+                <div>Funding Rate: <strong id="deriv-funding" style="color: var(--accent-amber);">--</strong></div>
+                <div>Next Funding: <span id="deriv-next-time"
+                    style="color: var(--text-muted); font-size: 12px;">--</span></div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
     </main>
   </div>
 
-  <script src="/static/app.js"></script>
+  <div id="toast-msg" class="toast-notification"></div>
+
+  <script src="/static/app.js?v=20261111_02"></script>
 </body>
+
 </html>

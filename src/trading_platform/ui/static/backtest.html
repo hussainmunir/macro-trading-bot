@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autonomous Backtesting &amp; Self-Improvement Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=20261108_21">
+  <style>
+    /* Specific Backtest Screen Styling */
+    .bt-isolated-header {
+      background: linear-gradient(90deg, #0b0f19 0%, #1e1b4b 100%);
+      border-bottom: 2px solid #6366f1;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bt-badge {
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid #6366f1;
+      color: #a5b4fc;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .bt-container {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .bt-config-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .evolution-path {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 12px 0;
+      margin-bottom: 4px;
+    }
+    .evolution-step {
+      background: #111827;
+      border: 1px solid #374151;
+      padding: 12px 16px;
+      border-radius: 8px;
+      min-width: 240px;
+      flex: 1;
+      transition: all 0.2s ease;
+    }
+    .evolution-step.active {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.08);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.15);
+    }
+    .arrow-divider {
+      color: var(--text-muted);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+    }
+    .chart-container-box {
+      background: #080c14;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+    .chart-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .chart-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .replay-control-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+    }
+    .btn-replay {
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-replay:hover {
+      background: #2563eb;
+    }
+    .btn-replay.stop {
+      background: #ef4444;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Isolated Dedicated Backtest Header -->
+  <header class="bt-isolated-header">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="font-size: 24px;">🔬</span>
+      <div>
+        <h1 style="font-size: 18px; font-weight: 700; color: #fff; margin: 0;">Autonomous Backtesting &amp; Self-Improvement Engine</h1>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Multi-Year Gold &amp; Bitcoin Historical Simulation with Visual Trade Replay</div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span class="bt-badge">15-YEAR QUANT LAB</span>
+      <a href="/" style="background: rgba(255,255,255,0.08); color: var(--text-primary); text-decoration: none; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid var(--border-subtle);">
+        &larr; Return to Live Cockpit
+      </a>
+    </div>
+  </header>
+
+  <div class="bt-container">
+    
+    <!-- Continuous Autonomous Learning & Auto-Backtest Monitor -->
+    <div style="background: linear-gradient(90deg, #131b2e 0%, #1e1b4b 100%); border: 1px solid #4f46e5; border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap: 14px;">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="font-size: 26px;">🔄</span>
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <strong style="color: #fff; font-size: 14px;">CONTINUOUS AUTONOMOUS BACKTESTING &amp; SELF-IMPROVEMENT</strong>
+            <span id="auto-bt-status-badge" style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #34d399; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">ACTIVE (EVERY 60s)</span>
+          </div>
+          <div id="auto-bt-summary" style="font-size: 12px; color: #a5b4fc; margin-top: 4px; font-family: var(--font-mono);">
+            Monitoring background cycles...
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="text-align: right; font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">
+          <div>Cycles: <strong id="auto-bt-cycles" style="color: #fff;">0</strong></div>
+          <div>Lessons: <strong id="auto-bt-lessons" style="color: #38bdf8;">0</strong></div>
+        </div>
+        <button id="auto-bt-toggle-btn" style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #f87171; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+          Pause Auto Loop
+        </button>
+      </div>
+    </div>
+
+    <!-- Run Configuration Card -->
+    <div class="bt-config-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h2 style="font-size: 16px; font-weight: 600; color: #fff; margin: 0;">🚀 Configure Self-Improving Backtest</h2>
+        <span style="font-size: 12px; color: #10b981;">● Zero Risk (Pure Historical Evaluation &amp; Knowledge Evolution)</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) 180px; gap: 16px; align-items: flex-end;">
+        <div>
+          <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">Asset Instrument</label>
+          <select id="bt-instrument" style="width: 100%; background: #0f172a; color: #fff; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 10px; font-size: 13px;">
+            <option value="XAU-USD" selected>GOLD (XAU-USD 15-Year Archive)</option>
+            <option value="BTC-USDT">BTC-USDT (Bitcoin 15-Year Archive)</option>
+            <option value="ETH-USDT">ETH-USDT (Ethereum)</option>
+            <option value="SOL-USDT">SOL-USDT (Solana)</option>
+            <option value="EUR-USD">EUR-USD (Forex)</option>
+            <option value="NVDA-AI">NVDA-AI (Equities)</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">Candle Timeframe</label>
+          <select id="bt-timeframe" style="width: 100%; background: #0f172a; color: #fff; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 10px; font-size: 13px;">
+            <option value="1d" selected>1 Day (15-Year Macro Horizon)</option>
+            <option value="1h">1 Hour (Multi-Year Day Trading)</option>
+            <option value="15m">15 Minutes (Day Trading)</option>
+            <option value="5m">5 Minutes (Intraday Scalping)</option>
+            <option value="1m">1 Minute (High Frequency)</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">Learning Generations (Epochs)</label>
+          <select id="bt-generations" style="width: 100%; background: #0f172a; color: #fff; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 10px; font-size: 13px;">
+            <option value="3">3 Generations (Quick Adapt)</option>
+            <option value="4" selected>4 Generations (Standard Loop)</option>
+            <option value="6">6 Generations (Deep Evolution)</option>
+            <option value="8">8 Generations (Full Optimization)</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">Historical Bars Count</label>
+          <input type="number" id="bt-bars" value="1000" min="50" max="5000" style="width: 100%; background: #0f172a; color: #fff; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 10px; font-size: 13px;">
+        </div>
+
+        <div>
+          <button id="bt-run-btn" style="width: 100%; background: #6366f1; color: #fff; border: none; border-radius: 6px; padding: 11px 16px; font-weight: 700; cursor: pointer; font-size: 13px; transition: background 0.2s;">
+            ⚡ RUN BACKTEST
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Performance Banner & Visualizer -->
+    <div id="bt-results-container" style="display: none;">
+      
+      <!-- KPI Top Summary -->
+      <div class="metrics-grid" style="margin-bottom: 24px;">
+        <div class="metric-card">
+          <span class="metric-title">Net Realized Profit</span>
+          <span class="metric-value" id="bt-pnl-display" style="color: var(--accent-emerald);">$0.00</span>
+          <span class="metric-sub" id="bt-return-display">+0.0% Return</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-title">Win Rate</span>
+          <span class="metric-value" id="bt-winrate-display" style="color: var(--accent-cyan);">0.0%</span>
+          <span class="metric-sub" id="bt-trades-count-display">0 Total Trades</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-title">Profit Factor</span>
+          <span class="metric-value" id="bt-profit-factor" style="color: #a5b4fc;">0.00</span>
+          <span class="metric-sub">Gross Win / Gross Loss</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-title">Max Drawdown</span>
+          <span class="metric-value" id="bt-drawdown-display" style="color: var(--accent-rose);">0.0%</span>
+          <span class="metric-sub">Capital Preservation</span>
+        </div>
+      </div>
+
+      <!-- VISUAL BACKTEST CHART & TRADE EXECUTION OVERLAY -->
+      <div class="chart-container-box">
+        <div class="chart-header-row">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <strong id="bt-chart-title" style="font-size: 14px; color: #fff; font-family: var(--font-mono);">XAU-USD Historical Candles</strong>
+            <span id="bt-sim-span" style="font-size: 11px; color: #94a3b8; background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 4px;">--</span>
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); display: flex; gap: 14px; align-items: center;">
+            <span><span style="color: #10b981; font-weight: bold;">▲</span> Buy Entry</span>
+            <span><span style="color: #ef4444; font-weight: bold;">▼</span> Sell Entry</span>
+            <span><span style="color: #f59e0b; font-weight: bold;">✕</span> Trade Exit</span>
+            <span style="opacity: 0.7; font-size: 11px;">🖱️ Drag to Pan | Scroll to Zoom</span>
+          </div>
+        </div>
+
+        <!-- Interactive Animated Trade Replay Controller -->
+        <div class="replay-control-bar">
+          <button id="bt-play-replay-btn" class="btn-replay">
+            <span>▶</span> Start Animated Replay
+          </button>
+          <button id="bt-step-replay-btn" class="btn-replay" style="background: #475569;">
+            <span>⏭</span> Step Trade
+          </button>
+          <div style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 8px;">
+            <span>Replay Speed:</span>
+            <select id="bt-replay-speed" style="background: #0f172a; color: #fff; border: 1px solid #374151; border-radius: 4px; padding: 4px 8px; font-size: 11px;">
+              <option value="1">1x Normal</option>
+              <option value="3" selected>3x Fast</option>
+              <option value="10">10x Turbo</option>
+            </select>
+          </div>
+          <div id="bt-replay-status" style="margin-left: auto; font-size: 12px; font-family: var(--font-mono); color: #38bdf8;">
+            Showing all completed backtest trades
+          </div>
+        </div>
+
+        <div class="chart-canvas-wrap">
+          <canvas id="bt-market-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Strategy Evolution & Error Diagnosis Progression -->
+      <div class="panel" style="margin-bottom: 24px;">
+        <div class="panel-header">
+          <h2 class="panel-title">🧠 Strategy Evolution &amp; Error Diagnosis Progression</h2>
+          <span class="badge-status badge-approved">ADAPTIVE LEARNING ACTIVE</span>
+        </div>
+        <div class="evolution-path" id="bt-evolution-container"></div>
+      </div>
+
+      <!-- Detailed Backtest Trade History Table -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">📜 Isolated Backtesting Trade Execution Ledger</h2>
+          <span id="bt-table-count" style="font-size: 12px; color: var(--text-muted);">Completely segregated from live trade history</span>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Trade ID</th>
+                <th>Asset</th>
+                <th>Side</th>
+                <th>Setup</th>
+                <th>Entry Time</th>
+                <th>Exit Time</th>
+                <th>Entry Price</th>
+                <th>Exit Price</th>
+                <th>Quantity</th>
+                <th>Notional ($)</th>
+                <th>Gross PnL</th>
+                <th>Fees</th>
+                <th>Net PnL</th>
+                <th>Trigger Reason</th>
+                <th>Diagnostic Lesson</th>
+              </tr>
+            </thead>
+            <tbody id="bt-trades-tbody">
+              <tr><td colspan="13" style="text-align: center; color: var(--text-muted); padding: 16px;">No backtest trades executed yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // Visual Interactive Backtest Chart Implementation
+    class BacktestCanvasChart {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d');
+        this.candles = [];
+        this.trades = [];
+        this.visibleTradesLimit = null; // null = show all
+        this.hoverIndex = -1;
+        this.dpr = window.devicePixelRatio || 1;
+
+        this.visibleCount = 80;
+        this.panOffset = 0;
+        this.minVisible = 15;
+        this.maxVisible = 600;
+        this.isDragging = false;
+        this.dragStartX = 0;
+        this.dragStartPanOffset = 0;
+
+        this.setupResize();
+        this.setupInteractivity();
+      }
+
+      setupResize() {
+        const resize = () => {
+          if (!this.canvas || !this.canvas.parentElement) return;
+          const rect = this.canvas.parentElement.getBoundingClientRect();
+          const w = rect.width > 50 ? rect.width : 900;
+          const h = rect.height > 50 ? rect.height : 420;
+          this.canvas.width = Math.floor(w * this.dpr);
+          this.canvas.height = Math.floor(h * this.dpr);
+          this.draw();
+        };
+        window.addEventListener('resize', resize);
+        if (window.ResizeObserver && this.canvas.parentElement) {
+          new ResizeObserver(resize).observe(this.canvas.parentElement);
+        }
+        setTimeout(resize, 50);
+      }
+
+      setupInteractivity() {
+        if (!this.canvas) return;
+        this.canvas.addEventListener('mousemove', (e) => {
+          const rect = this.canvas.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          if (this.isDragging) {
+            const dx = x - this.dragStartX;
+            const displayWidth = rect.width;
+            const chartWidth = Math.max(10, displayWidth - 80);
+            const candleWidth = chartWidth / Math.max(1, this.visibleCount);
+            const deltaCandles = Math.round(dx / candleWidth);
+            const maxOffset = Math.max(0, this.candles.length - this.visibleCount);
+            this.panOffset = Math.max(0, Math.min(maxOffset, this.dragStartPanOffset + deltaCandles));
+            this.draw();
+            return;
+          }
+          const { visibleCandles, startIndex } = this.getVisibleRange();
+          const chartWidth = Math.max(10, rect.width - 80);
+          const candleSlot = chartWidth / Math.max(1, visibleCandles.length);
+          const localIdx = Math.floor(x / candleSlot);
+          if (localIdx >= 0 && localIdx < visibleCandles.length) {
+            this.hoverIndex = startIndex + localIdx;
+            this.draw();
+          }
+        });
+
+        this.canvas.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          this.isDragging = true;
+          const rect = this.canvas.getBoundingClientRect();
+          this.dragStartX = e.clientX - rect.left;
+          this.dragStartPanOffset = this.panOffset;
+          this.canvas.style.cursor = 'grabbing';
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (this.isDragging) {
+            this.isDragging = false;
+            if (this.canvas) this.canvas.style.cursor = 'crosshair';
+          }
+        });
+
+        this.canvas.addEventListener('mouseleave', () => {
+          this.hoverIndex = -1;
+          this.draw();
+        });
+
+        this.canvas.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          const zoomStep = Math.max(3, Math.round(this.visibleCount * 0.15));
+          this.visibleCount = Math.max(this.minVisible, Math.min(this.maxVisible, this.visibleCount + (e.deltaY > 0 ? zoomStep : -zoomStep)));
+          const maxOffset = Math.max(0, this.candles.length - this.visibleCount);
+          this.panOffset = Math.min(this.panOffset, maxOffset);
+          this.draw();
+        }, { passive: false });
+      }
+
+      setData(candles, trades) {
+        this.candles = candles || [];
+        this.trades = trades || [];
+        this.visibleCount = Math.min(120, Math.max(30, this.candles.length));
+        this.panOffset = 0;
+        this.draw();
+      }
+
+      setReplayLimit(count) {
+        this.visibleTradesLimit = count;
+        this.draw();
+      }
+
+      getVisibleRange() {
+        const total = this.candles.length;
+        if (total === 0) return { visibleCandles: [], startIndex: 0, endIndex: 0 };
+        const count = Math.min(total, this.visibleCount);
+        const endIndex = Math.max(count, total - this.panOffset);
+        const startIndex = Math.max(0, endIndex - count);
+        return { visibleCandles: this.candles.slice(startIndex, endIndex), startIndex, endIndex };
+      }
+
+      draw() {
+        if (!this.canvas || !this.ctx) return;
+        const ctx = this.ctx;
+        const dpr = this.dpr || 1;
+        const width = this.canvas.width / dpr;
+        const height = this.canvas.height / dpr;
+
+        ctx.save();
+        ctx.fillStyle = '#080c14';
+        ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        ctx.scale(dpr, dpr);
+
+        if (!this.candles.length) {
+          ctx.fillStyle = '#64748b';
+          ctx.font = '13px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('Execute a backtest above to view historical candles & execution replay...', width / 2, height / 2);
+          ctx.restore();
+          return;
+        }
+
+        const { visibleCandles, startIndex, endIndex } = this.getVisibleRange();
+        const n = visibleCandles.length;
+        if (n === 0) { ctx.restore(); return; }
+
+        const paddingRight = 80;
+        const paddingBottom = 26;
+        const paddingTop = 20;
+        const plotWidth = width - paddingRight;
+        const plotHeight = height - paddingBottom - paddingTop;
+
+        let minPrice = Infinity;
+        let maxPrice = -Infinity;
+        for (const c of visibleCandles) {
+          if (c.low < minPrice) minPrice = c.low;
+          if (c.high > maxPrice) maxPrice = c.high;
+        }
+        const margin = (maxPrice - minPrice) * 0.08 || 1.0;
+        minPrice -= margin;
+        maxPrice += margin;
+        const priceRange = maxPrice - minPrice;
+
+        const getY = (val) => paddingTop + plotHeight - ((val - minPrice) / priceRange) * plotHeight;
+        const candleSlot = plotWidth / n;
+        const candleWidth = Math.max(2, candleSlot * 0.75);
+
+        // Grid Lines & Labels
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+
+        const gridSteps = 5;
+        for (let i = 0; i <= gridSteps; i++) {
+          const p = minPrice + (priceRange / gridSteps) * i;
+          const y = getY(p);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(plotWidth, y);
+          ctx.stroke();
+          ctx.fillText(`$${p.toLocaleString(undefined, {minimumFractionDigits: 1, maximumFractionDigits: 2})}`, plotWidth + 6, y + 3);
+        }
+
+        // Draw Candlesticks
+        visibleCandles.forEach((c, idx) => {
+          const x = idx * candleSlot + candleSlot / 2;
+          const isUp = c.close >= c.open;
+          const color = isUp ? '#10b981' : '#f43f5e';
+
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x, getY(c.high));
+          ctx.lineTo(x, getY(c.low));
+          ctx.stroke();
+
+          const openY = getY(c.open);
+          const closeY = getY(c.close);
+          const bodyY = Math.min(openY, closeY);
+          const bodyH = Math.max(1.5, Math.abs(closeY - openY));
+
+          ctx.fillStyle = color;
+          ctx.fillRect(x - candleWidth / 2, bodyY, candleWidth, bodyH);
+        });
+
+        // Overlay Trades Execution Badges (Entry / Exit Markers)
+        const activeTrades = this.visibleTradesLimit !== null 
+          ? this.trades.slice(0, this.visibleTradesLimit)
+          : this.trades;
+
+        activeTrades.forEach((tr) => {
+          // Find matching candle index for entry and exit times
+          const entryIdx = this.findClosestCandleIndex(tr.entry_time);
+          if (entryIdx >= startIndex && entryIdx < endIndex) {
+            const localIdx = entryIdx - startIndex;
+            const x = localIdx * candleSlot + candleSlot / 2;
+            const y = getY(tr.entry_price);
+
+            // Draw Entry Pin
+            ctx.fillStyle = tr.side === 'BUY' ? '#10b981' : '#ef4444';
+            ctx.beginPath();
+            if (tr.side === 'BUY') {
+              ctx.moveTo(x, y + 10);
+              ctx.lineTo(x - 5, y + 20);
+              ctx.lineTo(x + 5, y + 20);
+            } else {
+              ctx.moveTo(x, y - 10);
+              ctx.lineTo(x - 5, y - 20);
+              ctx.lineTo(x + 5, y - 20);
+            }
+            ctx.closePath();
+            ctx.fill();
+
+            // Label
+            ctx.font = 'bold 9px "JetBrains Mono", monospace';
+            ctx.fillText(`${tr.side}`, x - 10, tr.side === 'BUY' ? y + 30 : y - 24);
+          }
+
+          const exitIdx = this.findClosestCandleIndex(tr.exit_time);
+          if (exitIdx >= startIndex && exitIdx < endIndex) {
+            const localIdx = exitIdx - startIndex;
+            const x = localIdx * candleSlot + candleSlot / 2;
+            const y = getY(tr.exit_price);
+
+            // Draw Exit Marker (✕)
+            ctx.strokeStyle = tr.net_pnl >= 0 ? '#10b981' : '#f43f5e';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(x - 4, y - 4);
+            ctx.lineTo(x + 4, y + 4);
+            ctx.moveTo(x + 4, y - 4);
+            ctx.lineTo(x - 4, y + 4);
+            ctx.stroke();
+
+            // PnL Label
+            ctx.fillStyle = tr.net_pnl >= 0 ? '#10b981' : '#f43f5e';
+            ctx.font = 'bold 9px "JetBrains Mono", monospace';
+            ctx.fillText(`$${tr.net_pnl >= 0 ? '+' : ''}${tr.net_pnl.toFixed(1)}`, x - 14, y - 8);
+          }
+        });
+
+        // Hover Crosshair Inspection Tooltip
+        if (this.hoverIndex >= startIndex && this.hoverIndex < endIndex) {
+          const localIdx = this.hoverIndex - startIndex;
+          const x = localIdx * candleSlot + candleSlot / 2;
+          const c = visibleCandles[localIdx];
+          const y = getY(c.close);
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(x, 0); ctx.lineTo(x, plotHeight + paddingTop);
+          ctx.moveTo(0, y); ctx.lineTo(plotWidth, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Tooltip Box
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+          ctx.strokeStyle = '#6366f1';
+          ctx.lineWidth = 1;
+          ctx.fillRect(x + 10, 20, 150, 70);
+          ctx.strokeRect(x + 10, 20, 150, 70);
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.fillText(`Time:  ${c.time}`, x + 16, 36);
+          ctx.fillText(`Open:  $${c.open.toFixed(2)}`, x + 16, 49);
+          ctx.fillText(`High:  $${c.high.toFixed(2)}`, x + 16, 62);
+          ctx.fillText(`Close: $${c.close.toFixed(2)}`, x + 16, 75);
+        }
+
+        ctx.restore();
+      }
+
+      findClosestCandleIndex(timeStr) {
+        if (!timeStr) return -1;
+        const target = timeStr.slice(0, 10);
+        for (let i = 0; i < this.candles.length; i++) {
+          if (this.candles[i].time.startsWith(target)) {
+            return i;
+          }
+        }
+        return -1;
+      }
+    }
+
+    // Global backtest state
+    let chartInstance = null;
+    let currentBacktestData = null;
+    let replayInterval = null;
+    let currentReplayIndex = 0;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      chartInstance = new BacktestCanvasChart('bt-market-chart');
+    });
+
+    document.getElementById('bt-run-btn')?.addEventListener('click', async () => {
+      const btn = document.getElementById('bt-run-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ RUNNING BACKTEST...';
+
+      const instrument = document.getElementById('bt-instrument').value;
+      const timeframe = document.getElementById('bt-timeframe').value;
+      const generations = parseInt(document.getElementById('bt-generations').value);
+      const bars = parseInt(document.getElementById('bt-bars').value);
+
+      try {
+        const resp = await fetch(`/api/v1/backtest/run?instrument_id=${instrument}&timeframe=${timeframe}&generations=${generations}&bars_count=${bars}`, {
+          method: 'POST'
+        });
+
+        if (!resp.ok) {
+          throw new Error(await resp.text());
+        }
+
+        const data = await resp.json();
+        currentBacktestData = data;
+        renderBacktestResults(data);
+      } catch (err) {
+        alert('Backtest error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ RUN BACKTEST';
+      }
+    });
+
+    function renderBacktestResults(data) {
+      document.getElementById('bt-results-container').style.display = 'block';
+
+      // KPI Metrics
+      const pnlElem = document.getElementById('bt-pnl-display');
+      pnlElem.textContent = `$${data.net_profit_usd >= 0 ? '+' : ''}${data.net_profit_usd.toFixed(2)}`;
+      pnlElem.style.color = data.net_profit_usd >= 0 ? 'var(--accent-emerald)' : 'var(--accent-rose)';
+
+      document.getElementById('bt-return-display').textContent = `${data.total_return_pct >= 0 ? '+' : ''}${data.total_return_pct.toFixed(2)}% Return on Capital`;
+      document.getElementById('bt-winrate-display').textContent = `${data.win_rate_pct.toFixed(1)}%`;
+      document.getElementById('bt-trades-count-display').textContent = `${data.total_trades_count} Closed Trades`;
+      document.getElementById('bt-profit-factor').textContent = data.profit_factor.toFixed(2);
+      document.getElementById('bt-drawdown-display').textContent = `${data.max_drawdown_pct.toFixed(2)}%`;
+
+      document.getElementById('bt-chart-title').textContent = `${data.instrument_id} (${data.timeframe.toUpperCase()}) Backtest Execution View`;
+      document.getElementById('bt-sim-span').textContent = data.simulation_span || `${data.total_bars} bars`;
+      document.getElementById('bt-table-count').textContent = `Total ${data.trades.length} historical trades recorded`;
+
+      // Render Candlestick Chart with Trades
+      if (chartInstance) {
+        chartInstance.setData(data.candles || [], data.trades || []);
+      }
+
+      // Strategy Evolution
+      const evoContainer = document.getElementById('bt-evolution-container');
+      evoContainer.innerHTML = data.generations.map((gen, idx) => `
+        <div class="evolution-step ${idx === data.generations.length - 1 ? 'active' : ''}">
+          <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
+            <strong style="color: #6366f1;">GENERATION ${gen.generation}</strong>
+            <span style="color: ${gen.net_pnl_usd >= 0 ? '#10b981' : '#f43f5e'}; font-weight: 700;">$${gen.net_pnl_usd.toFixed(2)}</span>
+          </div>
+          <div style="font-size: 12px; font-family: var(--font-mono); margin-bottom: 6px;">
+            SMA(${gen.parameters.fast_period}, ${gen.parameters.slow_period}) | WR: ${gen.win_rate_pct}%
+          </div>
+          <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">
+            ${gen.improvement_summary}
+          </div>
+        </div>
+        ${idx < data.generations.length - 1 ? '<span class="arrow-divider">&rarr;</span>' : ''}
+      `).join('');
+
+      // Populate Trades Table
+      renderTradesTable(data.trades);
+    }
+
+    function renderTradesTable(trades) {
+      const tbody = document.getElementById('bt-trades-tbody');
+      if (!trades || trades.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="13" style="text-align: center; color: var(--text-muted); padding: 16px;">No signals triggered during this period.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = trades.map((t) => {
+        const isWin = t.net_pnl > 0;
+        const color = isWin ? 'var(--accent-emerald)' : 'var(--accent-rose)';
+        const setup = t.setup_name || 'MultiAgentQuant';
+        const notional = t.notional_usd ? `$${t.notional_usd.toFixed(2)}` : `$${(t.entry_price * t.quantity).toFixed(2)}`;
+        return `
+          <tr>
+            <td><strong style="font-family: var(--font-mono); font-size: 11px;">${t.trade_id}</strong></td>
+            <td><span class="market-category-tag">${t.instrument_id}</span></td>
+            <td><span class="badge-status ${t.side === 'BUY' ? 'badge-approved' : 'badge-rejected'}">${t.side}</span></td>
+            <td><span style="font-size: 11px; font-weight: 600; color: #a5b4fc;">${setup}</span></td>
+            <td style="font-size: 11px; color: var(--text-muted);">${t.entry_time}</td>
+            <td style="font-size: 11px; color: var(--text-muted);">${t.exit_time}</td>
+            <td style="font-family: var(--font-mono);">$${t.entry_price.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+            <td style="font-family: var(--font-mono);">$${t.exit_price.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
+            <td style="font-family: var(--font-mono); font-size: 11px;">${t.quantity}</td>
+            <td style="font-family: var(--font-mono); color: #94a3b8; font-size: 11px;">${notional}</td>
+            <td style="color: ${color}; font-family: var(--font-mono); font-weight: 600;">$${t.gross_pnl.toFixed(2)}</td>
+            <td style="color: var(--text-muted); font-size: 11px;">$${t.fees.toFixed(2)}</td>
+            <td style="color: ${color}; font-family: var(--font-mono); font-weight: 700;">$${t.net_pnl.toFixed(2)}</td>
+            <td><span class="badge-status ${t.exit_reason === 'TAKE_PROFIT' ? 'badge-approved' : (t.exit_reason === 'STOP_LOSS' ? 'badge-rejected' : 'badge-warning')}">${t.exit_reason}</span></td>
+            <td style="font-size: 11px; color: #cbd5e1; max-width: 280px;">${t.lesson_learned || '--'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Animated Replay Feature (Step-by-step or automated)
+    const playBtn = document.getElementById('bt-play-replay-btn');
+    const stepBtn = document.getElementById('bt-step-replay-btn');
+    const statusLabel = document.getElementById('bt-replay-status');
+
+    playBtn?.addEventListener('click', () => {
+      if (!currentBacktestData || !currentBacktestData.trades.length) return;
+      if (replayInterval) {
+        clearInterval(replayInterval);
+        replayInterval = null;
+        playBtn.innerHTML = '<span>▶</span> Resume Replay';
+        playBtn.classList.remove('stop');
+        return;
+      }
+
+      playBtn.innerHTML = '<span>⏸</span> Pause Replay';
+      playBtn.classList.add('stop');
+
+      const speedMult = parseFloat(document.getElementById('bt-replay-speed').value) || 3;
+      const intervalMs = Math.max(100, 1000 / speedMult);
+
+      replayInterval = setInterval(() => {
+        if (currentReplayIndex >= currentBacktestData.trades.length) {
+          clearInterval(replayInterval);
+          replayInterval = null;
+          playBtn.innerHTML = '<span>↺</span> Replay Finished (Restart)';
+          playBtn.classList.remove('stop');
+          currentReplayIndex = 0;
+          return;
+        }
+
+        currentReplayIndex++;
+        chartInstance.setReplayLimit(currentReplayIndex);
+        renderTradesTable(currentBacktestData.trades.slice(0, currentReplayIndex));
+        statusLabel.textContent = `Replaying Trade ${currentReplayIndex} of ${currentBacktestData.trades.length}...`;
+      }, intervalMs);
+    });
+
+    stepBtn?.addEventListener('click', () => {
+      if (!currentBacktestData || !currentBacktestData.trades.length) return;
+      currentReplayIndex = Math.min(currentBacktestData.trades.length, currentReplayIndex + 1);
+      chartInstance.setReplayLimit(currentReplayIndex);
+      renderTradesTable(currentBacktestData.trades.slice(0, currentReplayIndex));
+      statusLabel.textContent = `Stepped to Trade ${currentReplayIndex} of ${currentBacktestData.trades.length}`;
+    });
+
+    // Continuous Self-Improvement Background Poller
+    async function updateAutoBacktestStatus() {
+      try {
+        const res = await fetch('/api/v1/backtest/continuous/status');
+        if (!res.ok) return;
+        const data = await res.json();
+        
+        const badge = document.getElementById('auto-bt-status-badge');
+        const toggleBtn = document.getElementById('auto-bt-toggle-btn');
+        if (data.enabled) {
+          badge.textContent = 'ACTIVE (EVERY 60s)';
+          badge.style.background = 'rgba(16, 185, 129, 0.2)';
+          badge.style.borderColor = '#10b981';
+          badge.style.color = '#34d399';
+          toggleBtn.textContent = 'Pause Auto Loop';
+          toggleBtn.style.color = '#f87171';
+          toggleBtn.style.borderColor = '#ef4444';
+          toggleBtn.style.background = 'rgba(239, 68, 68, 0.2)';
+        } else {
+          badge.textContent = 'PAUSED';
+          badge.style.background = 'rgba(245, 158, 11, 0.2)';
+          badge.style.borderColor = '#f59e0b';
+          badge.style.color = '#fbbf24';
+          toggleBtn.textContent = 'Resume Auto Loop';
+          toggleBtn.style.color = '#34d399';
+          toggleBtn.style.borderColor = '#10b981';
+          toggleBtn.style.background = 'rgba(16, 185, 129, 0.2)';
+        }
+
+        document.getElementById('auto-bt-summary').textContent = data.last_cycle_summary || 'Waiting for next cycle...';
+        document.getElementById('auto-bt-cycles').textContent = data.total_cycles_completed || 0;
+        document.getElementById('auto-bt-lessons').textContent = data.total_lessons_accumulated || 0;
+      } catch (e) {
+        console.error('Error fetching auto-backtest status:', e);
+      }
+    }
+
+    document.getElementById('auto-bt-toggle-btn')?.addEventListener('click', async () => {
+      try {
+        const curRes = await fetch('/api/v1/backtest/continuous/status');
+        const curData = await curRes.json();
+        const nextState = !curData.enabled;
+        await fetch(`/api/v1/backtest/continuous/toggle?enabled=${nextState}`, { method: 'POST' });
+        updateAutoBacktestStatus();
+      } catch (err) {
+        console.error('Failed to toggle auto backtest:', err);
+      }
+    });
+
+    setInterval(updateAutoBacktestStatus, 5000);
+    setTimeout(updateAutoBacktestStatus, 500);
+  </script>
+</body>
+</html>

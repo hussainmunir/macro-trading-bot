@@ -4,10 +4,16 @@ from datetime import datetime
 
 from trading_platform.common.models import FeatureSnapshot, MarketEvent, QualityStatus
 from trading_platform.features.indicators import (
+    compute_adx,
     compute_atr,
+    compute_bollinger_bands,
     compute_ema,
+    compute_macd,
+    compute_natr,
     compute_rsi,
     compute_sma,
+    compute_supertrend,
+    compute_ttm_squeeze,
     compute_vwap,
 )
 
@@ -17,6 +23,11 @@ class FeatureEngine:
 
     def __init__(self, version: str = "1.0.0") -> None:
         self.version = version
+        self._latest_snapshots: dict[str, FeatureSnapshot] = {}
+
+    def get_latest_snapshot(self, instrument_id: str) -> FeatureSnapshot | None:
+        """Return the most recently computed feature snapshot for an instrument."""
+        return self._latest_snapshots.get(instrument_id)
 
     def compute_snapshot(
         self,
@@ -74,7 +85,38 @@ class FeatureEngine:
         if vwap is not None:
             values["vwap"] = vwap
 
-        return FeatureSnapshot(
+        bb = compute_bollinger_bands(closes, period=20, std_dev_mult=2.0)
+        if bb is not None:
+            values.update(bb)
+
+        macd = compute_macd(closes, fast_period=12, slow_period=26, signal_period=9)
+        if macd is not None:
+            values.update(macd)
+
+        supertrend = compute_supertrend(highs, lows, closes, period=14, multiplier=3.0)
+        if supertrend is not None:
+            values.update(supertrend)
+
+        natr = compute_natr(highs, lows, closes, period=14)
+        if natr is not None:
+            values["natr_14"] = natr
+
+        adx = compute_adx(highs, lows, closes, period=14)
+        if adx is not None:
+            values["adx_14"] = adx["adx"]
+            values["plus_di"] = adx["plus_di"]
+            values["minus_di"] = adx["minus_di"]
+            values["is_trending"] = 1.0 if adx["is_trending"] else 0.0
+
+        ttm = compute_ttm_squeeze(highs, lows, closes)
+        if ttm is not None:
+            values["ttm_squeeze_on"] = 1.0 if ttm["squeeze_on"] else 0.0
+            values["ttm_squeeze_fired"] = 1.0 if ttm["squeeze_fired"] else 0.0
+            values["ttm_squeeze_momentum"] = ttm["squeeze_momentum"]
+            values["kc_upper"] = ttm["kc_upper"]
+            values["kc_lower"] = ttm["kc_lower"]
+
+        snap = FeatureSnapshot(
             instrument_id=instrument_id,
             as_of=as_of,
             feature_set_version=self.version,
@@ -82,3 +124,5 @@ class FeatureEngine:
             input_event_ids=[e.event_id for e in valid_events[-20:]],
             quality_status=QualityStatus.VALID,
         )
+        self._latest_snapshots[instrument_id] = snap
+        return snap

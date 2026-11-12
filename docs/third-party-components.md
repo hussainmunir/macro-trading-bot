@@ -21,7 +21,12 @@ This document tracks all external reference repositories, packages, and skills i
   - Structured prompt engineering and reasoning output.
 - **Runtime Dependency Status:** NO runtime dependency. Prompt patterns and debate architectures adapted into clean typed providers.
 
-## 2. Day-Trading Skills (Phase 5 Review Targets)
-- `Jakeschincariol/day-trader-skill`: Scanner, entry/exit planning, risk/budget calculations.
-- `SKE-Labs/agent-trading-skills`: Technical patterns, day-trading taxonomy.
-- *Status:* Slated for isolated review in Phase 5. No unreviewed code will be imported into core modules.
+## 2. Day-Trading Skills (Phase 5 Completed Review & Integration)
+- `Jakeschincariol/day-trader-skill`:
+  - **Reviewed Modules:** Scanner, entry trigger rules, bracket exit plans, fractional Kelly risk/budget, time-machine Monte Carlo odds calculations.
+  - **Integration Status:** Full clean-room internal mathematical port completed in `src/trading_platform/agents/skills_adapter.py`.
+  - **Safety Boundaries:** Isolated read-only analytical advisory functions. Cannot execute orders or mutate live risk constraints.
+- `SKE-Labs/agent-trading-skills`:
+  - **Reviewed Modules:** Technical patterns taxonomy, regime classifications, order-book toxicity heuristics.
+  - **Integration Status:** Integrated deterministically into feature engine and multi-agent consensus debate.
+  - **Provenance & Review Status:** Verified MIT / Apache-2 compatible. No runtime dependency or unreviewed external binaries.

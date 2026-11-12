@@ -23,16 +23,19 @@ def generate_synthetic_candles(
         start_time = start_time.replace(tzinfo=UTC)
 
     events: list[MarketEvent] = []
-    current_price = start_price
+    current_price = max(0.0001, start_price)
+    # Scale tick oscillation proportionately to asset price (approx 0.08% per bar)
+    tick_step = max(0.0001, current_price * 0.0008)
 
     for i in range(num_candles):
         candle_time = start_time + timedelta(seconds=i * interval_seconds)
-        # Deterministic price oscillation
-        change = (1 if (i % 3 != 0) else -1) * (15.0 + (i % 5) * 5.0)
+        # Deterministic price oscillation scaled to asset scale
+        direction = 1 if (i % 3 != 0) else -1
+        change = direction * tick_step * (0.8 + (i % 5) * 0.1)
         open_price = current_price
-        close_price = current_price + change
-        high_price = max(open_price, close_price) + 10.0
-        low_price = min(open_price, close_price) - 10.0
+        close_price = max(0.0001, current_price + change)
+        high_price = max(open_price, close_price) + (tick_step * 0.5)
+        low_price = max(0.0001, min(open_price, close_price) - (tick_step * 0.5))
         volume = 1.5 + (i % 4) * 0.5
         current_price = close_price
 
@@ -46,10 +49,10 @@ def generate_synthetic_candles(
             received_at=candle_time,
             sequence=i,
             payload={
-                "open": round(open_price, 2),
-                "high": round(high_price, 2),
-                "low": round(low_price, 2),
-                "close": round(close_price, 2),
+                "open": round(open_price, 4 if open_price < 5.0 else 2),
+                "high": round(high_price, 4 if high_price < 5.0 else 2),
+                "low": round(low_price, 4 if low_price < 5.0 else 2),
+                "close": round(close_price, 4 if close_price < 5.0 else 2),
                 "volume": round(volume, 4),
             },
         )

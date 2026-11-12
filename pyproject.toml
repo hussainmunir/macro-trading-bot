@@ -24,6 +24,8 @@ dependencies = [
     "rich>=13.7.1",
     "numpy>=1.26.0",
     "pandas>=2.2.0",
+    "websockets",
+    "yfinance>=1.8.0",
 ]
 
 [project.optional-dependencies]

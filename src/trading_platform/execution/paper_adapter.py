@@ -61,7 +61,14 @@ class PaperVenueAdapter(BaseVenueAdapter):
         """Update current observable market price for fill simulation."""
         self.current_market_prices[instrument_id] = price
 
-    async def submit_order(self, intent: OrderIntent, instrument: Instrument) -> Order:
+    async def submit_order(self, intent: OrderIntent, instrument: Instrument, orderbook_depth: dict | None = None) -> Order:
+        import asyncio
+        import random
+
+        # Simulate realistic 30ms - 80ms execution/network matching engine latency
+        latency_sec = random.uniform(0.035, 0.075)
+        await asyncio.sleep(latency_sec)
+
         order = Order(
             client_order_id=intent.client_order_id,
             venue=self.venue_name,
@@ -79,13 +86,14 @@ class PaperVenueAdapter(BaseVenueAdapter):
         )
         self.orders[intent.client_order_id] = order
 
-        # Immediate simulation of acknowledgement and fill
+        # Simulation of acknowledgement and fill with L2 depth walking and dynamic slippage
         market_price = self.current_market_prices.get(instrument.instrument_id, intent.price or 1.0)
         fill = self.fill_simulator.simulate_fill(
             intent,
             instrument,
             market_price=market_price,
             is_aggressive=True,
+            orderbook_depth=orderbook_depth,
         )
 
         if fill is not None:
@@ -96,7 +104,12 @@ class PaperVenueAdapter(BaseVenueAdapter):
             order.updated_at = utc_now()
 
             # Update balances and positions
-            cost = fill.price * fill.quantity
+            # For USD-base FX instruments (e.g. USD-JPY, USD-CAD, USD-CHF), notional USD cost is quantity, not quantity * price
+            if instrument.base_asset == "USD" and fill.price > 10.0:
+                cost = fill.quantity
+            else:
+                cost = fill.price * fill.quantity
+
             if intent.side == "buy":
                 self.cash -= cost + fill.fee_amount
                 self.positions[instrument.instrument_id] = (

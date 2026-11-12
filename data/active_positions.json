@@ -1,0 +1,103 @@
+{
+  "positions": {
+    "AVAX-USDT": -21.0,
+    "HG-COPPER": -22.0,
+    "ETH-USDT": -0.068,
+    "XRP-USDT": -162.0,
+    "BTC-USDT": -0.0026
+  },
+  "entries": {
+    "AVAX-USDT": [
+      {
+        "price": 8.31,
+        "qty": 21.0,
+        "direction": "SHORT",
+        "opened_at": "2026-11-12 16:15:12"
+      }
+    ],
+    "HG-COPPER": [
+      {
+        "price": 6.183,
+        "qty": 22.0,
+        "direction": "SHORT",
+        "opened_at": "2026-11-12 21:09:47"
+      }
+    ],
+    "ETH-USDT": [
+      {
+        "price": 2016.06,
+        "qty": 0.068,
+        "direction": "SHORT",
+        "opened_at": "2026-11-12 22:04:29"
+      }
+    ],
+    "XRP-USDT": [
+      {
+        "price": 1.0362,
+        "qty": 162.0,
+        "direction": "SHORT",
+        "opened_at": "2026-11-12 22:05:29"
+      }
+    ],
+    "BTC-USDT": [
+      {
+        "price": 71415.19,
+        "qty": 0.0026,
+        "direction": "SHORT",
+        "opened_at": "2026-11-12 22:21:06"
+      }
+    ]
+  },
+  "targets": {
+    "AVAX-USDT": {
+      "entry_price": 8.3115,
+      "direction": "SHORT",
+      "stop_loss": 8.46,
+      "take_profit": 8.21,
+      "allocated_usd": 174.32,
+      "setup": "ChartPattern_DoubleTop",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "ticks": 4292
+    },
+    "HG-COPPER": {
+      "entry_price": 6.187,
+      "direction": "SHORT",
+      "stop_loss": 6.31,
+      "take_profit": 6.03,
+      "allocated_usd": 133.28,
+      "setup": "ChartPattern_HeadAndShoulders",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "ticks": 976
+    },
+    "ETH-USDT": {
+      "entry_price": 2017.475,
+      "direction": "SHORT",
+      "stop_loss": 2057.82,
+      "take_profit": 1967.04,
+      "allocated_usd": 136.09,
+      "setup": "BearishTrendContinuation",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "ticks": 313
+    },
+    "XRP-USDT": {
+      "entry_price": 1.03685,
+      "direction": "SHORT",
+      "stop_loss": 1.0576,
+      "take_profit": 1.007,
+      "allocated_usd": 167.94,
+      "setup": "ChartPattern_HeadAndShoulders",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "ticks": 296
+    },
+    "BTC-USDT": {
+      "entry_price": 71465.215,
+      "direction": "SHORT",
+      "stop_loss": 72894.52,
+      "take_profit": 69410.58,
+      "allocated_usd": 182.97,
+      "setup": "BearishTrendContinuation",
+      "regime": "DAY_TRADE_MOMENTUM"
+    }
+  },
+  "saved_at": "2026-11-12T22:21:06.291986+00:00"
+}
