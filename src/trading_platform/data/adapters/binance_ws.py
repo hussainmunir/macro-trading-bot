@@ -15,6 +15,8 @@ from decimal import Decimal
 from typing import Any, Callable
 
 import httpx
+
+from trading_platform.common.http_client import make_async_client
 import websockets
 
 from trading_platform.common.models import utc_now
@@ -70,6 +72,13 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
                 return inst
         return binance_symbol
 
+    def _get_http_client(self) -> httpx.AsyncClient:
+        client = getattr(self, "_http_client", None)
+        if client is None or client.is_closed:
+            client = make_async_client(timeout=8.0)
+            self._http_client = client
+        return client
+
     async def fetch_depth_snapshot(self, instrument_id: str, limit: int = 100) -> None:
         """Fetch REST depth snapshot and initialize the order book tracker."""
         if getattr(self, f"_is_fetching_snapshot_{instrument_id}", False):
@@ -84,7 +93,10 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
         try:
             for url in endpoints:
                 try:
-                    async with httpx.AsyncClient(timeout=8.0) as client:
+                    # One shared client: building a new AsyncClient reloads the CA bundle (blocking, ~1s+
+                    # on the event loop) and a gap storm did that dozens of times a minute.
+                    client = self._get_http_client()
+                    if True:
                         resp = await client.get(url)
                         if resp.status_code == 200:
                             data = resp.json()
@@ -119,7 +131,9 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
             sym = self._symbol_to_binance(inst)
             streams.append(f"{sym}@bookTicker")
             streams.append(f"{sym}@trade")
-            streams.append(f"{sym}@depth@100ms")
+            # 1s book updates: the bot decides every few seconds, and 100ms updates on a dozen symbols cost
+            # enough CPU (decompress + Decimal parsing on the event loop) to freeze the server for seconds.
+            streams.append(f"{sym}@depth@1000ms")
 
         stream_param = "/".join(streams)
         full_url = f"{self.ws_base_url}?streams={stream_param}"
@@ -127,8 +141,8 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
         logger.info(f"[binance_spot_ws] Connecting to WebSocket: {full_url}")
         async with websockets.connect(
             full_url,
-            ping_interval=15,
-            ping_timeout=8,
+            ping_interval=20,
+            ping_timeout=40,  # 8s was too tight: one slow pong forced a reconnect and a resync burst
             close_timeout=5,
             max_size=10_000_000,
         ) as ws:
@@ -237,7 +251,13 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
 
         success = tracker.apply_delta(delta)
         if not success and tracker._sequence_gap_detected:
-            # Sequence break! Trigger immediate snapshot re-synchronization
+            # Sequence break: re-sync from a REST snapshot, but at most once per 10s per instrument.
+            # (Every delta used to log + spawn a fetch task, a storm that blocked the event loop.)
+            now_m = time.monotonic()
+            resync_at = self.__dict__.setdefault("_resync_at", {})
+            if now_m - resync_at.get(inst, 0.0) < 10.0:
+                return
+            resync_at[inst] = now_m
             logger.warning(
                 f"[binance_spot_ws] Sequence gap on {inst} (U={first_update_id}, current={tracker.last_update_id}). Re-syncing..."
             )

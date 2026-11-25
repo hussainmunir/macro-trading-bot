@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1113">
+<title>Macro Desk Mobile</title>
+<style>
+  :root { --bg:#0f1113; --card:#16191c; --card2:#1c1f23; --line:#262a2f; --text:#e8e4dc; --muted:#a19e96; --up:#4fae84; --down:#de6b62; --warn:#d8a548; --accent:#c9a45c; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f4f1ea; --card:#fff; --card2:#f0ece3; --line:#ddd6c8; --text:#1d1b17; --muted:#6a655b; --up:#237a54; --down:#b3443b; --warn:#9a6b10; --accent:#8a6a24; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.4 -apple-system, "Segoe UI", sans-serif; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  h1 { font-size: 17px; margin: 0; } .sub { color: var(--muted); font-size: 12px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); margin-right: 6px; } .dot.live { background: var(--up); } .dot.down { background: var(--down); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; } .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  .row { display: flex; gap: 10px; margin-bottom: 14px; } button { font: inherit; border: 1px solid var(--line); background: var(--card2); color: var(--text); border-radius: 10px; padding: 12px 14px; flex: 1; min-height: 46px; }
+  button.danger { background: color-mix(in srgb, var(--down) 18%, var(--card)); border-color: var(--down); color: var(--down); font-weight: 650; }
+  button.on { border-color: var(--up); color: var(--up); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+  .pos { margin-bottom: 10px; } .pos .top { display: flex; justify-content: space-between; align-items: baseline; } .pos b { font-size: 16px; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 8px; background: var(--card2); } .badge.long { color: var(--up); } .badge.short { color: var(--down); }
+  .small { font-size: 12.5px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; } .pos button { margin-top: 10px; min-height: 40px; padding: 8px; }
+  .alert { border-left: 3px solid var(--line); padding: 8px 12px; margin-bottom: 8px; background: var(--card); border-radius: 0 10px 10px 0; } .alert.warning { border-color: var(--warn); } .alert.critical { border-color: var(--down); } .alert.success { border-color: var(--up); }
+  .alert b { font-size: 13.5px; } .alert div { font-size: 12px; color: var(--muted); word-break: break-word; } .alert.unread { background: var(--card2); }
+  .empty { color: var(--muted); padding: 10px 0; } a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Macro Desk <span class="sub">paper</span></h1><div class="sub"><span id="dot" class="dot"></span><span id="status">connecting…</span></div></div>
+  <a href="/">Full desk</a>
+</header>
+
+<div class="grid">
+  <div class="card"><div class="k">Equity</div><div class="v" id="equity">—</div></div>
+  <div class="card"><div class="k">Cash</div><div class="v" id="cash">—</div></div>
+  <div class="card"><div class="k">Open positions</div><div class="v" id="npos">—</div></div>
+  <div class="card"><div class="k">Unread alerts</div><div class="v" id="unread">—</div></div>
+</div>
+
+<div class="row">
+  <button id="auto">Autopilot …</button>
+  <button id="kill" class="danger">Kill switch</button>
+</div>
+
+<h2>Open positions</h2>
+<div id="positions"><div class="empty">Flat — no open positions.</div></div>
+
+<h2>Alerts <button id="readall" style="flex:none;min-height:30px;padding:4px 10px;font-size:12px;margin-left:8px">Mark read</button></h2>
+<div id="alerts"><div class="empty">No alerts yet.</div></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fp = (p) => (p == null ? '—' : p >= 1000 ? p.toFixed(2) : p >= 1 ? p.toFixed(3) : p.toFixed(5));
+let state = { autopilot: true, kill: false }, lastMsg = 0, lastUnread = -1;
+const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).then((r) => r.json());
+
+function render(s) {
+  lastMsg = Date.now(); $('dot').className = 'dot live'; $('status').textContent = 'live · ' + new Date(s.time).toLocaleTimeString();
+  state = { autopilot: s.autopilot, kill: s.kill_switch };
+  $('equity').textContent = '$' + s.equity.toFixed(2); $('cash').textContent = '$' + s.cash.toFixed(2);
+  $('npos').textContent = s.positions.length; $('unread').textContent = s.unread_alerts;
+  const a = $('auto'); a.textContent = 'Autopilot ' + (s.autopilot ? 'ON' : 'OFF'); a.className = s.autopilot ? 'on' : '';
+  const k = $('kill'); k.textContent = s.kill_switch ? 'Release kill switch' : 'Kill switch'; k.className = s.kill_switch ? '' : 'danger';
+  $('positions').innerHTML = s.positions.length ? s.positions.map((p) => `
+    <div class="card pos"><div class="top"><b>${esc(p.instrument_id)} <span class="badge ${p.direction === 'LONG' ? 'long' : 'short'}">${p.direction}</span></b>
+      <b class="${p.pnl_pct >= 0 ? 'up' : 'down'}">${p.pnl_pct >= 0 ? '+' : ''}${p.pnl_pct.toFixed(2)}%</b></div>
+      <div class="small">entry ${fp(p.entry)} → now ${fp(p.price)}</div>
+      <div class="small">SL ${fp(p.stop_loss)} · TP ${fp(p.take_profit)} · ${esc((p.setup || '').replace('ChartPattern_', ''))}</div>
+      <button data-close="${esc(p.instrument_id)}">Close position</button></div>`).join('') : '<div class="empty">Flat — no open positions.</div>';
+  if (s.unread_alerts !== lastUnread) { lastUnread = s.unread_alerts; loadAlerts(); }
+}
+async function loadAlerts() {
+  try {
+    const j = await (await fetch('/api/v1/alerts?limit=25')).json();
+    $('alerts').innerHTML = j.alerts.length ? j.alerts.map((a) => `<div class="alert ${a.severity}${a.unread ? ' unread' : ''}"><b>${esc(a.title)}</b><div>${esc(a.detail || '')}</div><div>${new Date(a.time).toLocaleString()}</div></div>`).join('') : '<div class="empty">No alerts yet.</div>';
+  } catch (e) { /* ignore */ }
+}
+$('auto').onclick = async () => { await post('/autonomous/toggle', { enabled: !state.autopilot }); poll(); };
+$('kill').onclick = async () => {
+  if (state.kill) { if (confirm('Release the kill switch and allow trading again?')) { await post('/risk/kill-switch/deactivate'); poll(); } return; }
+  if (confirm('Engage the kill switch? New entries stop immediately.')) { await post('/risk/kill-switch', { reason: 'Operator via mobile page' }); poll(); }
+};
+$('readall').onclick = async () => { await post('/api/v1/alerts/read'); loadAlerts(); poll(); };
+$('positions').onclick = async (e) => {
+  const id = e.target.dataset && e.target.dataset.close; if (!id) return;
+  if (confirm('Close your entire ' + id + ' position at market?')) { await post('/positions/close', { instrument_id: id }); poll(); }
+};
+async function poll() { try { render(await (await fetch('/api/v1/dashboard/snapshot')).json()); } catch (e) { $('dot').className = 'dot down'; $('status').textContent = 'offline'; } }
+function open() {
+  if (!('EventSource' in window)) return;
+  const es = new EventSource('/api/v1/stream');
+  es.onmessage = (e) => { try { render(JSON.parse(e.data)); } catch (er) { /* ignore */ } };
+  es.onerror = () => { $('dot').className = 'dot down'; $('status').textContent = 'reconnecting…'; };
+}
+open(); poll(); setInterval(() => { if (Date.now() - lastMsg > 8000) poll(); }, 5000);
+</script>
+</body>
+</html>

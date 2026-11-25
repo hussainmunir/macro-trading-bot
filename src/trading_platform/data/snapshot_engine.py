@@ -95,6 +95,32 @@ class MarketSnapshotEngine:
         self._snapshot_cache: dict[str, tuple[float, UnifiedMarketSnapshot]] = {}
         self.cache_ttl_seconds = 2.0  # Ultra-fresh 2s cache for high throughput
 
+    def _get_dynamic_fed_funds(self) -> float:
+        try:
+            if self.feed_manager and hasattr(self.feed_manager, "fred_macro"):
+                obs = self.feed_manager.fred_macro.latest_observations.get("FEDFUNDS")
+                if obs and obs.value > 0:
+                    return float(obs.value)
+            from trading_platform.data.adapters.public_finance import public_finance_adapter
+            if public_finance_adapter._treasury_cache[1]:
+                return float(public_finance_adapter._treasury_cache[1].t_bills_rate)
+        except Exception:
+            pass
+        return 3.88
+
+    def _get_dynamic_fng(self) -> int:
+        try:
+            if self.feed_manager and hasattr(self.feed_manager, "aggregator"):
+                fng = getattr(self.feed_manager.aggregator, "latest_fear_and_greed", None)
+                if fng and isinstance(fng, dict) and "value" in fng:
+                    return int(fng["value"])
+            from trading_platform.data.adapters.public_finance import public_finance_adapter
+            if public_finance_adapter._fng_cache[1]:
+                return int(public_finance_adapter._fng_cache[1].value)
+        except Exception:
+            pass
+        return 25
+
     async def get_unified_snapshot(
         self,
         instrument_id: str,
@@ -195,8 +221,8 @@ class MarketSnapshotEngine:
             eia_inventory_surprise_pct=eia_rep.inventory_surprise_pct if eia_rep else 0.0,
             cot_crowded_long=cot_rep.is_crowded_long if cot_rep else False,
             cot_crowded_short=cot_rep.is_crowded_short if cot_rep else False,
-            fed_funds_rate_pct=3.88,
-            fear_and_greed_score=29,
+            fed_funds_rate_pct=self._get_dynamic_fed_funds(),
+            fear_and_greed_score=self._get_dynamic_fng(),
             news_sentiment_score=news_rep.net_sentiment_score if news_rep else 0.0,
             macro_event_blackout=shield_rep.veto_trade if shield_rep else False,
             headline_highlight=news_rep.hot_alert if news_rep and news_rep.hot_alert else "Market headline flow steady",

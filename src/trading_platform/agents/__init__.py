@@ -1,6 +1,12 @@
 """Agents package exports."""
 
-from trading_platform.agents.llm.client import BaseLLMClient, GroqLLMClient, LLMResponse, MockLLMClient
+from trading_platform.agents.llm.client import (
+    BaseLLMClient,
+    GroqLLMClient,
+    LLMResponse,
+    MockLLMClient,
+    MultiProviderLLMClient,
+)
 from trading_platform.agents.workflow import (
     BaseAgent,
     IndependentCriticAgent,
@@ -17,6 +23,7 @@ __all__ = [
     "LLMResponse",
     "MarketRegimeAgent",
     "MockLLMClient",
+    "MultiProviderLLMClient",
     "MultiAgentResearchWorkflow",
     "TechnicalAnalystAgent",
 ]

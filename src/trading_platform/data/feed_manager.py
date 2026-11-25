@@ -165,9 +165,16 @@ class MarketFeedManager:
 
         is_divergent = max_disp_bps > self.dispersion_threshold_bps
         if is_divergent:
-            logger.warning(
-                f"[CrossCheck] Price dispersion alert on {instrument_id}: Binance=${b_mid:.2f} vs {worst_venue}=${comp_venues[worst_venue]:.2f} ({max_disp_bps:.1f} bps > {self.dispersion_threshold_bps} bps)"
-            )
+            last_log = getattr(self, "_last_dispersion_log", None)
+            if last_log is None:
+                last_log = {}
+                self._last_dispersion_log = last_log
+            now_ts = utc_now().timestamp()
+            if now_ts - last_log.get(instrument_id, 0.0) >= 60.0:
+                last_log[instrument_id] = now_ts
+                logger.warning(
+                    f"[CrossCheck] Price dispersion alert on {instrument_id}: Binance=${b_mid:.2f} vs {worst_venue}=${comp_venues[worst_venue]:.2f} ({max_disp_bps:.1f} bps > {self.dispersion_threshold_bps} bps)"
+                )
 
         self._cross_check_results[instrument_id] = {
             "instrument_id": instrument_id,

@@ -1,103 +1,232 @@
 {
   "positions": {
-    "AVAX-USDT": -21.0,
-    "HG-COPPER": -22.0,
-    "ETH-USDT": -0.068,
-    "XRP-USDT": -162.0,
-    "BTC-USDT": -0.0026
+    "BTC-USDT": -0.0003,
+    "SOL-USDT": 4.38,
+    "DOGE-USDT": 540.0
   },
   "entries": {
-    "AVAX-USDT": [
-      {
-        "price": 8.31,
-        "qty": 21.0,
-        "direction": "SHORT",
-        "opened_at": "2026-11-12 16:15:12"
-      }
-    ],
-    "HG-COPPER": [
-      {
-        "price": 6.183,
-        "qty": 22.0,
-        "direction": "SHORT",
-        "opened_at": "2026-11-12 21:09:47"
-      }
-    ],
-    "ETH-USDT": [
-      {
-        "price": 2016.06,
-        "qty": 0.068,
-        "direction": "SHORT",
-        "opened_at": "2026-11-12 22:04:29"
-      }
-    ],
-    "XRP-USDT": [
-      {
-        "price": 1.0362,
-        "qty": 162.0,
-        "direction": "SHORT",
-        "opened_at": "2026-11-12 22:05:29"
-      }
-    ],
     "BTC-USDT": [
       {
-        "price": 71415.19,
-        "qty": 0.0026,
+        "price": 58473.34,
+        "qty": 0.0003,
+        "fee": 0.008771000999999999,
         "direction": "SHORT",
-        "opened_at": "2026-11-12 22:21:06"
+        "opened_at": "2026-11-25 13:31:09"
+      }
+    ],
+    "SOL-USDT": [
+      {
+        "price": 67.37,
+        "qty": 4.38,
+        "fee": 0.1475403,
+        "direction": "LONG",
+        "opened_at": "2026-11-25 13:34:13"
+      }
+    ],
+    "DOGE-USDT": [
+      {
+        "price": 0.05333,
+        "qty": 540.0,
+        "fee": 0.014399100000000001,
+        "direction": "LONG",
+        "opened_at": "2026-11-25 13:34:28"
       }
     ]
   },
   "targets": {
-    "AVAX-USDT": {
-      "entry_price": 8.3115,
-      "direction": "SHORT",
-      "stop_loss": 8.46,
-      "take_profit": 8.21,
-      "allocated_usd": 174.32,
-      "setup": "ChartPattern_DoubleTop",
-      "regime": "DAY_TRADE_MOMENTUM",
-      "ticks": 4292
-    },
-    "HG-COPPER": {
-      "entry_price": 6.187,
-      "direction": "SHORT",
-      "stop_loss": 6.31,
-      "take_profit": 6.03,
-      "allocated_usd": 133.28,
-      "setup": "ChartPattern_HeadAndShoulders",
-      "regime": "DAY_TRADE_MOMENTUM",
-      "ticks": 976
-    },
-    "ETH-USDT": {
-      "entry_price": 2017.475,
-      "direction": "SHORT",
-      "stop_loss": 2057.82,
-      "take_profit": 1967.04,
-      "allocated_usd": 136.09,
-      "setup": "BearishTrendContinuation",
-      "regime": "DAY_TRADE_MOMENTUM",
-      "ticks": 313
-    },
-    "XRP-USDT": {
-      "entry_price": 1.03685,
-      "direction": "SHORT",
-      "stop_loss": 1.0576,
-      "take_profit": 1.007,
-      "allocated_usd": 167.94,
-      "setup": "ChartPattern_HeadAndShoulders",
-      "regime": "DAY_TRADE_MOMENTUM",
-      "ticks": 296
-    },
     "BTC-USDT": {
-      "entry_price": 71465.215,
+      "entry_price": 58473.34,
       "direction": "SHORT",
-      "stop_loss": 72894.52,
-      "take_profit": 69410.58,
-      "allocated_usd": 182.97,
-      "setup": "BearishTrendContinuation",
-      "regime": "DAY_TRADE_MOMENTUM"
+      "stop_loss": 59157.174999999996,
+      "take_profit": 56024.094999999994,
+      "initial_risk": 683.8349999999991,
+      "initial_risk_usd": 0.2051504999999997,
+      "opened_at": "2026-11-25T13:31:09.687150+00:00",
+      "allocated_usd": 17.607598499999998,
+      "asset_class": "crypto_spot",
+      "setup": "ChartSignal_EngulfingShort",
+      "regime": "MEAN_REVERSION_RANGE",
+      "price_source": "binance_ws",
+      "size_multiplier": 0.175,
+      "high_conviction": false,
+      "highest_price": 58633.325,
+      "lowest_price": 58226.805,
+      "timeframe": null,
+      "entry_atr": null,
+      "bar_ts": null,
+      "hold_bars": null,
+      "lane": "intraday",
+      "domain_agent": "crypto_quant_scout",
+      "prediction": {
+        "version": 1,
+        "direction": "SHORT",
+        "setup": "ChartSignal_EngulfingShort",
+        "regime": "MEAN_REVERSION_RANGE",
+        "win_probability_pct": 50.0,
+        "empirical": false,
+        "sample_size": 0,
+        "tier": "UNCALIBRATED",
+        "expected_value_r": 0.0,
+        "features": {
+          "rsi_14": 42.39180631961069,
+          "macd_hist": 1.2911014685743751,
+          "vpin": 0.136,
+          "cvd_buy_ratio": 70.0,
+          "htf_aligned": 1.0,
+          "lead_lag_boost": 0.0,
+          "obi_ratio": 0.84,
+          "composite_score": 3.07,
+          "conviction_score": 4.7,
+          "top_pattern_conf": 75.0,
+          "patterns_confirmed": 0.0,
+          "kalman_trend": 1.0
+        }
+      },
+      "entry_analysis": {
+        "ok": true,
+        "bars": 120,
+        "price": 58473.34,
+        "atr": 83.13285714285666,
+        "structure": "UPTREND",
+        "bias": "NEUTRAL",
+        "levels": [
+          {
+            "price": 58669.97631578946,
+            "low": 58458.21,
+            "high": 58922.16,
+            "touches": 19,
+            "recency": 0.957983193277311,
+            "kind": "resistance",
+            "strength": 19.96,
+            "last_time": 1795613100
+          }
+        ],
+        "trendlines": [
+          {
+            "kind": "support",
+            "touches": 4,
+            "x1": 1795610520,
+            "y1": 58624.01,
+            "x2": 1795613400,
+            "y2": 58658.66333333333,
+            "slope_pct_per_bar": 0.0012314825349620195,
+            "anchors": [
+              1795610520,
+              1795611060,
+              1795611660,
+              1795612680
+            ]
+          }
+        ],
+        "patterns": [
+          {
+            "name": "InverseHeadAndShoulders",
+            "direction": "BULLISH",
+            "confidence_pct": 75.0,
+            "neckline": 58812.75,
+            "target": 59074.3,
+            "breakout_confirmed": false
+          },
+          {
+            "name": "DoubleBottom",
+            "direction": "BULLISH",
+            "confidence_pct": 70.0,
+            "neckline": 58897.3,
+            "target": 59194.01,
+            "breakout_confirmed": false
+          }
+        ],
+        "fib": {
+          "direction": "UP",
+          "from_time": 1795606260,
+          "from_price": 58456.25,
+          "to_time": 1795613100,
+          "to_price": 58922.16,
+          "levels": [
+            {
+              "ratio": 0.236,
+              "price": 58812.20524
+            },
+            {
+              "ratio": 0.382,
+              "price": 58744.182380000006
+            },
+            {
+              "ratio": 0.5,
+              "price": 58689.205
+            },
+            {
+              "ratio": 0.618,
+              "price": 58634.22762
+            },
+            {
+              "ratio": 0.786,
+              "price": 58555.95474
+            }
+          ]
+        },
+        "reasons": [
+          "Market structure: uptrend (9 swing highs, 10 swing lows).",
+          "Price is below its 50-bar average.",
+          "Support trendline with 4 touches is intact.",
+          "InverseHeadAndShoulders (bullish, 75% conf) - not yet confirmed.",
+          "DoubleBottom (bullish, 70% conf) - not yet confirmed.",
+          "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+        ],
+        "plan": null,
+        "captured_at": "2026-11-25T13:31:09.688250+00:00"
+      },
+      "ticks": 1302,
+      "guardian_status": "HEALTHY",
+      "guardian_summary": "Guardian HEALTHY (+0.22R, 0/4 adverse)",
+      "guardian_adverse_count": 0
+    },
+    "SOL-USDT": {
+      "entry_price": 67.37,
+      "direction": "LONG",
+      "stop_loss": 66.83148,
+      "take_profit": 68.339336,
+      "initial_risk": 0.53852,
+      "initial_risk_usd": 2.3587176,
+      "opened_at": "2026-11-25T13:34:13.517906+00:00",
+      "allocated_usd": 295.0806,
+      "setup": "AI_Vision_15m",
+      "lane": "ai_vision",
+      "timeframe": "15m",
+      "highest_price": 67.475,
+      "lowest_price": 66.875,
+      "ticks": 1272,
+      "guardian_status": "CAUTION",
+      "guardian_summary": "Guardian CAUTION (-0.68R, 3/4 adverse)",
+      "guardian_adverse_count": 3
+    },
+    "DOGE-USDT": {
+      "entry_price": 0.05333,
+      "direction": "LONG",
+      "stop_loss": 0.05290356,
+      "take_profit": 0.054265,
+      "initial_risk": 0.00042644,
+      "initial_risk_usd": 0.2302776,
+      "opened_at": "2026-11-25T13:34:28.267379+00:00",
+      "allocated_usd": 28.7982,
+      "setup": "AI_Vision_15m",
+      "lane": "ai_vision",
+      "timeframe": "15m",
+      "highest_price": 0.053395,
+      "lowest_price": 0.053005,
+      "ticks": 1271,
+      "guardian_status": "CAUTION",
+      "guardian_summary": "Guardian CAUTION (-0.57R, 3/4 adverse)",
+      "guardian_adverse_count": 3
     }
   },
-  "saved_at": "2026-11-12T22:21:06.291986+00:00"
+  "cash": 21.13093223320053,
+  "swing_wait_for_cross": {
+    "NEAR-USDT": "SHORT",
+    "SOL-USDT": "SHORT",
+    "ADA-USDT": "SHORT",
+    "XRP-USDT": "SHORT",
+    "DOGE-USDT": "SHORT"
+  },
+  "saved_at": "2026-11-25T13:43:58.249734+00:00"
 }

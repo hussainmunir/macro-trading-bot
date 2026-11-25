@@ -19,8 +19,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
-import httpx
-
+from trading_platform.common.http_client import make_async_client
 from trading_platform.common.models import utc_now
 
 logger = logging.getLogger(__name__)
@@ -40,6 +39,7 @@ class CVDAnalysisResult:
     cvd_trend: str               # "BUYER_AGGRESSION", "SELLER_AGGRESSION", "NEUTRAL"
     absorption_signal: str       # "BULLISH_DELTA_ABSORPTION", "BEARISH_DELTA_ABSORPTION", "NONE"
     conviction_boost: float      # Score adjustment for consensus
+    data_ok: bool = True         # False when the tape could not be fetched (values are neutral, not real)
 
 
 class CumulativeVolumeDeltaAdapter:
@@ -49,6 +49,9 @@ class CumulativeVolumeDeltaAdapter:
         self.base_url = base_url
         self._cache: dict[str, tuple[float, CVDAnalysisResult]] = {}
         self._cache_ttl_sec = 10.0
+        self._fail_ttl_sec = 5.0
+        self._timeout_sec = 8.0
+        self.health: dict[str, dict[str, Any]] = {}
 
     def _symbol_to_futures(self, instrument_id: str) -> str | None:
         clean = instrument_id.replace("-", "").upper()
@@ -65,8 +68,10 @@ class CumulativeVolumeDeltaAdapter:
         import time
         now_ts = time.time()
         cached = self._cache.get(instrument_id)
-        if cached and (now_ts - cached[0] < self._cache_ttl_sec):
-            return cached[1]
+        if cached:
+            ttl = self._cache_ttl_sec if cached[1].data_ok else self._fail_ttl_sec
+            if now_ts - cached[0] < ttl:
+                return cached[1]
 
         symbol = self._symbol_to_futures(instrument_id)
         if not symbol:
@@ -102,14 +107,17 @@ class CumulativeVolumeDeltaAdapter:
         buy_vol_usd = 0.0
         sell_vol_usd = 0.0
         net_delta_base = 0.0
+        ok = False
+        error = ""
 
         headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) MacroBot/2.5"}
 
         try:
-            async with httpx.AsyncClient(timeout=3.5, headers=headers) as client:
+            async with make_async_client(timeout=self._timeout_sec, headers=headers) as client:
                 resp = await client.get(url)
                 if resp.status_code == 200:
                     trades = resp.json()
+                    ok = True
                     for t in trades:
                         p = float(t.get("p", current_price))
                         q = float(t.get("q", 0.0))
@@ -124,11 +132,29 @@ class CumulativeVolumeDeltaAdapter:
                             # Aggressive market buy
                             buy_vol_usd += notional
                             net_delta_base += q
+                else:
+                    error = f"HTTP {resp.status_code}"
         except Exception as e:
-            logger.warning(f"[CVDAdapter] Error fetching aggTrades for {symbol}: {e}")
-            buy_vol_usd = 500_000.0
-            sell_vol_usd = 450_000.0
-            net_delta_base = 1.2
+            error = f"{type(e).__name__}: {e}"
+        entry = self.health.setdefault(
+            instrument_id, {"ok": 0, "fail": 0, "last_error": "", "last_ok_at": None}
+        )
+        if ok:
+            entry["ok"] += 1
+            entry["last_ok_at"] = now_dt.isoformat()
+        else:
+            entry["fail"] += 1
+            entry["last_error"] = error or "empty response"
+            logger.warning(f"[CVDAdapter] aggTrades unavailable for {symbol}: {entry['last_error']}")
+
+        if not ok:
+            # No tape: report neutral flow and flag it. Never invent volume.
+            return CVDAnalysisResult(
+                instrument_id=instrument_id, timestamp=now_dt, current_price=current_price,
+                cvd_period_vol=0.0, cvd_period_usd=0.0, total_buy_usd=0.0, total_sell_usd=0.0,
+                buy_ratio_pct=50.0, sell_ratio_pct=50.0, cvd_trend="NEUTRAL",
+                absorption_signal="NONE", conviction_boost=0.0, data_ok=False,
+            )
 
         total_vol = buy_vol_usd + sell_vol_usd
         buy_pct = round((buy_vol_usd / total_vol * 100.0) if total_vol > 0 else 50.0, 1)

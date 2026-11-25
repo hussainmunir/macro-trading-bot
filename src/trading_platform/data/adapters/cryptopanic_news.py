@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
-import httpx
+from trading_platform.common.http_client import make_async_client
 
 from trading_platform.common.models import utc_now
 from trading_platform.data.health import ProviderHealthMonitor
@@ -81,7 +81,7 @@ class CryptoPanicAdapter:
         items: list[CuratedNewsItem] = []
         if self.auth_token:
             try:
-                async with httpx.AsyncClient(timeout=6.0) as client:
+                async with make_async_client(timeout=6.0) as client:
                     resp = await client.get(self.BASE_URL, params=params)
                     if resp.status_code == 200:
                         data = resp.json().get("results", [])

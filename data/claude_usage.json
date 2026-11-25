@@ -1,0 +1,68 @@
+{
+ "days": {
+  "2026-11-23": {
+   "calls": 252,
+   "denied": 0,
+   "input_tokens": 481403,
+   "output_tokens": 13083,
+   "by_purpose": {
+    "debate_escalation": {
+     "calls": 252,
+     "input_tokens": 481403,
+     "output_tokens": 13083
+    }
+   }
+  },
+  "2026-11-24": {
+   "calls": 5330,
+   "denied": 0,
+   "input_tokens": 583876,
+   "output_tokens": 22207,
+   "by_purpose": {
+    "debate_escalation": {
+     "calls": 400,
+     "input_tokens": 566103,
+     "output_tokens": 21972
+    },
+    "ask_model": {
+     "calls": 6,
+     "input_tokens": 0,
+     "output_tokens": 0
+    },
+    "evaluate_claude_research_debate": {
+     "calls": 4918,
+     "input_tokens": 0,
+     "output_tokens": 0
+    },
+    "evaluate_ai_trade_gate": {
+     "calls": 4,
+     "input_tokens": 0,
+     "output_tokens": 0
+    },
+    "vision_fallback": {
+     "calls": 2,
+     "input_tokens": 17773,
+     "output_tokens": 235
+    }
+   }
+  },
+  "2026-11-25": {
+   "calls": 334,
+   "denied": 0,
+   "input_tokens": 401127,
+   "output_tokens": 17904,
+   "by_purpose": {
+    "debate_escalation": {
+     "calls": 333,
+     "input_tokens": 400334,
+     "output_tokens": 17827
+    },
+    "gate_escalation": {
+     "calls": 1,
+     "input_tokens": 793,
+     "output_tokens": 77
+    }
+   }
+  }
+ }
+}

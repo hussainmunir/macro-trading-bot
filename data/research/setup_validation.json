@@ -1,0 +1,5666 @@
+{
+  "runtime_seconds": 190.7,
+  "eval_step": 2,
+  "total_trades": 5174,
+  "by_setup": {
+    "ChartPattern_DoubleTop": {
+      "overall": {
+        "trades": 160,
+        "win_rate": 0.35,
+        "avg_r": -0.2434,
+        "expectancy_r": -0.2434,
+        "expectancy_usd": -1.22,
+        "profit_factor": 0.451,
+        "max_consec_losses": 10
+      },
+      "first_half": {
+        "trades": 80,
+        "win_rate": 0.325,
+        "avg_r": -0.3323,
+        "expectancy_r": -0.3323,
+        "expectancy_usd": -1.66,
+        "profit_factor": 0.319,
+        "max_consec_losses": 10
+      },
+      "second_half": {
+        "trades": 80,
+        "win_rate": 0.375,
+        "avg_r": -0.1545,
+        "expectancy_r": -0.1545,
+        "expectancy_usd": -0.77,
+        "profit_factor": 0.612,
+        "max_consec_losses": 5
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -54.602,
+        "p50_total_r": -39.02,
+        "p95_max_drawdown_r": 55.108
+      },
+      "jackpot_test": {
+        "trades_removed": 5,
+        "expectancy_r_after": -0.3013
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2737,
+          -0.3909,
+          -0.0035,
+          -0.3055
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "DonchianATRBreakoutShort": {
+      "overall": {
+        "trades": 175,
+        "win_rate": 0.2971,
+        "avg_r": -0.2757,
+        "expectancy_r": -0.2757,
+        "expectancy_usd": -1.38,
+        "profit_factor": 0.324,
+        "max_consec_losses": 16
+      },
+      "first_half": {
+        "trades": 87,
+        "win_rate": 0.2414,
+        "avg_r": -0.3298,
+        "expectancy_r": -0.3298,
+        "expectancy_usd": -1.65,
+        "profit_factor": 0.199,
+        "max_consec_losses": 14
+      },
+      "second_half": {
+        "trades": 88,
+        "win_rate": 0.3523,
+        "avg_r": -0.2222,
+        "expectancy_r": -0.2222,
+        "expectancy_usd": -1.11,
+        "profit_factor": 0.451,
+        "max_consec_losses": 5
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -60.532,
+        "p50_total_r": -48.133,
+        "p95_max_drawdown_r": 61.092
+      },
+      "jackpot_test": {
+        "trades_removed": 5,
+        "expectancy_r_after": -0.3285
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3486,
+          -0.3076,
+          -0.1599,
+          -0.2861
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "BreakOfStructureLong": {
+      "overall": {
+        "trades": 90,
+        "win_rate": 0.2444,
+        "avg_r": -0.4236,
+        "expectancy_r": -0.4236,
+        "expectancy_usd": -2.12,
+        "profit_factor": 0.13,
+        "max_consec_losses": 9
+      },
+      "first_half": {
+        "trades": 45,
+        "win_rate": 0.2,
+        "avg_r": -0.4999,
+        "expectancy_r": -0.4999,
+        "expectancy_usd": -2.5,
+        "profit_factor": 0.061,
+        "max_consec_losses": 10
+      },
+      "second_half": {
+        "trades": 45,
+        "win_rate": 0.2889,
+        "avg_r": -0.3473,
+        "expectancy_r": -0.3473,
+        "expectancy_usd": -1.74,
+        "profit_factor": 0.213,
+        "max_consec_losses": 11
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -46.15,
+        "p50_total_r": -38.178,
+        "p95_max_drawdown_r": 45.826
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.4702
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.4602,
+          -0.5066,
+          -0.3115,
+          -0.4167
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "FairValueGapFillLong": {
+      "overall": {
+        "trades": 229,
+        "win_rate": 0.1397,
+        "avg_r": -0.2904,
+        "expectancy_r": -0.2904,
+        "expectancy_usd": -1.45,
+        "profit_factor": 0.125,
+        "max_consec_losses": 19
+      },
+      "first_half": {
+        "trades": 114,
+        "win_rate": 0.1491,
+        "avg_r": -0.197,
+        "expectancy_r": -0.197,
+        "expectancy_usd": -0.98,
+        "profit_factor": 0.224,
+        "max_consec_losses": 15
+      },
+      "second_half": {
+        "trades": 115,
+        "win_rate": 0.1304,
+        "avg_r": -0.383,
+        "expectancy_r": -0.383,
+        "expectancy_usd": -1.91,
+        "profit_factor": 0.063,
+        "max_consec_losses": 17
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -75.45,
+        "p50_total_r": -66.804,
+        "p95_max_drawdown_r": 75.447
+      },
+      "jackpot_test": {
+        "trades_removed": 7,
+        "expectancy_r_after": -0.3284
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2406,
+          -0.1533,
+          -0.4056,
+          -0.3607
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "TSMomentumVolScaledLong": {
+      "overall": {
+        "trades": 424,
+        "win_rate": 0.1627,
+        "avg_r": -0.3266,
+        "expectancy_r": -0.3266,
+        "expectancy_usd": -1.63,
+        "profit_factor": 0.133,
+        "max_consec_losses": 29
+      },
+      "first_half": {
+        "trades": 212,
+        "win_rate": 0.1557,
+        "avg_r": -0.288,
+        "expectancy_r": -0.288,
+        "expectancy_usd": -1.44,
+        "profit_factor": 0.165,
+        "max_consec_losses": 26
+      },
+      "second_half": {
+        "trades": 212,
+        "win_rate": 0.1698,
+        "avg_r": -0.3651,
+        "expectancy_r": -0.3651,
+        "expectancy_usd": -1.83,
+        "profit_factor": 0.106,
+        "max_consec_losses": 36
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -151.961,
+        "p50_total_r": -138.677,
+        "p95_max_drawdown_r": 151.759
+      },
+      "jackpot_test": {
+        "trades_removed": 13,
+        "expectancy_r_after": -0.3697
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2477,
+          -0.3283,
+          -0.3331,
+          -0.3972
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "MACDMomentumAccelerationLong": {
+      "overall": {
+        "trades": 182,
+        "win_rate": 0.2143,
+        "avg_r": -0.3228,
+        "expectancy_r": -0.3228,
+        "expectancy_usd": -1.61,
+        "profit_factor": 0.149,
+        "max_consec_losses": 18
+      },
+      "first_half": {
+        "trades": 91,
+        "win_rate": 0.1758,
+        "avg_r": -0.2772,
+        "expectancy_r": -0.2772,
+        "expectancy_usd": -1.39,
+        "profit_factor": 0.141,
+        "max_consec_losses": 13
+      },
+      "second_half": {
+        "trades": 91,
+        "win_rate": 0.2527,
+        "avg_r": -0.3683,
+        "expectancy_r": -0.3683,
+        "expectancy_usd": -1.84,
+        "profit_factor": 0.155,
+        "max_consec_losses": 11
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -69.154,
+        "p50_total_r": -58.852,
+        "p95_max_drawdown_r": 68.878
+      },
+      "jackpot_test": {
+        "trades_removed": 5,
+        "expectancy_r_after": -0.3689
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3352,
+          -0.2201,
+          -0.4786,
+          -0.2599
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_InverseHeadAndShoulders": {
+      "overall": {
+        "trades": 350,
+        "win_rate": 0.1743,
+        "avg_r": -0.326,
+        "expectancy_r": -0.326,
+        "expectancy_usd": -1.63,
+        "profit_factor": 0.154,
+        "max_consec_losses": 26
+      },
+      "first_half": {
+        "trades": 175,
+        "win_rate": 0.1714,
+        "avg_r": -0.3083,
+        "expectancy_r": -0.3083,
+        "expectancy_usd": -1.54,
+        "profit_factor": 0.147,
+        "max_consec_losses": 17
+      },
+      "second_half": {
+        "trades": 175,
+        "win_rate": 0.1771,
+        "avg_r": -0.3436,
+        "expectancy_r": -0.3436,
+        "expectancy_usd": -1.72,
+        "profit_factor": 0.16,
+        "max_consec_losses": 14
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -126.817,
+        "p50_total_r": -114.432,
+        "p95_max_drawdown_r": 126.662
+      },
+      "jackpot_test": {
+        "trades_removed": 10,
+        "expectancy_r_after": -0.3717
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3277,
+          -0.2852,
+          -0.3957,
+          -0.2959
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "DonchianATRBreakoutLong": {
+      "overall": {
+        "trades": 86,
+        "win_rate": 0.1977,
+        "avg_r": -0.2967,
+        "expectancy_r": -0.2967,
+        "expectancy_usd": -1.48,
+        "profit_factor": 0.235,
+        "max_consec_losses": 17
+      },
+      "first_half": {
+        "trades": 43,
+        "win_rate": 0.2558,
+        "avg_r": -0.1299,
+        "expectancy_r": -0.1299,
+        "expectancy_usd": -0.65,
+        "profit_factor": 0.503,
+        "max_consec_losses": 14
+      },
+      "second_half": {
+        "trades": 43,
+        "win_rate": 0.1395,
+        "avg_r": -0.4635,
+        "expectancy_r": -0.4635,
+        "expectancy_usd": -2.32,
+        "profit_factor": 0.099,
+        "max_consec_losses": 10
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -33.272,
+        "p50_total_r": -25.588,
+        "p95_max_drawdown_r": 33.137
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.3556
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.1564,
+          -0.0799,
+          -0.52,
+          -0.4189
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "OrderBlockRetestLong": {
+      "overall": {
+        "trades": 80,
+        "win_rate": 0.2375,
+        "avg_r": -0.3422,
+        "expectancy_r": -0.3422,
+        "expectancy_usd": -1.71,
+        "profit_factor": 0.14,
+        "max_consec_losses": 16
+      },
+      "first_half": {
+        "trades": 40,
+        "win_rate": 0.2,
+        "avg_r": -0.3561,
+        "expectancy_r": -0.3561,
+        "expectancy_usd": -1.78,
+        "profit_factor": 0.133,
+        "max_consec_losses": 10
+      },
+      "second_half": {
+        "trades": 40,
+        "win_rate": 0.275,
+        "avg_r": -0.3282,
+        "expectancy_r": -0.3282,
+        "expectancy_usd": -1.64,
+        "profit_factor": 0.147,
+        "max_consec_losses": 7
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -34.171,
+        "p50_total_r": -27.414,
+        "p95_max_drawdown_r": 34.059
+      },
+      "jackpot_test": {
+        "trades_removed": 2,
+        "expectancy_r_after": -0.3811
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.4687,
+          -0.2436,
+          -0.3833,
+          -0.273
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "TrendPullbackLong": {
+      "overall": {
+        "trades": 70,
+        "win_rate": 0.2429,
+        "avg_r": -0.268,
+        "expectancy_r": -0.268,
+        "expectancy_usd": -1.34,
+        "profit_factor": 0.117,
+        "max_consec_losses": 14
+      },
+      "first_half": {
+        "trades": 35,
+        "win_rate": 0.1714,
+        "avg_r": -0.3452,
+        "expectancy_r": -0.3452,
+        "expectancy_usd": -1.73,
+        "profit_factor": 0.087,
+        "max_consec_losses": 10
+      },
+      "second_half": {
+        "trades": 35,
+        "win_rate": 0.3143,
+        "avg_r": -0.1907,
+        "expectancy_r": -0.1907,
+        "expectancy_usd": -0.95,
+        "profit_factor": 0.167,
+        "max_consec_losses": 12
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -23.82,
+        "p50_total_r": -18.825,
+        "p95_max_drawdown_r": 23.516
+      },
+      "jackpot_test": {
+        "trades_removed": 2,
+        "expectancy_r_after": -0.29
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3055,
+          -0.3558,
+          -0.269,
+          -0.1549
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "BreakOfStructureShort": {
+      "overall": {
+        "trades": 141,
+        "win_rate": 0.2553,
+        "avg_r": -0.3557,
+        "expectancy_r": -0.3557,
+        "expectancy_usd": -1.78,
+        "profit_factor": 0.213,
+        "max_consec_losses": 15
+      },
+      "first_half": {
+        "trades": 70,
+        "win_rate": 0.2,
+        "avg_r": -0.3972,
+        "expectancy_r": -0.3972,
+        "expectancy_usd": -1.99,
+        "profit_factor": 0.149,
+        "max_consec_losses": 21
+      },
+      "second_half": {
+        "trades": 71,
+        "win_rate": 0.3099,
+        "avg_r": -0.3147,
+        "expectancy_r": -0.3147,
+        "expectancy_usd": -1.57,
+        "profit_factor": 0.281,
+        "max_consec_losses": 7
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -61.126,
+        "p50_total_r": -50.299,
+        "p95_max_drawdown_r": 61.144
+      },
+      "jackpot_test": {
+        "trades_removed": 4,
+        "expectancy_r_after": -0.4112
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2904,
+          -0.5039,
+          -0.2504,
+          -0.3772
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "OrderBlockRetestShort": {
+      "overall": {
+        "trades": 169,
+        "win_rate": 0.355,
+        "avg_r": -0.2964,
+        "expectancy_r": -0.2964,
+        "expectancy_usd": -1.48,
+        "profit_factor": 0.336,
+        "max_consec_losses": 13
+      },
+      "first_half": {
+        "trades": 84,
+        "win_rate": 0.3333,
+        "avg_r": -0.3299,
+        "expectancy_r": -0.3299,
+        "expectancy_usd": -1.65,
+        "profit_factor": 0.322,
+        "max_consec_losses": 7
+      },
+      "second_half": {
+        "trades": 85,
+        "win_rate": 0.3765,
+        "avg_r": -0.2633,
+        "expectancy_r": -0.2633,
+        "expectancy_usd": -1.32,
+        "profit_factor": 0.352,
+        "max_consec_losses": 9
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -65.004,
+        "p50_total_r": -50.165,
+        "p95_max_drawdown_r": 65.531
+      },
+      "jackpot_test": {
+        "trades_removed": 5,
+        "expectancy_r_after": -0.3525
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3117,
+          -0.348,
+          -0.2561,
+          -0.2704
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "TSMomentumVolScaledShort": {
+      "overall": {
+        "trades": 448,
+        "win_rate": 0.3304,
+        "avg_r": -0.2151,
+        "expectancy_r": -0.2151,
+        "expectancy_usd": -1.08,
+        "profit_factor": 0.385,
+        "max_consec_losses": 11
+      },
+      "first_half": {
+        "trades": 224,
+        "win_rate": 0.3304,
+        "avg_r": -0.1765,
+        "expectancy_r": -0.1765,
+        "expectancy_usd": -0.88,
+        "profit_factor": 0.435,
+        "max_consec_losses": 9
+      },
+      "second_half": {
+        "trades": 224,
+        "win_rate": 0.3304,
+        "avg_r": -0.2538,
+        "expectancy_r": -0.2538,
+        "expectancy_usd": -1.27,
+        "profit_factor": 0.345,
+        "max_consec_losses": 11
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -116.16,
+        "p50_total_r": -96.776,
+        "p95_max_drawdown_r": 116.802
+      },
+      "jackpot_test": {
+        "trades_removed": 13,
+        "expectancy_r_after": -0.2672
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.217,
+          -0.1359,
+          -0.1956,
+          -0.312
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "FairValueGapFillShort": {
+      "overall": {
+        "trades": 167,
+        "win_rate": 0.2335,
+        "avg_r": -0.2797,
+        "expectancy_r": -0.2797,
+        "expectancy_usd": -1.4,
+        "profit_factor": 0.21,
+        "max_consec_losses": 11
+      },
+      "first_half": {
+        "trades": 83,
+        "win_rate": 0.2169,
+        "avg_r": -0.2765,
+        "expectancy_r": -0.2765,
+        "expectancy_usd": -1.38,
+        "profit_factor": 0.215,
+        "max_consec_losses": 12
+      },
+      "second_half": {
+        "trades": 84,
+        "win_rate": 0.25,
+        "avg_r": -0.2829,
+        "expectancy_r": -0.2829,
+        "expectancy_usd": -1.41,
+        "profit_factor": 0.205,
+        "max_consec_losses": 13
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -55.899,
+        "p50_total_r": -46.436,
+        "p95_max_drawdown_r": 55.715
+      },
+      "jackpot_test": {
+        "trades_removed": 5,
+        "expectancy_r_after": -0.3229
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3175,
+          -0.266,
+          -0.3149,
+          -0.2245
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_DescendingTriangle": {
+      "overall": {
+        "trades": 150,
+        "win_rate": 0.2733,
+        "avg_r": -0.2721,
+        "expectancy_r": -0.2721,
+        "expectancy_usd": -1.36,
+        "profit_factor": 0.278,
+        "max_consec_losses": 10
+      },
+      "first_half": {
+        "trades": 75,
+        "win_rate": 0.2933,
+        "avg_r": -0.2428,
+        "expectancy_r": -0.2428,
+        "expectancy_usd": -1.21,
+        "profit_factor": 0.315,
+        "max_consec_losses": 6
+      },
+      "second_half": {
+        "trades": 75,
+        "win_rate": 0.2533,
+        "avg_r": -0.3015,
+        "expectancy_r": -0.3015,
+        "expectancy_usd": -1.51,
+        "profit_factor": 0.245,
+        "max_consec_losses": 10
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -52.42,
+        "p50_total_r": -41.144,
+        "p95_max_drawdown_r": 52.61
+      },
+      "jackpot_test": {
+        "trades_removed": 4,
+        "expectancy_r_after": -0.322
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2552,
+          -0.2031,
+          -0.2957,
+          -0.3313
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "RangeBoundarySnapbackLong": {
+      "overall": {
+        "trades": 399,
+        "win_rate": 0.2256,
+        "avg_r": -0.2573,
+        "expectancy_r": -0.2573,
+        "expectancy_usd": -1.29,
+        "profit_factor": 0.196,
+        "max_consec_losses": 18
+      },
+      "first_half": {
+        "trades": 199,
+        "win_rate": 0.196,
+        "avg_r": -0.2612,
+        "expectancy_r": -0.2612,
+        "expectancy_usd": -1.31,
+        "profit_factor": 0.165,
+        "max_consec_losses": 23
+      },
+      "second_half": {
+        "trades": 200,
+        "win_rate": 0.255,
+        "avg_r": -0.2535,
+        "expectancy_r": -0.2535,
+        "expectancy_usd": -1.27,
+        "profit_factor": 0.225,
+        "max_consec_losses": 13
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -115.541,
+        "p50_total_r": -103.0,
+        "p95_max_drawdown_r": 115.767
+      },
+      "jackpot_test": {
+        "trades_removed": 12,
+        "expectancy_r_after": -0.3013
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2315,
+          -0.2937,
+          -0.2509,
+          -0.2532
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "LiquiditySweepReversalLong": {
+      "overall": {
+        "trades": 119,
+        "win_rate": 0.2353,
+        "avg_r": -0.2321,
+        "expectancy_r": -0.2321,
+        "expectancy_usd": -1.16,
+        "profit_factor": 0.255,
+        "max_consec_losses": 11
+      },
+      "first_half": {
+        "trades": 59,
+        "win_rate": 0.2203,
+        "avg_r": -0.2245,
+        "expectancy_r": -0.2245,
+        "expectancy_usd": -1.12,
+        "profit_factor": 0.228,
+        "max_consec_losses": 9
+      },
+      "second_half": {
+        "trades": 60,
+        "win_rate": 0.25,
+        "avg_r": -0.2396,
+        "expectancy_r": -0.2396,
+        "expectancy_usd": -1.2,
+        "profit_factor": 0.279,
+        "max_consec_losses": 9
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -34.842,
+        "p50_total_r": -27.513,
+        "p95_max_drawdown_r": 34.826
+      },
+      "jackpot_test": {
+        "trades_removed": 4,
+        "expectancy_r_after": -0.2813
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.1327,
+          -0.3025,
+          -0.2958,
+          -0.2007
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "MACDMomentumAccelerationShort": {
+      "overall": {
+        "trades": 258,
+        "win_rate": 0.3062,
+        "avg_r": -0.2519,
+        "expectancy_r": -0.2519,
+        "expectancy_usd": -1.26,
+        "profit_factor": 0.331,
+        "max_consec_losses": 14
+      },
+      "first_half": {
+        "trades": 129,
+        "win_rate": 0.2636,
+        "avg_r": -0.2708,
+        "expectancy_r": -0.2708,
+        "expectancy_usd": -1.35,
+        "profit_factor": 0.23,
+        "max_consec_losses": 12
+      },
+      "second_half": {
+        "trades": 129,
+        "win_rate": 0.3488,
+        "avg_r": -0.233,
+        "expectancy_r": -0.233,
+        "expectancy_usd": -1.17,
+        "profit_factor": 0.419,
+        "max_consec_losses": 15
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -80.327,
+        "p50_total_r": -65.275,
+        "p95_max_drawdown_r": 80.438
+      },
+      "jackpot_test": {
+        "trades_removed": 8,
+        "expectancy_r_after": -0.3091
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2164,
+          -0.3227,
+          -0.1906,
+          -0.2771
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "VWAPMeanReversionSnapbackLong": {
+      "overall": {
+        "trades": 8,
+        "win_rate": 0.25,
+        "avg_r": -0.2686,
+        "expectancy_r": -0.2686,
+        "expectancy_usd": -1.34,
+        "profit_factor": 0.149,
+        "max_consec_losses": 3
+      },
+      "first_half": {
+        "trades": 4,
+        "win_rate": 0.5,
+        "avg_r": -0.2772,
+        "expectancy_r": -0.2772,
+        "expectancy_usd": -1.39,
+        "profit_factor": 0.254,
+        "max_consec_losses": 2
+      },
+      "second_half": {
+        "trades": 4,
+        "win_rate": 0.0,
+        "avg_r": -0.26,
+        "expectancy_r": -0.26,
+        "expectancy_usd": -1.3,
+        "profit_factor": 0.0,
+        "max_consec_losses": 4
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "TTMSqueezeLong": {
+      "overall": {
+        "trades": 43,
+        "win_rate": 0.1395,
+        "avg_r": -0.3771,
+        "expectancy_r": -0.3771,
+        "expectancy_usd": -1.89,
+        "profit_factor": 0.047,
+        "max_consec_losses": 11
+      },
+      "first_half": {
+        "trades": 21,
+        "win_rate": 0.1429,
+        "avg_r": -0.3338,
+        "expectancy_r": -0.3338,
+        "expectancy_usd": -1.67,
+        "profit_factor": 0.05,
+        "max_consec_losses": 7
+      },
+      "second_half": {
+        "trades": 22,
+        "win_rate": 0.1364,
+        "avg_r": -0.4184,
+        "expectancy_r": -0.4184,
+        "expectancy_usd": -2.09,
+        "profit_factor": 0.045,
+        "max_consec_losses": 13
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -19.694,
+        "p50_total_r": -16.24,
+        "p95_max_drawdown_r": 19.3
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.3919
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2798,
+          -0.4125,
+          -0.3715,
+          -0.429
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "OpeningRangeBreakout": {
+      "overall": {
+        "trades": 12,
+        "win_rate": 0.0833,
+        "avg_r": -0.4572,
+        "expectancy_r": -0.4572,
+        "expectancy_usd": -2.29,
+        "profit_factor": 0.22,
+        "max_consec_losses": 9
+      },
+      "first_half": {
+        "trades": 6,
+        "win_rate": 0.0,
+        "avg_r": -0.706,
+        "expectancy_r": -0.706,
+        "expectancy_usd": -3.53,
+        "profit_factor": 0.0,
+        "max_consec_losses": 6
+      },
+      "second_half": {
+        "trades": 6,
+        "win_rate": 0.1667,
+        "avg_r": -0.2085,
+        "expectancy_r": -0.2085,
+        "expectancy_usd": -1.04,
+        "profit_factor": 0.553,
+        "max_consec_losses": 4
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -8.973,
+        "p50_total_r": -5.707,
+        "p95_max_drawdown_r": 8.405
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.6395
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_HeadAndShoulders": {
+      "overall": {
+        "trades": 366,
+        "win_rate": 0.2869,
+        "avg_r": -0.2769,
+        "expectancy_r": -0.2769,
+        "expectancy_usd": -1.38,
+        "profit_factor": 0.238,
+        "max_consec_losses": 13
+      },
+      "first_half": {
+        "trades": 183,
+        "win_rate": 0.2842,
+        "avg_r": -0.2617,
+        "expectancy_r": -0.2617,
+        "expectancy_usd": -1.31,
+        "profit_factor": 0.271,
+        "max_consec_losses": 16
+      },
+      "second_half": {
+        "trades": 183,
+        "win_rate": 0.2896,
+        "avg_r": -0.292,
+        "expectancy_r": -0.292,
+        "expectancy_usd": -1.46,
+        "profit_factor": 0.204,
+        "max_consec_losses": 13
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -117.524,
+        "p50_total_r": -102.244,
+        "p95_max_drawdown_r": 117.479
+      },
+      "jackpot_test": {
+        "trades_removed": 11,
+        "expectancy_r_after": -0.3252
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2816,
+          -0.2435,
+          -0.3383,
+          -0.2448
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "TTMSqueezeShort": {
+      "overall": {
+        "trades": 198,
+        "win_rate": 0.3131,
+        "avg_r": -0.2225,
+        "expectancy_r": -0.2225,
+        "expectancy_usd": -1.11,
+        "profit_factor": 0.386,
+        "max_consec_losses": 12
+      },
+      "first_half": {
+        "trades": 99,
+        "win_rate": 0.2323,
+        "avg_r": -0.3165,
+        "expectancy_r": -0.3165,
+        "expectancy_usd": -1.58,
+        "profit_factor": 0.269,
+        "max_consec_losses": 12
+      },
+      "second_half": {
+        "trades": 99,
+        "win_rate": 0.3939,
+        "avg_r": -0.1284,
+        "expectancy_r": -0.1284,
+        "expectancy_usd": -0.64,
+        "profit_factor": 0.561,
+        "max_consec_losses": 8
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -58.225,
+        "p50_total_r": -44.008,
+        "p95_max_drawdown_r": 58.843
+      },
+      "jackpot_test": {
+        "trades_removed": 6,
+        "expectancy_r_after": -0.2779
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2931,
+          -0.3289,
+          -0.1359,
+          -0.1355
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "LiquiditySweepReversalShort": {
+      "overall": {
+        "trades": 114,
+        "win_rate": 0.2982,
+        "avg_r": -0.1834,
+        "expectancy_r": -0.1834,
+        "expectancy_usd": -0.92,
+        "profit_factor": 0.402,
+        "max_consec_losses": 11
+      },
+      "first_half": {
+        "trades": 57,
+        "win_rate": 0.1754,
+        "avg_r": -0.2576,
+        "expectancy_r": -0.2576,
+        "expectancy_usd": -1.29,
+        "profit_factor": 0.208,
+        "max_consec_losses": 13
+      },
+      "second_half": {
+        "trades": 57,
+        "win_rate": 0.4211,
+        "avg_r": -0.1091,
+        "expectancy_r": -0.1091,
+        "expectancy_usd": -0.55,
+        "profit_factor": 0.621,
+        "max_consec_losses": 4
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -29.867,
+        "p50_total_r": -20.626,
+        "p95_max_drawdown_r": 30.342
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.2301
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2093,
+          -0.3097,
+          -0.1633,
+          -0.06
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "BollingerMeanReversionShort": {
+      "overall": {
+        "trades": 319,
+        "win_rate": 0.2571,
+        "avg_r": -0.237,
+        "expectancy_r": -0.237,
+        "expectancy_usd": -1.19,
+        "profit_factor": 0.302,
+        "max_consec_losses": 23
+      },
+      "first_half": {
+        "trades": 159,
+        "win_rate": 0.2201,
+        "avg_r": -0.2261,
+        "expectancy_r": -0.2261,
+        "expectancy_usd": -1.13,
+        "profit_factor": 0.287,
+        "max_consec_losses": 24
+      },
+      "second_half": {
+        "trades": 160,
+        "win_rate": 0.2938,
+        "avg_r": -0.2478,
+        "expectancy_r": -0.2478,
+        "expectancy_usd": -1.24,
+        "profit_factor": 0.315,
+        "max_consec_losses": 9
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -91.248,
+        "p50_total_r": -75.47,
+        "p95_max_drawdown_r": 91.83
+      },
+      "jackpot_test": {
+        "trades_removed": 10,
+        "expectancy_r_after": -0.2874
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2516,
+          -0.2019,
+          -0.2886,
+          -0.2071
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "BearishBreakdown": {
+      "overall": {
+        "trades": 49,
+        "win_rate": 0.3265,
+        "avg_r": -0.2391,
+        "expectancy_r": -0.2391,
+        "expectancy_usd": -1.2,
+        "profit_factor": 0.278,
+        "max_consec_losses": 6
+      },
+      "first_half": {
+        "trades": 24,
+        "win_rate": 0.2083,
+        "avg_r": -0.2752,
+        "expectancy_r": -0.2752,
+        "expectancy_usd": -1.38,
+        "profit_factor": 0.31,
+        "max_consec_losses": 12
+      },
+      "second_half": {
+        "trades": 25,
+        "win_rate": 0.44,
+        "avg_r": -0.2045,
+        "expectancy_r": -0.2045,
+        "expectancy_usd": -1.02,
+        "profit_factor": 0.234,
+        "max_consec_losses": 5
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -16.862,
+        "p50_total_r": -11.647,
+        "p95_max_drawdown_r": 16.849
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.276
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2814,
+          -0.2691,
+          -0.1664,
+          -0.2396
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "TrendPullbackShort": {
+      "overall": {
+        "trades": 49,
+        "win_rate": 0.3878,
+        "avg_r": -0.1032,
+        "expectancy_r": -0.1032,
+        "expectancy_usd": -0.52,
+        "profit_factor": 0.633,
+        "max_consec_losses": 9
+      },
+      "first_half": {
+        "trades": 24,
+        "win_rate": 0.3333,
+        "avg_r": -0.0303,
+        "expectancy_r": -0.0303,
+        "expectancy_usd": -0.15,
+        "profit_factor": 0.847,
+        "max_consec_losses": 10
+      },
+      "second_half": {
+        "trades": 25,
+        "win_rate": 0.44,
+        "avg_r": -0.1731,
+        "expectancy_r": -0.1731,
+        "expectancy_usd": -0.87,
+        "profit_factor": 0.519,
+        "max_consec_losses": 4
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -11.933,
+        "p50_total_r": -4.964,
+        "p95_max_drawdown_r": 12.608
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.1368
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2158,
+          0.1551,
+          -0.1396,
+          -0.204
+        ],
+        "folds_positive": 1
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_AscendingTriangle": {
+      "overall": {
+        "trades": 96,
+        "win_rate": 0.3021,
+        "avg_r": -0.2616,
+        "expectancy_r": -0.2616,
+        "expectancy_usd": -1.31,
+        "profit_factor": 0.257,
+        "max_consec_losses": 8
+      },
+      "first_half": {
+        "trades": 48,
+        "win_rate": 0.1875,
+        "avg_r": -0.3908,
+        "expectancy_r": -0.3908,
+        "expectancy_usd": -1.95,
+        "profit_factor": 0.123,
+        "max_consec_losses": 11
+      },
+      "second_half": {
+        "trades": 48,
+        "win_rate": 0.4167,
+        "avg_r": -0.1324,
+        "expectancy_r": -0.1324,
+        "expectancy_usd": -0.66,
+        "profit_factor": 0.488,
+        "max_consec_losses": 4
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -33.223,
+        "p50_total_r": -25.29,
+        "p95_max_drawdown_r": 32.967
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.3123
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.5464,
+          -0.2351,
+          -0.075,
+          -0.1899
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_DoubleBottom": {
+      "overall": {
+        "trades": 84,
+        "win_rate": 0.1667,
+        "avg_r": -0.4655,
+        "expectancy_r": -0.4655,
+        "expectancy_usd": -2.33,
+        "profit_factor": 0.123,
+        "max_consec_losses": 19
+      },
+      "first_half": {
+        "trades": 42,
+        "win_rate": 0.2619,
+        "avg_r": -0.4077,
+        "expectancy_r": -0.4077,
+        "expectancy_usd": -2.04,
+        "profit_factor": 0.201,
+        "max_consec_losses": 8
+      },
+      "second_half": {
+        "trades": 42,
+        "win_rate": 0.0714,
+        "avg_r": -0.5234,
+        "expectancy_r": -0.5234,
+        "expectancy_usd": -2.62,
+        "profit_factor": 0.052,
+        "max_consec_losses": 22
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -46.677,
+        "p50_total_r": -39.223,
+        "p95_max_drawdown_r": 46.417
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.5241
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3977,
+          -0.4177,
+          -0.473,
+          -0.5738
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ValueAreaLowRejection": {
+      "overall": {
+        "trades": 115,
+        "win_rate": 0.113,
+        "avg_r": -0.3103,
+        "expectancy_r": -0.3103,
+        "expectancy_usd": -1.55,
+        "profit_factor": 0.082,
+        "max_consec_losses": 17
+      },
+      "first_half": {
+        "trades": 57,
+        "win_rate": 0.1228,
+        "avg_r": -0.2901,
+        "expectancy_r": -0.2901,
+        "expectancy_usd": -1.45,
+        "profit_factor": 0.088,
+        "max_consec_losses": 12
+      },
+      "second_half": {
+        "trades": 58,
+        "win_rate": 0.1034,
+        "avg_r": -0.3302,
+        "expectancy_r": -0.3302,
+        "expectancy_usd": -1.65,
+        "profit_factor": 0.076,
+        "max_consec_losses": 17
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -41.369,
+        "p50_total_r": -35.593,
+        "p95_max_drawdown_r": 41.047
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.3376
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2378,
+          -0.3421,
+          -0.3344,
+          -0.3254
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "BollingerSqueezeBreakoutLong": {
+      "overall": {
+        "trades": 10,
+        "win_rate": 0.0,
+        "avg_r": -0.4173,
+        "expectancy_r": -0.4173,
+        "expectancy_usd": -2.09,
+        "profit_factor": 0.0,
+        "max_consec_losses": 10
+      },
+      "first_half": {
+        "trades": 5,
+        "win_rate": 0.0,
+        "avg_r": -0.4903,
+        "expectancy_r": -0.4903,
+        "expectancy_usd": -2.45,
+        "profit_factor": 0.0,
+        "max_consec_losses": 5
+      },
+      "second_half": {
+        "trades": 5,
+        "win_rate": 0.0,
+        "avg_r": -0.3443,
+        "expectancy_r": -0.3443,
+        "expectancy_usd": -1.72,
+        "profit_factor": 0.0,
+        "max_consec_losses": 5
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -5.677,
+        "p50_total_r": -4.237,
+        "p95_max_drawdown_r": 5.212
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.4603
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_BearFlag": {
+      "overall": {
+        "trades": 3,
+        "win_rate": 0.0,
+        "avg_r": -0.8223,
+        "expectancy_r": -0.8223,
+        "expectancy_usd": -4.11,
+        "profit_factor": 0.0,
+        "max_consec_losses": 3
+      },
+      "first_half": {
+        "trades": 1,
+        "win_rate": 0.0,
+        "avg_r": -1.2423,
+        "expectancy_r": -1.2423,
+        "expectancy_usd": -6.21,
+        "profit_factor": 0.0,
+        "max_consec_losses": 1
+      },
+      "second_half": {
+        "trades": 2,
+        "win_rate": 0.0,
+        "avg_r": -0.6123,
+        "expectancy_r": -0.6123,
+        "expectancy_usd": -3.06,
+        "profit_factor": 0.0,
+        "max_consec_losses": 2
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "RangeBoundarySnapbackShort": {
+      "overall": {
+        "trades": 9,
+        "win_rate": 0.4444,
+        "avg_r": -0.3316,
+        "expectancy_r": -0.3316,
+        "expectancy_usd": -1.66,
+        "profit_factor": 0.188,
+        "max_consec_losses": 2
+      },
+      "first_half": {
+        "trades": 4,
+        "win_rate": 0.25,
+        "avg_r": -0.4979,
+        "expectancy_r": -0.4979,
+        "expectancy_usd": -2.49,
+        "profit_factor": 0.061,
+        "max_consec_losses": 2
+      },
+      "second_half": {
+        "trades": 5,
+        "win_rate": 0.6,
+        "avg_r": -0.1985,
+        "expectancy_r": -0.1985,
+        "expectancy_usd": -0.99,
+        "profit_factor": 0.361,
+        "max_consec_losses": 1
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_BullFlag": {
+      "overall": {
+        "trades": 2,
+        "win_rate": 0.5,
+        "avg_r": 0.3316,
+        "expectancy_r": 0.3316,
+        "expectancy_usd": 1.66,
+        "profit_factor": 1.801,
+        "max_consec_losses": 1
+      },
+      "first_half": {
+        "trades": 1,
+        "win_rate": 0.0,
+        "avg_r": -0.8278,
+        "expectancy_r": -0.8278,
+        "expectancy_usd": -4.14,
+        "profit_factor": 0.0,
+        "max_consec_losses": 1
+      },
+      "second_half": {
+        "trades": 1,
+        "win_rate": 1.0,
+        "avg_r": 1.491,
+        "expectancy_r": 1.491,
+        "expectancy_usd": 7.46,
+        "profit_factor": null,
+        "max_consec_losses": 0
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    }
+  },
+  "by_setup_regime": {
+    "ChartPattern_DoubleTop::BEARISH_TREND": {
+      "overall": {
+        "trades": 61,
+        "win_rate": 0.377,
+        "avg_r": -0.2759,
+        "expectancy_r": -0.2759,
+        "expectancy_usd": -1.38,
+        "profit_factor": 0.423,
+        "max_consec_losses": 7
+      },
+      "first_half": {
+        "trades": 30,
+        "win_rate": 0.4,
+        "avg_r": -0.2716,
+        "expectancy_r": -0.2716,
+        "expectancy_usd": -1.36,
+        "profit_factor": 0.434,
+        "max_consec_losses": 6
+      },
+      "second_half": {
+        "trades": 31,
+        "win_rate": 0.3548,
+        "avg_r": -0.2801,
+        "expectancy_r": -0.2801,
+        "expectancy_usd": -1.4,
+        "profit_factor": 0.413,
+        "max_consec_losses": 4
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -26.296,
+        "p50_total_r": -16.385,
+        "p95_max_drawdown_r": 26.627
+      },
+      "jackpot_test": {
+        "trades_removed": 2,
+        "expectancy_r_after": -0.3377
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2747,
+          -0.2686,
+          -0.3951,
+          -0.1722
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "DonchianATRBreakoutShort::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 47,
+        "win_rate": 0.234,
+        "avg_r": -0.2681,
+        "expectancy_r": -0.2681,
+        "expectancy_usd": -1.34,
+        "profit_factor": 0.275,
+        "max_consec_losses": 6
+      },
+      "first_half": {
+        "trades": 23,
+        "win_rate": 0.1304,
+        "avg_r": -0.368,
+        "expectancy_r": -0.368,
+        "expectancy_usd": -1.84,
+        "profit_factor": 0.026,
+        "max_consec_losses": 9
+      },
+      "second_half": {
+        "trades": 24,
+        "win_rate": 0.3333,
+        "avg_r": -0.1723,
+        "expectancy_r": -0.1723,
+        "expectancy_usd": -0.86,
+        "profit_factor": 0.525,
+        "max_consec_losses": 6
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -18.373,
+        "p50_total_r": -12.734,
+        "p95_max_drawdown_r": 18.264
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.3074
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3876,
+          -0.325,
+          -0.0634,
+          -0.2903
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "BreakOfStructureLong::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 21,
+        "win_rate": 0.2381,
+        "avg_r": -0.2223,
+        "expectancy_r": -0.2223,
+        "expectancy_usd": -1.11,
+        "profit_factor": 0.273,
+        "max_consec_losses": 5
+      },
+      "first_half": {
+        "trades": 10,
+        "win_rate": 0.0,
+        "avg_r": -0.4264,
+        "expectancy_r": -0.4264,
+        "expectancy_usd": -2.13,
+        "profit_factor": 0.0,
+        "max_consec_losses": 10
+      },
+      "second_half": {
+        "trades": 11,
+        "win_rate": 0.4545,
+        "avg_r": -0.0368,
+        "expectancy_r": -0.0368,
+        "expectancy_usd": -0.18,
+        "profit_factor": 0.812,
+        "max_consec_losses": 2
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -7.515,
+        "p50_total_r": -4.671,
+        "p95_max_drawdown_r": 7.351
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.283
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3682,
+          -0.4846,
+          -0.1249,
+          0.0367
+        ],
+        "folds_positive": 1
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "FairValueGapFillLong::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 229,
+        "win_rate": 0.1397,
+        "avg_r": -0.2904,
+        "expectancy_r": -0.2904,
+        "expectancy_usd": -1.45,
+        "profit_factor": 0.125,
+        "max_consec_losses": 19
+      },
+      "first_half": {
+        "trades": 114,
+        "win_rate": 0.1491,
+        "avg_r": -0.197,
+        "expectancy_r": -0.197,
+        "expectancy_usd": -0.98,
+        "profit_factor": 0.224,
+        "max_consec_losses": 15
+      },
+      "second_half": {
+        "trades": 115,
+        "win_rate": 0.1304,
+        "avg_r": -0.383,
+        "expectancy_r": -0.383,
+        "expectancy_usd": -1.91,
+        "profit_factor": 0.063,
+        "max_consec_losses": 17
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -75.45,
+        "p50_total_r": -66.804,
+        "p95_max_drawdown_r": 75.447
+      },
+      "jackpot_test": {
+        "trades_removed": 7,
+        "expectancy_r_after": -0.3284
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2406,
+          -0.1533,
+          -0.4056,
+          -0.3607
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "TSMomentumVolScaledLong::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 180,
+        "win_rate": 0.1333,
+        "avg_r": -0.2931,
+        "expectancy_r": -0.2931,
+        "expectancy_usd": -1.47,
+        "profit_factor": 0.128,
+        "max_consec_losses": 31
+      },
+      "first_half": {
+        "trades": 90,
+        "win_rate": 0.1667,
+        "avg_r": -0.2482,
+        "expectancy_r": -0.2482,
+        "expectancy_usd": -1.24,
+        "profit_factor": 0.184,
+        "max_consec_losses": 16
+      },
+      "second_half": {
+        "trades": 90,
+        "win_rate": 0.1,
+        "avg_r": -0.3381,
+        "expectancy_r": -0.3381,
+        "expectancy_usd": -1.69,
+        "profit_factor": 0.082,
+        "max_consec_losses": 52
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -60.164,
+        "p50_total_r": -52.646,
+        "p95_max_drawdown_r": 60.027
+      },
+      "jackpot_test": {
+        "trades_removed": 5,
+        "expectancy_r_after": -0.3313
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2687,
+          -0.2277,
+          -0.336,
+          -0.3401
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "MACDMomentumAccelerationLong::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 119,
+        "win_rate": 0.2017,
+        "avg_r": -0.3188,
+        "expectancy_r": -0.3188,
+        "expectancy_usd": -1.59,
+        "profit_factor": 0.084,
+        "max_consec_losses": 22
+      },
+      "first_half": {
+        "trades": 59,
+        "win_rate": 0.1864,
+        "avg_r": -0.2214,
+        "expectancy_r": -0.2214,
+        "expectancy_usd": -1.11,
+        "profit_factor": 0.137,
+        "max_consec_losses": 12
+      },
+      "second_half": {
+        "trades": 60,
+        "win_rate": 0.2167,
+        "avg_r": -0.4146,
+        "expectancy_r": -0.4146,
+        "expectancy_usd": -2.07,
+        "profit_factor": 0.053,
+        "max_consec_losses": 11
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -44.242,
+        "p50_total_r": -37.913,
+        "p95_max_drawdown_r": 43.902
+      },
+      "jackpot_test": {
+        "trades_removed": 4,
+        "expectancy_r_after": -0.3436
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2595,
+          -0.1852,
+          -0.4574,
+          -0.3682
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_InverseHeadAndShoulders::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 216,
+        "win_rate": 0.1574,
+        "avg_r": -0.3111,
+        "expectancy_r": -0.3111,
+        "expectancy_usd": -1.56,
+        "profit_factor": 0.115,
+        "max_consec_losses": 22
+      },
+      "first_half": {
+        "trades": 108,
+        "win_rate": 0.1481,
+        "avg_r": -0.2996,
+        "expectancy_r": -0.2996,
+        "expectancy_usd": -1.5,
+        "profit_factor": 0.123,
+        "max_consec_losses": 25
+      },
+      "second_half": {
+        "trades": 108,
+        "win_rate": 0.1667,
+        "avg_r": -0.3226,
+        "expectancy_r": -0.3226,
+        "expectancy_usd": -1.61,
+        "profit_factor": 0.107,
+        "max_consec_losses": 21
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -76.66,
+        "p50_total_r": -67.456,
+        "p95_max_drawdown_r": 76.614
+      },
+      "jackpot_test": {
+        "trades_removed": 6,
+        "expectancy_r_after": -0.3467
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2992,
+          -0.2999,
+          -0.3532,
+          -0.2919
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "DonchianATRBreakoutLong::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 50,
+        "win_rate": 0.2,
+        "avg_r": -0.2225,
+        "expectancy_r": -0.2225,
+        "expectancy_usd": -1.11,
+        "profit_factor": 0.223,
+        "max_consec_losses": 12
+      },
+      "first_half": {
+        "trades": 25,
+        "win_rate": 0.24,
+        "avg_r": -0.1107,
+        "expectancy_r": -0.1107,
+        "expectancy_usd": -0.55,
+        "profit_factor": 0.487,
+        "max_consec_losses": 7
+      },
+      "second_half": {
+        "trades": 25,
+        "win_rate": 0.16,
+        "avg_r": -0.3343,
+        "expectancy_r": -0.3343,
+        "expectancy_usd": -1.67,
+        "profit_factor": 0.064,
+        "max_consec_losses": 9
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -15.275,
+        "p50_total_r": -11.107,
+        "p95_max_drawdown_r": 15.048
+      },
+      "jackpot_test": {
+        "trades_removed": 2,
+        "expectancy_r_after": -0.2691
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.0774,
+          -0.115,
+          -0.3495,
+          -0.3301
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "OrderBlockRetestLong::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 30,
+        "win_rate": 0.2667,
+        "avg_r": -0.2812,
+        "expectancy_r": -0.2812,
+        "expectancy_usd": -1.41,
+        "profit_factor": 0.056,
+        "max_consec_losses": 8
+      },
+      "first_half": {
+        "trades": 15,
+        "win_rate": 0.2667,
+        "avg_r": -0.3387,
+        "expectancy_r": -0.3387,
+        "expectancy_usd": -1.69,
+        "profit_factor": 0.024,
+        "max_consec_losses": 5
+      },
+      "second_half": {
+        "trades": 15,
+        "win_rate": 0.2667,
+        "avg_r": -0.2236,
+        "expectancy_r": -0.2236,
+        "expectancy_usd": -1.12,
+        "profit_factor": 0.101,
+        "max_consec_losses": 5
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -10.751,
+        "p50_total_r": -8.539,
+        "p95_max_drawdown_r": 10.469
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.2965
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.4024,
+          -0.2844,
+          -0.226,
+          -0.2273
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "TSMomentumVolScaledLong::BULLISH_TREND": {
+      "overall": {
+        "trades": 244,
+        "win_rate": 0.1844,
+        "avg_r": -0.3513,
+        "expectancy_r": -0.3513,
+        "expectancy_usd": -1.76,
+        "profit_factor": 0.136,
+        "max_consec_losses": 16
+      },
+      "first_half": {
+        "trades": 122,
+        "win_rate": 0.1885,
+        "avg_r": -0.3029,
+        "expectancy_r": -0.3029,
+        "expectancy_usd": -1.51,
+        "profit_factor": 0.179,
+        "max_consec_losses": 20
+      },
+      "second_half": {
+        "trades": 122,
+        "win_rate": 0.1803,
+        "avg_r": -0.3997,
+        "expectancy_r": -0.3997,
+        "expectancy_usd": -2.0,
+        "profit_factor": 0.101,
+        "max_consec_losses": 16
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -96.921,
+        "p50_total_r": -85.66,
+        "p95_max_drawdown_r": 96.951
+      },
+      "jackpot_test": {
+        "trades_removed": 7,
+        "expectancy_r_after": -0.3955
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.244,
+          -0.3618,
+          -0.3521,
+          -0.4472
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_InverseHeadAndShoulders::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 20,
+        "win_rate": 0.15,
+        "avg_r": -0.3179,
+        "expectancy_r": -0.3179,
+        "expectancy_usd": -1.59,
+        "profit_factor": 0.153,
+        "max_consec_losses": 13
+      },
+      "first_half": {
+        "trades": 10,
+        "win_rate": 0.3,
+        "avg_r": -0.1362,
+        "expectancy_r": -0.1362,
+        "expectancy_usd": -0.68,
+        "profit_factor": 0.458,
+        "max_consec_losses": 3
+      },
+      "second_half": {
+        "trades": 10,
+        "win_rate": 0.0,
+        "avg_r": -0.4996,
+        "expectancy_r": -0.4996,
+        "expectancy_usd": -2.5,
+        "profit_factor": 0.0,
+        "max_consec_losses": 10
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -9.619,
+        "p50_total_r": -6.438,
+        "p95_max_drawdown_r": 9.38
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.3813
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.1574,
+          -0.115,
+          -0.5737,
+          -0.4255
+        ],
+        "folds_positive": 0
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "TrendPullbackLong::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 53,
+        "win_rate": 0.2642,
+        "avg_r": -0.2038,
+        "expectancy_r": -0.2038,
+        "expectancy_usd": -1.02,
+        "profit_factor": 0.161,
+        "max_consec_losses": 10
+      },
+      "first_half": {
+        "trades": 26,
+        "win_rate": 0.1923,
+        "avg_r": -0.2517,
+        "expectancy_r": -0.2517,
+        "expectancy_usd": -1.26,
+        "profit_factor": 0.143,
+        "max_consec_losses": 6
+      },
+      "second_half": {
+        "trades": 27,
+        "win_rate": 0.3333,
+        "avg_r": -0.1575,
+        "expectancy_r": -0.1575,
+        "expectancy_usd": -0.79,
+        "profit_factor": 0.187,
+        "max_consec_losses": 8
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -14.861,
+        "p50_total_r": -10.855,
+        "p95_max_drawdown_r": 14.78
+      },
+      "jackpot_test": {
+        "trades_removed": 2,
+        "expectancy_r_after": -0.2306
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3391,
+          -0.1643,
+          -0.1988,
+          -0.1192
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "BreakOfStructureShort::BEARISH_TREND": {
+      "overall": {
+        "trades": 123,
+        "win_rate": 0.2602,
+        "avg_r": -0.3614,
+        "expectancy_r": -0.3614,
+        "expectancy_usd": -1.81,
+        "profit_factor": 0.227,
+        "max_consec_losses": 14
+      },
+      "first_half": {
+        "trades": 61,
+        "win_rate": 0.2295,
+        "avg_r": -0.3728,
+        "expectancy_r": -0.3728,
+        "expectancy_usd": -1.86,
+        "profit_factor": 0.176,
+        "max_consec_losses": 19
+      },
+      "second_half": {
+        "trades": 62,
+        "win_rate": 0.2903,
+        "avg_r": -0.3502,
+        "expectancy_r": -0.3502,
+        "expectancy_usd": -1.75,
+        "profit_factor": 0.275,
+        "max_consec_losses": 7
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -56.19,
+        "p50_total_r": -44.109,
+        "p95_max_drawdown_r": 56.125
+      },
+      "jackpot_test": {
+        "trades_removed": 4,
+        "expectancy_r_after": -0.4255
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.224,
+          -0.5337,
+          -0.3084,
+          -0.3779
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "OrderBlockRetestShort::BEARISH_TREND": {
+      "overall": {
+        "trades": 146,
+        "win_rate": 0.3425,
+        "avg_r": -0.3109,
+        "expectancy_r": -0.3109,
+        "expectancy_usd": -1.55,
+        "profit_factor": 0.342,
+        "max_consec_losses": 11
+      },
+      "first_half": {
+        "trades": 73,
+        "win_rate": 0.3425,
+        "avg_r": -0.3199,
+        "expectancy_r": -0.3199,
+        "expectancy_usd": -1.6,
+        "profit_factor": 0.357,
+        "max_consec_losses": 8
+      },
+      "second_half": {
+        "trades": 73,
+        "win_rate": 0.3425,
+        "avg_r": -0.3018,
+        "expectancy_r": -0.3018,
+        "expectancy_usd": -1.51,
+        "profit_factor": 0.326,
+        "max_consec_losses": 7
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -58.799,
+        "p50_total_r": -45.155,
+        "p95_max_drawdown_r": 58.921
+      },
+      "jackpot_test": {
+        "trades_removed": 4,
+        "expectancy_r_after": -0.3632
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3153,
+          -0.3208,
+          -0.2921,
+          -0.315
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "TSMomentumVolScaledShort::BEARISH_TREND": {
+      "overall": {
+        "trades": 348,
+        "win_rate": 0.3649,
+        "avg_r": -0.1993,
+        "expectancy_r": -0.1993,
+        "expectancy_usd": -1.0,
+        "profit_factor": 0.425,
+        "max_consec_losses": 8
+      },
+      "first_half": {
+        "trades": 174,
+        "win_rate": 0.408,
+        "avg_r": -0.1313,
+        "expectancy_r": -0.1313,
+        "expectancy_usd": -0.66,
+        "profit_factor": 0.564,
+        "max_consec_losses": 7
+      },
+      "second_half": {
+        "trades": 174,
+        "win_rate": 0.3218,
+        "avg_r": -0.2673,
+        "expectancy_r": -0.2673,
+        "expectancy_usd": -1.34,
+        "profit_factor": 0.318,
+        "max_consec_losses": 14
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -87.912,
+        "p50_total_r": -69.728,
+        "p95_max_drawdown_r": 88.218
+      },
+      "jackpot_test": {
+        "trades_removed": 10,
+        "expectancy_r_after": -0.2495
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.1849,
+          -0.0777,
+          -0.1873,
+          -0.3473
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "DonchianATRBreakoutShort::BEARISH_TREND": {
+      "overall": {
+        "trades": 128,
+        "win_rate": 0.3203,
+        "avg_r": -0.2785,
+        "expectancy_r": -0.2785,
+        "expectancy_usd": -1.39,
+        "profit_factor": 0.34,
+        "max_consec_losses": 14
+      },
+      "first_half": {
+        "trades": 64,
+        "win_rate": 0.3125,
+        "avg_r": -0.2676,
+        "expectancy_r": -0.2676,
+        "expectancy_usd": -1.34,
+        "profit_factor": 0.343,
+        "max_consec_losses": 11
+      },
+      "second_half": {
+        "trades": 64,
+        "win_rate": 0.3281,
+        "avg_r": -0.2893,
+        "expectancy_r": -0.2893,
+        "expectancy_usd": -1.45,
+        "profit_factor": 0.338,
+        "max_consec_losses": 7
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -47.061,
+        "p50_total_r": -35.661,
+        "p95_max_drawdown_r": 47.454
+      },
+      "jackpot_test": {
+        "trades_removed": 4,
+        "expectancy_r_after": -0.3336
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3456,
+          -0.1897,
+          -0.2928,
+          -0.2858
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "FairValueGapFillShort::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 167,
+        "win_rate": 0.2335,
+        "avg_r": -0.2797,
+        "expectancy_r": -0.2797,
+        "expectancy_usd": -1.4,
+        "profit_factor": 0.21,
+        "max_consec_losses": 11
+      },
+      "first_half": {
+        "trades": 83,
+        "win_rate": 0.2169,
+        "avg_r": -0.2765,
+        "expectancy_r": -0.2765,
+        "expectancy_usd": -1.38,
+        "profit_factor": 0.215,
+        "max_consec_losses": 12
+      },
+      "second_half": {
+        "trades": 84,
+        "win_rate": 0.25,
+        "avg_r": -0.2829,
+        "expectancy_r": -0.2829,
+        "expectancy_usd": -1.41,
+        "profit_factor": 0.205,
+        "max_consec_losses": 13
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -55.899,
+        "p50_total_r": -46.436,
+        "p95_max_drawdown_r": 55.715
+      },
+      "jackpot_test": {
+        "trades_removed": 5,
+        "expectancy_r_after": -0.3229
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3175,
+          -0.266,
+          -0.3149,
+          -0.2245
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_DescendingTriangle::BEARISH_TREND": {
+      "overall": {
+        "trades": 18,
+        "win_rate": 0.5,
+        "avg_r": -0.1324,
+        "expectancy_r": -0.1324,
+        "expectancy_usd": -0.66,
+        "profit_factor": 0.559,
+        "max_consec_losses": 5
+      },
+      "first_half": {
+        "trades": 9,
+        "win_rate": 0.3333,
+        "avg_r": -0.3175,
+        "expectancy_r": -0.3175,
+        "expectancy_usd": -1.59,
+        "profit_factor": 0.148,
+        "max_consec_losses": 6
+      },
+      "second_half": {
+        "trades": 9,
+        "win_rate": 0.6667,
+        "avg_r": 0.0527,
+        "expectancy_r": 0.0527,
+        "expectancy_usd": 0.26,
+        "profit_factor": 1.232,
+        "max_consec_losses": 2
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -6.82,
+        "p50_total_r": -2.413,
+        "p95_max_drawdown_r": 7.09
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.2315
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "RangeBoundarySnapbackLong::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 399,
+        "win_rate": 0.2256,
+        "avg_r": -0.2573,
+        "expectancy_r": -0.2573,
+        "expectancy_usd": -1.29,
+        "profit_factor": 0.196,
+        "max_consec_losses": 18
+      },
+      "first_half": {
+        "trades": 199,
+        "win_rate": 0.196,
+        "avg_r": -0.2612,
+        "expectancy_r": -0.2612,
+        "expectancy_usd": -1.31,
+        "profit_factor": 0.165,
+        "max_consec_losses": 23
+      },
+      "second_half": {
+        "trades": 200,
+        "win_rate": 0.255,
+        "avg_r": -0.2535,
+        "expectancy_r": -0.2535,
+        "expectancy_usd": -1.27,
+        "profit_factor": 0.225,
+        "max_consec_losses": 13
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -115.541,
+        "p50_total_r": -103.0,
+        "p95_max_drawdown_r": 115.767
+      },
+      "jackpot_test": {
+        "trades_removed": 12,
+        "expectancy_r_after": -0.3013
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2315,
+          -0.2937,
+          -0.2509,
+          -0.2532
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "LiquiditySweepReversalLong::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 119,
+        "win_rate": 0.2353,
+        "avg_r": -0.2321,
+        "expectancy_r": -0.2321,
+        "expectancy_usd": -1.16,
+        "profit_factor": 0.255,
+        "max_consec_losses": 11
+      },
+      "first_half": {
+        "trades": 59,
+        "win_rate": 0.2203,
+        "avg_r": -0.2245,
+        "expectancy_r": -0.2245,
+        "expectancy_usd": -1.12,
+        "profit_factor": 0.228,
+        "max_consec_losses": 9
+      },
+      "second_half": {
+        "trades": 60,
+        "win_rate": 0.25,
+        "avg_r": -0.2396,
+        "expectancy_r": -0.2396,
+        "expectancy_usd": -1.2,
+        "profit_factor": 0.279,
+        "max_consec_losses": 9
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -34.842,
+        "p50_total_r": -27.513,
+        "p95_max_drawdown_r": 34.826
+      },
+      "jackpot_test": {
+        "trades_removed": 4,
+        "expectancy_r_after": -0.2813
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.1327,
+          -0.3025,
+          -0.2958,
+          -0.2007
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "MACDMomentumAccelerationShort::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 109,
+        "win_rate": 0.2294,
+        "avg_r": -0.2613,
+        "expectancy_r": -0.2613,
+        "expectancy_usd": -1.31,
+        "profit_factor": 0.241,
+        "max_consec_losses": 11
+      },
+      "first_half": {
+        "trades": 54,
+        "win_rate": 0.1667,
+        "avg_r": -0.3318,
+        "expectancy_r": -0.3318,
+        "expectancy_usd": -1.66,
+        "profit_factor": 0.037,
+        "max_consec_losses": 13
+      },
+      "second_half": {
+        "trades": 55,
+        "win_rate": 0.2909,
+        "avg_r": -0.1921,
+        "expectancy_r": -0.1921,
+        "expectancy_usd": -0.96,
+        "profit_factor": 0.442,
+        "max_consec_losses": 10
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -36.237,
+        "p50_total_r": -28.292,
+        "p95_max_drawdown_r": 36.292
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.312
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.363,
+          -0.3006,
+          -0.3262,
+          -0.0627
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "TSMomentumVolScaledShort::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 100,
+        "win_rate": 0.21,
+        "avg_r": -0.2703,
+        "expectancy_r": -0.2703,
+        "expectancy_usd": -1.35,
+        "profit_factor": 0.254,
+        "max_consec_losses": 15
+      },
+      "first_half": {
+        "trades": 50,
+        "win_rate": 0.12,
+        "avg_r": -0.3468,
+        "expectancy_r": -0.3468,
+        "expectancy_usd": -1.73,
+        "profit_factor": 0.033,
+        "max_consec_losses": 22
+      },
+      "second_half": {
+        "trades": 50,
+        "win_rate": 0.3,
+        "avg_r": -0.1938,
+        "expectancy_r": -0.1938,
+        "expectancy_usd": -0.97,
+        "profit_factor": 0.47,
+        "max_consec_losses": 9
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -35.392,
+        "p50_total_r": -27.12,
+        "p95_max_drawdown_r": 35.279
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.3268
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3349,
+          -0.3587,
+          -0.1987,
+          -0.1889
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "VWAPMeanReversionSnapbackLong::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 8,
+        "win_rate": 0.25,
+        "avg_r": -0.2686,
+        "expectancy_r": -0.2686,
+        "expectancy_usd": -1.34,
+        "profit_factor": 0.149,
+        "max_consec_losses": 3
+      },
+      "first_half": {
+        "trades": 4,
+        "win_rate": 0.5,
+        "avg_r": -0.2772,
+        "expectancy_r": -0.2772,
+        "expectancy_usd": -1.39,
+        "profit_factor": 0.254,
+        "max_consec_losses": 2
+      },
+      "second_half": {
+        "trades": 4,
+        "win_rate": 0.0,
+        "avg_r": -0.26,
+        "expectancy_r": -0.26,
+        "expectancy_usd": -1.3,
+        "profit_factor": 0.0,
+        "max_consec_losses": 4
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "DonchianATRBreakoutLong::BULLISH_TREND": {
+      "overall": {
+        "trades": 36,
+        "win_rate": 0.1944,
+        "avg_r": -0.3997,
+        "expectancy_r": -0.3997,
+        "expectancy_usd": -2.0,
+        "profit_factor": 0.244,
+        "max_consec_losses": 14
+      },
+      "first_half": {
+        "trades": 18,
+        "win_rate": 0.2222,
+        "avg_r": -0.1995,
+        "expectancy_r": -0.1995,
+        "expectancy_usd": -1.0,
+        "profit_factor": 0.446,
+        "max_consec_losses": 13
+      },
+      "second_half": {
+        "trades": 18,
+        "win_rate": 0.1667,
+        "avg_r": -0.6,
+        "expectancy_r": -0.6,
+        "expectancy_usd": -3.0,
+        "profit_factor": 0.14,
+        "max_consec_losses": 7
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -20.973,
+        "p50_total_r": -14.225,
+        "p95_max_drawdown_r": 20.692
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.4556
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3101,
+          -0.0889,
+          -0.5807,
+          -0.6193
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "TTMSqueezeLong::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 24,
+        "win_rate": 0.1667,
+        "avg_r": -0.3509,
+        "expectancy_r": -0.3509,
+        "expectancy_usd": -1.75,
+        "profit_factor": 0.046,
+        "max_consec_losses": 9
+      },
+      "first_half": {
+        "trades": 12,
+        "win_rate": 0.1667,
+        "avg_r": -0.2747,
+        "expectancy_r": -0.2747,
+        "expectancy_usd": -1.37,
+        "profit_factor": 0.062,
+        "max_consec_losses": 7
+      },
+      "second_half": {
+        "trades": 12,
+        "win_rate": 0.1667,
+        "avg_r": -0.427,
+        "expectancy_r": -0.427,
+        "expectancy_usd": -2.14,
+        "profit_factor": 0.035,
+        "max_consec_losses": 9
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -10.726,
+        "p50_total_r": -8.481,
+        "p95_max_drawdown_r": 10.382
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.3725
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.1037,
+          -0.4457,
+          -0.4511,
+          -0.4029
+        ],
+        "folds_positive": 0
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "BreakOfStructureLong::BULLISH_TREND": {
+      "overall": {
+        "trades": 69,
+        "win_rate": 0.2464,
+        "avg_r": -0.4849,
+        "expectancy_r": -0.4849,
+        "expectancy_usd": -2.42,
+        "profit_factor": 0.105,
+        "max_consec_losses": 10
+      },
+      "first_half": {
+        "trades": 34,
+        "win_rate": 0.2647,
+        "avg_r": -0.5243,
+        "expectancy_r": -0.5243,
+        "expectancy_usd": -2.62,
+        "profit_factor": 0.08,
+        "max_consec_losses": 6
+      },
+      "second_half": {
+        "trades": 35,
+        "win_rate": 0.2286,
+        "avg_r": -0.4465,
+        "expectancy_r": -0.4465,
+        "expectancy_usd": -2.23,
+        "profit_factor": 0.133,
+        "max_consec_losses": 10
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -40.958,
+        "p50_total_r": -33.479,
+        "p95_max_drawdown_r": 40.35
+      },
+      "jackpot_test": {
+        "trades_removed": 2,
+        "expectancy_r_after": -0.5261
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.4722,
+          -0.5764,
+          -0.367,
+          -0.5216
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "OpeningRangeBreakout::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 10,
+        "win_rate": 0.0,
+        "avg_r": -0.6959,
+        "expectancy_r": -0.6959,
+        "expectancy_usd": -3.48,
+        "profit_factor": 0.0,
+        "max_consec_losses": 10
+      },
+      "first_half": {
+        "trades": 5,
+        "win_rate": 0.0,
+        "avg_r": -0.7223,
+        "expectancy_r": -0.7223,
+        "expectancy_usd": -3.61,
+        "profit_factor": 0.0,
+        "max_consec_losses": 5
+      },
+      "second_half": {
+        "trades": 5,
+        "win_rate": 0.0,
+        "avg_r": -0.6695,
+        "expectancy_r": -0.6695,
+        "expectancy_usd": -3.35,
+        "profit_factor": 0.0,
+        "max_consec_losses": 5
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -8.739,
+        "p50_total_r": -6.87,
+        "p95_max_drawdown_r": 7.982
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.7553
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_HeadAndShoulders::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 205,
+        "win_rate": 0.2732,
+        "avg_r": -0.283,
+        "expectancy_r": -0.283,
+        "expectancy_usd": -1.42,
+        "profit_factor": 0.214,
+        "max_consec_losses": 9
+      },
+      "first_half": {
+        "trades": 102,
+        "win_rate": 0.2647,
+        "avg_r": -0.2862,
+        "expectancy_r": -0.2862,
+        "expectancy_usd": -1.43,
+        "profit_factor": 0.196,
+        "max_consec_losses": 9
+      },
+      "second_half": {
+        "trades": 103,
+        "win_rate": 0.2816,
+        "avg_r": -0.2799,
+        "expectancy_r": -0.2799,
+        "expectancy_usd": -1.4,
+        "profit_factor": 0.231,
+        "max_consec_losses": 8
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -68.989,
+        "p50_total_r": -57.947,
+        "p95_max_drawdown_r": 68.825
+      },
+      "jackpot_test": {
+        "trades_removed": 6,
+        "expectancy_r_after": -0.3322
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3325,
+          -0.24,
+          -0.35,
+          -0.2111
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_DescendingTriangle::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 80,
+        "win_rate": 0.275,
+        "avg_r": -0.2355,
+        "expectancy_r": -0.2355,
+        "expectancy_usd": -1.18,
+        "profit_factor": 0.341,
+        "max_consec_losses": 9
+      },
+      "first_half": {
+        "trades": 40,
+        "win_rate": 0.3,
+        "avg_r": -0.1899,
+        "expectancy_r": -0.1899,
+        "expectancy_usd": -0.95,
+        "profit_factor": 0.43,
+        "max_consec_losses": 5
+      },
+      "second_half": {
+        "trades": 40,
+        "win_rate": 0.25,
+        "avg_r": -0.281,
+        "expectancy_r": -0.281,
+        "expectancy_usd": -1.41,
+        "profit_factor": 0.262,
+        "max_consec_losses": 6
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -27.236,
+        "p50_total_r": -19.088,
+        "p95_max_drawdown_r": 27.357
+      },
+      "jackpot_test": {
+        "trades_removed": 2,
+        "expectancy_r_after": -0.2814
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2102,
+          -0.1696,
+          -0.2442,
+          -0.3178
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_HeadAndShoulders::BEARISH_TREND": {
+      "overall": {
+        "trades": 43,
+        "win_rate": 0.3256,
+        "avg_r": -0.296,
+        "expectancy_r": -0.296,
+        "expectancy_usd": -1.48,
+        "profit_factor": 0.332,
+        "max_consec_losses": 12
+      },
+      "first_half": {
+        "trades": 21,
+        "win_rate": 0.3333,
+        "avg_r": -0.1655,
+        "expectancy_r": -0.1655,
+        "expectancy_usd": -0.83,
+        "profit_factor": 0.586,
+        "max_consec_losses": 8
+      },
+      "second_half": {
+        "trades": 22,
+        "win_rate": 0.3182,
+        "avg_r": -0.4205,
+        "expectancy_r": -0.4205,
+        "expectancy_usd": -2.1,
+        "profit_factor": 0.133,
+        "max_consec_losses": 8
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -19.602,
+        "p50_total_r": -12.802,
+        "p95_max_drawdown_r": 19.487
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.3397
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2803,
+          -0.1603,
+          -0.0719,
+          -0.5847
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "TTMSqueezeShort::BEARISH_TREND": {
+      "overall": {
+        "trades": 112,
+        "win_rate": 0.3125,
+        "avg_r": -0.2566,
+        "expectancy_r": -0.2566,
+        "expectancy_usd": -1.28,
+        "profit_factor": 0.423,
+        "max_consec_losses": 13
+      },
+      "first_half": {
+        "trades": 56,
+        "win_rate": 0.25,
+        "avg_r": -0.3548,
+        "expectancy_r": -0.3548,
+        "expectancy_usd": -1.77,
+        "profit_factor": 0.324,
+        "max_consec_losses": 8
+      },
+      "second_half": {
+        "trades": 56,
+        "win_rate": 0.375,
+        "avg_r": -0.1584,
+        "expectancy_r": -0.1584,
+        "expectancy_usd": -0.79,
+        "profit_factor": 0.566,
+        "max_consec_losses": 5
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -41.039,
+        "p50_total_r": -28.67,
+        "p95_max_drawdown_r": 41.49
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.3063
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3365,
+          -0.373,
+          -0.1631,
+          -0.1536
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "LiquiditySweepReversalShort::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 114,
+        "win_rate": 0.2982,
+        "avg_r": -0.1834,
+        "expectancy_r": -0.1834,
+        "expectancy_usd": -0.92,
+        "profit_factor": 0.402,
+        "max_consec_losses": 11
+      },
+      "first_half": {
+        "trades": 57,
+        "win_rate": 0.1754,
+        "avg_r": -0.2576,
+        "expectancy_r": -0.2576,
+        "expectancy_usd": -1.29,
+        "profit_factor": 0.208,
+        "max_consec_losses": 13
+      },
+      "second_half": {
+        "trades": 57,
+        "win_rate": 0.4211,
+        "avg_r": -0.1091,
+        "expectancy_r": -0.1091,
+        "expectancy_usd": -0.55,
+        "profit_factor": 0.621,
+        "max_consec_losses": 4
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -29.867,
+        "p50_total_r": -20.626,
+        "p95_max_drawdown_r": 30.342
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.2301
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2093,
+          -0.3097,
+          -0.1633,
+          -0.06
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "TTMSqueezeShort::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 86,
+        "win_rate": 0.314,
+        "avg_r": -0.178,
+        "expectancy_r": -0.178,
+        "expectancy_usd": -0.89,
+        "profit_factor": 0.302,
+        "max_consec_losses": 9
+      },
+      "first_half": {
+        "trades": 43,
+        "win_rate": 0.2093,
+        "avg_r": -0.2758,
+        "expectancy_r": -0.2758,
+        "expectancy_usd": -1.38,
+        "profit_factor": 0.19,
+        "max_consec_losses": 13
+      },
+      "second_half": {
+        "trades": 43,
+        "win_rate": 0.4186,
+        "avg_r": -0.0803,
+        "expectancy_r": -0.0803,
+        "expectancy_usd": -0.4,
+        "profit_factor": 0.527,
+        "max_consec_losses": 5
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -21.233,
+        "p50_total_r": -15.399,
+        "p95_max_drawdown_r": 21.286
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.2268
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2033,
+          -0.3316,
+          -0.1378,
+          -0.0515
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "MACDMomentumAccelerationShort::BEARISH_TREND": {
+      "overall": {
+        "trades": 149,
+        "win_rate": 0.3624,
+        "avg_r": -0.245,
+        "expectancy_r": -0.245,
+        "expectancy_usd": -1.22,
+        "profit_factor": 0.387,
+        "max_consec_losses": 9
+      },
+      "first_half": {
+        "trades": 73,
+        "win_rate": 0.411,
+        "avg_r": -0.1495,
+        "expectancy_r": -0.1495,
+        "expectancy_usd": -0.75,
+        "profit_factor": 0.539,
+        "max_consec_losses": 8
+      },
+      "second_half": {
+        "trades": 76,
+        "win_rate": 0.3158,
+        "avg_r": -0.3367,
+        "expectancy_r": -0.3367,
+        "expectancy_usd": -1.68,
+        "profit_factor": 0.286,
+        "max_consec_losses": 11
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -48.858,
+        "p50_total_r": -36.528,
+        "p95_max_drawdown_r": 49.463
+      },
+      "jackpot_test": {
+        "trades_removed": 4,
+        "expectancy_r_after": -0.2946
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.1044,
+          -0.1957,
+          -0.2671,
+          -0.4084
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_HeadAndShoulders::BULLISH_TREND": {
+      "overall": {
+        "trades": 106,
+        "win_rate": 0.3019,
+        "avg_r": -0.2613,
+        "expectancy_r": -0.2613,
+        "expectancy_usd": -1.31,
+        "profit_factor": 0.243,
+        "max_consec_losses": 10
+      },
+      "first_half": {
+        "trades": 53,
+        "win_rate": 0.3774,
+        "avg_r": -0.1994,
+        "expectancy_r": -0.1994,
+        "expectancy_usd": -1.0,
+        "profit_factor": 0.369,
+        "max_consec_losses": 6
+      },
+      "second_half": {
+        "trades": 53,
+        "win_rate": 0.2264,
+        "avg_r": -0.3233,
+        "expectancy_r": -0.3233,
+        "expectancy_usd": -1.62,
+        "profit_factor": 0.136,
+        "max_consec_losses": 12
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -35.029,
+        "p50_total_r": -27.539,
+        "p95_max_drawdown_r": 35.099
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.3018
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.1994,
+          -0.1918,
+          -0.4403,
+          -0.2173
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "OrderBlockRetestShort::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 23,
+        "win_rate": 0.4348,
+        "avg_r": -0.2046,
+        "expectancy_r": -0.2046,
+        "expectancy_usd": -1.02,
+        "profit_factor": 0.265,
+        "max_consec_losses": 6
+      },
+      "first_half": {
+        "trades": 11,
+        "win_rate": 0.3636,
+        "avg_r": -0.3339,
+        "expectancy_r": -0.3339,
+        "expectancy_usd": -1.67,
+        "profit_factor": 0.071,
+        "max_consec_losses": 4
+      },
+      "second_half": {
+        "trades": 12,
+        "win_rate": 0.5,
+        "avg_r": -0.086,
+        "expectancy_r": -0.086,
+        "expectancy_usd": -0.43,
+        "profit_factor": 0.578,
+        "max_consec_losses": 3
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -8.007,
+        "p50_total_r": -4.721,
+        "p95_max_drawdown_r": 7.891
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.2422
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3748,
+          -0.371,
+          -0.1208,
+          -0.0466
+        ],
+        "folds_positive": 0
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_DoubleTop::BULLISH_TREND": {
+      "overall": {
+        "trades": 61,
+        "win_rate": 0.2787,
+        "avg_r": -0.2992,
+        "expectancy_r": -0.2992,
+        "expectancy_usd": -1.5,
+        "profit_factor": 0.356,
+        "max_consec_losses": 8
+      },
+      "first_half": {
+        "trades": 29,
+        "win_rate": 0.3103,
+        "avg_r": -0.4274,
+        "expectancy_r": -0.4274,
+        "expectancy_usd": -2.14,
+        "profit_factor": 0.211,
+        "max_consec_losses": 4
+      },
+      "second_half": {
+        "trades": 32,
+        "win_rate": 0.25,
+        "avg_r": -0.1831,
+        "expectancy_r": -0.1831,
+        "expectancy_usd": -0.92,
+        "profit_factor": 0.537,
+        "max_consec_losses": 7
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -27.328,
+        "p50_total_r": -18.38,
+        "p95_max_drawdown_r": 27.704
+      },
+      "jackpot_test": {
+        "trades_removed": 2,
+        "expectancy_r_after": -0.362
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3415,
+          -0.3813,
+          0.0962,
+          -0.5534
+        ],
+        "folds_positive": 1
+      },
+      "flag": "DISABLE"
+    },
+    "BollingerMeanReversionShort::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 319,
+        "win_rate": 0.2571,
+        "avg_r": -0.237,
+        "expectancy_r": -0.237,
+        "expectancy_usd": -1.19,
+        "profit_factor": 0.302,
+        "max_consec_losses": 23
+      },
+      "first_half": {
+        "trades": 159,
+        "win_rate": 0.2201,
+        "avg_r": -0.2261,
+        "expectancy_r": -0.2261,
+        "expectancy_usd": -1.13,
+        "profit_factor": 0.287,
+        "max_consec_losses": 24
+      },
+      "second_half": {
+        "trades": 160,
+        "win_rate": 0.2938,
+        "avg_r": -0.2478,
+        "expectancy_r": -0.2478,
+        "expectancy_usd": -1.24,
+        "profit_factor": 0.315,
+        "max_consec_losses": 9
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -91.248,
+        "p50_total_r": -75.47,
+        "p95_max_drawdown_r": 91.83
+      },
+      "jackpot_test": {
+        "trades_removed": 10,
+        "expectancy_r_after": -0.2874
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2516,
+          -0.2019,
+          -0.2886,
+          -0.2071
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_HeadAndShoulders::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 12,
+        "win_rate": 0.25,
+        "avg_r": -0.2408,
+        "expectancy_r": -0.2408,
+        "expectancy_usd": -1.2,
+        "profit_factor": 0.166,
+        "max_consec_losses": 3
+      },
+      "first_half": {
+        "trades": 6,
+        "win_rate": 0.1667,
+        "avg_r": -0.1516,
+        "expectancy_r": -0.1516,
+        "expectancy_usd": -0.76,
+        "profit_factor": 0.212,
+        "max_consec_losses": 3
+      },
+      "second_half": {
+        "trades": 6,
+        "win_rate": 0.3333,
+        "avg_r": -0.33,
+        "expectancy_r": -0.33,
+        "expectancy_usd": -1.65,
+        "profit_factor": 0.143,
+        "max_consec_losses": 2
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -4.839,
+        "p50_total_r": -2.809,
+        "p95_max_drawdown_r": 4.541
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.285
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "BreakOfStructureShort::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 18,
+        "win_rate": 0.2222,
+        "avg_r": -0.3164,
+        "expectancy_r": -0.3164,
+        "expectancy_usd": -1.58,
+        "profit_factor": 0.08,
+        "max_consec_losses": 5
+      },
+      "first_half": {
+        "trades": 9,
+        "win_rate": 0.1111,
+        "avg_r": -0.3988,
+        "expectancy_r": -0.3988,
+        "expectancy_usd": -1.99,
+        "profit_factor": 0.064,
+        "max_consec_losses": 5
+      },
+      "second_half": {
+        "trades": 9,
+        "win_rate": 0.3333,
+        "avg_r": -0.234,
+        "expectancy_r": -0.234,
+        "expectancy_usd": -1.17,
+        "profit_factor": 0.107,
+        "max_consec_losses": 2
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -8.738,
+        "p50_total_r": -5.684,
+        "p95_max_drawdown_r": 8.401
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.3494
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "BearishBreakdown::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 23,
+        "win_rate": 0.3043,
+        "avg_r": -0.1689,
+        "expectancy_r": -0.1689,
+        "expectancy_usd": -0.84,
+        "profit_factor": 0.313,
+        "max_consec_losses": 5
+      },
+      "first_half": {
+        "trades": 11,
+        "win_rate": 0.1818,
+        "avg_r": -0.147,
+        "expectancy_r": -0.147,
+        "expectancy_usd": -0.73,
+        "profit_factor": 0.421,
+        "max_consec_losses": 8
+      },
+      "second_half": {
+        "trades": 12,
+        "win_rate": 0.4167,
+        "avg_r": -0.189,
+        "expectancy_r": -0.189,
+        "expectancy_usd": -0.94,
+        "profit_factor": 0.207,
+        "max_consec_losses": 4
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -6.612,
+        "p50_total_r": -4.125,
+        "p95_max_drawdown_r": 6.427
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.2188
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2202,
+          -0.0554,
+          -0.2188,
+          -0.1765
+        ],
+        "folds_positive": 0
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "TrendPullbackShort::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 27,
+        "win_rate": 0.2593,
+        "avg_r": -0.2077,
+        "expectancy_r": -0.2077,
+        "expectancy_usd": -1.04,
+        "profit_factor": 0.314,
+        "max_consec_losses": 8
+      },
+      "first_half": {
+        "trades": 13,
+        "win_rate": 0.3077,
+        "avg_r": -0.1047,
+        "expectancy_r": -0.1047,
+        "expectancy_usd": -0.52,
+        "profit_factor": 0.52,
+        "max_consec_losses": 7
+      },
+      "second_half": {
+        "trades": 14,
+        "win_rate": 0.2143,
+        "avg_r": -0.3033,
+        "expectancy_r": -0.3033,
+        "expectancy_usd": -1.52,
+        "profit_factor": 0.204,
+        "max_consec_losses": 4
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -9.98,
+        "p50_total_r": -5.734,
+        "p95_max_drawdown_r": 9.921
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.2499
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2571,
+          0.1344,
+          -0.2628,
+          -0.3661
+        ],
+        "folds_positive": 1
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_DescendingTriangle::BULLISH_TREND": {
+      "overall": {
+        "trades": 45,
+        "win_rate": 0.2,
+        "avg_r": -0.3721,
+        "expectancy_r": -0.3721,
+        "expectancy_usd": -1.86,
+        "profit_factor": 0.139,
+        "max_consec_losses": 9
+      },
+      "first_half": {
+        "trades": 22,
+        "win_rate": 0.2727,
+        "avg_r": -0.2615,
+        "expectancy_r": -0.2615,
+        "expectancy_usd": -1.31,
+        "profit_factor": 0.286,
+        "max_consec_losses": 3
+      },
+      "second_half": {
+        "trades": 23,
+        "win_rate": 0.1304,
+        "avg_r": -0.4779,
+        "expectancy_r": -0.4779,
+        "expectancy_usd": -2.39,
+        "profit_factor": 0.036,
+        "max_consec_losses": 7
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -21.677,
+        "p50_total_r": -16.949,
+        "p95_max_drawdown_r": 21.534
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.4155
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3178,
+          -0.2052,
+          -0.3402,
+          -0.6042
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "BearishBreakdown::BEARISH_TREND": {
+      "overall": {
+        "trades": 26,
+        "win_rate": 0.3462,
+        "avg_r": -0.3013,
+        "expectancy_r": -0.3013,
+        "expectancy_usd": -1.51,
+        "profit_factor": 0.26,
+        "max_consec_losses": 5
+      },
+      "first_half": {
+        "trades": 13,
+        "win_rate": 0.2308,
+        "avg_r": -0.3838,
+        "expectancy_r": -0.3838,
+        "expectancy_usd": -1.92,
+        "profit_factor": 0.264,
+        "max_consec_losses": 6
+      },
+      "second_half": {
+        "trades": 13,
+        "win_rate": 0.4615,
+        "avg_r": -0.2188,
+        "expectancy_r": -0.2188,
+        "expectancy_usd": -1.09,
+        "profit_factor": 0.253,
+        "max_consec_losses": 2
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -12.724,
+        "p50_total_r": -7.857,
+        "p95_max_drawdown_r": 12.292
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.3746
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2749,
+          -0.4111,
+          -0.0531,
+          -0.4248
+        ],
+        "folds_positive": 0
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "TrendPullbackShort::BEARISH_TREND": {
+      "overall": {
+        "trades": 22,
+        "win_rate": 0.5455,
+        "avg_r": 0.0251,
+        "expectancy_r": 0.0251,
+        "expectancy_usd": 0.13,
+        "profit_factor": 1.099,
+        "max_consec_losses": 3
+      },
+      "first_half": {
+        "trades": 11,
+        "win_rate": 0.6364,
+        "avg_r": 0.2871,
+        "expectancy_r": 0.2871,
+        "expectancy_usd": 1.44,
+        "profit_factor": 3.094,
+        "max_consec_losses": 4
+      },
+      "second_half": {
+        "trades": 11,
+        "win_rate": 0.4545,
+        "avg_r": -0.2369,
+        "expectancy_r": -0.2369,
+        "expectancy_usd": -1.18,
+        "profit_factor": 0.363,
+        "max_consec_losses": 2
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -4.588,
+        "p50_total_r": 0.482,
+        "p95_max_drawdown_r": 5.596
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.0456
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          0.139,
+          0.6179,
+          -0.327,
+          -0.2282
+        ],
+        "folds_positive": 2
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_InverseHeadAndShoulders::BEARISH_TREND": {
+      "overall": {
+        "trades": 94,
+        "win_rate": 0.1809,
+        "avg_r": -0.3809,
+        "expectancy_r": -0.3809,
+        "expectancy_usd": -1.9,
+        "profit_factor": 0.161,
+        "max_consec_losses": 14
+      },
+      "first_half": {
+        "trades": 47,
+        "win_rate": 0.1702,
+        "avg_r": -0.3999,
+        "expectancy_r": -0.3999,
+        "expectancy_usd": -2.0,
+        "profit_factor": 0.086,
+        "max_consec_losses": 13
+      },
+      "second_half": {
+        "trades": 47,
+        "win_rate": 0.1915,
+        "avg_r": -0.3619,
+        "expectancy_r": -0.3619,
+        "expectancy_usd": -1.81,
+        "profit_factor": 0.232,
+        "max_consec_losses": 13
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -43.089,
+        "p50_total_r": -35.985,
+        "p95_max_drawdown_r": 42.809
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.4357
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.4029,
+          -0.3872,
+          -0.3761,
+          -0.3594
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "MACDMomentumAccelerationLong::BULLISH_TREND": {
+      "overall": {
+        "trades": 63,
+        "win_rate": 0.2381,
+        "avg_r": -0.3302,
+        "expectancy_r": -0.3302,
+        "expectancy_usd": -1.65,
+        "profit_factor": 0.248,
+        "max_consec_losses": 9
+      },
+      "first_half": {
+        "trades": 31,
+        "win_rate": 0.1613,
+        "avg_r": -0.4642,
+        "expectancy_r": -0.4642,
+        "expectancy_usd": -2.32,
+        "profit_factor": 0.126,
+        "max_consec_losses": 7
+      },
+      "second_half": {
+        "trades": 32,
+        "win_rate": 0.3125,
+        "avg_r": -0.2003,
+        "expectancy_r": -0.2003,
+        "expectancy_usd": -1.0,
+        "profit_factor": 0.426,
+        "max_consec_losses": 6
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -28.646,
+        "p50_total_r": -20.606,
+        "p95_max_drawdown_r": 28.458
+      },
+      "jackpot_test": {
+        "trades_removed": 2,
+        "expectancy_r_after": -0.3917
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.4624,
+          -0.4463,
+          -0.2783,
+          -0.1666
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_AscendingTriangle::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 6,
+        "win_rate": 0.3333,
+        "avg_r": -0.2548,
+        "expectancy_r": -0.2548,
+        "expectancy_usd": -1.27,
+        "profit_factor": 0.242,
+        "max_consec_losses": 4
+      },
+      "first_half": {
+        "trades": 3,
+        "win_rate": 0.3333,
+        "avg_r": -0.276,
+        "expectancy_r": -0.276,
+        "expectancy_usd": -1.38,
+        "profit_factor": 0.228,
+        "max_consec_losses": 2
+      },
+      "second_half": {
+        "trades": 3,
+        "win_rate": 0.3333,
+        "avg_r": -0.2337,
+        "expectancy_r": -0.2337,
+        "expectancy_usd": -1.17,
+        "profit_factor": 0.259,
+        "max_consec_losses": 2
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_AscendingTriangle::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 63,
+        "win_rate": 0.2857,
+        "avg_r": -0.2551,
+        "expectancy_r": -0.2551,
+        "expectancy_usd": -1.28,
+        "profit_factor": 0.23,
+        "max_consec_losses": 9
+      },
+      "first_half": {
+        "trades": 31,
+        "win_rate": 0.1613,
+        "avg_r": -0.3645,
+        "expectancy_r": -0.3645,
+        "expectancy_usd": -1.82,
+        "profit_factor": 0.14,
+        "max_consec_losses": 11
+      },
+      "second_half": {
+        "trades": 32,
+        "win_rate": 0.4062,
+        "avg_r": -0.1491,
+        "expectancy_r": -0.1491,
+        "expectancy_usd": -0.75,
+        "profit_factor": 0.384,
+        "max_consec_losses": 4
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -22.21,
+        "p50_total_r": -16.155,
+        "p95_max_drawdown_r": 21.862
+      },
+      "jackpot_test": {
+        "trades_removed": 2,
+        "expectancy_r_after": -0.3053
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.4947,
+          -0.2171,
+          -0.1165,
+          -0.2027
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "OrderBlockRetestLong::BULLISH_TREND": {
+      "overall": {
+        "trades": 50,
+        "win_rate": 0.22,
+        "avg_r": -0.3788,
+        "expectancy_r": -0.3788,
+        "expectancy_usd": -1.89,
+        "profit_factor": 0.173,
+        "max_consec_losses": 16
+      },
+      "first_half": {
+        "trades": 25,
+        "win_rate": 0.2,
+        "avg_r": -0.3547,
+        "expectancy_r": -0.3547,
+        "expectancy_usd": -1.77,
+        "profit_factor": 0.202,
+        "max_consec_losses": 13
+      },
+      "second_half": {
+        "trades": 25,
+        "win_rate": 0.24,
+        "avg_r": -0.4028,
+        "expectancy_r": -0.4028,
+        "expectancy_usd": -2.01,
+        "profit_factor": 0.146,
+        "max_consec_losses": 6
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -25.345,
+        "p50_total_r": -19.223,
+        "p95_max_drawdown_r": 25.079
+      },
+      "jackpot_test": {
+        "trades_removed": 2,
+        "expectancy_r_after": -0.4436
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.4944,
+          -0.2649,
+          -0.451,
+          -0.3154
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_DoubleBottom::BULLISH_TREND": {
+      "overall": {
+        "trades": 23,
+        "win_rate": 0.1739,
+        "avg_r": -0.4602,
+        "expectancy_r": -0.4602,
+        "expectancy_usd": -2.3,
+        "profit_factor": 0.171,
+        "max_consec_losses": 7
+      },
+      "first_half": {
+        "trades": 11,
+        "win_rate": 0.3636,
+        "avg_r": -0.2593,
+        "expectancy_r": -0.2593,
+        "expectancy_usd": -1.3,
+        "profit_factor": 0.433,
+        "max_consec_losses": 4
+      },
+      "second_half": {
+        "trades": 12,
+        "win_rate": 0.0,
+        "avg_r": -0.6444,
+        "expectancy_r": -0.6444,
+        "expectancy_usd": -3.22,
+        "profit_factor": 0.0,
+        "max_consec_losses": 12
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -14.813,
+        "p50_total_r": -10.871,
+        "p95_max_drawdown_r": 14.314
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.5516
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.1239,
+          -0.2922,
+          -0.6468,
+          -0.6588
+        ],
+        "folds_positive": 0
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_DoubleBottom::BEARISH_TREND": {
+      "overall": {
+        "trades": 43,
+        "win_rate": 0.1628,
+        "avg_r": -0.5003,
+        "expectancy_r": -0.5003,
+        "expectancy_usd": -2.5,
+        "profit_factor": 0.114,
+        "max_consec_losses": 16
+      },
+      "first_half": {
+        "trades": 21,
+        "win_rate": 0.1905,
+        "avg_r": -0.4788,
+        "expectancy_r": -0.4788,
+        "expectancy_usd": -2.39,
+        "profit_factor": 0.135,
+        "max_consec_losses": 5
+      },
+      "second_half": {
+        "trades": 22,
+        "win_rate": 0.1364,
+        "avg_r": -0.5209,
+        "expectancy_r": -0.5209,
+        "expectancy_usd": -2.6,
+        "profit_factor": 0.095,
+        "max_consec_losses": 11
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -26.584,
+        "p50_total_r": -21.624,
+        "p95_max_drawdown_r": 26.019
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.5341
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.4828,
+          -0.4571,
+          -0.552,
+          -0.5072
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ChartPattern_DoubleTop::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 34,
+        "win_rate": 0.4118,
+        "avg_r": -0.1533,
+        "expectancy_r": -0.1533,
+        "expectancy_usd": -0.77,
+        "profit_factor": 0.584,
+        "max_consec_losses": 5
+      },
+      "first_half": {
+        "trades": 17,
+        "win_rate": 0.2353,
+        "avg_r": -0.3974,
+        "expectancy_r": -0.3974,
+        "expectancy_usd": -1.99,
+        "profit_factor": 0.181,
+        "max_consec_losses": 7
+      },
+      "second_half": {
+        "trades": 17,
+        "win_rate": 0.5882,
+        "avg_r": 0.0909,
+        "expectancy_r": 0.0909,
+        "expectancy_usd": 0.45,
+        "profit_factor": 1.361,
+        "max_consec_losses": 2
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -12.217,
+        "p50_total_r": -5.458,
+        "p95_max_drawdown_r": 12.704
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.205
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.4925,
+          -0.2368,
+          -0.245,
+          0.2583
+        ],
+        "folds_positive": 1
+      },
+      "flag": "DISABLE"
+    },
+    "TTMSqueezeLong::BULLISH_TREND": {
+      "overall": {
+        "trades": 19,
+        "win_rate": 0.1053,
+        "avg_r": -0.4102,
+        "expectancy_r": -0.4102,
+        "expectancy_usd": -2.05,
+        "profit_factor": 0.048,
+        "max_consec_losses": 9
+      },
+      "first_half": {
+        "trades": 9,
+        "win_rate": 0.1111,
+        "avg_r": -0.4723,
+        "expectancy_r": -0.4723,
+        "expectancy_usd": -2.36,
+        "profit_factor": 0.034,
+        "max_consec_losses": 4
+      },
+      "second_half": {
+        "trades": 10,
+        "win_rate": 0.1,
+        "avg_r": -0.3543,
+        "expectancy_r": -0.3543,
+        "expectancy_usd": -1.77,
+        "profit_factor": 0.065,
+        "max_consec_losses": 8
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -10.339,
+        "p50_total_r": -7.826,
+        "p95_max_drawdown_r": 9.954
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.4466
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_DoubleTop::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 4,
+        "win_rate": 0.5,
+        "avg_r": 0.3372,
+        "expectancy_r": 0.3372,
+        "expectancy_usd": 1.69,
+        "profit_factor": 2.625,
+        "max_consec_losses": 1
+      },
+      "first_half": {
+        "trades": 2,
+        "win_rate": 0.0,
+        "avg_r": -0.4149,
+        "expectancy_r": -0.4149,
+        "expectancy_usd": -2.07,
+        "profit_factor": 0.0,
+        "max_consec_losses": 2
+      },
+      "second_half": {
+        "trades": 2,
+        "win_rate": 1.0,
+        "avg_r": 1.0892,
+        "expectancy_r": 1.0892,
+        "expectancy_usd": 5.45,
+        "profit_factor": null,
+        "max_consec_losses": 0
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_DoubleBottom::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 15,
+        "win_rate": 0.0667,
+        "avg_r": -0.4569,
+        "expectancy_r": -0.4569,
+        "expectancy_usd": -2.28,
+        "profit_factor": 0.034,
+        "max_consec_losses": 7
+      },
+      "first_half": {
+        "trades": 7,
+        "win_rate": 0.1429,
+        "avg_r": -0.5744,
+        "expectancy_r": -0.5744,
+        "expectancy_usd": -2.87,
+        "profit_factor": 0.057,
+        "max_consec_losses": 3
+      },
+      "second_half": {
+        "trades": 8,
+        "win_rate": 0.0,
+        "avg_r": -0.354,
+        "expectancy_r": -0.354,
+        "expectancy_usd": -1.77,
+        "profit_factor": 0.0,
+        "max_consec_losses": 8
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -9.346,
+        "p50_total_r": -6.708,
+        "p95_max_drawdown_r": 8.818
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.5069
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_AscendingTriangle::BEARISH_TREND": {
+      "overall": {
+        "trades": 16,
+        "win_rate": 0.375,
+        "avg_r": -0.3279,
+        "expectancy_r": -0.3279,
+        "expectancy_usd": -1.64,
+        "profit_factor": 0.222,
+        "max_consec_losses": 7
+      },
+      "first_half": {
+        "trades": 8,
+        "win_rate": 0.25,
+        "avg_r": -0.5743,
+        "expectancy_r": -0.5743,
+        "expectancy_usd": -2.87,
+        "profit_factor": 0.018,
+        "max_consec_losses": 5
+      },
+      "second_half": {
+        "trades": 8,
+        "win_rate": 0.5,
+        "avg_r": -0.0814,
+        "expectancy_r": -0.0814,
+        "expectancy_usd": -0.41,
+        "profit_factor": 0.684,
+        "max_consec_losses": 2
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -8.783,
+        "p50_total_r": -5.314,
+        "p95_max_drawdown_r": 8.5
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.4088
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ValueAreaLowRejection::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 115,
+        "win_rate": 0.113,
+        "avg_r": -0.3103,
+        "expectancy_r": -0.3103,
+        "expectancy_usd": -1.55,
+        "profit_factor": 0.082,
+        "max_consec_losses": 17
+      },
+      "first_half": {
+        "trades": 57,
+        "win_rate": 0.1228,
+        "avg_r": -0.2901,
+        "expectancy_r": -0.2901,
+        "expectancy_usd": -1.45,
+        "profit_factor": 0.088,
+        "max_consec_losses": 12
+      },
+      "second_half": {
+        "trades": 58,
+        "win_rate": 0.1034,
+        "avg_r": -0.3302,
+        "expectancy_r": -0.3302,
+        "expectancy_usd": -1.65,
+        "profit_factor": 0.076,
+        "max_consec_losses": 17
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -41.369,
+        "p50_total_r": -35.593,
+        "p95_max_drawdown_r": 41.047
+      },
+      "jackpot_test": {
+        "trades_removed": 3,
+        "expectancy_r_after": -0.3376
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2378,
+          -0.3421,
+          -0.3344,
+          -0.3254
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "BollingerSqueezeBreakoutLong::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 7,
+        "win_rate": 0.0,
+        "avg_r": -0.3285,
+        "expectancy_r": -0.3285,
+        "expectancy_usd": -1.64,
+        "profit_factor": 0.0,
+        "max_consec_losses": 7
+      },
+      "first_half": {
+        "trades": 3,
+        "win_rate": 0.0,
+        "avg_r": -0.2931,
+        "expectancy_r": -0.2931,
+        "expectancy_usd": -1.47,
+        "profit_factor": 0.0,
+        "max_consec_losses": 3
+      },
+      "second_half": {
+        "trades": 4,
+        "win_rate": 0.0,
+        "avg_r": -0.3551,
+        "expectancy_r": -0.3551,
+        "expectancy_usd": -1.78,
+        "profit_factor": 0.0,
+        "max_consec_losses": 4
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_AscendingTriangle::BULLISH_TREND": {
+      "overall": {
+        "trades": 11,
+        "win_rate": 0.2727,
+        "avg_r": -0.206,
+        "expectancy_r": -0.206,
+        "expectancy_usd": -1.03,
+        "profit_factor": 0.453,
+        "max_consec_losses": 3
+      },
+      "first_half": {
+        "trades": 5,
+        "win_rate": 0.2,
+        "avg_r": -0.3283,
+        "expectancy_r": -0.3283,
+        "expectancy_usd": -1.64,
+        "profit_factor": 0.132,
+        "max_consec_losses": 2
+      },
+      "second_half": {
+        "trades": 6,
+        "win_rate": 0.3333,
+        "avg_r": -0.1041,
+        "expectancy_r": -0.1041,
+        "expectancy_usd": -0.52,
+        "profit_factor": 0.723,
+        "max_consec_losses": 3
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -5.117,
+        "p50_total_r": -2.498,
+        "p95_max_drawdown_r": 4.91
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.3651
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_BearFlag::BEARISH_TREND": {
+      "overall": {
+        "trades": 1,
+        "win_rate": 0.0,
+        "avg_r": -1.2423,
+        "expectancy_r": -1.2423,
+        "expectancy_usd": -6.21,
+        "profit_factor": 0.0,
+        "max_consec_losses": 1
+      },
+      "first_half": {
+        "trades": 0,
+        "win_rate": null,
+        "avg_r": null,
+        "expectancy_r": null,
+        "expectancy_usd": null,
+        "profit_factor": null,
+        "max_consec_losses": 0
+      },
+      "second_half": {
+        "trades": 1,
+        "win_rate": 0.0,
+        "avg_r": -1.2423,
+        "expectancy_r": -1.2423,
+        "expectancy_usd": -6.21,
+        "profit_factor": 0.0,
+        "max_consec_losses": 1
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "TrendPullbackLong::BULLISH_TREND": {
+      "overall": {
+        "trades": 17,
+        "win_rate": 0.1765,
+        "avg_r": -0.4681,
+        "expectancy_r": -0.4681,
+        "expectancy_usd": -2.34,
+        "profit_factor": 0.05,
+        "max_consec_losses": 11
+      },
+      "first_half": {
+        "trades": 8,
+        "win_rate": 0.125,
+        "avg_r": -0.6141,
+        "expectancy_r": -0.6141,
+        "expectancy_usd": -3.07,
+        "profit_factor": 0.012,
+        "max_consec_losses": 6
+      },
+      "second_half": {
+        "trades": 9,
+        "win_rate": 0.2222,
+        "avg_r": -0.3384,
+        "expectancy_r": -0.3384,
+        "expectancy_usd": -1.69,
+        "profit_factor": 0.105,
+        "max_consec_losses": 6
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -10.458,
+        "p50_total_r": -7.987,
+        "p95_max_drawdown_r": 10.016
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.5127
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_DescendingTriangle::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 7,
+        "win_rate": 0.1429,
+        "avg_r": -0.4073,
+        "expectancy_r": -0.4073,
+        "expectancy_usd": -2.04,
+        "profit_factor": 0.079,
+        "max_consec_losses": 5
+      },
+      "first_half": {
+        "trades": 3,
+        "win_rate": 0.0,
+        "avg_r": -0.7365,
+        "expectancy_r": -0.7365,
+        "expectancy_usd": -3.68,
+        "profit_factor": 0.0,
+        "max_consec_losses": 3
+      },
+      "second_half": {
+        "trades": 4,
+        "win_rate": 0.25,
+        "avg_r": -0.1605,
+        "expectancy_r": -0.1605,
+        "expectancy_usd": -0.8,
+        "profit_factor": 0.277,
+        "max_consec_losses": 2
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_InverseHeadAndShoulders::BULLISH_TREND": {
+      "overall": {
+        "trades": 20,
+        "win_rate": 0.35,
+        "avg_r": -0.2364,
+        "expectancy_r": -0.2364,
+        "expectancy_usd": -1.18,
+        "profit_factor": 0.458,
+        "max_consec_losses": 7
+      },
+      "first_half": {
+        "trades": 10,
+        "win_rate": 0.4,
+        "avg_r": -0.252,
+        "expectancy_r": -0.252,
+        "expectancy_usd": -1.26,
+        "profit_factor": 0.437,
+        "max_consec_losses": 4
+      },
+      "second_half": {
+        "trades": 10,
+        "win_rate": 0.3,
+        "avg_r": -0.2209,
+        "expectancy_r": -0.2209,
+        "expectancy_usd": -1.1,
+        "profit_factor": 0.48,
+        "max_consec_losses": 4
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -10.185,
+        "p50_total_r": -4.724,
+        "p95_max_drawdown_r": 10.298
+      },
+      "jackpot_test": {
+        "trades_removed": 1,
+        "expectancy_r_after": -0.3303
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.0848,
+          -0.4191,
+          -0.3235,
+          -0.1182
+        ],
+        "folds_positive": 0
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_BearFlag::BULLISH_TREND": {
+      "overall": {
+        "trades": 1,
+        "win_rate": 0.0,
+        "avg_r": -0.3868,
+        "expectancy_r": -0.3868,
+        "expectancy_usd": -1.93,
+        "profit_factor": 0.0,
+        "max_consec_losses": 1
+      },
+      "first_half": {
+        "trades": 0,
+        "win_rate": null,
+        "avg_r": null,
+        "expectancy_r": null,
+        "expectancy_usd": null,
+        "profit_factor": null,
+        "max_consec_losses": 0
+      },
+      "second_half": {
+        "trades": 1,
+        "win_rate": 0.0,
+        "avg_r": -0.3868,
+        "expectancy_r": -0.3868,
+        "expectancy_usd": -1.93,
+        "profit_factor": 0.0,
+        "max_consec_losses": 1
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "RangeBoundarySnapbackShort::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 9,
+        "win_rate": 0.4444,
+        "avg_r": -0.3316,
+        "expectancy_r": -0.3316,
+        "expectancy_usd": -1.66,
+        "profit_factor": 0.188,
+        "max_consec_losses": 2
+      },
+      "first_half": {
+        "trades": 4,
+        "win_rate": 0.25,
+        "avg_r": -0.4979,
+        "expectancy_r": -0.4979,
+        "expectancy_usd": -2.49,
+        "profit_factor": 0.061,
+        "max_consec_losses": 2
+      },
+      "second_half": {
+        "trades": 5,
+        "win_rate": 0.6,
+        "avg_r": -0.1985,
+        "expectancy_r": -0.1985,
+        "expectancy_usd": -0.99,
+        "profit_factor": 0.361,
+        "max_consec_losses": 1
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "BollingerSqueezeBreakoutLong::BULLISH_TREND": {
+      "overall": {
+        "trades": 3,
+        "win_rate": 0.0,
+        "avg_r": -0.6245,
+        "expectancy_r": -0.6245,
+        "expectancy_usd": -3.12,
+        "profit_factor": 0.0,
+        "max_consec_losses": 3
+      },
+      "first_half": {
+        "trades": 1,
+        "win_rate": 0.0,
+        "avg_r": -0.6244,
+        "expectancy_r": -0.6244,
+        "expectancy_usd": -3.12,
+        "profit_factor": 0.0,
+        "max_consec_losses": 1
+      },
+      "second_half": {
+        "trades": 2,
+        "win_rate": 0.0,
+        "avg_r": -0.6245,
+        "expectancy_r": -0.6245,
+        "expectancy_usd": -3.12,
+        "profit_factor": 0.0,
+        "max_consec_losses": 2
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "OpeningRangeBreakout::BULLISH_TREND": {
+      "overall": {
+        "trades": 2,
+        "win_rate": 0.5,
+        "avg_r": 0.7359,
+        "expectancy_r": 0.7359,
+        "expectancy_usd": 3.68,
+        "profit_factor": 20.35,
+        "max_consec_losses": 1
+      },
+      "first_half": {
+        "trades": 1,
+        "win_rate": 1.0,
+        "avg_r": 1.5478,
+        "expectancy_r": 1.5478,
+        "expectancy_usd": 7.74,
+        "profit_factor": null,
+        "max_consec_losses": 0
+      },
+      "second_half": {
+        "trades": 1,
+        "win_rate": 0.0,
+        "avg_r": -0.0761,
+        "expectancy_r": -0.0761,
+        "expectancy_usd": -0.38,
+        "profit_factor": 0.0,
+        "max_consec_losses": 1
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_BearFlag::MEAN_REVERSION_RANGE": {
+      "overall": {
+        "trades": 1,
+        "win_rate": 0.0,
+        "avg_r": -0.8377,
+        "expectancy_r": -0.8377,
+        "expectancy_usd": -4.19,
+        "profit_factor": 0.0,
+        "max_consec_losses": 1
+      },
+      "first_half": {
+        "trades": 0,
+        "win_rate": null,
+        "avg_r": null,
+        "expectancy_r": null,
+        "expectancy_usd": null,
+        "profit_factor": null,
+        "max_consec_losses": 0
+      },
+      "second_half": {
+        "trades": 1,
+        "win_rate": 0.0,
+        "avg_r": -0.8377,
+        "expectancy_r": -0.8377,
+        "expectancy_usd": -4.19,
+        "profit_factor": 0.0,
+        "max_consec_losses": 1
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_BullFlag::BULLISH_TREND": {
+      "overall": {
+        "trades": 1,
+        "win_rate": 1.0,
+        "avg_r": 1.491,
+        "expectancy_r": 1.491,
+        "expectancy_usd": 7.46,
+        "profit_factor": null,
+        "max_consec_losses": 0
+      },
+      "first_half": {
+        "trades": 0,
+        "win_rate": null,
+        "avg_r": null,
+        "expectancy_r": null,
+        "expectancy_usd": null,
+        "profit_factor": null,
+        "max_consec_losses": 0
+      },
+      "second_half": {
+        "trades": 1,
+        "win_rate": 1.0,
+        "avg_r": 1.491,
+        "expectancy_r": 1.491,
+        "expectancy_usd": 7.46,
+        "profit_factor": null,
+        "max_consec_losses": 0
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_DoubleBottom::DAY_TRADE_MOMENTUM": {
+      "overall": {
+        "trades": 3,
+        "win_rate": 0.6667,
+        "avg_r": -0.0509,
+        "expectancy_r": -0.0509,
+        "expectancy_usd": -0.25,
+        "profit_factor": 0.67,
+        "max_consec_losses": 1
+      },
+      "first_half": {
+        "trades": 1,
+        "win_rate": 1.0,
+        "avg_r": 0.245,
+        "expectancy_r": 0.245,
+        "expectancy_usd": 1.22,
+        "profit_factor": null,
+        "max_consec_losses": 0
+      },
+      "second_half": {
+        "trades": 2,
+        "win_rate": 0.5,
+        "avg_r": -0.1988,
+        "expectancy_r": -0.1988,
+        "expectancy_usd": -0.99,
+        "profit_factor": 0.14,
+        "max_consec_losses": 1
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    },
+    "ChartPattern_BullFlag::BEARISH_TREND": {
+      "overall": {
+        "trades": 1,
+        "win_rate": 0.0,
+        "avg_r": -0.8278,
+        "expectancy_r": -0.8278,
+        "expectancy_usd": -4.14,
+        "profit_factor": 0.0,
+        "max_consec_losses": 1
+      },
+      "first_half": {
+        "trades": 0,
+        "win_rate": null,
+        "avg_r": null,
+        "expectancy_r": null,
+        "expectancy_usd": null,
+        "profit_factor": null,
+        "max_consec_losses": 0
+      },
+      "second_half": {
+        "trades": 1,
+        "win_rate": 0.0,
+        "avg_r": -0.8278,
+        "expectancy_r": -0.8278,
+        "expectancy_usd": -4.14,
+        "profit_factor": 0.0,
+        "max_consec_losses": 1
+      },
+      "monte_carlo": {
+        "n_sims": 0,
+        "p5_total_r": null,
+        "p50_total_r": null,
+        "p95_max_drawdown_r": null
+      },
+      "jackpot_test": {
+        "trades_removed": 0,
+        "expectancy_r_after": null
+      },
+      "walk_forward": {
+        "n_folds": 0,
+        "fold_expectancies": [],
+        "folds_positive": null
+      },
+      "flag": "INSUFFICIENT"
+    }
+  },
+  "by_symbol": {
+    "BTCUSDT": {
+      "overall": {
+        "trades": 399,
+        "win_rate": 0.203,
+        "avg_r": -0.272,
+        "expectancy_r": -0.272,
+        "expectancy_usd": -1.36,
+        "profit_factor": 0.162,
+        "max_consec_losses": 35
+      },
+      "first_half": {
+        "trades": 199,
+        "win_rate": 0.1759,
+        "avg_r": -0.2478,
+        "expectancy_r": -0.2478,
+        "expectancy_usd": -1.24,
+        "profit_factor": 0.162,
+        "max_consec_losses": 35
+      },
+      "second_half": {
+        "trades": 200,
+        "win_rate": 0.23,
+        "avg_r": -0.2961,
+        "expectancy_r": -0.2961,
+        "expectancy_usd": -1.48,
+        "profit_factor": 0.162,
+        "max_consec_losses": 26
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -122.168,
+        "p50_total_r": -109.211,
+        "p95_max_drawdown_r": 122.119
+      },
+      "jackpot_test": {
+        "trades_removed": 12,
+        "expectancy_r_after": -0.312
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2795,
+          -0.2211,
+          -0.295,
+          -0.2919
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ETHUSDT": {
+      "overall": {
+        "trades": 462,
+        "win_rate": 0.21,
+        "avg_r": -0.28,
+        "expectancy_r": -0.28,
+        "expectancy_usd": -1.4,
+        "profit_factor": 0.198,
+        "max_consec_losses": 20
+      },
+      "first_half": {
+        "trades": 231,
+        "win_rate": 0.1645,
+        "avg_r": -0.2723,
+        "expectancy_r": -0.2723,
+        "expectancy_usd": -1.36,
+        "profit_factor": 0.153,
+        "max_consec_losses": 20
+      },
+      "second_half": {
+        "trades": 231,
+        "win_rate": 0.2554,
+        "avg_r": -0.2878,
+        "expectancy_r": -0.2878,
+        "expectancy_usd": -1.44,
+        "profit_factor": 0.237,
+        "max_consec_losses": 12
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -144.489,
+        "p50_total_r": -128.702,
+        "p95_max_drawdown_r": 144.383
+      },
+      "jackpot_test": {
+        "trades_removed": 14,
+        "expectancy_r_after": -0.33
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2905,
+          -0.2586,
+          -0.2667,
+          -0.3039
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "SOLUSDT": {
+      "overall": {
+        "trades": 437,
+        "win_rate": 0.2677,
+        "avg_r": -0.248,
+        "expectancy_r": -0.248,
+        "expectancy_usd": -1.24,
+        "profit_factor": 0.304,
+        "max_consec_losses": 23
+      },
+      "first_half": {
+        "trades": 218,
+        "win_rate": 0.2661,
+        "avg_r": -0.2246,
+        "expectancy_r": -0.2246,
+        "expectancy_usd": -1.12,
+        "profit_factor": 0.365,
+        "max_consec_losses": 14
+      },
+      "second_half": {
+        "trades": 219,
+        "win_rate": 0.2694,
+        "avg_r": -0.2712,
+        "expectancy_r": -0.2712,
+        "expectancy_usd": -1.36,
+        "profit_factor": 0.243,
+        "max_consec_losses": 23
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -126.783,
+        "p50_total_r": -109.05,
+        "p95_max_drawdown_r": 127.066
+      },
+      "jackpot_test": {
+        "trades_removed": 13,
+        "expectancy_r_after": -0.3012
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2466,
+          -0.2026,
+          -0.2591,
+          -0.2832
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "BNBUSDT": {
+      "overall": {
+        "trades": 426,
+        "win_rate": 0.1972,
+        "avg_r": -0.232,
+        "expectancy_r": -0.232,
+        "expectancy_usd": -1.16,
+        "profit_factor": 0.235,
+        "max_consec_losses": 30
+      },
+      "first_half": {
+        "trades": 213,
+        "win_rate": 0.1831,
+        "avg_r": -0.2178,
+        "expectancy_r": -0.2178,
+        "expectancy_usd": -1.09,
+        "profit_factor": 0.22,
+        "max_consec_losses": 25
+      },
+      "second_half": {
+        "trades": 213,
+        "win_rate": 0.2113,
+        "avg_r": -0.2463,
+        "expectancy_r": -0.2463,
+        "expectancy_usd": -1.23,
+        "profit_factor": 0.249,
+        "max_consec_losses": 30
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -112.585,
+        "p50_total_r": -99.478,
+        "p95_max_drawdown_r": 112.606
+      },
+      "jackpot_test": {
+        "trades_removed": 13,
+        "expectancy_r_after": -0.28
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2156,
+          -0.2161,
+          -0.264,
+          -0.2325
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "XRPUSDT": {
+      "overall": {
+        "trades": 518,
+        "win_rate": 0.2548,
+        "avg_r": -0.2848,
+        "expectancy_r": -0.2848,
+        "expectancy_usd": -1.42,
+        "profit_factor": 0.198,
+        "max_consec_losses": 28
+      },
+      "first_half": {
+        "trades": 259,
+        "win_rate": 0.2124,
+        "avg_r": -0.2883,
+        "expectancy_r": -0.2883,
+        "expectancy_usd": -1.44,
+        "profit_factor": 0.174,
+        "max_consec_losses": 28
+      },
+      "second_half": {
+        "trades": 259,
+        "win_rate": 0.2973,
+        "avg_r": -0.2813,
+        "expectancy_r": -0.2813,
+        "expectancy_usd": -1.41,
+        "profit_factor": 0.221,
+        "max_consec_losses": 17
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -164.069,
+        "p50_total_r": -147.834,
+        "p95_max_drawdown_r": 164.108
+      },
+      "jackpot_test": {
+        "trades_removed": 16,
+        "expectancy_r_after": -0.3314
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2848,
+          -0.2895,
+          -0.2621,
+          -0.3024
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "ADAUSDT": {
+      "overall": {
+        "trades": 492,
+        "win_rate": 0.2317,
+        "avg_r": -0.2891,
+        "expectancy_r": -0.2891,
+        "expectancy_usd": -1.45,
+        "profit_factor": 0.249,
+        "max_consec_losses": 20
+      },
+      "first_half": {
+        "trades": 246,
+        "win_rate": 0.1748,
+        "avg_r": -0.3047,
+        "expectancy_r": -0.3047,
+        "expectancy_usd": -1.52,
+        "profit_factor": 0.207,
+        "max_consec_losses": 20
+      },
+      "second_half": {
+        "trades": 246,
+        "win_rate": 0.2886,
+        "avg_r": -0.2735,
+        "expectancy_r": -0.2735,
+        "expectancy_usd": -1.37,
+        "profit_factor": 0.29,
+        "max_consec_losses": 16
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -161.917,
+        "p50_total_r": -143.692,
+        "p95_max_drawdown_r": 162.328
+      },
+      "jackpot_test": {
+        "trades_removed": 15,
+        "expectancy_r_after": -0.3433
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3565,
+          -0.2528,
+          -0.2713,
+          -0.2758
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "DOGEUSDT": {
+      "overall": {
+        "trades": 647,
+        "win_rate": 0.2164,
+        "avg_r": -0.2851,
+        "expectancy_r": -0.2851,
+        "expectancy_usd": -1.43,
+        "profit_factor": 0.194,
+        "max_consec_losses": 49
+      },
+      "first_half": {
+        "trades": 323,
+        "win_rate": 0.192,
+        "avg_r": -0.289,
+        "expectancy_r": -0.289,
+        "expectancy_usd": -1.45,
+        "profit_factor": 0.148,
+        "max_consec_losses": 49
+      },
+      "second_half": {
+        "trades": 324,
+        "win_rate": 0.2407,
+        "avg_r": -0.2811,
+        "expectancy_r": -0.2811,
+        "expectancy_usd": -1.41,
+        "profit_factor": 0.237,
+        "max_consec_losses": 20
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -203.317,
+        "p50_total_r": -184.28,
+        "p95_max_drawdown_r": 202.943
+      },
+      "jackpot_test": {
+        "trades_removed": 19,
+        "expectancy_r_after": -0.3326
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2896,
+          -0.2918,
+          -0.2864,
+          -0.2726
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "LINKUSDT": {
+      "overall": {
+        "trades": 583,
+        "win_rate": 0.2624,
+        "avg_r": -0.272,
+        "expectancy_r": -0.272,
+        "expectancy_usd": -1.36,
+        "profit_factor": 0.278,
+        "max_consec_losses": 14
+      },
+      "first_half": {
+        "trades": 291,
+        "win_rate": 0.2818,
+        "avg_r": -0.2639,
+        "expectancy_r": -0.2639,
+        "expectancy_usd": -1.32,
+        "profit_factor": 0.29,
+        "max_consec_losses": 12
+      },
+      "second_half": {
+        "trades": 292,
+        "win_rate": 0.2432,
+        "avg_r": -0.2802,
+        "expectancy_r": -0.2802,
+        "expectancy_usd": -1.4,
+        "profit_factor": 0.266,
+        "max_consec_losses": 14
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -178.816,
+        "p50_total_r": -158.709,
+        "p95_max_drawdown_r": 178.792
+      },
+      "jackpot_test": {
+        "trades_removed": 17,
+        "expectancy_r_after": -0.3255
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2944,
+          -0.2353,
+          -0.3187,
+          -0.2405
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "NEARUSDT": {
+      "overall": {
+        "trades": 646,
+        "win_rate": 0.3467,
+        "avg_r": -0.3109,
+        "expectancy_r": -0.3109,
+        "expectancy_usd": -1.55,
+        "profit_factor": 0.332,
+        "max_consec_losses": 10
+      },
+      "first_half": {
+        "trades": 323,
+        "win_rate": 0.3437,
+        "avg_r": -0.3043,
+        "expectancy_r": -0.3043,
+        "expectancy_usd": -1.52,
+        "profit_factor": 0.314,
+        "max_consec_losses": 9
+      },
+      "second_half": {
+        "trades": 323,
+        "win_rate": 0.3498,
+        "avg_r": -0.3175,
+        "expectancy_r": -0.3175,
+        "expectancy_usd": -1.59,
+        "profit_factor": 0.348,
+        "max_consec_losses": 10
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -228.324,
+        "p50_total_r": -200.403,
+        "p95_max_drawdown_r": 228.843
+      },
+      "jackpot_test": {
+        "trades_removed": 19,
+        "expectancy_r_after": -0.3668
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.2866,
+          -0.3254,
+          -0.3408,
+          -0.2911
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    },
+    "AVAXUSDT": {
+      "overall": {
+        "trades": 564,
+        "win_rate": 0.2677,
+        "avg_r": -0.2957,
+        "expectancy_r": -0.2957,
+        "expectancy_usd": -1.48,
+        "profit_factor": 0.243,
+        "max_consec_losses": 24
+      },
+      "first_half": {
+        "trades": 282,
+        "win_rate": 0.2199,
+        "avg_r": -0.3236,
+        "expectancy_r": -0.3236,
+        "expectancy_usd": -1.62,
+        "profit_factor": 0.179,
+        "max_consec_losses": 24
+      },
+      "second_half": {
+        "trades": 282,
+        "win_rate": 0.3156,
+        "avg_r": -0.2679,
+        "expectancy_r": -0.2679,
+        "expectancy_usd": -1.34,
+        "profit_factor": 0.307,
+        "max_consec_losses": 13
+      },
+      "monte_carlo": {
+        "n_sims": 1000,
+        "p5_total_r": -186.152,
+        "p50_total_r": -166.606,
+        "p95_max_drawdown_r": 185.884
+      },
+      "jackpot_test": {
+        "trades_removed": 17,
+        "expectancy_r_after": -0.3493
+      },
+      "walk_forward": {
+        "n_folds": 4,
+        "fold_expectancies": [
+          -0.3418,
+          -0.3055,
+          -0.2582,
+          -0.2775
+        ],
+        "folds_positive": 0
+      },
+      "flag": "DISABLE"
+    }
+  }
+}

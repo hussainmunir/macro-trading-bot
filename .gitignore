@@ -61,3 +61,15 @@ local_data/
 logs/
 artifacts/reports/
 artifacts/experiments/
+
+# Heavy / regenerable runtime files (kept out of git)
+*.log
+*.tmp
+data/research/klines/
+data/research/*.csv
+data/research/*.pkl
+data/chart_captures/
+data/backups/
+data/research/klines*/
+data/research/xau_history/
+

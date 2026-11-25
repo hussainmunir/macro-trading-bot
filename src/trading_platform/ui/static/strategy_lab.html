@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Macro Desk · Strategy Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=20261113_stratlab">
+  <style>
+    .sl-header {
+      background: var(--bg-primary);
+      border-bottom: 2px solid var(--border-strong);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .sl-badge {
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .sl-container { max-width: 1520px; margin: 0 auto; padding: 24px; }
+    .sl-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .sl-card h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0 0 4px 0;
+    }
+    .sl-card .sl-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .sl-note {
+      background: var(--surface-2);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .sl-table-wrap { overflow-x: auto; }
+    table.sl-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+    table.sl-table th {
+      text-align: left;
+      padding: 8px 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-strong);
+      position: sticky;
+      top: 0;
+      background: var(--surface-1);
+      cursor: pointer;
+      user-select: none;
+    }
+    table.sl-table th.sl-sorted::after { content: " ▾"; color: var(--accent-cyan); }
+    table.sl-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+    table.sl-table tbody tr:hover { background: var(--surface-2); }
+    .sl-flag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .sl-flag-keep { background: rgba(79, 174, 132, 0.15); color: var(--accent-emerald); border: 1px solid var(--accent-emerald); }
+    .sl-flag-disable { background: rgba(222, 107, 98, 0.15); color: var(--accent-red); border: 1px solid var(--accent-red); }
+    .sl-flag-insufficient,
+    .sl-flag-watch { background: rgba(138, 169, 201, 0.15); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+    .pos { color: var(--accent-emerald); }
+    .neg { color: var(--accent-red); }
+    .sl-filter-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .sl-filter-bar select, .sl-filter-bar input {
+      background: #0f172a;
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+    }
+    .sl-filter-bar label { font-size: 12px; color: var(--text-muted); }
+    .sl-chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .sl-chart-box canvas {
+      width: 100%;
+      height: 260px;
+      display: block;
+    }
+    .sl-empty {
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 30px;
+      text-align: center;
+    }
+    .sl-win { color: var(--accent-emerald); font-weight: 700; }
+    .sl-loss { color: var(--accent-red); font-weight: 700; }
+    .sl-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .sl-pager button {
+      background: var(--border-color);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .sl-pager button:disabled { opacity: 0.4; cursor: default; }
+    @media (max-width: 900px) {
+      .sl-chart-grid { grid-template-columns: 1fr; }
+    }
+    .sl-rs-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .sl-rs-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .sl-rs-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--text-muted);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .sl-rs-dot.idle { background: var(--accent-cyan); }
+    .sl-rs-dot.running { background: var(--accent-emerald); box-shadow: 0 0 6px var(--accent-emerald); animation: sl-pulse 1.2s ease-in-out infinite; }
+    .sl-rs-dot.failed { background: var(--accent-red); }
+    @keyframes sl-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .sl-rs-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      flex: 1;
+    }
+    .sl-rs-btn {
+      background: var(--border-color);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 7px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sl-rs-btn:disabled { opacity: 0.5; cursor: default; }
+    .sl-rs-changes {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--text-main);
+    }
+    .sl-rs-change-row {
+      padding: 6px 10px;
+      margin-bottom: 4px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent-cyan);
+    }
+    .sl-rs-change-row.to-disable { border-left-color: var(--accent-red); }
+    .sl-rs-change-row.to-enable { border-left-color: var(--accent-emerald); }
+  </style>
+</head>
+<body>
+
+  <header class="sl-header">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <div>
+        <h1 style="font-size: 18px; font-weight: 700; color: var(--text-main); margin: 0;">Strategy Lab</h1>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Which setups actually make money, tested on real historical prices with real trading costs.</div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span class="sl-badge" id="sl-generated-badge">loading…</span>
+      <a href="/backtest" style="background: var(--border-color); color: var(--text-primary); text-decoration: none; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid var(--border-subtle);">Backtest lab</a>
+      <a href="/" style="background: var(--border-color); color: var(--text-primary); text-decoration: none; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid var(--border-subtle);">&larr; Back to desk</a>
+    </div>
+  </header>
+
+  <div class="sl-container">
+
+    <div class="sl-note" id="sl-method-note">
+      Loading methodology…
+    </div>
+
+    <div class="sl-card">
+      <h2>Research service</h2>
+      <div class="sl-sub">Runs on its own in the background — periodically re-grades every setup on fresh real market data, and automatically keeps the ones that are actually profitable (not just high win-rate) and disables the ones that aren't. Every change it makes is logged here with the exact numbers behind it.</div>
+      <div class="sl-rs-row">
+        <div class="sl-rs-status">
+          <span class="sl-rs-dot" id="sl-rs-dot"></span>
+          <span id="sl-rs-status-text">loading…</span>
+        </div>
+        <div class="sl-rs-meta" id="sl-rs-meta">—</div>
+        <button id="sl-rs-run-now" class="sl-rs-btn">Run now</button>
+      </div>
+      <div class="sl-rs-changes" id="sl-rs-changes"></div>
+      <div class="sl-sub" style="margin-top: 10px; margin-bottom: 0;">Run history</div>
+      <div class="sl-table-wrap">
+        <table class="sl-table" id="sl-rs-history-table">
+          <thead>
+            <tr><th>Started (UTC)</th><th>Trigger</th><th>Status</th><th>Trades replayed</th><th>Changes</th></tr>
+          </thead>
+          <tbody id="sl-rs-history-body"><tr><td colspan="5" class="sl-empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sl-card">
+      <h2>Setup scorecard</h2>
+      <div class="sl-sub">Every setup the bot can trade, replayed bar-by-bar on real Binance 1-minute history with real fees + slippage. A setup is only kept live if it is profitable (profit factor &gt; 1.2) <em>and</em> has positive expectancy in both the first and second half of the sample — win rate alone never decides this, since a strategy can be profitable at a 35% win rate or unprofitable at 90%.</div>
+      <div class="sl-filter-bar">
+        <label>Flag: <select id="sl-flag-filter"><option value="">All</option><option value="KEEP">KEEP</option><option value="DISABLE">DISABLE</option><option value="INSUFFICIENT">INSUFFICIENT</option><option value="WATCH">WATCH</option></select></label>
+        <label>Group by: <select id="sl-group-select"><option value="by_setup">Setup</option><option value="by_setup_regime">Setup × Regime</option><option value="by_symbol">Symbol</option></select></label>
+      </div>
+      <div class="sl-table-wrap">
+        <table class="sl-table" id="sl-scorecard-table">
+          <thead>
+            <tr>
+              <th data-key="name">Setup</th>
+              <th data-key="trades">Trades</th>
+              <th data-key="win_rate">Win rate</th>
+              <th data-key="avg_r">Avg R</th>
+              <th data-key="expectancy_usd">Expectancy ($/trade)</th>
+              <th data-key="profit_factor">Profit factor</th>
+              <th data-key="first_exp">1st half exp.</th>
+              <th data-key="second_exp">2nd half exp.</th>
+              <th data-key="max_consec_losses">Max losing streak</th>
+              <th data-key="flag">Flag</th>
+            </tr>
+          </thead>
+          <tbody id="sl-scorecard-body"><tr><td colspan="10" class="sl-empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sl-card">
+      <h2>At a glance</h2>
+      <div class="sl-sub">Win rate and profit factor per setup. Profit factor above 1.0 (dashed line) means the setup makes more on winners than it loses on losers.</div>
+      <div class="sl-chart-grid">
+        <div class="sl-chart-box">
+          <canvas id="sl-chart-winrate"></canvas>
+        </div>
+        <div class="sl-chart-box">
+          <canvas id="sl-chart-pf"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="sl-card">
+      <h2>Trade log</h2>
+      <div class="sl-sub">The individual historical trades behind the numbers above — entry, exit, and outcome for each.</div>
+      <div class="sl-filter-bar">
+        <label>Setup: <select id="sl-trade-setup-filter"><option value="">All</option></select></label>
+        <label>Symbol: <select id="sl-trade-symbol-filter"><option value="">All</option></select></label>
+        <label>Outcome: <select id="sl-trade-outcome-filter"><option value="">All</option><option value="win">Wins only</option><option value="loss">Losses only</option></select></label>
+      </div>
+      <div class="sl-table-wrap">
+        <table class="sl-table" id="sl-trades-table">
+          <thead>
+            <tr>
+              <th>Entry time (UTC)</th>
+              <th>Symbol</th>
+              <th>Setup</th>
+              <th>Regime</th>
+              <th>Dir</th>
+              <th>Entry</th>
+              <th>Exit</th>
+              <th>R</th>
+              <th>P&amp;L ($)</th>
+              <th>Outcome</th>
+              <th>Exit reason</th>
+            </tr>
+          </thead>
+          <tbody id="sl-trades-body"><tr><td colspan="11" class="sl-empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="sl-pager">
+        <span id="sl-trade-count">—</span>
+        <div>
+          <button id="sl-prev-page">&larr; Prev</button>
+          <span id="sl-page-label" style="margin: 0 10px;">Page 1</span>
+          <button id="sl-next-page">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const PAGE_SIZE = 50;
+    let allTrades = [];
+    let filteredTrades = [];
+    let tradePage = 0;
+    let scorecardSort = { key: 'profit_factor', dir: -1 };
+    let scorecardRaw = {};
+
+    function fmtPct(x) { return x === null || x === undefined ? '—' : (x * 100).toFixed(1) + '%'; }
+    function fmtNum(x, d = 2) { return x === null || x === undefined ? '—' : Number(x).toFixed(d); }
+    function fmtMoney(x) { return x === null || x === undefined ? '—' : (x >= 0 ? '+$' : '-$') + Math.abs(x).toFixed(2); }
+    function signClass(x) { return x === null || x === undefined ? '' : (x >= 0 ? 'pos' : 'neg'); }
+    function flagClass(f) {
+      if (f === 'KEEP') return 'sl-flag-keep';
+      if (f === 'DISABLE') return 'sl-flag-disable';
+      return 'sl-flag-insufficient';
+    }
+
+    async function loadScorecard() {
+      const res = await fetch('/api/v1/research/setup-validation');
+      const data = await res.json();
+      if (!data.available) {
+        document.getElementById('sl-generated-badge').textContent = 'no validation run yet';
+        document.getElementById('sl-method-note').textContent = data.message || 'Run scripts/validate_setups.py to generate results.';
+        document.getElementById('sl-scorecard-body').innerHTML = '<tr><td colspan="10" class="sl-empty">No validation data yet.</td></tr>';
+        return;
+      }
+      scorecardRaw = data;
+      const genAt = new Date(data.generated_at);
+      document.getElementById('sl-generated-badge').textContent =
+        `generated ${genAt.toLocaleString()} · ${data.total_trades} trades replayed · ${data.runtime_seconds}s runtime`;
+      document.getElementById('sl-method-note').innerHTML =
+        `Offline replay on real Binance 1-minute history using the bot's own live entry and exit logic (unmodified), with real taker fees and slippage. ` +
+        `This does <strong>not</strong> replay the live multi-agent confirmation quorum, so these numbers are an upper bound on how often the underlying setup fires — ` +
+        `live trades less often than this, but on the same signal logic. Evaluation step: every ${data.eval_step || 1} bar(s).`;
+      renderScorecard();
+    }
+
+    function renderScorecard() {
+      const groupKey = document.getElementById('sl-group-select').value;
+      const flagFilter = document.getElementById('sl-flag-filter').value;
+      const groups = scorecardRaw[groupKey] || {};
+      let rows = Object.entries(groups).map(([name, g]) => ({
+        name,
+        trades: g.overall.trades,
+        win_rate: g.overall.win_rate,
+        avg_r: g.overall.avg_r,
+        expectancy_usd: g.overall.expectancy_usd,
+        profit_factor: g.overall.profit_factor,
+        first_exp: g.first_half.expectancy_r,
+        second_exp: g.second_half.expectancy_r,
+        max_consec_losses: g.overall.max_consec_losses,
+        flag: g.flag,
+      }));
+      if (flagFilter) rows = rows.filter(r => r.flag === flagFilter);
+      rows.sort((a, b) => {
+        const k = scorecardSort.key;
+        const av = a[k], bv = b[k];
+        if (av === null || av === undefined) return 1;
+        if (bv === null || bv === undefined) return -1;
+        if (typeof av === 'string') return av.localeCompare(bv) * scorecardSort.dir;
+        return (av - bv) * scorecardSort.dir;
+      });
+      const body = document.getElementById('sl-scorecard-body');
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="10" class="sl-empty">No setups match this filter.</td></tr>';
+      } else {
+        body.innerHTML = rows.map(r => `
+          <tr>
+            <td>${r.name}</td>
+            <td>${r.trades}</td>
+            <td>${fmtPct(r.win_rate)}</td>
+            <td class="${signClass(r.avg_r)}">${fmtNum(r.avg_r, 3)}</td>
+            <td class="${signClass(r.expectancy_usd)}">${fmtMoney(r.expectancy_usd)}</td>
+            <td class="${signClass(r.profit_factor !== null ? r.profit_factor - 1 : null)}">${r.profit_factor === null ? '∞' : fmtNum(r.profit_factor)}</td>
+            <td class="${signClass(r.first_exp)}">${fmtNum(r.first_exp, 3)}</td>
+            <td class="${signClass(r.second_exp)}">${fmtNum(r.second_exp, 3)}</td>
+            <td>${r.max_consec_losses}</td>
+            <td><span class="sl-flag ${flagClass(r.flag)}">${r.flag}</span></td>
+          </tr>
+        `).join('');
+      }
+      document.querySelectorAll('#sl-scorecard-table th').forEach(th => th.classList.remove('sl-sorted'));
+      const activeTh = document.querySelector(`#sl-scorecard-table th[data-key="${scorecardSort.key}"]`);
+      if (activeTh) activeTh.classList.add('sl-sorted');
+      drawCharts(rows.filter(r => groupKey === 'by_setup').length ? rows : rows, groupKey);
+    }
+
+    function drawCharts(rows, groupKey) {
+      // Only chart the setup-level view for a readable number of bars.
+      const source = groupKey === 'by_setup' ? rows : Object.entries(scorecardRaw.by_setup || {}).map(([name, g]) => ({
+        name, win_rate: g.overall.win_rate, profit_factor: g.overall.profit_factor, flag: g.flag,
+      }));
+      const top = source.filter(r => r.win_rate !== null).slice(0, 14);
+      drawBarChart('sl-chart-winrate', top, r => r.win_rate * 100, 'Win rate (%)', 100, v => v.toFixed(0) + '%');
+      drawBarChart('sl-chart-pf', top.filter(r => r.profit_factor !== null), r => Math.min(r.profit_factor, 3), 'Profit factor (capped at 3.0 for display)', 3, v => v.toFixed(2), 1.0);
+    }
+
+    function barColor(flag) {
+      if (flag === 'KEEP') return '#4fae84';
+      if (flag === 'DISABLE') return '#de6b62';
+      return '#8aa9c9';
+    }
+
+    function drawBarChart(canvasId, rows, valueFn, title, maxVal, labelFmt, refLine) {
+      const canvas = document.getElementById(canvasId);
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(rect.width, 300), h = 260;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+      const isDark = !document.documentElement.getAttribute('data-theme') || document.documentElement.getAttribute('data-theme') !== 'light';
+      const textColor = isDark ? '#a19e96' : '#555';
+      const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+      ctx.font = '11px IBM Plex Mono, monospace';
+      ctx.fillStyle = textColor;
+      ctx.fillText(title, 4, 14);
+      if (!rows.length) {
+        ctx.fillText('No data', w / 2 - 20, h / 2);
+        return;
+      }
+      const padLeft = 4, padRight = 8, padTop = 26, padBottom = 60;
+      const plotW = w - padLeft - padRight;
+      const plotH = h - padTop - padBottom;
+      const barGap = 6;
+      const barW = Math.max(6, (plotW / rows.length) - barGap);
+      // gridlines
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const y = padTop + plotH - (g / 4) * plotH;
+        ctx.beginPath(); ctx.moveTo(padLeft, y); ctx.lineTo(w - padRight, y); ctx.stroke();
+      }
+      if (refLine !== undefined) {
+        const refY = padTop + plotH - (refLine / maxVal) * plotH;
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = textColor;
+        ctx.beginPath(); ctx.moveTo(padLeft, refY); ctx.lineTo(w - padRight, refY); ctx.stroke();
+        ctx.restore();
+      }
+      rows.forEach((r, idx) => {
+        const val = Math.max(0, valueFn(r));
+        const barH = (val / maxVal) * plotH;
+        const x = padLeft + idx * (barW + barGap);
+        const y = padTop + plotH - barH;
+        ctx.fillStyle = barColor(r.flag);
+        const radius = Math.min(4, barW / 2);
+        ctx.beginPath();
+        ctx.moveTo(x, y + radius);
+        ctx.arcTo(x, y, x + radius, y, radius);
+        ctx.arcTo(x + barW, y, x + barW, y + radius, radius);
+        ctx.lineTo(x + barW, padTop + plotH);
+        ctx.lineTo(x, padTop + plotH);
+        ctx.closePath();
+        ctx.fill();
+        ctx.save();
+        ctx.fillStyle = textColor;
+        ctx.font = '9px IBM Plex Mono, monospace';
+        ctx.translate(x + barW / 2, padTop + plotH + 8);
+        ctx.rotate(-Math.PI / 4);
+        ctx.textAlign = 'right';
+        ctx.fillText(r.name.length > 22 ? r.name.slice(0, 20) + '…' : r.name, 0, 0);
+        ctx.restore();
+        ctx.fillStyle = textColor;
+        ctx.textAlign = 'center';
+        ctx.font = '9px IBM Plex Mono, monospace';
+        ctx.fillText(labelFmt(valueFn(r)), x + barW / 2, y - 4);
+        // Secondary (non-color) encoding of the flag, so KEEP/DISABLE/other never
+        // depend on color alone (circle = KEEP, triangle = DISABLE, square = other).
+        drawFlagMarker(ctx, r.flag, x + barW / 2, y - 13);
+      });
+    }
+
+    function drawFlagMarker(ctx, flag, cx, cy) {
+      ctx.save();
+      ctx.fillStyle = barColor(flag);
+      ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+      ctx.lineWidth = 1;
+      const s = 4;
+      if (flag === 'KEEP') {
+        ctx.beginPath(); ctx.arc(cx, cy, s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (flag === 'DISABLE') {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - s); ctx.lineTo(cx + s, cy + s); ctx.lineTo(cx - s, cy + s);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else {
+        ctx.fillRect(cx - s, cy - s, s * 2, s * 2);
+        ctx.strokeRect(cx - s, cy - s, s * 2, s * 2);
+      }
+      ctx.restore();
+    }
+
+    async function loadTrades() {
+      const res = await fetch('/api/v1/research/setup-validation/trades?limit=5000');
+      const data = await res.json();
+      if (!data.available) {
+        document.getElementById('sl-trades-body').innerHTML = '<tr><td colspan="11" class="sl-empty">No trade log yet.</td></tr>';
+        return;
+      }
+      allTrades = data.trades || [];
+      const setups = [...new Set(allTrades.map(t => t.setup))].sort();
+      const symbols = [...new Set(allTrades.map(t => t.symbol))].sort();
+      const setupSel = document.getElementById('sl-trade-setup-filter');
+      setups.forEach(s => setupSel.insertAdjacentHTML('beforeend', `<option value="${s}">${s}</option>`));
+      const symSel = document.getElementById('sl-trade-symbol-filter');
+      symbols.forEach(s => symSel.insertAdjacentHTML('beforeend', `<option value="${s}">${s}</option>`));
+      applyTradeFilters();
+    }
+
+    function applyTradeFilters() {
+      const setup = document.getElementById('sl-trade-setup-filter').value;
+      const symbol = document.getElementById('sl-trade-symbol-filter').value;
+      const outcome = document.getElementById('sl-trade-outcome-filter').value;
+      filteredTrades = allTrades.filter(t =>
+        (!setup || t.setup === setup) &&
+        (!symbol || t.symbol === symbol) &&
+        (!outcome || (outcome === 'win' ? t.is_win : !t.is_win))
+      );
+      tradePage = 0;
+      renderTradePage();
+    }
+
+    function renderTradePage() {
+      const start = tradePage * PAGE_SIZE;
+      const pageRows = filteredTrades.slice(start, start + PAGE_SIZE);
+      const body = document.getElementById('sl-trades-body');
+      if (!pageRows.length) {
+        body.innerHTML = '<tr><td colspan="11" class="sl-empty">No trades match this filter.</td></tr>';
+      } else {
+        body.innerHTML = pageRows.map(t => `
+          <tr>
+            <td>${t.entry_time.replace('T', ' ').slice(0, 19)}</td>
+            <td>${t.symbol}</td>
+            <td>${t.setup}</td>
+            <td>${t.regime}</td>
+            <td>${t.direction}</td>
+            <td>${fmtNum(t.entry_price, 4)}</td>
+            <td>${fmtNum(t.exit_price, 4)}</td>
+            <td class="${signClass(t.r_multiple)}">${fmtNum(t.r_multiple, 2)}</td>
+            <td class="${signClass(t.pnl_usd)}">${fmtMoney(t.pnl_usd)}</td>
+            <td class="${t.is_win ? 'sl-win' : 'sl-loss'}">${t.is_win ? 'WIN' : 'LOSS'}</td>
+            <td>${t.exit_reason}</td>
+          </tr>
+        `).join('');
+      }
+      document.getElementById('sl-trade-count').textContent =
+        `${filteredTrades.length} trade${filteredTrades.length === 1 ? '' : 's'} match this filter (of ${allTrades.length} shown, ${scorecardRaw.total_trades || '?'} total replayed)`;
+      document.getElementById('sl-page-label').textContent = `Page ${tradePage + 1} of ${Math.max(1, Math.ceil(filteredTrades.length / PAGE_SIZE))}`;
+      document.getElementById('sl-prev-page').disabled = tradePage === 0;
+      document.getElementById('sl-next-page').disabled = start + PAGE_SIZE >= filteredTrades.length;
+    }
+
+    document.getElementById('sl-flag-filter').addEventListener('change', renderScorecard);
+    document.getElementById('sl-group-select').addEventListener('change', renderScorecard);
+    document.getElementById('sl-trade-setup-filter').addEventListener('change', applyTradeFilters);
+    document.getElementById('sl-trade-symbol-filter').addEventListener('change', applyTradeFilters);
+    document.getElementById('sl-trade-outcome-filter').addEventListener('change', applyTradeFilters);
+    document.getElementById('sl-prev-page').addEventListener('click', () => { if (tradePage > 0) { tradePage--; renderTradePage(); } });
+    document.getElementById('sl-next-page').addEventListener('click', () => { if ((tradePage + 1) * PAGE_SIZE < filteredTrades.length) { tradePage++; renderTradePage(); } });
+    document.querySelectorAll('#sl-scorecard-table th[data-key]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.key;
+        if (scorecardSort.key === key) scorecardSort.dir *= -1;
+        else { scorecardSort.key = key; scorecardSort.dir = -1; }
+        renderScorecard();
+      });
+    });
+
+    // --------------------------------------------------------------- research service
+    let rsPollTimer = null;
+    let rsWasRunning = false;
+
+    function fmtDateTime(iso) {
+      if (!iso) return '—';
+      return new Date(iso).toLocaleString();
+    }
+
+    function relativeToNow(iso) {
+      if (!iso) return '—';
+      const diffMs = new Date(iso).getTime() - Date.now();
+      const mins = Math.round(diffMs / 60000);
+      if (Math.abs(mins) < 1) return 'now';
+      if (mins > 0) return `in ${mins < 60 ? mins + 'm' : (mins / 60).toFixed(1) + 'h'}`;
+      return `${Math.abs(mins) < 60 ? Math.abs(mins) + 'm' : (Math.abs(mins) / 60).toFixed(1) + 'h'} ago`;
+    }
+
+    async function loadResearchService() {
+      let data;
+      try {
+        data = await (await fetch('/api/v1/research/service-status')).json();
+      } catch (e) {
+        document.getElementById('sl-rs-status-text').textContent = 'unreachable';
+        return;
+      }
+      const dot = document.getElementById('sl-rs-dot');
+      const statusText = document.getElementById('sl-rs-status-text');
+      const meta = document.getElementById('sl-rs-meta');
+      const runBtn = document.getElementById('sl-rs-run-now');
+      const isRunning = data.status === 'running';
+      dot.className = 'sl-rs-dot ' + (isRunning ? 'running' : (data.last_run && data.last_run.status === 'failed' ? 'failed' : 'idle'));
+      statusText.textContent = isRunning ? 'Running a research pass…' : 'Idle';
+      runBtn.disabled = isRunning;
+      runBtn.textContent = isRunning ? 'Running…' : 'Run now';
+
+      const last = data.last_run;
+      const lastStr = last
+        ? `Last run: ${fmtDateTime(last.finished_at)} (${last.status}${last.total_trades ? ', ' + last.total_trades + ' trades' : ''}${last.changes && last.changes.length ? ', ' + last.changes.length + ' change(s)' : ''})`
+        : 'No research run yet.';
+      const nextStr = data.next_run_at ? ` · Next scheduled: ${relativeToNow(data.next_run_at)}` : '';
+      meta.textContent = lastStr + nextStr + ` · every ${data.interval_hours}h`;
+
+      // Most recent changes across all runs, newest first, so the user can see what the
+      // service itself decided without digging through history rows.
+      const allChanges = [];
+      (data.history || []).forEach(run => {
+        (run.changes || []).forEach(c => allChanges.push({ ...c, run_id: run.run_id, at: run.finished_at }));
+      });
+      const changesBox = document.getElementById('sl-rs-changes');
+      if (!allChanges.length) {
+        changesBox.innerHTML = '';
+      } else {
+        changesBox.innerHTML = allChanges.slice(0, 10).map(c => `
+          <div class="sl-rs-change-row ${c.to === 'DISABLE' ? 'to-disable' : 'to-enable'}">
+            <strong>${c.setup}</strong>: ${c.from} &rarr; <strong>${c.to}</strong> — ${c.evidence}
+          </div>
+        `).join('');
+      }
+
+      const histBody = document.getElementById('sl-rs-history-body');
+      const hist = data.history || [];
+      if (!hist.length) {
+        histBody.innerHTML = '<tr><td colspan="5" class="sl-empty">No runs yet — the first automatic run happens shortly after the server starts, or click "Run now".</td></tr>';
+      } else {
+        histBody.innerHTML = hist.slice(0, 20).map(r => `
+          <tr>
+            <td>${fmtDateTime(r.started_at)}</td>
+            <td>${r.trigger}</td>
+            <td class="${r.status === 'completed' ? 'pos' : (r.status === 'failed' ? 'neg' : '')}">${r.status}</td>
+            <td>${r.total_trades ?? '—'}</td>
+            <td>${(r.changes || []).length}</td>
+          </tr>
+        `).join('');
+      }
+
+      // A run just finished -> the scorecard, charts and trade log are now stale; refresh them.
+      if (rsWasRunning && !isRunning) {
+        loadScorecard();
+        loadTrades();
+      }
+      rsWasRunning = isRunning;
+
+      // While a run is in flight, poll faster so "Run now" feels responsive; otherwise a
+      // slow background poll is enough since runs are scheduled hours apart.
+      clearTimeout(rsPollTimer);
+      rsPollTimer = setTimeout(loadResearchService, isRunning ? 4000 : 30000);
+    }
+
+    document.getElementById('sl-rs-run-now').addEventListener('click', async () => {
+      const btn = document.getElementById('sl-rs-run-now');
+      btn.disabled = true;
+      btn.textContent = 'Starting…';
+      try {
+        await fetch('/api/v1/research/service-run-now', { method: 'POST' });
+      } catch (e) { /* surfaced by the next status poll */ }
+      loadResearchService();
+    });
+
+    loadResearchService();
+    loadScorecard();
+    loadTrades();
+  </script>
+</body>
+</html>

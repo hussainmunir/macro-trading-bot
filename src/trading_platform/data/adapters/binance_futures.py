@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
 
-import httpx
+from trading_platform.common.http_client import make_async_client
 
 from trading_platform.common.models import utc_now
 from trading_platform.data.contracts import NormalizedDerivativesSnapshot, ProviderStatus
@@ -56,7 +56,7 @@ class BinanceFuturesAdapter:
 
         recv_time = utc_now()
         try:
-            async with httpx.AsyncClient(timeout=4.0) as client:
+            async with make_async_client(timeout=4.0) as client:
                 oi_resp, funding_resp = await client.get(oi_url), await client.get(funding_url)
 
                 if oi_resp.status_code == 200 and funding_resp.status_code == 200:
@@ -91,7 +91,7 @@ class BinanceFuturesAdapter:
                     return snapshot
 
         except Exception as e:
-            logger.warning(f"[binance_futures] Failed fetching derivatives for {instrument_id}: {e}")
+            logger.warning(f"[binance_futures] Failed fetching derivatives for {instrument_id}: {type(e).__name__}: {e}")
             self.health_monitor.record_error(self.provider_id, str(e))
 
         return None

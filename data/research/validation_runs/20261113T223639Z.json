@@ -1,0 +1,26 @@
+{
+ "summary": {
+  "run_id": "20261113T223639Z",
+  "started_at": "2026-11-13T22:36:39.997813+00:00",
+  "finished_at": "2026-11-13T22:43:11.860410+00:00",
+  "status": "completed",
+  "total_trades": 4949,
+  "runtime_seconds": 388.2,
+  "changes": [
+   {
+    "setup": "MACDMomentumAccelerationLong",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=342 winrate=13.7% avgR=-0.316 PF=0.121 (offline Binance 1m replay, research service, 2026-11-13)"
+   },
+   {
+    "setup": "TTMSqueezeLong",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=85 winrate=9.4% avgR=-0.319 PF=0.101 (offline Binance 1m replay, research service, 2026-11-13)"
+   }
+  ],
+  "error": null
+ },
+ "trigger": "scheduled"
+}

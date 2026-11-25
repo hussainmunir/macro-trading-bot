@@ -1,0 +1,342 @@
+{
+  "validator_version": "2026-11-13",
+  "generated_from": "data/research/setup_validation.json",
+  "setups": {
+    "DailyTrend_MA10x50": {
+      "status": "DISABLE",
+      "evidence": "Disabled: bypasses Kronos 30m forecast, Domain Agents, 13-agent consensus, and Groq AI gate; opens blind 20%-SL correlated crypto shorts at daily lows.",
+      "date": "2026-11-19"
+    },
+    "BollingerMeanReversionShort": {
+      "status": "DISABLE",
+      "evidence": "trades=666 winrate=22.2% avgR=-0.238 PF=0.228 (offline Binance 1m replay, 2026-11-13)",
+      "date": "2026-11-13"
+    },
+    "DonchianATRBreakoutLong": {
+      "status": "DISABLE",
+      "evidence": "trades=609 winrate=15.4% avgR=-0.335 PF=0.14 (offline Binance 1m replay, 2026-11-13)",
+      "date": "2026-11-13"
+    },
+    "TTMSqueezeShort": {
+      "status": "DISABLE",
+      "evidence": "live paper ledger: trades=14 winrate=7.1% PF=0.07 net=$-2.34 fees=$0.82 t=-4.4 early-stop (last 30d, 2026-11-22)",
+      "date": "2026-11-22",
+      "last_changed_at": "2026-11-22T11:06:51.873608+00:00",
+      "source": "live_ledger"
+    },
+    "MACDMomentumAccelerationShort": {
+      "status": "DISABLE",
+      "evidence": "trades=515 winrate=24.9% avgR=-0.283 PF=0.277 (offline Binance 1m replay, 2026-11-13)",
+      "date": "2026-11-13"
+    },
+    "TSMomentumVolScaledShort": {
+      "status": "DISABLE",
+      "evidence": "trades=506 winrate=24.5% avgR=-0.239 PF=0.276 (offline Binance 1m replay, 2026-11-13)",
+      "date": "2026-11-13"
+    },
+    "ValueAreaLowRejection": {
+      "status": "ENABLE",
+      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
+      "date": "2026-11-19"
+    },
+    "DonchianATRBreakoutShort": {
+      "status": "DISABLE",
+      "evidence": "trades=202 winrate=23.3% avgR=-0.248 PF=0.327 (offline Binance 1m replay, 2026-11-13)",
+      "date": "2026-11-13"
+    },
+    "BreakOfStructureShort": {
+      "status": "DISABLE",
+      "evidence": "trades=259 winrate=25.1% avgR=-0.265 PF=0.340 (offline Binance 1m replay, SMC validation, 2026-11-13)",
+      "date": "2026-11-13"
+    },
+    "OrderBlockRetestShort": {
+      "status": "ENABLE",
+      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
+      "date": "2026-11-19"
+    },
+    "VWAPMeanReversionSnapbackShort": {
+      "status": "ENABLE",
+      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
+      "date": "2026-11-19"
+    },
+    "OrderBlockRetestLong": {
+      "status": "ENABLE",
+      "evidence": "live window no longer negative (or no recent trades)",
+      "date": "2026-11-23",
+      "last_changed_at": "2026-11-23T14:37:18.661114+00:00",
+      "source": "live_ledger",
+      "note": "restored by live audit; supervisor exploration sizing applies"
+    },
+    "BearishTrendContinuation": {
+      "status": "DISABLE",
+      "evidence": "trades=848 winrate=24.4% avgR=-0.278 PF=0.240 (offline Binance 1m replay, 2026-11-13)",
+      "date": "2026-11-13"
+    },
+    "LiquiditySweepReversalShort": {
+      "status": "ENABLE",
+      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
+      "date": "2026-11-19"
+    },
+    "VWAPMeanReversionSnapbackLong": {
+      "status": "ENABLE",
+      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
+      "date": "2026-11-19"
+    },
+    "LiquiditySweepReversalLong": {
+      "status": "ENABLE",
+      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
+      "date": "2026-11-19"
+    },
+    "FairValueGapFillShort": {
+      "status": "DISABLE",
+      "evidence": "trades=463 winrate=22.5% avgR=-0.240 PF=0.183 (offline Binance 1m replay, SMC validation, 2026-11-13)",
+      "date": "2026-11-13"
+    },
+    "BreakOfStructureLong": {
+      "status": "DISABLE",
+      "evidence": "trades=150 winrate=14.0% avgR=-0.398 PF=0.126 (offline Binance 1m replay, SMC validation, 2026-11-13)",
+      "date": "2026-11-13"
+    },
+    "TSMomentumVolScaledLong": {
+      "status": "DISABLE",
+      "evidence": "trades=742 winrate=13.3% avgR=-0.331 PF=0.090 (offline Binance 1m replay, 2026-11-13). Note: restored earlier the same day after a prior agent deleted it with no backing evidence; this run supplies real evidence and it is confidently unprofitable, so it is disabled via policy (code kept, not deleted).",
+      "date": "2026-11-13"
+    },
+    "FairValueGapFillLong": {
+      "status": "DISABLE",
+      "evidence": "trades=508 winrate=13.4% avgR=-0.283 PF=0.089 (offline Binance 1m replay, SMC validation, 2026-11-13)",
+      "date": "2026-11-13"
+    },
+    "MACDMomentumAccelerationLong": {
+      "status": "DISABLE",
+      "evidence": "trades=342 winrate=13.7% avgR=-0.316 PF=0.121 (offline Binance 1m replay, research service, 2026-11-13)",
+      "date": "2026-11-13",
+      "last_changed_at": "2026-11-13T22:43:11.858721+00:00"
+    },
+    "TTMSqueezeLong": {
+      "status": "DISABLE",
+      "evidence": "live paper ledger: 0W/6L (0% WR), net=-.85 (2026-11-23 audit)",
+      "date": "2026-11-23",
+      "last_changed_at": "2026-11-23T08:16:29.865595+00:00",
+      "source": "live_ledger"
+    },
+    "BearishBreakdown": {
+      "status": "DISABLE",
+      "evidence": "trades=63 winrate=19.1% avgR=-0.339 PF=0.141 (offline Binance 1m replay, research service, 2026-11-14)",
+      "date": "2026-11-14",
+      "last_changed_at": "2026-11-14T10:55:41.891767+00:00"
+    },
+    "ChartPattern_HeadAndShoulders": {
+      "status": "DISABLE",
+      "evidence": "trades=419 winrate=26.5% avgR=-0.235 PF=0.274 (offline Binance 1m replay, research service, 2026-11-14)",
+      "date": "2026-11-14",
+      "last_changed_at": "2026-11-14T12:28:00.037920+00:00"
+    },
+    "ChartPattern_InverseHeadAndShoulders": {
+      "status": "DISABLE",
+      "evidence": "trades=426 winrate=18.5% avgR=-0.300 PF=0.159 (offline Binance 1m replay, research service, 2026-11-14)",
+      "date": "2026-11-14",
+      "last_changed_at": "2026-11-14T12:28:00.037920+00:00"
+    },
+    "ChartPattern_DoubleTop": {
+      "status": "DISABLE",
+      "evidence": "trades=108 winrate=29.6% avgR=-0.402 PF=0.236 (offline Binance 1m replay, research service, 2026-11-14)",
+      "date": "2026-11-14",
+      "last_changed_at": "2026-11-14T12:28:00.037920+00:00"
+    },
+    "ChartPattern_DescendingTriangle": {
+      "status": "DISABLE",
+      "evidence": "trades=108 winrate=30.6% avgR=-0.251 PF=0.299 (offline Binance 1m replay, research service, 2026-11-14)",
+      "date": "2026-11-14",
+      "last_changed_at": "2026-11-14T12:28:00.037920+00:00"
+    },
+    "ChartPattern_AscendingTriangle": {
+      "status": "DISABLE",
+      "evidence": "trades=100 winrate=24.0% avgR=-0.312 PF=0.108 (offline Binance 1m replay, research service, 2026-11-14)",
+      "date": "2026-11-14",
+      "last_changed_at": "2026-11-14T12:28:00.037920+00:00"
+    },
+    "ChartPattern_DoubleBottom": {
+      "status": "DISABLE",
+      "evidence": "trades=109 winrate=28.4% avgR=-0.352 PF=0.266 (offline Binance 1m replay, research service, 2026-11-14)",
+      "date": "2026-11-14",
+      "last_changed_at": "2026-11-14T12:28:00.037920+00:00"
+    },
+    "Sub1m_MicroMomentum": {
+      "status": "DISABLE",
+      "evidence": "live paper ledger: trades=114 winrate=42.1% PF=0.16 net=$-26.08 fees=$15.79 (last 30d, 2026-11-15)",
+      "date": "2026-11-15",
+      "last_changed_at": "2026-11-15T21:39:45.665962+00:00",
+      "source": "live_ledger"
+    },
+    "OpeningRangeBreakout": {
+      "status": "DISABLE",
+      "evidence": "trades=310 winrate=14.8% avgR=-0.304 PF=0.112 (offline Binance 1m replay, research service, 2026-11-17)",
+      "date": "2026-11-17",
+      "last_changed_at": "2026-11-17T06:24:36.793426+00:00"
+    },
+    "TrendContinuation": {
+      "status": "DISABLE",
+      "evidence": "live paper ledger: trades=13 winrate=15.4% PF=0.04 net=$-1.73 fees=$0.40 t=-4.8 early-stop (last 30d, 2026-11-17)",
+      "date": "2026-11-17",
+      "last_changed_at": "2026-11-17T05:41:37.437852+00:00",
+      "source": "live_ledger"
+    },
+    "Pattern_MatHoldBearBreakdown": {
+      "status": "ENABLE",
+      "evidence": "operator requested 5m / intraday scalp lane activation",
+      "date": "2026-11-17",
+      "source": "operator"
+    },
+    "Pattern_ThreeCrowsExhaustionShort": {
+      "status": "ENABLE",
+      "evidence": "operator requested 5m / intraday scalp lane activation",
+      "date": "2026-11-17",
+      "source": "operator"
+    },
+    "Pattern_EveningStarExhaustionShort": {
+      "status": "ENABLE",
+      "evidence": "operator requested 5m / intraday scalp lane activation",
+      "date": "2026-11-17",
+      "source": "operator"
+    },
+    "Pattern_EngulfingHighVolShort": {
+      "status": "ENABLE",
+      "evidence": "live window no longer negative (or no recent trades)",
+      "date": "2026-11-23",
+      "last_changed_at": "2026-11-23T14:37:18.661114+00:00",
+      "source": "live_ledger",
+      "note": "restored by live audit; supervisor exploration sizing applies"
+    },
+    "Pattern_DeadCatBounceFadeShort": {
+      "status": "DISABLE",
+      "evidence": "live paper ledger: trades=30 winrate=50.0% PF=0.28 net=$-3.39 fees=$4.21 (last 30d, 2026-11-22)",
+      "date": "2026-11-22",
+      "last_changed_at": "2026-11-22T11:06:51.873608+00:00",
+      "source": "live_ledger"
+    },
+    "BollingerSqueezeBreakoutLong": {
+      "status": "DISABLE",
+      "evidence": "as-live replay with the policy applied (scripts/validate_live_mix.py, 30d Binance 1m, data/research/setup_validation_live_mix.json, 2026-11-17): trades=97 winrate=16.5% avgR=-0.322 PF=0.073; live ledger: 1 trade, 1 loss",
+      "date": "2026-11-16",
+      "last_changed_at": "2026-11-16T21:25:38.738635+00:00",
+      "source": "offline_and_live"
+    },
+    "ChartPattern_BearFlag": {
+      "status": "ENABLE",
+      "evidence": "operator requested 5m / intraday scalp lane activation",
+      "date": "2026-11-17",
+      "source": "operator"
+    },
+    "ChartPattern_BullFlag": {
+      "status": "ENABLE",
+      "evidence": "operator requested 5m / intraday scalp lane activation",
+      "date": "2026-11-17",
+      "source": "operator"
+    },
+    "Pattern_MorningStarReversalLong": {
+      "status": "ENABLE",
+      "evidence": "operator requested multi-setup market coverage activation (bullish exhaustion/spring)",
+      "date": "2026-11-18",
+      "source": "operator"
+    },
+    "Pattern_BullishEngulfingVolLong": {
+      "status": "ENABLE",
+      "evidence": "operator requested multi-setup market coverage activation (bullish exhaustion/spring)",
+      "date": "2026-11-18",
+      "source": "operator"
+    },
+    "Pattern_ThreeWhiteSoldiersLong": {
+      "status": "ENABLE",
+      "evidence": "operator requested multi-setup market coverage activation (bullish exhaustion/spring)",
+      "date": "2026-11-18",
+      "source": "operator"
+    },
+    "Pattern_BearTrapSpringLong": {
+      "status": "ENABLE",
+      "evidence": "operator requested multi-setup market coverage activation (bullish exhaustion/spring)",
+      "date": "2026-11-18",
+      "source": "operator"
+    },
+    "RangeBoundarySnapbackLong": {
+      "status": "ENABLE",
+      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
+      "date": "2026-11-19"
+    },
+    "RangeBoundarySnapbackShort": {
+      "status": "ENABLE",
+      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
+      "date": "2026-11-19"
+    },
+    "TrendPullbackLong": {
+      "status": "DISABLE",
+      "evidence": "live paper ledger: 1W/9L (11% WR), net=-.90 (2026-11-23 audit)",
+      "date": "2026-11-23",
+      "last_changed_at": "2026-11-23T08:16:29.865595+00:00",
+      "source": "live_ledger"
+    },
+    "TrendPullbackShort": {
+      "status": "ENABLE",
+      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
+      "date": "2026-11-19"
+    },
+    "CVDAbsorptionLong": {
+      "status": "ENABLE",
+      "evidence": "operator requested multi-setup market coverage activation (range snapback & trend pullback)",
+      "date": "2026-11-18",
+      "source": "operator"
+    },
+    "CVDAbsorptionShort": {
+      "status": "ENABLE",
+      "evidence": "operator requested multi-setup market coverage activation (range snapback & trend pullback)",
+      "date": "2026-11-18",
+      "source": "operator"
+    },
+    "BollingerMeanReversionLong": {
+      "status": "ENABLE",
+      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
+      "date": "2026-11-19"
+    },
+    "ValueAreaHighRejection": {
+      "status": "ENABLE",
+      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
+      "date": "2026-11-19"
+    },
+    "ChartSignal_EMACrossLong": {
+      "status": "ENABLE",
+      "evidence": "Enabled via operator request: Chart BUY/SELL indicator gated by multi-agent swarm, Hummingbot, Risk Committee, and final AI confidence check.",
+      "date": "2026-11-22",
+      "source": "operator"
+    },
+    "ChartSignal_EMACrossShort": {
+      "status": "ENABLE",
+      "evidence": "Enabled via operator request: Chart BUY/SELL indicator gated by multi-agent swarm, Hummingbot, Risk Committee, and final AI confidence check.",
+      "date": "2026-11-22",
+      "source": "operator"
+    },
+    "ChartSignal_BBReversionLong": {
+      "status": "ENABLE",
+      "evidence": "Enabled via operator request: Chart BUY/SELL indicator gated by multi-agent swarm, Hummingbot, Risk Committee, and final AI confidence check.",
+      "date": "2026-11-22",
+      "source": "operator"
+    },
+    "ChartSignal_BBReversionShort": {
+      "status": "ENABLE",
+      "evidence": "Enabled via operator request: Chart BUY/SELL indicator gated by multi-agent swarm, Hummingbot, Risk Committee, and final AI confidence check.",
+      "date": "2026-11-22",
+      "source": "operator"
+    },
+    "ChartSignal_EngulfingLong": {
+      "status": "ENABLE",
+      "evidence": "Enabled via operator request: Chart BUY/SELL indicator gated by multi-agent swarm, Hummingbot, Risk Committee, and final AI confidence check.",
+      "date": "2026-11-22",
+      "source": "operator"
+    },
+    "ChartSignal_EngulfingShort": {
+      "status": "ENABLE",
+      "evidence": "Enabled via operator request: Chart BUY/SELL indicator gated by multi-agent swarm, Hummingbot, Risk Committee, and final AI confidence check.",
+      "date": "2026-11-22",
+      "source": "operator"
+    }
+  }
+}

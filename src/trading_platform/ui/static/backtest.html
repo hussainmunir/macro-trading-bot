@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Autonomous Backtesting &amp; Self-Improvement Lab</title>
+  <title>Macro Desk · Backtest lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/styles.css?v=20261108_21">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=20261113_chart">
   <style>
     /* Specific Backtest Screen Styling */
     .bt-isolated-header {
-      background: linear-gradient(90deg, #0b0f19 0%, #1e1b4b 100%);
-      border-bottom: 2px solid #6366f1;
+      background: var(--bg-primary);
+      border-bottom: 2px solid var(--border-strong);
       padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
     .bt-badge {
-      background: rgba(99, 102, 241, 0.2);
-      border: 1px solid #6366f1;
-      color: #a5b4fc;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
       padding: 4px 10px;
       border-radius: 4px;
       font-size: 11px;
@@ -58,7 +58,7 @@
       transition: all 0.2s ease;
     }
     .evolution-step.active {
-      border-color: #10b981;
+      border-color: var(--accent-emerald);
       background: rgba(16, 185, 129, 0.08);
       box-shadow: 0 0 12px rgba(16, 185, 129, 0.15);
     }
@@ -107,7 +107,7 @@
     }
     .btn-replay {
       background: #3b82f6;
-      color: #fff;
+      color: var(--text-main);
       border: none;
       border-radius: 6px;
       padding: 6px 14px;
@@ -122,7 +122,7 @@
       background: #2563eb;
     }
     .btn-replay.stop {
-      background: #ef4444;
+      background: var(--accent-red);
     }
   </style>
 </head>
@@ -131,16 +131,18 @@
   <!-- Isolated Dedicated Backtest Header -->
   <header class="bt-isolated-header">
     <div style="display: flex; align-items: center; gap: 14px;">
-      <span style="font-size: 24px;">🔬</span>
+      <span style="font-size: 24px;"></span>
       <div>
-        <h1 style="font-size: 18px; font-weight: 700; color: #fff; margin: 0;">Autonomous Backtesting &amp; Self-Improvement Engine</h1>
-        <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Multi-Year Gold &amp; Bitcoin Historical Simulation with Visual Trade Replay</div>
+        <h1 style="font-size: 18px; font-weight: 700; color: var(--text-main); margin: 0;">Backtest lab</h1>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Replay gold and bitcoin history, bar by bar, and let the bot learn from it.</div>
       </div>
     </div>
     <div style="display: flex; align-items: center; gap: 14px;">
-      <span class="bt-badge">15-YEAR QUANT LAB</span>
-      <a href="/" style="background: rgba(255,255,255,0.08); color: var(--text-primary); text-decoration: none; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid var(--border-subtle);">
-        &larr; Return to Live Cockpit
+      <span class="bt-badge">15 years of data</span>
+      <a href="/strategy-lab" style="background: var(--border-color); color: var(--text-primary); text-decoration: none; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid var(--border-subtle);">
+        Strategy lab &nearr;</a>
+      <a href="/" style="background: var(--border-color); color: var(--text-primary); text-decoration: none; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid var(--border-subtle);">
+        &larr; Back to desk
       </a>
     </div>
   </header>
@@ -148,25 +150,28 @@
   <div class="bt-container">
     
     <!-- Continuous Autonomous Learning & Auto-Backtest Monitor -->
-    <div style="background: linear-gradient(90deg, #131b2e 0%, #1e1b4b 100%); border: 1px solid #4f46e5; border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap: 14px;">
+    <div style="background: var(--surface-1); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
       <div style="display: flex; align-items: center; gap: 14px;">
-        <span style="font-size: 26px;">🔄</span>
+        <span style="font-size: 22px; color: var(--accent-cyan); font-weight: 700;">AI</span>
         <div>
           <div style="display: flex; align-items: center; gap: 10px;">
-            <strong style="color: #fff; font-size: 14px;">CONTINUOUS AUTONOMOUS BACKTESTING &amp; SELF-IMPROVEMENT</strong>
-            <span id="auto-bt-status-badge" style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #34d399; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">ACTIVE (EVERY 60s)</span>
+            <strong style="color: var(--text-main); font-size: 14px;">Background backtesting</strong>
+            <span id="auto-bt-status-badge" style="background: rgba(16, 185, 129, 0.2); border: 1px solid var(--accent-emerald); color: var(--accent-emerald); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">ACTIVE (EVERY 300s)</span>
           </div>
-          <div id="auto-bt-summary" style="font-size: 12px; color: #a5b4fc; margin-top: 4px; font-family: var(--font-mono);">
+          <div id="auto-bt-summary" style="font-size: 12px; color: var(--text-muted); margin-top: 4px; font-family: var(--font-mono);">
             Monitoring background cycles...
+          </div>
+          <div id="auto-bt-registry" style="font-size: 11px; color: #94a3b8; margin-top: 4px; font-family: var(--font-mono);">
+            Promoted strategy params: loading...
           </div>
         </div>
       </div>
       <div style="display: flex; align-items: center; gap: 12px;">
         <div style="text-align: right; font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">
-          <div>Cycles: <strong id="auto-bt-cycles" style="color: #fff;">0</strong></div>
-          <div>Lessons: <strong id="auto-bt-lessons" style="color: #38bdf8;">0</strong></div>
+          <div>Cycles: <strong id="auto-bt-cycles" style="color: var(--text-main);">0</strong></div>
+          <div>Lessons: <strong id="auto-bt-lessons" style="color: var(--accent-cyan);">0</strong></div>
         </div>
-        <button id="auto-bt-toggle-btn" style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #f87171; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+        <button id="auto-bt-toggle-btn" style="background: rgba(239, 68, 68, 0.2); border: 1px solid var(--accent-red); color: #f87171; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
           Pause Auto Loop
         </button>
       </div>
@@ -175,14 +180,14 @@
     <!-- Run Configuration Card -->
     <div class="bt-config-panel">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-        <h2 style="font-size: 16px; font-weight: 600; color: #fff; margin: 0;">🚀 Configure Self-Improving Backtest</h2>
-        <span style="font-size: 12px; color: #10b981;">● Zero Risk (Pure Historical Evaluation &amp; Knowledge Evolution)</span>
+        <h2 style="font-size: 16px; font-weight: 600; color: var(--text-main); margin: 0;">New backtest</h2>
+        <span style="font-size: 12px; color: var(--accent-emerald);">● Zero Risk (Pure Historical Evaluation &amp; Knowledge Evolution)</span>
       </div>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) 180px; gap: 16px; align-items: flex-end;">
         <div>
           <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">Asset Instrument</label>
-          <select id="bt-instrument" style="width: 100%; background: #0f172a; color: #fff; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 10px; font-size: 13px;">
+          <select id="bt-instrument" style="width: 100%; background: #0f172a; color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 10px; font-size: 13px;">
             <option value="XAU-USD" selected>GOLD (XAU-USD 15-Year Archive)</option>
             <option value="BTC-USDT">BTC-USDT (Bitcoin 15-Year Archive)</option>
             <option value="ETH-USDT">ETH-USDT (Ethereum)</option>
@@ -194,7 +199,7 @@
 
         <div>
           <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">Candle Timeframe</label>
-          <select id="bt-timeframe" style="width: 100%; background: #0f172a; color: #fff; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 10px; font-size: 13px;">
+          <select id="bt-timeframe" style="width: 100%; background: #0f172a; color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 10px; font-size: 13px;">
             <option value="1d" selected>1 Day (15-Year Macro Horizon)</option>
             <option value="1h">1 Hour (Multi-Year Day Trading)</option>
             <option value="15m">15 Minutes (Day Trading)</option>
@@ -205,7 +210,7 @@
 
         <div>
           <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">Learning Generations (Epochs)</label>
-          <select id="bt-generations" style="width: 100%; background: #0f172a; color: #fff; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 10px; font-size: 13px;">
+          <select id="bt-generations" style="width: 100%; background: #0f172a; color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 10px; font-size: 13px;">
             <option value="3">3 Generations (Quick Adapt)</option>
             <option value="4" selected>4 Generations (Standard Loop)</option>
             <option value="6">6 Generations (Deep Evolution)</option>
@@ -215,12 +220,12 @@
 
         <div>
           <label style="display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">Historical Bars Count</label>
-          <input type="number" id="bt-bars" value="1000" min="50" max="5000" style="width: 100%; background: #0f172a; color: #fff; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 10px; font-size: 13px;">
+          <input type="number" id="bt-bars" value="1000" min="50" max="5000" style="width: 100%; background: #0f172a; color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 10px; font-size: 13px;">
         </div>
 
         <div>
-          <button id="bt-run-btn" style="width: 100%; background: #6366f1; color: #fff; border: none; border-radius: 6px; padding: 11px 16px; font-weight: 700; cursor: pointer; font-size: 13px; transition: background 0.2s;">
-            ⚡ RUN BACKTEST
+          <button id="bt-run-btn" style="width: 100%; background: var(--border-strong); color: var(--text-main); border: none; border-radius: 6px; padding: 11px 16px; font-weight: 700; cursor: pointer; font-size: 13px; transition: background 0.2s;">
+            Run backtest
           </button>
         </div>
       </div>
@@ -243,7 +248,7 @@
         </div>
         <div class="metric-card">
           <span class="metric-title">Profit Factor</span>
-          <span class="metric-value" id="bt-profit-factor" style="color: #a5b4fc;">0.00</span>
+          <span class="metric-value" id="bt-profit-factor" style="color: var(--text-muted);">0.00</span>
           <span class="metric-sub">Gross Win / Gross Loss</span>
         </div>
         <div class="metric-card">
@@ -257,14 +262,14 @@
       <div class="chart-container-box">
         <div class="chart-header-row">
           <div style="display: flex; align-items: center; gap: 14px;">
-            <strong id="bt-chart-title" style="font-size: 14px; color: #fff; font-family: var(--font-mono);">XAU-USD Historical Candles</strong>
-            <span id="bt-sim-span" style="font-size: 11px; color: #94a3b8; background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 4px;">--</span>
+            <strong id="bt-chart-title" style="font-size: 14px; color: var(--text-main); font-family: var(--font-mono);">XAU-USD Historical Candles</strong>
+            <span id="bt-sim-span" style="font-size: 11px; color: #94a3b8; background: var(--border-color); padding: 2px 8px; border-radius: 4px;">--</span>
           </div>
           <div style="font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); display: flex; gap: 14px; align-items: center;">
-            <span><span style="color: #10b981; font-weight: bold;">▲</span> Buy Entry</span>
-            <span><span style="color: #ef4444; font-weight: bold;">▼</span> Sell Entry</span>
-            <span><span style="color: #f59e0b; font-weight: bold;">✕</span> Trade Exit</span>
-            <span style="opacity: 0.7; font-size: 11px;">🖱️ Drag to Pan | Scroll to Zoom</span>
+            <span><span style="color: var(--accent-emerald); font-weight: bold;">▲</span> Buy Entry</span>
+            <span><span style="color: var(--accent-red); font-weight: bold;">▼</span> Sell Entry</span>
+            <span><span style="color: var(--accent-amber); font-weight: bold;">×</span> Trade Exit</span>
+            <span style="opacity: 0.7; font-size: 11px;">Drag to Pan | Scroll to Zoom</span>
           </div>
         </div>
 
@@ -278,13 +283,13 @@
           </button>
           <div style="font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 8px;">
             <span>Replay Speed:</span>
-            <select id="bt-replay-speed" style="background: #0f172a; color: #fff; border: 1px solid #374151; border-radius: 4px; padding: 4px 8px; font-size: 11px;">
+            <select id="bt-replay-speed" style="background: #0f172a; color: var(--text-main); border: 1px solid #374151; border-radius: 4px; padding: 4px 8px; font-size: 11px;">
               <option value="1">1x Normal</option>
               <option value="3" selected>3x Fast</option>
               <option value="10">10x Turbo</option>
             </select>
           </div>
-          <div id="bt-replay-status" style="margin-left: auto; font-size: 12px; font-family: var(--font-mono); color: #38bdf8;">
+          <div id="bt-replay-status" style="margin-left: auto; font-size: 12px; font-family: var(--font-mono); color: var(--accent-cyan);">
             Showing all completed backtest trades
           </div>
         </div>
@@ -297,7 +302,7 @@
       <!-- Strategy Evolution & Error Diagnosis Progression -->
       <div class="panel" style="margin-bottom: 24px;">
         <div class="panel-header">
-          <h2 class="panel-title">🧠 Strategy Evolution &amp; Error Diagnosis Progression</h2>
+          <h2 class="panel-title">Strategy Evolution &amp; Error Diagnosis Progression</h2>
           <span class="badge-status badge-approved">ADAPTIVE LEARNING ACTIVE</span>
         </div>
         <div class="evolution-path" id="bt-evolution-container"></div>
@@ -306,7 +311,7 @@
       <!-- Detailed Backtest Trade History Table -->
       <div class="panel">
         <div class="panel-header">
-          <h2 class="panel-title">📜 Isolated Backtesting Trade Execution Ledger</h2>
+          <h2 class="panel-title">Isolated Backtesting Trade Execution Ledger</h2>
           <span id="bt-table-count" style="font-size: 12px; color: var(--text-muted);">Completely segregated from live trade history</span>
         </div>
         <div class="table-container">
@@ -331,7 +336,7 @@
               </tr>
             </thead>
             <tbody id="bt-trades-tbody">
-              <tr><td colspan="13" style="text-align: center; color: var(--text-muted); padding: 16px;">No backtest trades executed yet.</td></tr>
+              <tr><td colspan="15" style="text-align: center; color: var(--text-muted); padding: 16px;">No backtest trades executed yet.</td></tr>
             </tbody>
           </table>
         </div>
@@ -586,7 +591,7 @@
             const x = localIdx * candleSlot + candleSlot / 2;
             const y = getY(tr.exit_price);
 
-            // Draw Exit Marker (✕)
+            // Draw Exit Marker ()
             ctx.strokeStyle = tr.net_pnl >= 0 ? '#10b981' : '#f43f5e';
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -627,24 +632,41 @@
 
           ctx.fillStyle = '#f8fafc';
           ctx.font = '10px "JetBrains Mono", monospace';
+          const pxDec = c.close < 5 ? 4 : 2;
           ctx.fillText(`Time:  ${c.time}`, x + 16, 36);
-          ctx.fillText(`Open:  $${c.open.toFixed(2)}`, x + 16, 49);
-          ctx.fillText(`High:  $${c.high.toFixed(2)}`, x + 16, 62);
-          ctx.fillText(`Close: $${c.close.toFixed(2)}`, x + 16, 75);
+          ctx.fillText(`Open:  $${c.open.toFixed(pxDec)}`, x + 16, 49);
+          ctx.fillText(`High:  $${c.high.toFixed(pxDec)}`, x + 16, 62);
+          ctx.fillText(`Close: $${c.close.toFixed(pxDec)}`, x + 16, 75);
         }
 
         ctx.restore();
       }
 
       findClosestCandleIndex(timeStr) {
-        if (!timeStr) return -1;
-        const target = timeStr.slice(0, 10);
+        if (!timeStr || !this.candles.length) return -1;
+        // Exact prefix match first (handles downsampled 15m/1h/1d strings seamlessly)
+        const exactKey = timeStr.slice(0, 16);
         for (let i = 0; i < this.candles.length; i++) {
-          if (this.candles[i].time.startsWith(target)) {
+          if (this.candles[i].time === exactKey || this.candles[i].time === timeStr) {
             return i;
           }
         }
-        return -1;
+        // Fallback: closest timestamp in milliseconds (handles step > 1 downsampling cleanly)
+        const parseTs = (s) => Date.parse(String(s).replace(' ', 'T') + (String(s).includes('T') ? '' : ':00Z'));
+        const targetMs = parseTs(exactKey);
+        if (Number.isNaN(targetMs)) return -1;
+        let bestIdx = 0;
+        let bestDiff = Infinity;
+        for (let i = 0; i < this.candles.length; i++) {
+          const ms = parseTs(this.candles[i].time);
+          if (Number.isNaN(ms)) continue;
+          const diff = Math.abs(ms - targetMs);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            bestIdx = i;
+          }
+        }
+        return bestIdx;
       }
     }
 
@@ -661,7 +683,7 @@
     document.getElementById('bt-run-btn')?.addEventListener('click', async () => {
       const btn = document.getElementById('bt-run-btn');
       btn.disabled = true;
-      btn.textContent = '⏳ RUNNING BACKTEST...';
+      btn.textContent = 'RUNNING BACKTEST...';
 
       const instrument = document.getElementById('bt-instrument').value;
       const timeframe = document.getElementById('bt-timeframe').value;
@@ -684,7 +706,7 @@
         alert('Backtest error: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = '⚡ RUN BACKTEST';
+        btn.textContent = 'Run backtest';
       }
     });
 
@@ -716,8 +738,8 @@
       evoContainer.innerHTML = data.generations.map((gen, idx) => `
         <div class="evolution-step ${idx === data.generations.length - 1 ? 'active' : ''}">
           <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px;">
-            <strong style="color: #6366f1;">GENERATION ${gen.generation}</strong>
-            <span style="color: ${gen.net_pnl_usd >= 0 ? '#10b981' : '#f43f5e'}; font-weight: 700;">$${gen.net_pnl_usd.toFixed(2)}</span>
+            <strong style="color: var(--border-strong);">GENERATION ${gen.generation}</strong>
+            <span style="color: ${gen.net_pnl_usd >= 0 ? 'var(--accent-emerald)' : '#f43f5e'}; font-weight: 700;">$${gen.net_pnl_usd.toFixed(2)}</span>
           </div>
           <div style="font-size: 12px; font-family: var(--font-mono); margin-bottom: 6px;">
             SMA(${gen.parameters.fast_period}, ${gen.parameters.slow_period}) | WR: ${gen.win_rate_pct}%
@@ -736,7 +758,7 @@
     function renderTradesTable(trades) {
       const tbody = document.getElementById('bt-trades-tbody');
       if (!trades || trades.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="13" style="text-align: center; color: var(--text-muted); padding: 16px;">No signals triggered during this period.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="15" style="text-align: center; color: var(--text-muted); padding: 16px;">No signals triggered during this period.</td></tr>';
         return;
       }
 
@@ -750,7 +772,7 @@
             <td><strong style="font-family: var(--font-mono); font-size: 11px;">${t.trade_id}</strong></td>
             <td><span class="market-category-tag">${t.instrument_id}</span></td>
             <td><span class="badge-status ${t.side === 'BUY' ? 'badge-approved' : 'badge-rejected'}">${t.side}</span></td>
-            <td><span style="font-size: 11px; font-weight: 600; color: #a5b4fc;">${setup}</span></td>
+            <td><span style="font-size: 11px; font-weight: 600; color: var(--text-muted);">${setup}</span></td>
             <td style="font-size: 11px; color: var(--text-muted);">${t.entry_time}</td>
             <td style="font-size: 11px; color: var(--text-muted);">${t.exit_time}</td>
             <td style="font-family: var(--font-mono);">$${t.entry_price.toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
@@ -777,12 +799,12 @@
       if (replayInterval) {
         clearInterval(replayInterval);
         replayInterval = null;
-        playBtn.innerHTML = '<span>▶</span> Resume Replay';
+        playBtn.innerHTML = '<span></span> Resume Replay';
         playBtn.classList.remove('stop');
         return;
       }
 
-      playBtn.innerHTML = '<span>⏸</span> Pause Replay';
+      playBtn.innerHTML = '<span></span> Pause Replay';
       playBtn.classList.add('stop');
 
       const speedMult = parseFloat(document.getElementById('bt-replay-speed').value) || 3;
@@ -792,7 +814,7 @@
         if (currentReplayIndex >= currentBacktestData.trades.length) {
           clearInterval(replayInterval);
           replayInterval = null;
-          playBtn.innerHTML = '<span>↺</span> Replay Finished (Restart)';
+          playBtn.innerHTML = '<span></span> Replay Finished (Restart)';
           playBtn.classList.remove('stop');
           currentReplayIndex = 0;
           return;
@@ -822,8 +844,9 @@
         
         const badge = document.getElementById('auto-bt-status-badge');
         const toggleBtn = document.getElementById('auto-bt-toggle-btn');
+        const interval = Number(data.interval_seconds || 300);
         if (data.enabled) {
-          badge.textContent = 'ACTIVE (EVERY 60s)';
+          badge.textContent = `ACTIVE (EVERY ${interval}s)`;
           badge.style.background = 'rgba(16, 185, 129, 0.2)';
           badge.style.borderColor = '#10b981';
           badge.style.color = '#34d399';
@@ -845,6 +868,16 @@
         document.getElementById('auto-bt-summary').textContent = data.last_cycle_summary || 'Waiting for next cycle...';
         document.getElementById('auto-bt-cycles').textContent = data.total_cycles_completed || 0;
         document.getElementById('auto-bt-lessons').textContent = data.total_lessons_accumulated || 0;
+        const regEl = document.getElementById('auto-bt-registry');
+        if (regEl) {
+          const active = data.active_strategy_params || {};
+          const keys = Object.keys(active);
+          const rs = data.research_service || {};
+          const rsText = rs.status ? `ResearchService: ${rs.status} (next: ${rs.next_run_at ? String(rs.next_run_at).slice(11, 16) + 'Z' : '--'})` : '';
+          regEl.textContent = (keys.length
+            ? `Promoted live overrides: ${keys.join(', ')}`
+            : 'Promoted live overrides: using baseline defaults + 0.28% profit-lock trail') + (rsText ? ` | ${rsText}` : '');
+        }
       } catch (e) {
         console.error('Error fetching auto-backtest status:', e);
       }

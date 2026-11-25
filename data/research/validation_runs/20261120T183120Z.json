@@ -1,0 +1,132 @@
+{
+ "summary": {
+  "run_id": "20261120T183120Z",
+  "started_at": "2026-11-20T18:31:20.163032+00:00",
+  "finished_at": "2026-11-20T18:40:20.387479+00:00",
+  "status": "completed",
+  "total_trades": 5213,
+  "runtime_seconds": 239.8,
+  "changes": [
+   {
+    "setup": "RangeBoundarySnapbackLong",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=463 winrate=22.0% avgR=-0.255 PF=0.208 (offline Binance 1m replay, research service, 2026-11-20)"
+   },
+   {
+    "setup": "LiquiditySweepReversalLong",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=115 winrate=20.0% avgR=-0.253 PF=0.219 (offline Binance 1m replay, research service, 2026-11-20)"
+   },
+   {
+    "setup": "OrderBlockRetestLong",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=86 winrate=26.7% avgR=-0.278 PF=0.242 (offline Binance 1m replay, research service, 2026-11-20)"
+   },
+   {
+    "setup": "ValueAreaLowRejection",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=181 winrate=18.2% avgR=-0.305 PF=0.131 (offline Binance 1m replay, research service, 2026-11-20)"
+   },
+   {
+    "setup": "TrendPullbackLong",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=62 winrate=16.1% avgR=-0.322 PF=0.100 (offline Binance 1m replay, research service, 2026-11-20)"
+   },
+   {
+    "setup": "OrderBlockRetestShort",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=134 winrate=31.3% avgR=-0.309 PF=0.339 (offline Binance 1m replay, research service, 2026-11-20)"
+   },
+   {
+    "setup": "LiquiditySweepReversalShort",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=109 winrate=34.9% avgR=-0.151 PF=0.448 (offline Binance 1m replay, research service, 2026-11-20)"
+   },
+   {
+    "setup": "TrendPullbackShort",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=36 winrate=36.1% avgR=-0.142 PF=0.575 (offline Binance 1m replay, research service, 2026-11-20)"
+   },
+   {
+    "setup": "OrderBlockRetestLong",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=363 winrate=17.6% avgR=-0.321 PF=0.154 (offline Binance 1m replay, research service, 2026-11-20)",
+    "pass": "as_live"
+   },
+   {
+    "setup": "TTMSqueezeLong",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=157 winrate=10.8% avgR=-0.373 PF=0.066 (offline Binance 1m replay, research service, 2026-11-20)",
+    "pass": "as_live"
+   },
+   {
+    "setup": "RangeBoundarySnapbackLong",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=712 winrate=20.5% avgR=-0.268 PF=0.197 (offline Binance 1m replay, research service, 2026-11-20)",
+    "pass": "as_live"
+   },
+   {
+    "setup": "TrendPullbackLong",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=568 winrate=14.8% avgR=-0.349 PF=0.087 (offline Binance 1m replay, research service, 2026-11-20)",
+    "pass": "as_live"
+   },
+   {
+    "setup": "OrderBlockRetestShort",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=625 winrate=29.0% avgR=-0.229 PF=0.389 (offline Binance 1m replay, research service, 2026-11-20)",
+    "pass": "as_live"
+   },
+   {
+    "setup": "TrendPullbackShort",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=721 winrate=27.3% avgR=-0.249 PF=0.321 (offline Binance 1m replay, research service, 2026-11-20)",
+    "pass": "as_live"
+   },
+   {
+    "setup": "LiquiditySweepReversalLong",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=181 winrate=18.2% avgR=-0.241 PF=0.209 (offline Binance 1m replay, research service, 2026-11-20)",
+    "pass": "as_live"
+   },
+   {
+    "setup": "LiquiditySweepReversalShort",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=262 winrate=34.0% avgR=-0.179 PF=0.389 (offline Binance 1m replay, research service, 2026-11-20)",
+    "pass": "as_live"
+   },
+   {
+    "setup": "ValueAreaLowRejection",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=240 winrate=18.8% avgR=-0.283 PF=0.135 (offline Binance 1m replay, research service, 2026-11-20)",
+    "pass": "as_live"
+   },
+   {
+    "setup": "RangeBoundarySnapbackShort",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=42 winrate=26.2% avgR=-0.173 PF=0.363 (offline Binance 1m replay, research service, 2026-11-20)",
+    "pass": "as_live"
+   }
+  ],
+  "error": null
+ },
+ "trigger": "scheduled"
+}

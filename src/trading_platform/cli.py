@@ -16,7 +16,7 @@ from trading_platform.data.replay import (
 )
 from trading_platform.risk.kill_switch import KillSwitch
 from trading_platform.simulation.backtest import BacktestEngine
-from trading_platform.strategies.baseline import BaselineMomentumStrategy
+from trading_platform.strategies.baseline import BaselineMomentumStrategy, BaseStrategy
 
 app = typer.Typer(
     name="trading-platform",
@@ -140,8 +140,9 @@ def run_backtest(
         help="Path to historical fixture JSONL file",
     ),
     initial_cash: float = typer.Option(1000.0, "--cash", help="Initial starting cash in USD"),
+    strategy_name: str = typer.Option("baseline", "--strategy", "-s", help="Strategy: baseline"),
 ) -> None:
-    """Run event-driven backtest of baseline strategy over historical fixture data."""
+    """Run event-driven backtest of a strategy over historical fixture data."""
     if not fixture_path.exists():
         console.print(f"[bold red][ERROR] Fixture file does not exist:[/bold red] {fixture_path}")
         raise typer.Exit(code=1)
@@ -164,7 +165,12 @@ def run_backtest(
         taker_fee_rate=0.001,
     )
 
-    strategy = BaselineMomentumStrategy()
+    strategy: BaseStrategy
+    if strategy_name == "baseline":
+        strategy = BaselineMomentumStrategy()
+    else:
+        console.print(f"[bold red][ERROR] Unknown strategy:[/bold red] {strategy_name}")
+        raise typer.Exit(code=1)
     engine = BacktestEngine(instrument=inst, strategy=strategy, initial_cash=initial_cash)
 
     summary = engine.run(events)

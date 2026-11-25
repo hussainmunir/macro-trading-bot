@@ -31,7 +31,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any
 
-import httpx
+from trading_platform.common.http_client import make_async_client
 
 from trading_platform.common.models import utc_now
 
@@ -130,7 +130,7 @@ class WhaleIntelligenceAdapter:
             self._cache[instrument_id] = (now_ts, rep)
             return rep
 
-        async with httpx.AsyncClient(timeout=4.0) as client:
+        async with make_async_client(timeout=4.0) as client:
             # Parallel async queries across Binance Futures, Bybit, and Blockchain.com
             binance_ratio_task = client.get(
                 f"{self.binance_fapi_url}/futures/data/topLongShortPositionRatio",

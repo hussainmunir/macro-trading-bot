@@ -62,6 +62,10 @@ class BacktestEngine:
 
         current_stop_price: float | None = None
         current_target_price: float | None = None
+        # Scalping exit management (optional, driven by proposal.exit_policy)
+        breakeven_trigger: float | None = None
+        time_stop_seconds: float | None = None
+        entry_time = None
 
         processed_events: list[MarketEvent] = []
 
@@ -85,6 +89,23 @@ class BacktestEngine:
                 elif current_target_price is not None and current_high >= current_target_price:
                     exit_reason = "take_profit"
                     exit_price = current_target_price
+                elif (
+                    time_stop_seconds is not None
+                    and entry_time is not None
+                    and (ev.event_time - entry_time).total_seconds() >= time_stop_seconds
+                ):
+                    exit_reason = "time_stop"
+                    exit_price = current_close
+
+                # Breakeven: once price has travelled far enough, lock the stop at entry.
+                # Applied after this bar's exit checks so the same bar can't both arm and hit it.
+                if (
+                    exit_reason is None
+                    and breakeven_trigger is not None
+                    and current_high >= breakeven_trigger
+                ):
+                    current_stop_price = max(current_stop_price or 0.0, entry_price)
+                    breakeven_trigger = None
 
                 if exit_reason is not None:
                     # Execute sell intent
@@ -125,6 +146,9 @@ class BacktestEngine:
                         entry_price = 0.0
                         current_stop_price = None
                         current_target_price = None
+                        breakeven_trigger = None
+                        time_stop_seconds = None
+                        entry_time = None
 
             # 2. Track equity & drawdown
             current_equity = cash + (position_qty * current_close)
@@ -181,6 +205,11 @@ class BacktestEngine:
 
                                 current_stop_price = proposal.stop_policy.get("stop_price")
                                 current_target_price = proposal.exit_policy.get("target_price")
+                                breakeven_trigger = proposal.exit_policy.get(
+                                    "breakeven_trigger_price"
+                                )
+                                time_stop_seconds = proposal.exit_policy.get("time_stop_seconds")
+                                entry_time = ev.event_time
 
         # Close out remaining position at final price if any
         if position_qty > 0.0 and processed_events:

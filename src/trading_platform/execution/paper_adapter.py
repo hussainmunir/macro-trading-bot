@@ -1,6 +1,8 @@
 """Venue adapter abstraction and Paper Venue implementation."""
 
 from abc import ABC, abstractmethod
+from collections.abc import Callable
+from typing import Any
 
 from trading_platform.common.models import (
     Instrument,
@@ -56,6 +58,10 @@ class PaperVenueAdapter(BaseVenueAdapter):
         self.orders: dict[str, Order] = {}
         self.fill_simulator = fill_simulator or FillSimulator()
         self.current_market_prices: dict[str, float] = {}
+        # Optional: returns {"bids": [[px, qty], ...], "asks": [...]} from the live book so paper fills pay the
+        # real spread instead of the default (research: paper P&L is an upper bound unless costs are real).
+        self.depth_provider: Callable[[str], dict[str, Any] | None] | None = None
+        self.last_fill_spread_bps: dict[str, float] = {}
 
     def set_market_price(self, instrument_id: str, price: float) -> None:
         """Update current observable market price for fill simulation."""
@@ -88,6 +94,15 @@ class PaperVenueAdapter(BaseVenueAdapter):
 
         # Simulation of acknowledgement and fill with L2 depth walking and dynamic slippage
         market_price = self.current_market_prices.get(instrument.instrument_id, intent.price or 1.0)
+        if orderbook_depth is None and self.depth_provider is not None:
+            try:
+                orderbook_depth = self.depth_provider(instrument.instrument_id)
+            except Exception:  # noqa: BLE001 - a feed hiccup must never block a paper fill
+                orderbook_depth = None
+        if orderbook_depth and orderbook_depth.get("bids") and orderbook_depth.get("asks"):
+            bb, ba = float(orderbook_depth["bids"][0][0]), float(orderbook_depth["asks"][0][0])
+            if ba > bb > 0:
+                self.last_fill_spread_bps[instrument.instrument_id] = round((ba - bb) / (ba + bb) * 2e4, 3)
         fill = self.fill_simulator.simulate_fill(
             intent,
             instrument,

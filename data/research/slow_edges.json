@@ -1,0 +1,179 @@
+{
+  "cost_round_trip_pct": 0.26,
+  "experiments": [
+    {
+      "name": "EMA trend long-only",
+      "params": [
+        24,
+        168
+      ],
+      "train": {
+        "n": 411,
+        "wr": 24.6,
+        "avg": 0.076,
+        "pf": 1.028
+      },
+      "test": {
+        "n": 439,
+        "wr": 19.4,
+        "avg": -0.805,
+        "pf": 0.671
+      },
+      "test_first_quarter": {
+        "n": 228,
+        "wr": 17.1,
+        "avg": -1.873,
+        "pf": 0.292
+      },
+      "test_last_quarter": {
+        "n": 211,
+        "wr": 20.9,
+        "avg": 0.252,
+        "pf": 1.111
+      },
+      "per_symbol_avg_pct": {
+        "BTCUSDT": -0.762,
+        "ETHUSDT": -0.586,
+        "SOLUSDT": -0.439,
+        "BNBUSDT": -0.792,
+        "XRPUSDT": -1.408,
+        "ADAUSDT": -1.582,
+        "DOGEUSDT": -1.542,
+        "LINKUSDT": -0.944,
+        "AVAXUSDT": -1.819,
+        "NEARUSDT": 2.109
+      }
+    },
+    {
+      "name": "Donchian breakout long",
+      "params": [
+        168,
+        24
+      ],
+      "train": {
+        "n": 358,
+        "wr": 40.5,
+        "avg": 0.688,
+        "pf": 1.364
+      },
+      "test": {
+        "n": 325,
+        "wr": 30.5,
+        "avg": -0.231,
+        "pf": 0.88
+      },
+      "test_first_quarter": {
+        "n": 173,
+        "wr": 22.5,
+        "avg": -1.302,
+        "pf": 0.359
+      },
+      "test_last_quarter": {
+        "n": 152,
+        "wr": 39.5,
+        "avg": 0.989,
+        "pf": 1.55
+      },
+      "per_symbol_avg_pct": {
+        "BTCUSDT": -0.173,
+        "ETHUSDT": -0.38,
+        "SOLUSDT": 0.088,
+        "BNBUSDT": -0.605,
+        "XRPUSDT": 1.184,
+        "ADAUSDT": -0.405,
+        "DOGEUSDT": -1.004,
+        "LINKUSDT": 0.24,
+        "AVAXUSDT": -0.483,
+        "NEARUSDT": -0.262
+      }
+    },
+    {
+      "name": "Intraday momentum (hour window -> hold)",
+      "params": [
+        0,
+        14,
+        4
+      ],
+      "train": {
+        "n": 3632,
+        "wr": 44.9,
+        "avg": -0.138,
+        "pf": 0.832
+      },
+      "test": {
+        "n": 3633,
+        "wr": 36.2,
+        "avg": -0.251,
+        "pf": 0.661
+      },
+      "test_first_quarter": {
+        "n": 1820,
+        "wr": 37.4,
+        "avg": -0.284,
+        "pf": 0.665
+      },
+      "test_last_quarter": {
+        "n": 1813,
+        "wr": 35.1,
+        "avg": -0.218,
+        "pf": 0.657
+      },
+      "per_symbol_avg_pct": {
+        "BTCUSDT": -0.267,
+        "ETHUSDT": -0.211,
+        "SOLUSDT": -0.361,
+        "BNBUSDT": -0.201,
+        "XRPUSDT": -0.309,
+        "ADAUSDT": -0.206,
+        "DOGEUSDT": -0.309,
+        "LINKUSDT": -0.256,
+        "AVAXUSDT": -0.222,
+        "NEARUSDT": -0.165
+      }
+    },
+    {
+      "name": "RSI dip-buy in uptrend",
+      "params": [
+        6,
+        10,
+        24
+      ],
+      "train": {
+        "n": 250,
+        "wr": 56.4,
+        "avg": 0.379,
+        "pf": 1.249
+      },
+      "test": {
+        "n": 236,
+        "wr": 42.4,
+        "avg": -0.574,
+        "pf": 0.611
+      },
+      "test_first_quarter": {
+        "n": 126,
+        "wr": 36.5,
+        "avg": -0.864,
+        "pf": 0.496
+      },
+      "test_last_quarter": {
+        "n": 110,
+        "wr": 49.1,
+        "avg": -0.243,
+        "pf": 0.798
+      },
+      "per_symbol_avg_pct": {
+        "BTCUSDT": -0.4,
+        "ETHUSDT": -1.164,
+        "SOLUSDT": -0.143,
+        "BNBUSDT": -0.404,
+        "XRPUSDT": -1.36,
+        "ADAUSDT": -1.326,
+        "DOGEUSDT": -0.705,
+        "LINKUSDT": -0.011,
+        "AVAXUSDT": -0.912,
+        "NEARUSDT": 0.373
+      }
+    }
+  ]
+}

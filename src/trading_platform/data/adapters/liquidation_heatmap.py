@@ -20,7 +20,7 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
 
-import httpx
+from trading_platform.common.http_client import make_async_client
 
 from trading_platform.common.models import utc_now
 
@@ -124,7 +124,7 @@ class LiquidationHeatmapAdapter:
         try:
             if not is_crypto:
                 raise LookupError("non-crypto instrument")
-            async with httpx.AsyncClient(timeout=6.0, headers=headers) as client:
+            async with make_async_client(timeout=6.0, headers=headers) as client:
                 responses = await asyncio.gather(
                     client.get(top_ratio_url), client.get(global_ratio_url),
                     client.get(oi_url), client.get(depth_url),

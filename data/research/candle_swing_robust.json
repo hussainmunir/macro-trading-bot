@@ -1,0 +1,596 @@
+[
+ {
+  "tf": "1d",
+  "pattern": "three_soldiers_crows",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "counter_trend",
+  "hold": 10,
+  "train": {
+   "n": 53,
+   "wr": 62.3,
+   "avg_pct": 3.177,
+   "pf": 1.85
+  },
+  "test": {
+   "n": 86,
+   "wr": 69.8,
+   "avg_pct": 3.241,
+   "pf": 3.062
+  },
+  "symbols_traded": 10,
+  "symbols_pf_gt1": 10
+ },
+ {
+  "tf": "1d",
+  "pattern": "hammer_star",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "level",
+  "hold": 10,
+  "train": {
+   "n": 37,
+   "wr": 51.4,
+   "avg_pct": 1.501,
+   "pf": 1.388
+  },
+  "test": {
+   "n": 40,
+   "wr": 62.5,
+   "avg_pct": 4.49,
+   "pf": 3.037
+  },
+  "symbols_traded": 9,
+  "symbols_pf_gt1": 6
+ },
+ {
+  "tf": "1d",
+  "pattern": "inside_bar_break",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "counter_trend",
+  "hold": 5,
+  "train": {
+   "n": 88,
+   "wr": 65.9,
+   "avg_pct": 3.0,
+   "pf": 2.08
+  },
+  "test": {
+   "n": 77,
+   "wr": 61.0,
+   "avg_pct": 3.055,
+   "pf": 2.873
+  },
+  "symbols_traded": 9,
+  "symbols_pf_gt1": 8
+ },
+ {
+  "tf": "1d",
+  "pattern": "inside_bar_break",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "after_move",
+  "hold": 20,
+  "train": {
+   "n": 33,
+   "wr": 78.8,
+   "avg_pct": 7.347,
+   "pf": 2.67
+  },
+  "test": {
+   "n": 31,
+   "wr": 67.7,
+   "avg_pct": 4.003,
+   "pf": 2.325
+  },
+  "symbols_traded": 7,
+  "symbols_pf_gt1": 6
+ },
+ {
+  "tf": "1d",
+  "pattern": "engulfing",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "after_move",
+  "hold": 5,
+  "train": {
+   "n": 59,
+   "wr": 62.7,
+   "avg_pct": 0.948,
+   "pf": 1.28
+  },
+  "test": {
+   "n": 50,
+   "wr": 58.0,
+   "avg_pct": 1.623,
+   "pf": 2.244
+  },
+  "symbols_traded": 9,
+  "symbols_pf_gt1": 7
+ },
+ {
+  "tf": "1d",
+  "pattern": "three_soldiers_crows",
+  "form": "bear",
+  "mode": "natural",
+  "filter": "counter_trend",
+  "hold": 5,
+  "train": {
+   "n": 51,
+   "wr": 56.9,
+   "avg_pct": 0.806,
+   "pf": 1.533
+  },
+  "test": {
+   "n": 40,
+   "wr": 62.5,
+   "avg_pct": 1.501,
+   "pf": 2.202
+  },
+  "symbols_traded": 8,
+  "symbols_pf_gt1": 6
+ },
+ {
+  "tf": "4h",
+  "pattern": "three_soldiers_crows",
+  "form": "bear",
+  "mode": "natural",
+  "filter": "after_move",
+  "hold": 3,
+  "train": {
+   "n": 30,
+   "wr": 63.3,
+   "avg_pct": 1.945,
+   "pf": 3.175
+  },
+  "test": {
+   "n": 41,
+   "wr": 63.4,
+   "avg_pct": 0.707,
+   "pf": 2.173
+  },
+  "symbols_traded": 6,
+  "symbols_pf_gt1": 4
+ },
+ {
+  "tf": "1d",
+  "pattern": "tweezer",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "after_move",
+  "hold": 5,
+  "train": {
+   "n": 34,
+   "wr": 58.8,
+   "avg_pct": 1.43,
+   "pf": 1.409
+  },
+  "test": {
+   "n": 37,
+   "wr": 73.0,
+   "avg_pct": 1.664,
+   "pf": 2.052
+  },
+  "symbols_traded": 5,
+  "symbols_pf_gt1": 3
+ },
+ {
+  "tf": "1d",
+  "pattern": "engulfing",
+  "form": "bear",
+  "mode": "natural",
+  "filter": "with_trend",
+  "hold": 20,
+  "train": {
+   "n": 73,
+   "wr": 57.5,
+   "avg_pct": 1.672,
+   "pf": 1.268
+  },
+  "test": {
+   "n": 97,
+   "wr": 57.7,
+   "avg_pct": 3.087,
+   "pf": 2.032
+  },
+  "symbols_traded": 10,
+  "symbols_pf_gt1": 9
+ },
+ {
+  "tf": "1d",
+  "pattern": "inside_bar_break",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "none",
+  "hold": 5,
+  "train": {
+   "n": 156,
+   "wr": 62.8,
+   "avg_pct": 1.508,
+   "pf": 1.502
+  },
+  "test": {
+   "n": 145,
+   "wr": 62.1,
+   "avg_pct": 1.923,
+   "pf": 1.938
+  },
+  "symbols_traded": 10,
+  "symbols_pf_gt1": 9
+ },
+ {
+  "tf": "1d",
+  "pattern": "tweezer",
+  "form": "bear",
+  "mode": "natural",
+  "filter": "with_trend",
+  "hold": 20,
+  "train": {
+   "n": 45,
+   "wr": 60.0,
+   "avg_pct": 3.417,
+   "pf": 1.553
+  },
+  "test": {
+   "n": 53,
+   "wr": 58.5,
+   "avg_pct": 3.157,
+   "pf": 1.931
+  },
+  "symbols_traded": 10,
+  "symbols_pf_gt1": 8
+ },
+ {
+  "tf": "1d",
+  "pattern": "inside_bar_break",
+  "form": "bear",
+  "mode": "natural",
+  "filter": "with_trend",
+  "hold": 20,
+  "train": {
+   "n": 54,
+   "wr": 53.7,
+   "avg_pct": 1.541,
+   "pf": 1.217
+  },
+  "test": {
+   "n": 79,
+   "wr": 54.4,
+   "avg_pct": 2.927,
+   "pf": 1.865
+  },
+  "symbols_traded": 10,
+  "symbols_pf_gt1": 9
+ },
+ {
+  "tf": "1d",
+  "pattern": "hammer_star",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "counter_trend",
+  "hold": 20,
+  "train": {
+   "n": 59,
+   "wr": 61.0,
+   "avg_pct": 3.868,
+   "pf": 1.688
+  },
+  "test": {
+   "n": 88,
+   "wr": 55.7,
+   "avg_pct": 2.83,
+   "pf": 1.774
+  },
+  "symbols_traded": 10,
+  "symbols_pf_gt1": 9
+ },
+ {
+  "tf": "4h",
+  "pattern": "morning_evening_star",
+  "form": "bear",
+  "mode": "natural",
+  "filter": "after_move",
+  "hold": 20,
+  "train": {
+   "n": 45,
+   "wr": 60.0,
+   "avg_pct": 1.78,
+   "pf": 1.847
+  },
+  "test": {
+   "n": 34,
+   "wr": 67.6,
+   "avg_pct": 1.772,
+   "pf": 1.773
+  },
+  "symbols_traded": 6,
+  "symbols_pf_gt1": 5
+ },
+ {
+  "tf": "1d",
+  "pattern": "engulfing",
+  "form": "bear",
+  "mode": "natural",
+  "filter": "after_move",
+  "hold": 5,
+  "train": {
+   "n": 46,
+   "wr": 63.0,
+   "avg_pct": 2.328,
+   "pf": 2.239
+  },
+  "test": {
+   "n": 48,
+   "wr": 60.4,
+   "avg_pct": 1.022,
+   "pf": 1.736
+  },
+  "symbols_traded": 9,
+  "symbols_pf_gt1": 7
+ },
+ {
+  "tf": "4h",
+  "pattern": "three_line_strike",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "with_trend",
+  "hold": 20,
+  "train": {
+   "n": 48,
+   "wr": 54.2,
+   "avg_pct": 1.361,
+   "pf": 1.655
+  },
+  "test": {
+   "n": 53,
+   "wr": 62.3,
+   "avg_pct": 1.155,
+   "pf": 1.713
+  },
+  "symbols_traded": 10,
+  "symbols_pf_gt1": 6
+ },
+ {
+  "tf": "1d",
+  "pattern": "hammer_star",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "after_move",
+  "hold": 20,
+  "train": {
+   "n": 56,
+   "wr": 71.4,
+   "avg_pct": 5.095,
+   "pf": 2.075
+  },
+  "test": {
+   "n": 49,
+   "wr": 57.1,
+   "avg_pct": 3.212,
+   "pf": 1.688
+  },
+  "symbols_traded": 9,
+  "symbols_pf_gt1": 8
+ },
+ {
+  "tf": "1d",
+  "pattern": "engulfing",
+  "form": "bear",
+  "mode": "natural",
+  "filter": "none",
+  "hold": 20,
+  "train": {
+   "n": 118,
+   "wr": 55.9,
+   "avg_pct": 1.723,
+   "pf": 1.306
+  },
+  "test": {
+   "n": 131,
+   "wr": 55.7,
+   "avg_pct": 2.343,
+   "pf": 1.649
+  },
+  "symbols_traded": 10,
+  "symbols_pf_gt1": 8
+ },
+ {
+  "tf": "1d",
+  "pattern": "harami",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "none",
+  "hold": 20,
+  "train": {
+   "n": 53,
+   "wr": 62.3,
+   "avg_pct": 1.434,
+   "pf": 1.239
+  },
+  "test": {
+   "n": 53,
+   "wr": 54.7,
+   "avg_pct": 2.737,
+   "pf": 1.622
+  },
+  "symbols_traded": 8,
+  "symbols_pf_gt1": 5
+ },
+ {
+  "tf": "1d",
+  "pattern": "piercing_darkcloud",
+  "form": "bear",
+  "mode": "natural",
+  "filter": "none",
+  "hold": 3,
+  "train": {
+   "n": 49,
+   "wr": 63.3,
+   "avg_pct": 0.655,
+   "pf": 1.216
+  },
+  "test": {
+   "n": 36,
+   "wr": 58.3,
+   "avg_pct": 0.89,
+   "pf": 1.62
+  },
+  "symbols_traded": 9,
+  "symbols_pf_gt1": 6
+ },
+ {
+  "tf": "1h",
+  "pattern": "mat_hold",
+  "form": "bear",
+  "mode": "natural",
+  "filter": "none",
+  "hold": 20,
+  "train": {
+   "n": 45,
+   "wr": 62.2,
+   "avg_pct": 1.283,
+   "pf": 2.303
+  },
+  "test": {
+   "n": 30,
+   "wr": 60.0,
+   "avg_pct": 0.574,
+   "pf": 1.604
+  },
+  "symbols_traded": 8,
+  "symbols_pf_gt1": 5
+ },
+ {
+  "tf": "1d",
+  "pattern": "hammer_star",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "none",
+  "hold": 20,
+  "train": {
+   "n": 93,
+   "wr": 53.8,
+   "avg_pct": 2.608,
+   "pf": 1.496
+  },
+  "test": {
+   "n": 119,
+   "wr": 56.3,
+   "avg_pct": 2.306,
+   "pf": 1.6
+  },
+  "symbols_traded": 10,
+  "symbols_pf_gt1": 10
+ },
+ {
+  "tf": "1d",
+  "pattern": "inside_bar_break",
+  "form": "bear",
+  "mode": "natural",
+  "filter": "none",
+  "hold": 20,
+  "train": {
+   "n": 78,
+   "wr": 55.1,
+   "avg_pct": 2.186,
+   "pf": 1.362
+  },
+  "test": {
+   "n": 108,
+   "wr": 52.8,
+   "avg_pct": 1.884,
+   "pf": 1.515
+  },
+  "symbols_traded": 10,
+  "symbols_pf_gt1": 7
+ },
+ {
+  "tf": "1d",
+  "pattern": "three_soldiers_crows",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "none",
+  "hold": 10,
+  "train": {
+   "n": 144,
+   "wr": 59.7,
+   "avg_pct": 2.293,
+   "pf": 1.571
+  },
+  "test": {
+   "n": 157,
+   "wr": 61.8,
+   "avg_pct": 1.37,
+   "pf": 1.5
+  },
+  "symbols_traded": 10,
+  "symbols_pf_gt1": 7
+ },
+ {
+  "tf": "4h",
+  "pattern": "engulfing",
+  "form": "bear",
+  "mode": "natural",
+  "filter": "level+volume",
+  "hold": 10,
+  "train": {
+   "n": 59,
+   "wr": 55.9,
+   "avg_pct": 0.83,
+   "pf": 1.556
+  },
+  "test": {
+   "n": 49,
+   "wr": 49.0,
+   "avg_pct": 0.519,
+   "pf": 1.495
+  },
+  "symbols_traded": 9,
+  "symbols_pf_gt1": 6
+ },
+ {
+  "tf": "1d",
+  "pattern": "morning_evening_star",
+  "form": "bear",
+  "mode": "natural",
+  "filter": "with_trend",
+  "hold": 1,
+  "train": {
+   "n": 51,
+   "wr": 58.8,
+   "avg_pct": 1.121,
+   "pf": 1.916
+  },
+  "test": {
+   "n": 92,
+   "wr": 56.5,
+   "avg_pct": 0.387,
+   "pf": 1.449
+  },
+  "symbols_traded": 10,
+  "symbols_pf_gt1": 6
+ },
+ {
+  "tf": "4h",
+  "pattern": "three_line_strike",
+  "form": "bull",
+  "mode": "contrarian",
+  "filter": "none",
+  "hold": 20,
+  "train": {
+   "n": 82,
+   "wr": 50.0,
+   "avg_pct": 0.618,
+   "pf": 1.252
+  },
+  "test": {
+   "n": 107,
+   "wr": 55.1,
+   "avg_pct": 0.762,
+   "pf": 1.422
+  },
+  "symbols_traded": 10,
+  "symbols_pf_gt1": 7
+ }
+]

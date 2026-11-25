@@ -1,0 +1,33 @@
+/* Agent swarm panel */
+.swarm-panel { margin-bottom: 24px; }
+.swarm-panel .panel-title { display: flex; align-items: center; gap: 10px; }
+.swarm-live { font-size: 10px; letter-spacing: .08em; padding: 2px 8px; border-radius: 99px; color: #4fae84; border: 1px solid #4fae8466; background: #4fae8418; animation: swarm-blink 2s ease-in-out infinite; }
+.swarm-live.off { color: #de6b62; border-color: #de6b6266; background: #de6b6218; animation: none; }
+@keyframes swarm-blink { 50% { opacity: .55; } }
+.swarm-ctl { display: flex; align-items: center; gap: 14px; font-size: 12px; color: #a19e96; flex-wrap: wrap; }
+.swarm-quiet { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.swarm-body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 16px; margin-top: 10px; }
+.swarm-stage { position: relative; background: radial-gradient(ellipse at 40% 40%, #1a1d22 0%, #101215 80%); border: 1px solid rgba(255,255,255,.06); border-radius: 10px; overflow: hidden; min-height: 300px; }
+.swarm-stage canvas { display: block; }
+.swarm-tip { position: absolute; pointer-events: none; background: #1b1e23; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 8px 10px; font-size: 11px; line-height: 1.5; color: #d6d3cb; width: 200px; z-index: 3; }
+.swarm-tip span { color: #8a877f; }
+.swarm-feed { max-height: 440px; overflow-y: auto; border: 1px solid rgba(255,255,255,.06); border-radius: 10px; background: #121417; }
+.swarm-post { display: flex; gap: 10px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.05); animation: swarm-in .35s ease-out; }
+.swarm-post:last-child { border-bottom: 0; }
+@keyframes swarm-in { from { opacity: 0; transform: translateY(-6px); } }
+.swarm-ava { flex: 0 0 34px; height: 34px; border-radius: 50%; border: 1.5px solid; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.swarm-pbody { min-width: 0; }
+.swarm-phead { font-size: 12px; color: #d6d3cb; }
+.swarm-phead span { color: #8a877f; font-size: 11px; }
+.swarm-ptext { font-size: 12.5px; color: #bdbab2; margin-top: 2px; word-break: break-word; }
+.swarm-ptext em { font-style: normal; color: #5aa9e6; }
+.swarm-post.tone-warn .swarm-ptext { color: #d8c08a; }
+.swarm-post.tone-bad .swarm-ptext { color: #e49a94; }
+.swarm-post.tone-ok .swarm-ptext { color: #8fcbab; }
+.swarm-post.tone-dim .swarm-ptext { color: #7c7a74; }
+.swarm-empty { padding: 24px; text-align: center; color: #8a877f; font-size: 12px; }
+.swarm-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 11px; color: #8a877f; }
+.swarm-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+/* the old animation in this view was decorative and not driven by real events */
+.agent-mesh-canvas-container { display: none !important; }
+@media (max-width: 900px) { .swarm-body { grid-template-columns: 1fr; } .swarm-feed { max-height: 300px; } }

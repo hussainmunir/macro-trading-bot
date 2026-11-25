@@ -24,12 +24,17 @@ class KalmanTrendResult:
     noise_variance: float
 
 
+MIN_EMPIRICAL_SAMPLES = 20
+
+
 @dataclass
 class MLWinProbabilityResult:
     win_probability_pct: float
     expected_value_r: float
     confidence_tier: str      # "ELITE_HIGH_EDGE", "MODERATE_EDGE", "MARGINAL", "NEGATIVE_EDGE"
     feature_contributions: dict[str, float]
+    empirical: bool = False
+    sample_size: int = 0
 
 
 class Kalman1DFilter:
@@ -99,8 +104,18 @@ def compute_ml_win_probability(
     htf_aligned: bool,
     lead_lag_boost: float,
     hummingbot_pass_ratio: float,
+    empirical_win_rate: float | None = None,
+    sample_size: int = 0,
+    reward_risk: float = 2.0,
 ) -> MLWinProbabilityResult:
-    """Multi-feature probabilistic classifier estimating calibrated trade win odds."""
+    """Win probability for a setup.
+
+    The hand-set feature weights below are NOT trained, so their output is reported only as
+    diagnostic `feature_contributions`. The returned probability is neutral (50%, tier
+    "UNCALIBRATED", EV 0) unless an empirical win rate from live trades with sample_size >= 20
+    is supplied; then it is the Beta(2,2)-shrunk empirical rate: (wins + 2) / (n + 4).
+    empirical_win_rate may be given as a fraction (0..1) or a percent (0..100).
+    """
     # Baseline prior probability
     logit = 0.0  # 50% baseline log-odds
 
@@ -132,14 +147,25 @@ def compute_ml_win_probability(
     # Feature 5: Macro Lead-Lag Boost
     lead_contrib = lead_lag_boost * 0.35
     logit += lead_contrib
+    features["uncalibrated_logit"] = round(logit, 2)
     features["macro_lead_lag"] = round(lead_contrib, 2)
 
-    # Sigmoid mapping to probability: P = 1 / (1 + e^-logit)
-    win_prob = 1.0 / (1.0 + math.exp(-max(-3.0, min(3.0, logit))))
-    win_prob_pct = round(win_prob * 100.0, 1)
+    if empirical_win_rate is None or sample_size < MIN_EMPIRICAL_SAMPLES:
+        return MLWinProbabilityResult(
+            win_probability_pct=50.0,
+            expected_value_r=0.0,
+            confidence_tier="UNCALIBRATED",
+            feature_contributions=features,
+            empirical=False,
+            sample_size=int(sample_size),
+        )
 
-    # Expected Value in R: EV = (P * 2.0R) - ((1 - P) * 1.0R) assuming 2:1 R:R
-    ev_r = round((win_prob * 2.0) - (1.0 - win_prob), 2)
+    wr = empirical_win_rate / 100.0 if empirical_win_rate > 1.0 else empirical_win_rate
+    wr = max(0.0, min(1.0, wr))
+    wins = wr * sample_size
+    win_prob = (wins + 2.0) / (sample_size + 4.0)
+    win_prob_pct = round(win_prob * 100.0, 1)
+    ev_r = round((win_prob * reward_risk) - (1.0 - win_prob), 2)
 
     if win_prob_pct >= 65.0:
         tier = "ELITE_HIGH_EDGE"
@@ -155,4 +181,6 @@ def compute_ml_win_probability(
         expected_value_r=ev_r,
         confidence_tier=tier,
         feature_contributions=features,
+        empirical=True,
+        sample_size=int(sample_size),
     )

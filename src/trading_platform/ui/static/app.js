@@ -69,6 +69,7 @@ class CandlestickChart {
     this.canvas.addEventListener('mousemove', (e) => {
       const rect = this.canvas.getBoundingClientRect();
       const x = e.clientX - rect.left;
+      this.mouseY = e.clientY - rect.top;
 
       if (this.isDragging) {
         const dx = x - this.dragStartX;
@@ -157,7 +158,7 @@ class CandlestickChart {
     this.visibleCount = Math.min(60, Math.max(20, this.candles.length));
     this.panOffset = 0;
     this.draw();
-    showToast('↺ Chart view reset to latest candles');
+    showToast('Chart view reset to latest candles');
   }
 
   getVisibleRange() {
@@ -184,12 +185,16 @@ class CandlestickChart {
     setTimeout(() => this.draw(), 50);
   }
 
+  setPositions(list) {
+    this.positions = Array.isArray(list) ? list : [];
+    this.draw();
+  }
+
   draw() {
     if (!this.canvas || !this.ctx) return;
     const ctx = this.ctx;
     const dpr = this.dpr || 1;
 
-    // Ensure non-zero canvas dimensions
     if (this.canvas.width === 0 || this.canvas.height === 0) {
       const parent = this.canvas.parentElement;
       const w = (parent && parent.clientWidth > 50) ? parent.clientWidth : 800;
@@ -198,25 +203,32 @@ class CandlestickChart {
       this.canvas.height = Math.floor(h * dpr);
     }
 
+    const T = {
+      bg: '#121417', grid: 'rgba(255,255,255,0.045)', axis: '#6f6d68', text: '#e8e4dc',
+      up: '#4fae84', down: '#de6b62', accent: '#c9a45c', sma1: '#8aa9c9', sma2: '#d8a548',
+      tagBg: '#2a2e34', tagText: '#e8e4dc'
+    };
+    const MONO = '"IBM Plex Mono", monospace';
+    const fmt = (p) => (p < 5.0 ? p.toFixed(4) : p.toFixed(2));
+
     const width = this.canvas.width / dpr;
     const height = this.canvas.height / dpr;
 
     ctx.save();
-    // Clear and fill explicit dark theme background
-    ctx.fillStyle = '#080c14';
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = T.bg;
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.scale(dpr, dpr);
 
     if (!this.candles || !this.candles.length) {
-      ctx.fillStyle = '#6b7280';
-      ctx.font = '13px "JetBrains Mono", monospace';
+      ctx.fillStyle = T.axis;
+      ctx.font = `13px ${MONO}`;
       ctx.textAlign = 'center';
-      ctx.fillText('Awaiting live market candle stream...', width / 2, height / 2);
+      ctx.fillText('Waiting for candles...', width / 2, height / 2);
       ctx.restore();
       return;
     }
 
-    // Viewport slicing (Zoom & Pan support)
     const { visibleCandles, startIndex, endIndex } = this.getVisibleRange();
     const n = visibleCandles.length;
     if (n === 0) {
@@ -224,19 +236,34 @@ class CandlestickChart {
       return;
     }
 
-    // Padding
     const paddingRight = 86;
     const paddingBottom = 26;
-    const paddingTop = 20;
+    const paddingTop = 30;
     const plotWidth = width - paddingRight;
     const plotHeight = height - paddingBottom - paddingTop;
+    const volBand = plotHeight * 0.16;
 
-    // Determine Min & Max price bounds across visible candles
     let minPrice = Infinity;
     let maxPrice = -Infinity;
+    let maxVol = 0;
     for (const c of visibleCandles) {
       if (c.low < minPrice) minPrice = c.low;
       if (c.high > maxPrice) maxPrice = c.high;
+      if ((c.volume || 0) > maxVol) maxVol = c.volume || 0;
+    }
+
+    // Keep open-position levels in view so entry/stop/target are never off-screen
+    const levels = [];
+    for (const pos of (this.positions || [])) {
+      if (pos.instrument_id !== currentInstrument) continue;
+      if (pos.entry_price) levels.push({ v: pos.entry_price, label: 'Entry', color: T.text });
+      if (pos.stop_loss) levels.push({ v: pos.stop_loss, label: 'Stop', color: T.down });
+      if (pos.take_profit) levels.push({ v: pos.take_profit, label: 'Target', color: T.up });
+    }
+    for (const lv of levels) {
+      const span = (maxPrice - minPrice) || 1;
+      if (lv.v > maxPrice && lv.v < maxPrice + span * 1.5) maxPrice = lv.v;
+      if (lv.v < minPrice && lv.v > minPrice - span * 1.5) minPrice = lv.v;
     }
 
     const priceMargin = (maxPrice - minPrice) * 0.08 || 1.0;
@@ -246,193 +273,219 @@ class CandlestickChart {
 
     const getY = (val) => paddingTop + plotHeight - ((val - minPrice) / priceRange) * plotHeight;
     const candleSlot = plotWidth / n;
-    const candleWidth = Math.max(2, candleSlot * 0.72);
+    const candleWidth = Math.max(2, candleSlot * 0.68);
 
-    // Draw Subtle Grid Lines & Y-Axis Labels
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
-    ctx.fillStyle = '#6b7280';
-    ctx.font = '10px "JetBrains Mono", monospace';
+    // Price tag helper (rounded label on the right axis)
+    const axisTag = (y, text, bg, fg) => {
+      const w = paddingRight - 8;
+      const h = 18;
+      const x = plotWidth + 4;
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.roundRect(x, y - h / 2, w, h, 3);
+      ctx.fill();
+      ctx.fillStyle = fg;
+      ctx.font = `600 11px ${MONO}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x + w / 2, y + 0.5);
+      ctx.textBaseline = 'alphabetic';
+    };
+
+    // Grid + price axis
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = T.grid;
+    ctx.fillStyle = T.axis;
+    ctx.font = `10px ${MONO}`;
     ctx.textAlign = 'left';
-
     const gridSteps = 5;
     for (let i = 0; i <= gridSteps; i++) {
-      const p = minPrice + (priceRange / gridSteps) * i;
-      const y = getY(p);
+      const pr = minPrice + (priceRange / gridSteps) * i;
+      const y = Math.round(getY(pr)) + 0.5;
       ctx.beginPath();
       ctx.moveTo(0, y);
       ctx.lineTo(plotWidth, y);
       ctx.stroke();
-
-      ctx.fillText(p >= 100 ? p.toFixed(2) : p.toFixed(4), plotWidth + 6, y + 3);
+      ctx.fillText(fmt(pr), plotWidth + 8, y + 3);
     }
 
-    // Draw Time Axis Markers
-    ctx.fillStyle = '#64748b';
-    ctx.font = '9px "JetBrains Mono", monospace';
+    // Time axis with light vertical guides
     ctx.textAlign = 'center';
     const timeStep = Math.max(1, Math.floor(n / 6));
     for (let i = 0; i < n; i += timeStep) {
       const c = visibleCandles[i];
-      const x = i * candleSlot + candleSlot / 2;
+      const x = Math.round(i * candleSlot + candleSlot / 2) + 0.5;
+      ctx.strokeStyle = T.grid;
+      ctx.beginPath();
+      ctx.moveTo(x, paddingTop);
+      ctx.lineTo(x, paddingTop + plotHeight);
+      ctx.stroke();
+      ctx.fillStyle = T.axis;
+      ctx.font = `10px ${MONO}`;
       ctx.fillText(c.time_str || '', x, height - 8);
     }
 
-    // Draw Fast SMA (9) Line on visible range
-    const allCloses = this.candles.map(c => c.close);
-    this.drawSMA(ctx, allCloses, 9, startIndex, n, candleSlot, getY, '#06b6d4', 2);
-    // Draw Slow SMA (21) Line on visible range
-    this.drawSMA(ctx, allCloses, 21, startIndex, n, candleSlot, getY, '#f59e0b', 2);
+    // Volume histogram behind candles
+    if (maxVol > 0) {
+      for (let i = 0; i < n; i++) {
+        const c = visibleCandles[i];
+        const h = ((c.volume || 0) / maxVol) * volBand;
+        const x = i * candleSlot + candleSlot / 2;
+        ctx.fillStyle = c.close >= c.open ? 'rgba(79,174,132,0.22)' : 'rgba(222,107,98,0.22)';
+        ctx.fillRect(x - candleWidth / 2, paddingTop + plotHeight - h, candleWidth, h);
+      }
+    }
 
-    // Draw Candlesticks
+    // Moving averages
+    const allCloses = this.candles.map(c => c.close);
+    this.drawSMA(ctx, allCloses, 9, startIndex, n, candleSlot, getY, T.sma1, 1.5);
+    this.drawSMA(ctx, allCloses, 21, startIndex, n, candleSlot, getY, T.sma2, 1.5);
+
+    // Candles
     for (let i = 0; i < n; i++) {
       const c = visibleCandles[i];
       const isUp = c.close >= c.open;
       const isPred = Boolean(c.is_prediction);
-
-      // Normal candles: emerald / red. Prediction candle: distinct neon violet / cyan with glow!
-      let strokeColor = isUp ? '#10b981' : '#ef4444';
-      let fillColor = isUp ? '#10b981' : '#ef4444';
-
-      if (isPred) {
-        strokeColor = isUp ? '#06b6d4' : '#ec4899'; // Neon Cyan (Up prediction) or Hot Pink (Down prediction)
-        fillColor = isUp ? 'rgba(6, 182, 212, 0.85)' : 'rgba(236, 72, 153, 0.85)';
-      }
-
+      const color = isPred ? T.accent : (isUp ? T.up : T.down);
       const x = i * candleSlot + candleSlot / 2;
+      const xw = Math.round(x) + 0.5;
 
-      ctx.save();
-      if (isPred) {
-        ctx.shadowColor = isUp ? '#06b6d4' : '#ec4899';
-        ctx.shadowBlur = 10;
-      }
-
-      // Wick
-      ctx.strokeStyle = strokeColor;
-      ctx.lineWidth = isPred ? 2.0 : 1.2;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(x, getY(c.high));
-      ctx.lineTo(x, getY(c.low));
+      ctx.moveTo(xw, getY(c.high));
+      ctx.lineTo(xw, getY(c.low));
       ctx.stroke();
 
-      // Candle Body
       const bodyTop = getY(Math.max(c.open, c.close));
-      const bodyBottom = getY(Math.min(c.open, c.close));
-      const bodyHeight = Math.max(3, bodyBottom - bodyTop);
-
-      ctx.fillStyle = fillColor;
-      ctx.fillRect(x - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
-
-      // Prediction highlight outline
+      const bodyH = Math.max(1.5, getY(Math.min(c.open, c.close)) - bodyTop);
+      const bx = Math.round(x - candleWidth / 2);
+      const bw = Math.max(1, Math.round(candleWidth));
       if (isPred) {
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(x - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
-
-        // Draw "🔮 PREDICTION" badge tag right above candle high
-        ctx.fillStyle = isUp ? '#06b6d4' : '#ec4899';
-        ctx.font = 'bold 9px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('🔮 AI PRED', x, Math.max(12, getY(c.high) - 8));
-      }
-      ctx.restore();
-    }
-
-    // Draw Latest Real-Time Instant Price Marker Line
-    const latestPrice = (this.currentPrice !== null && this.currentPrice !== undefined)
-      ? this.currentPrice
-      : (this.candles.length ? this.candles[this.candles.length - 1].close : null);
-
-    if (latestPrice !== null && latestPrice !== undefined) {
-      const latestY = getY(latestPrice);
-      if (latestY >= paddingTop && latestY <= paddingTop + plotHeight) {
-        // Dashed tracker line across chart
-        ctx.strokeStyle = 'rgba(16, 185, 129, 0.85)';
-        ctx.lineWidth = 1.2;
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(0, latestY);
-        ctx.lineTo(plotWidth, latestY);
-        ctx.stroke();
+        ctx.fillStyle = 'rgba(201,164,92,0.16)';
+        ctx.fillRect(bx, bodyTop, bw, bodyH);
+        ctx.strokeStyle = T.accent;
+        ctx.setLineDash([3, 2]);
+        ctx.strokeRect(bx + 0.5, bodyTop + 0.5, bw - 1, bodyH - 1);
         ctx.setLineDash([]);
-
-        // High-Contrast Price Badge on Right Axis
-        const badgeW = paddingRight - 6;
-        const badgeH = 22;
-        const badgeX = plotWidth + 3;
-        const badgeY = latestY - (badgeH / 2);
-
-        ctx.save();
-        // Emerald background with solid borders and subtle shadow for pop
-        ctx.shadowColor = 'rgba(16, 185, 129, 0.4)';
-        ctx.shadowBlur = 8;
-        ctx.fillStyle = '#059669'; // Rich emerald green
-
-        // Draw rounded badge rectangle
-        const radius = 4;
-        ctx.beginPath();
-        ctx.moveTo(badgeX + radius, badgeY);
-        ctx.lineTo(badgeX + badgeW - radius, badgeY);
-        ctx.quadraticCurveTo(badgeX + badgeW, badgeY, badgeX + badgeW, badgeY + radius);
-        ctx.lineTo(badgeX + badgeW, badgeY + badgeH - radius);
-        ctx.quadraticCurveTo(badgeX + badgeW, badgeY + badgeH, badgeX + badgeW - radius, badgeY + badgeH);
-        ctx.lineTo(badgeX + radius, badgeY + badgeH);
-        ctx.quadraticCurveTo(badgeX, badgeY + badgeH, badgeX, badgeY + badgeH - radius);
-        ctx.lineTo(badgeX, badgeY + radius);
-        ctx.quadraticCurveTo(badgeX, badgeY, badgeX + radius, badgeY);
-        ctx.closePath();
-        ctx.fill();
-
-        // Crisp white border outline
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.restore();
-
-        // High-contrast pure white bold price text
-        ctx.save();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 12px "JetBrains Mono", monospace';
+        ctx.fillStyle = T.accent;
+        ctx.font = `600 9px ${MONO}`;
         ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        const tagPriceStr = latestPrice < 5.0 ? latestPrice.toFixed(4) : latestPrice.toFixed(2);
-        ctx.fillText(tagPriceStr, badgeX + (badgeW / 2), latestY);
-        ctx.restore();
+        ctx.fillText('proj.', x, Math.max(paddingTop - 2, getY(c.high) - 6));
+      } else {
+        ctx.fillStyle = color;
+        ctx.fillRect(bx, bodyTop, bw, bodyH);
       }
     }
 
-    // Hover Crosshair & Tooltip
-    if (this.hoverIndex >= startIndex && this.hoverIndex < endIndex) {
-      const localHIdx = this.hoverIndex - startIndex;
-      const hCandle = visibleCandles[localHIdx];
-      const hX = localHIdx * candleSlot + candleSlot / 2;
-      const hY = getY(hCandle.close);
-
-      // Crosshairs
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
-      ctx.setLineDash([2, 2]);
+    // Open position levels: entry / stop / target
+    for (const lv of levels) {
+      const y = getY(lv.v);
+      if (y < paddingTop || y > paddingTop + plotHeight) continue;
+      ctx.strokeStyle = lv.color;
+      ctx.globalAlpha = 0.75;
+      ctx.lineWidth = 1;
+      ctx.setLineDash(lv.label === 'Entry' ? [1, 3] : [6, 4]);
       ctx.beginPath();
-      ctx.moveTo(hX, 0);
-      ctx.lineTo(hX, height - paddingBottom);
-      ctx.moveTo(0, hY);
-      ctx.lineTo(plotWidth, hY);
+      ctx.moveTo(0, Math.round(y) + 0.5);
+      ctx.lineTo(plotWidth, Math.round(y) + 0.5);
       ctx.stroke();
       ctx.setLineDash([]);
-
-      // Top info bar overlay
-      ctx.fillStyle = hCandle.is_prediction ? '#06b6d4' : '#f3f4f6';
-      ctx.font = '11px "JetBrains Mono", monospace';
-      const fmt = (p) => p < 5.0 ? p.toFixed(4) : p.toFixed(2);
-      const predTag = hCandle.is_prediction ? ' [🔮 AI PREDICTED] ' : '';
-      const info = `${predTag}${hCandle.time_str} | O: ${fmt(hCandle.open)} H: ${fmt(hCandle.high)} L: ${fmt(hCandle.low)} C: ${fmt(hCandle.close)} | Vol: ${hCandle.volume.toFixed(2)}`;
-      ctx.fillText(info, 12, 16);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = lv.color;
+      ctx.font = `600 10px ${MONO}`;
+      ctx.textAlign = 'left';
+      ctx.fillText(`${lv.label} ${fmt(lv.v)}`, 8, y - 4);
     }
 
-    // Zoom / Viewport Status Indicator in bottom-left
+    // Last price line + tag
+    const latestPrice = (this.currentPrice !== null && this.currentPrice !== undefined)
+      ? this.currentPrice
+      : this.candles[this.candles.length - 1].close;
+    const lastCandle = this.candles[this.candles.length - 1];
+    const lastUp = lastCandle.close >= lastCandle.open;
+    const latestY = getY(latestPrice);
+    if (latestY >= paddingTop && latestY <= paddingTop + plotHeight) {
+      ctx.strokeStyle = lastUp ? T.up : T.down;
+      ctx.globalAlpha = 0.7;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 3]);
+      ctx.beginPath();
+      ctx.moveTo(0, Math.round(latestY) + 0.5);
+      ctx.lineTo(plotWidth, Math.round(latestY) + 0.5);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+      axisTag(latestY, fmt(latestPrice), lastUp ? '#2f6f53' : '#8a3f39', '#ffffff');
+    }
+
+    // Header readout: hovered bar, otherwise the latest bar
+    const hovering = this.hoverIndex >= startIndex && this.hoverIndex < endIndex;
+    const rc = hovering ? visibleCandles[this.hoverIndex - startIndex] : visibleCandles[n - 1];
+    const prevIdx = (hovering ? this.hoverIndex : endIndex - 1) - 1;
+    const prevClose = prevIdx >= 0 ? this.candles[prevIdx].close : rc.open;
+    const chg = prevClose ? ((rc.close - prevClose) / prevClose) * 100 : 0;
+    const parts = [
+      ['O', fmt(rc.open), T.text], ['H', fmt(rc.high), T.text], ['L', fmt(rc.low), T.text],
+      ['C', fmt(rc.close), rc.close >= rc.open ? T.up : T.down],
+      [`${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%`, '', chg >= 0 ? T.up : T.down],
+      ['Vol', (rc.volume || 0).toFixed(2), T.text]
+    ];
+    ctx.font = `11px ${MONO}`;
+    ctx.textAlign = 'left';
+    let hx = 12;
+    if (rc.time_str) {
+      ctx.fillStyle = T.axis;
+      ctx.fillText(rc.time_str + (rc.is_prediction ? ' (projected)' : ''), hx, 16);
+      hx += ctx.measureText(rc.time_str + (rc.is_prediction ? ' (projected)' : '')).width + 16;
+    }
+    for (const [k, v, col] of parts) {
+      ctx.fillStyle = T.axis;
+      ctx.fillText(k, hx, 16);
+      hx += ctx.measureText(k).width + (v ? 4 : 12);
+      if (v) {
+        ctx.fillStyle = col;
+        ctx.fillText(v, hx, 16);
+        hx += ctx.measureText(v).width + 12;
+      }
+    }
+
+    // Crosshair with axis tags
+    if (hovering && this.mouseY !== undefined && !this.isDragging) {
+      const hX = (this.hoverIndex - startIndex) * candleSlot + candleSlot / 2;
+      const my = Math.max(paddingTop, Math.min(paddingTop + plotHeight, this.mouseY));
+      ctx.strokeStyle = 'rgba(232,228,220,0.35)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(Math.round(hX) + 0.5, paddingTop);
+      ctx.lineTo(Math.round(hX) + 0.5, paddingTop + plotHeight);
+      ctx.moveTo(0, Math.round(my) + 0.5);
+      ctx.lineTo(plotWidth, Math.round(my) + 0.5);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const priceAtY = maxPrice - ((my - paddingTop) / plotHeight) * priceRange;
+      axisTag(my, fmt(priceAtY), T.tagBg, T.tagText);
+      if (rc.time_str) {
+        ctx.font = `600 10px ${MONO}`;
+        const tw = ctx.measureText(rc.time_str).width + 12;
+        const tx = Math.max(0, Math.min(plotWidth - tw, hX - tw / 2));
+        ctx.fillStyle = T.tagBg;
+        ctx.beginPath();
+        ctx.roundRect(tx, height - paddingBottom + 2, tw, 16, 3);
+        ctx.fill();
+        ctx.fillStyle = T.tagText;
+        ctx.textAlign = 'center';
+        ctx.fillText(rc.time_str, tx + tw / 2, height - paddingBottom + 13);
+      }
+    }
+
+    // Viewport hint (only when zoomed or panned)
     if (this.panOffset > 0 || this.visibleCount !== 60) {
-      ctx.fillStyle = 'rgba(6, 182, 212, 0.85)';
-      ctx.font = '10px "JetBrains Mono", monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText(`Zoom: ${this.visibleCount} bars | History: -${this.panOffset} bars`, 12, height - 8);
+      ctx.fillStyle = T.accent;
+      ctx.font = `10px ${MONO}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(`${this.visibleCount} bars${this.panOffset ? `, ${this.panOffset} back` : ''}`, plotWidth - 8, paddingTop + 12);
     }
 
     ctx.restore();
@@ -488,13 +541,76 @@ function showToast(message, isError = false) {
 // -----------------------------------------------------------------------------
 // Market Data & Interactive Chart Fetcher
 // -----------------------------------------------------------------------------
+// Older history (scroll-back) is kept per symbol+timeframe and prepended to every fresh candle fetch.
+const olderHistory = {};
+function withOlderHistory(symbol, tf, fresh) {
+  const h = olderHistory[`${symbol}:${tf}`];
+  if (!h || !h.candles.length || !fresh.length) return fresh;
+  const first = fresh[0].time;
+  return h.candles.filter((c) => c.time < first).concat(fresh);
+}
+window.isHistoryExhausted = function (symbol = currentInstrument, tf = currentTimeframe) {
+  const h = olderHistory[`${symbol}:${tf}`];
+  return Boolean(h && h.exhausted);
+};
+window.loadOlderCandles = async function (batchLimit = 500) {
+  const symbol = currentInstrument, tf = currentTimeframe, key = `${symbol}:${tf}`;
+  const h = olderHistory[key] || (olderHistory[key] = { candles: [], exhausted: false, loading: false });
+  if (h.loading || h.exhausted || !cachedCandles.length) return false;
+  h.loading = true;
+  try {
+    const oldest = cachedCandles[0].time;
+    const res = await fetch(`/market/candles/history?instrument_id=${encodeURIComponent(symbol)}&timeframe=${encodeURIComponent(tf)}&before=${oldest}&limit=${batchLimit}`);
+    if (!res.ok) return false;
+    const j = await res.json();
+    if (j.exhausted) h.exhausted = true;
+    const strictlyOlder = (j.candles || []).filter((c) => c.time < oldest);
+    if (!strictlyOlder.length) {
+      h.exhausted = true;
+      return false;
+    }
+    const mergedMap = new Map();
+    strictlyOlder.forEach((c) => mergedMap.set(c.time, c));
+    h.candles.forEach((c) => mergedMap.set(c.time, c));
+    h.candles = Array.from(mergedMap.values()).sort((a, b) => a.time - b.time);
+    if (symbol !== currentInstrument || tf !== currentTimeframe) return false;
+    const lastOlder = h.candles[h.candles.length - 1].time;
+    cachedCandles = h.candles.concat(cachedCandles.filter((c) => c.time > lastOlder));
+    if (chartInstance) chartInstance.setData(cachedCandles, cachedIndicators, currentMarketPrice);
+    return true;
+  } catch (e) {
+    return false;
+  } finally {
+    h.loading = false;
+  }
+};
+
+window.loadMoreChartHistory = async function (pages = 2) {
+  const btn = document.getElementById('pc-load-history-btn');
+  const prevLen = cachedCandles.length;
+  if (btn) { btn.disabled = true; btn.textContent = 'Loading...'; }
+  try {
+    for (let i = 0; i < pages; i++) {
+      const ok = await window.loadOlderCandles(1000);
+      if (!ok) break;
+    }
+    const added = Math.max(0, cachedCandles.length - prevLen);
+    if (typeof showToast === 'function') {
+      showToast(added > 0 ? `+${added.toLocaleString()} past bars loaded (Total: ${cachedCandles.length.toLocaleString()})` : 'All available past history loaded');
+    }
+    return added;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '⏪ +2k Bars'; }
+  }
+};
+
 async function fetchMarketData(symbol = currentInstrument, tf = currentTimeframe) {
   try {
     const res = await fetch(`/market/candles?instrument_id=${encodeURIComponent(symbol)}&timeframe=${encodeURIComponent(tf)}&force_live=true`);
     if (!res.ok) return;
     const data = await res.json();
 
-    cachedCandles = data.candles || [];
+    cachedCandles = withOlderHistory(symbol, tf, data.candles || []);
     cachedIndicators = data.indicators || {};
     currentMarketPrice = data.current_price || currentMarketPrice;
 
@@ -525,7 +641,7 @@ async function fetchMarketData(symbol = currentInstrument, tf = currentTimeframe
 
     // Render on Canvas Chart
     if (!chartInstance) {
-      chartInstance = new CandlestickChart('market-chart');
+      chartInstance = (window.createCockpitChart && window.createCockpitChart()) || new CandlestickChart('market-chart');
     }
     chartInstance.setData(cachedCandles, cachedIndicators, currentMarketPrice);
   } catch (err) {
@@ -547,7 +663,7 @@ async function advanceMarketTick() {
       // Instantly push simulated candle to local cache for butter-smooth chart rendering
       if (tickData.candle) {
         cachedCandles.push(tickData.candle);
-        if (cachedCandles.length > 150) cachedCandles.shift();
+        if (cachedCandles.length > 5000) cachedCandles.shift();
       }
       currentMarketPrice = tickData.new_price;
       if (chartInstance) {
@@ -556,7 +672,7 @@ async function advanceMarketTick() {
       // Refresh market status and positions
       await fetchMarketData(currentInstrument, currentTimeframe);
       await fetchBalancesAndPositions();
-      showToast(`🔮 AI Prediction Candle projected on chart ($${tickData.new_price.toFixed(2)})`);
+      showToast(`Next bar projected ($${tickData.new_price.toFixed(2)})`);
     } else {
       const err = await res.json();
       showToast(`Tick error: ${err.detail || 'Could not advance candle'}`, true);
@@ -567,7 +683,7 @@ async function advanceMarketTick() {
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.textContent = '🔮 Next Candle';
+      btn.textContent = 'Project next bar';
     }
   }
 }
@@ -583,13 +699,13 @@ async function forceLiveSync() {
     const res = await fetch(`/market/candles?instrument_id=${encodeURIComponent(currentInstrument)}&timeframe=${encodeURIComponent(currentTimeframe)}&force_live=true`);
     if (res.ok) {
       const data = await res.json();
-      cachedCandles = data.candles || [];
+      cachedCandles = withOlderHistory(currentInstrument, currentTimeframe, data.candles || []);
       cachedIndicators = data.indicators || {};
       currentMarketPrice = data.current_price || currentMarketPrice;
       if (chartInstance) {
         chartInstance.setData(cachedCandles, cachedIndicators, currentMarketPrice);
       }
-      showToast(`🌐 Live [${currentTimeframe.toUpperCase()}] feed synced for ${currentInstrument} ($${currentMarketPrice.toFixed(2)})`);
+      showToast(`Live [${currentTimeframe.toUpperCase()}] feed synced for ${currentInstrument} ($${currentMarketPrice.toFixed(2)})`);
       await fetchBalancesAndPositions();
     }
   } catch (err) {
@@ -598,7 +714,7 @@ async function forceLiveSync() {
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.textContent = '🌐 Live Sync';
+      btn.textContent = 'Live sync';
     }
   }
 }
@@ -621,10 +737,10 @@ async function fetchStatus() {
     isKillActive = data.kill_switch_active;
 
     if (isKillActive) {
-      killBtn.textContent = '🛡️ DEACTIVATE KILL SWITCH';
+      killBtn.textContent = 'Release kill switch';
       killBtn.className = 'btn-kill active-kill';
     } else {
-      killBtn.textContent = '🚨 TRIGGER KILL SWITCH';
+      killBtn.textContent = 'Kill switch';
       killBtn.className = 'btn-kill';
     }
 
@@ -638,10 +754,10 @@ async function fetchStatus() {
       if (autoBtn && autoLabel) {
         if (isAutoPilotActive) {
           autoBtn.className = 'btn-autopilot active';
-          autoLabel.textContent = 'ON (ACTIVE)';
+          autoLabel.textContent = 'on';
         } else {
           autoBtn.className = 'btn-autopilot';
-          autoLabel.textContent = 'OFF';
+          autoLabel.textContent = 'off';
         }
       }
 
@@ -649,11 +765,11 @@ async function fetchStatus() {
       const pauseBtn = document.getElementById('btn-service-pause');
       if (pauseBtn) {
         if (isAutoPilotActive) {
-          pauseBtn.innerHTML = '⏸️ PAUSE';
+          pauseBtn.innerHTML = 'Pause';
           pauseBtn.classList.remove('is-paused');
           pauseBtn.title = 'Pause autonomous trade scanning';
         } else {
-          pauseBtn.innerHTML = '▶️ RESUME';
+          pauseBtn.innerHTML = 'Resume';
           pauseBtn.classList.add('is-paused');
           pauseBtn.title = 'Resume autonomous trade scanning';
         }
@@ -764,7 +880,7 @@ function renderAgentTerminalLogs(logs) {
 
 async function fetchAutonomousStatus() {
   await fetchStatus();
-  showToast('✓ Polled real-time agent execution stream');
+  showToast('Polled real-time agent execution stream');
 }
 
 async function toggleAutoPilot() {
@@ -776,7 +892,7 @@ async function toggleAutoPilot() {
     });
     if (res.ok) {
       const data = await res.json();
-      showToast(data.autonomous_enabled ? '🤖 AUTO-PILOT ON: Multi-Agent Engine scanning markets autonomously!' : '⏸️ AUTO-PILOT PAUSED: Manual control only.');
+      showToast(data.autonomous_enabled ? 'Autopilot on. Scanning markets.' : 'Autopilot paused. Manual control only.');
       await fetchStatus();
     }
   } catch (err) {
@@ -790,11 +906,11 @@ async function toggleAutoPilot() {
 // -----------------------------------------------------------------------------
 async function restartBotServices() {
   try {
-    showToast('🔄 Restarting bot services and re-synchronizing WebSocket feeds...');
+    showToast('Restarting services and reconnecting feeds…');
     const res = await fetch('/system/service/restart', { method: 'POST' });
     if (res.ok) {
       const data = await res.json();
-      showToast('✅ ' + data.message);
+      showToast('' + data.message);
       await fetchStatus();
       await fetchBalancesAndPositions();
     } else {
@@ -812,7 +928,7 @@ async function pauseOrResumeBotServices() {
     const res = await fetch(endpoint, { method: 'POST' });
     if (res.ok) {
       const data = await res.json();
-      showToast(isAutoPilotActive ? '⏸️ ' + data.message : '▶️ ' + data.message);
+      showToast(isAutoPilotActive ? '' + data.message : '' + data.message);
       await fetchStatus();
     } else {
       showToast('Failed to change bot pause status', true);
@@ -831,7 +947,7 @@ async function stopBotServices() {
     const res = await fetch('/system/service/stop', { method: 'POST' });
     if (res.ok) {
       const data = await res.json();
-      showToast('⏹️ ' + data.message, true);
+      showToast('' + data.message, true);
       await fetchStatus();
     } else {
       showToast('Failed to stop bot services', true);
@@ -904,8 +1020,10 @@ async function fetchBalancesAndPositions() {
     const posTable = document.getElementById('positions-body');
     const posMgmtTable = document.getElementById('positions-mgmt-body');
 
+    if (chartInstance && chartInstance.setPositions) chartInstance.setPositions(data.positions);
+
     if (data.positions.length === 0) {
-      const emptyRow = '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:18px;">No open positions (Flat Portfolio)</td></tr>';
+      const emptyRow = '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:18px;">No open positions (Flat Portfolio)</td></tr>';
       posTable.innerHTML = emptyRow;
       posMgmtTable.innerHTML = emptyRow;
     } else {
@@ -919,21 +1037,41 @@ async function fetchBalancesAndPositions() {
         const isProfit = pnl >= 0;
         const pnlBadge = `<span class="status-badge ${isProfit ? 'status-approved' : 'status-rejected'}" style="font-family:var(--font-mono);font-weight:700;">${posSign}$${pnl.toFixed(2)} (${posSign}${pnlPct.toFixed(2)}%)</span>`;
 
-        const slText = pos.stop_loss ? `$${pos.stop_loss.toFixed(2)}` : '--';
-        const tpText = pos.take_profit ? `$${pos.take_profit.toFixed(2)}` : '--';
-        const targetsHtml = `<div style="font-family:var(--font-mono);font-size:11px;line-height:1.4;"><span style="color:var(--accent-red);">SL: ${slText}</span><br><span style="color:var(--accent-emerald);">TP: ${tpText}</span></div>`;
+        const fmtSmartPrice = (v) => {
+          const n = Number(v);
+          if (!Number.isFinite(n) || n <= 0) return '--';
+          const dec = n >= 100 ? 2 : (n >= 1 ? 4 : (n >= 0.01 ? 5 : 6));
+          return `$${n.toFixed(dec)}`;
+        };
+        const slText = pos.stop_loss ? fmtSmartPrice(pos.stop_loss) : '--';
+        const tpText = pos.take_profit ? fmtSmartPrice(pos.take_profit) : '--';
+        const lockHtml = (pos.locked_profit_usd && pos.locked_profit_usd > 0)
+          ? `<br><span style="color:var(--accent-emerald);font-weight:700;">🔒 +$${Number(pos.locked_profit_usd).toFixed(2)} locked</span>`
+          : '';
+        const targetsHtml = `<div style="font-family:var(--font-mono);font-size:11px;line-height:1.4;"><span style="color:var(--accent-red);">SL: ${slText}</span><br><span style="color:var(--accent-emerald);">TP: ${tpText}</span>${lockHtml}</div>`;
 
-        const priceDec = pos.current_price < 5.0 ? 4 : 2;
-        const entryPriceDec = pos.entry_price < 5.0 ? 4 : 2;
+        const entryTxt = fmtSmartPrice(pos.entry_price);
+        const curTxt = fmtSmartPrice(pos.current_price);
+
+        let openedHtml = '<span style="color:var(--text-muted);">--</span>';
+        if (pos.opened_at) {
+          const od = new Date(/[zZ]|[+-]\d\d:\d\d$/.test(pos.opened_at) ? pos.opened_at : pos.opened_at.replace(' ', 'T') + 'Z');
+          if (!isNaN(od)) {
+            const mins = Math.max(0, Math.round((Date.now() - od) / 60000));
+            const ago = mins < 60 ? `${mins}m ago` : mins < 1440 ? `${Math.floor(mins / 60)}h ${mins % 60}m ago` : `${Math.floor(mins / 1440)}d ${Math.floor((mins % 1440) / 60)}h ago`;
+            openedHtml = `<div style="font-family:var(--font-mono);font-size:11px;line-height:1.4;">${od.toLocaleString([], { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' })}<br><span style="color:var(--text-muted);">${ago}</span></div>`;
+          }
+        }
 
         // Overview Row
         const row = document.createElement('tr');
         row.innerHTML = `
           <td><strong>${pos.instrument_id}</strong></td>
+          <td>${openedHtml}</td>
           <td><span class="status-badge status-approved">${pos.side}</span></td>
           <td style="font-family:var(--font-mono);">${pos.quantity}</td>
-          <td style="font-family:var(--font-mono);color:var(--text-muted);">$${pos.entry_price.toFixed(entryPriceDec)}</td>
-          <td style="font-family:var(--font-mono);font-weight:700;color:var(--accent-cyan);">$${pos.current_price.toFixed(priceDec)}</td>
+          <td style="font-family:var(--font-mono);color:var(--text-muted);">${entryTxt}</td>
+          <td style="font-family:var(--font-mono);font-weight:700;color:var(--accent-cyan);">${curTxt}</td>
           <td>${pnlBadge}</td>
           <td>${targetsHtml}</td>
           <td style="font-family:var(--font-mono);font-weight:700;">$${pos.market_value_usd.toFixed(2)}</td>
@@ -947,15 +1085,16 @@ async function fetchBalancesAndPositions() {
         const mgmtRow = document.createElement('tr');
         mgmtRow.innerHTML = `
           <td><strong>${pos.instrument_id}</strong></td>
+          <td>${openedHtml}</td>
           <td><span class="status-badge status-approved">${pos.side}</span></td>
           <td style="font-family:var(--font-mono);font-weight:600;">${pos.quantity}</td>
-          <td style="font-family:var(--font-mono);color:var(--text-muted);">$${pos.entry_price.toFixed(entryPriceDec)}</td>
-          <td style="font-family:var(--font-mono);font-weight:700;color:var(--accent-cyan);">$${pos.current_price.toFixed(priceDec)}</td>
+          <td style="font-family:var(--font-mono);color:var(--text-muted);">${entryTxt}</td>
+          <td style="font-family:var(--font-mono);font-weight:700;color:var(--accent-cyan);">${curTxt}</td>
           <td>${pnlBadge}</td>
           <td>${targetsHtml}</td>
           <td style="font-family:var(--font-mono);font-weight:700;color:var(--accent-cyan);">$${pos.market_value_usd.toFixed(2)}</td>
           <td>
-            <button class="btn-close-pos" onclick="closePosition('${pos.instrument_id}')">⚡ Market Close</button>
+            <button class="btn-close-pos" onclick="closePosition('${pos.instrument_id}')">Market Close</button>
           </td>
         `;
         posMgmtTable.appendChild(mgmtRow);
@@ -1070,12 +1209,30 @@ function renderTradeHistoryData(data) {
   if (totalPnlSub) {
     totalPnlSub.textContent = (data.total_realized_pnl || 0) >= 0 ? 'Net Positive Alpha' : 'Net Drawdown Guarded';
   }
-  if (winrateEl && data.win_rate_pct !== undefined) {
-    winrateEl.textContent = `${data.win_rate_pct.toFixed(1)}%`;
-    winrateEl.style.color = data.win_rate_pct >= 50 ? 'var(--accent-emerald)' : 'var(--accent-amber)';
+  window.__winRateWindows = data.win_rate_windows || null;
+  const wrSel = document.getElementById('winrate-window');
+  if (wrSel && !wrSel.dataset.bound) {
+    wrSel.dataset.bound = '1';
+    try { wrSel.value = localStorage.getItem('winrate:window') || 'all'; } catch (e) { /* ignore */ }
+    wrSel.addEventListener('change', () => {
+      try { localStorage.setItem('winrate:window', wrSel.value); } catch (e) { /* ignore */ }
+      renderWinRateWindow();
+    });
   }
-  if (winrateSub) {
-    winrateSub.textContent = `${data.winning_trades || 0} Wins / ${data.losing_trades || 0} Losses`;
+  function renderWinRateWindow() {
+    const w = (window.__winRateWindows || {})[(wrSel && wrSel.value) || 'all'];
+    if (!w || !winrateEl) return;
+    winrateEl.textContent = `${w.win_rate_pct.toFixed(1)}%`;
+    winrateEl.style.color = w.trades === 0 ? 'var(--text-muted)' : (w.win_rate_pct >= 50 ? 'var(--accent-emerald)' : 'var(--accent-amber)');
+    if (winrateSub) winrateSub.textContent = `${w.wins} Wins / ${w.losses} Losses · net ${w.net >= 0 ? '+' : ''}$${w.net.toFixed(2)}`;
+  }
+  if (window.__winRateWindows) renderWinRateWindow();
+  else {
+    if (winrateEl && data.win_rate_pct !== undefined) {
+      winrateEl.textContent = `${data.win_rate_pct.toFixed(1)}%`;
+      winrateEl.style.color = data.win_rate_pct >= 50 ? 'var(--accent-emerald)' : 'var(--accent-amber)';
+    }
+    if (winrateSub) winrateSub.textContent = `${data.winning_trades || 0} Wins / ${data.losing_trades || 0} Losses`;
   }
   if (countEl) {
     countEl.textContent = data.total_trades || 0;
@@ -1110,14 +1267,14 @@ function renderTradeHistoryData(data) {
     const rawCloseTime = t.close_time || t.time || '--:--:--';
     const openTime = formatLocal12Hour(rawOpenTime);
     const closeTime = formatLocal12Hour(rawCloseTime);
-    const exitReason = t.trigger || t.status || 'CLOSED';
+    const exitReason = (t.trigger || t.status || 'CLOSED') + (t.legacy ? ' · legacy' : '');
 
     const buildRow = () => {
       const row = document.createElement('tr');
       row.innerHTML = `
         <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);">${openTime}</td>
         <td style="font-family:var(--font-mono);font-size:12px;font-weight:600;">${closeTime}</td>
-        <td><strong>${t.instrument_id}</strong></td>
+        <td><strong>${t.instrument_id}</strong>${(t.trade_id && !t.legacy) ? ` <button class="pc-replay-btn" data-trade-id="${t.trade_id}" title="Replay this trade on the chart">&#9654; replay</button>` : ""}</td>
         <td><span class="chart-timeframe-badge">${t.action}</span></td>
         <td style="font-family:var(--font-mono);">${fmtQty}</td>
         <td style="font-family:var(--font-mono);color:var(--text-muted);">${fmtEntryPrice}</td>
@@ -1152,7 +1309,7 @@ async function closePosition(instrumentId) {
 
     const data = await res.json();
     if (res.ok) {
-      showToast(`✓ Position in ${instrumentId} liquidated successfully!`);
+      showToast(`Position in ${instrumentId} closed.`);
       await fetchBalancesAndPositions();
       await fetchMarketData(currentInstrument);
       await fetchTradeHistory();
@@ -1242,7 +1399,7 @@ async function placeOrderFromTicket() {
 
     const data = await res.json();
     if (res.ok) {
-      showToast(`✓ ${currentOrderSide.toUpperCase()} ${data.order.quantity} ${currentInstrument} executed at $${data.order.price.toFixed(2)}!`);
+      showToast(`${currentOrderSide.toUpperCase()} ${data.order.quantity} ${currentInstrument} executed at $${data.order.price.toFixed(2)}!`);
       await fetchBalancesAndPositions();
     } else {
       showToast(`Risk Gate Reject: ${data.detail || 'Execution Failed'}`, true);
@@ -1281,12 +1438,24 @@ async function loadTradingSettings() {
     const chkCrypto = document.getElementById('cfg-trade-crypto');
     const chkForex = document.getElementById('cfg-trade-forex');
     const chkCommodities = document.getElementById('cfg-trade-commodities');
+    const chkGoldSilver = document.getElementById('cfg-trade-gold-silver');
     const chkEquities = document.getElementById('cfg-trade-equities');
+    const chkWeekdayFocus = document.getElementById('cfg-weekday-metals-focus');
     if (chkCrypto) chkCrypto.checked = cfg.trade_crypto !== undefined ? cfg.trade_crypto : true;
     if (chkForex) chkForex.checked = cfg.trade_forex !== undefined ? cfg.trade_forex : false;
     if (chkCommodities) chkCommodities.checked = cfg.trade_commodities !== undefined ? cfg.trade_commodities : true;
+    if (chkGoldSilver) chkGoldSilver.checked = cfg.trade_gold_silver !== undefined ? cfg.trade_gold_silver : true;
     if (chkEquities) chkEquities.checked = cfg.trade_equities !== undefined ? cfg.trade_equities : false;
+    if (chkWeekdayFocus) chkWeekdayFocus.checked = cfg.weekday_metals_focus !== undefined ? cfg.weekday_metals_focus : true;
 
+    // Update Quick Market Routing Bar in header strip
+    updateQuickRoutingUI(cfg);
+
+    window.__tradingCfg = cfg;
+    const sm = document.getElementById('cfg-size-mult'); if (sm) sm.value = cfg.position_size_multiplier ?? 1;
+    const rp = document.getElementById('cfg-risk-pct'); if (rp) rp.value = cfg.risk_per_trade_pct ?? 0.5;
+    const hb = document.getElementById('cfg-hc-boost'); if (hb) hb.checked = cfg.high_conviction_boost ?? true;
+    const hr = document.getElementById('cfg-hc-risk'); if (hr) hr.value = cfg.high_conviction_max_risk_pct ?? 2;
     document.getElementById('cfg-slot-size').value = cfg.trading_slot_size_usd;
     document.getElementById('cfg-stop-loss').value = cfg.default_stop_loss_pct;
     document.getElementById('cfg-take-profit').value = cfg.default_take_profit_pct;
@@ -1314,7 +1483,13 @@ async function loadTradingSettings() {
 
 async function saveTradingSettings(e) {
   e.preventDefault();
+  // Start from the loaded config so fields this form doesn't show (max positions, hold time...) are not reset.
   const payload = {
+    ...(window.__tradingCfg || {}),
+    position_size_multiplier: parseFloat(document.getElementById('cfg-size-mult')?.value || 1),
+    risk_per_trade_pct: parseFloat(document.getElementById('cfg-risk-pct')?.value || 0.5),
+    high_conviction_boost: document.getElementById('cfg-hc-boost')?.checked ?? true,
+    high_conviction_max_risk_pct: parseFloat(document.getElementById('cfg-hc-risk')?.value || 2),
     trading_slot_size_usd: parseFloat(document.getElementById('cfg-slot-size').value),
     default_stop_loss_pct: parseFloat(document.getElementById('cfg-stop-loss').value),
     default_take_profit_pct: parseFloat(document.getElementById('cfg-take-profit').value),
@@ -1330,7 +1505,9 @@ async function saveTradingSettings(e) {
     trade_crypto: document.getElementById('cfg-trade-crypto')?.checked ?? true,
     trade_forex: document.getElementById('cfg-trade-forex')?.checked ?? false,
     trade_commodities: document.getElementById('cfg-trade-commodities')?.checked ?? true,
+    trade_gold_silver: document.getElementById('cfg-trade-gold-silver')?.checked ?? true,
     trade_equities: document.getElementById('cfg-trade-equities')?.checked ?? false,
+    weekday_metals_focus: document.getElementById('cfg-weekday-metals-focus')?.checked ?? true,
     max_lot_size: 50.0,
   };
 
@@ -1342,7 +1519,7 @@ async function saveTradingSettings(e) {
     });
 
     if (res.ok) {
-      showToast('✓ MT4/MT5 Lot settings & risk limits synchronized successfully!');
+      showToast('Settings saved.');
       const feedback = document.getElementById('settings-saved-feedback');
       if (feedback) {
         feedback.style.display = 'inline';
@@ -1360,20 +1537,103 @@ async function saveTradingSettings(e) {
 }
 
 // -----------------------------------------------------------------------------
+// Quick Market Routing Bar Helpers
+// -----------------------------------------------------------------------------
+function updateQuickRoutingUI(cfg) {
+  const btnGoldSilver = document.getElementById('quick-toggle-gold-silver');
+  const txtGoldSilver = document.getElementById('quick-state-gold-silver');
+  const btnCrypto = document.getElementById('quick-toggle-crypto');
+  const txtCrypto = document.getElementById('quick-state-crypto');
+  const btnForex = document.getElementById('quick-toggle-forex');
+  const txtForex = document.getElementById('quick-state-forex');
+  const btnWeekday = document.getElementById('quick-toggle-weekday-focus');
+  const txtWeekday = document.getElementById('quick-state-weekday-focus');
+
+  const isGoldOn = (cfg.trade_gold_silver !== false) && (cfg.trade_commodities !== false);
+  if (btnGoldSilver && txtGoldSilver) {
+    btnGoldSilver.classList.toggle('active', isGoldOn);
+    txtGoldSilver.textContent = isGoldOn ? 'ON' : 'OFF';
+    btnGoldSilver.style.background = isGoldOn ? 'rgba(216, 165, 72, 0.18)' : 'rgba(255, 255, 255, 0.04)';
+    btnGoldSilver.style.borderColor = isGoldOn ? '#d8a548' : 'var(--border-color)';
+    btnGoldSilver.style.color = isGoldOn ? '#fef08a' : 'var(--text-muted)';
+    const dot = btnGoldSilver.querySelector('.pulse-dot');
+    if (dot) dot.style.background = isGoldOn ? '#d8a548' : 'var(--text-subtle)';
+  }
+
+  const isCryptoOn = cfg.trade_crypto !== false;
+  if (btnCrypto && txtCrypto) {
+    btnCrypto.classList.toggle('active', isCryptoOn);
+    txtCrypto.textContent = isCryptoOn ? 'ON' : 'OFF';
+    btnCrypto.style.background = isCryptoOn ? 'rgba(138, 169, 201, 0.18)' : 'rgba(255, 255, 255, 0.04)';
+    btnCrypto.style.borderColor = isCryptoOn ? 'var(--accent-cyan)' : 'var(--border-color)';
+    btnCrypto.style.color = isCryptoOn ? 'var(--accent-cyan)' : 'var(--text-muted)';
+    const dot = btnCrypto.querySelector('.pulse-dot');
+    if (dot) dot.style.background = isCryptoOn ? 'var(--accent-cyan)' : 'var(--text-subtle)';
+  }
+
+  const isForexOn = !!cfg.trade_forex;
+  if (btnForex && txtForex) {
+    btnForex.classList.toggle('active', isForexOn);
+    txtForex.textContent = isForexOn ? 'ON' : 'OFF';
+    btnForex.style.background = isForexOn ? 'rgba(79, 174, 132, 0.18)' : 'rgba(255, 255, 255, 0.04)';
+    btnForex.style.borderColor = isForexOn ? 'var(--accent-emerald)' : 'var(--border-color)';
+    btnForex.style.color = isForexOn ? 'var(--accent-emerald)' : 'var(--text-muted)';
+    const dot = btnForex.querySelector('.pulse-dot');
+    if (dot) dot.style.background = isForexOn ? 'var(--accent-emerald)' : 'var(--text-subtle)';
+  }
+
+  const isWeekdayOn = cfg.weekday_metals_focus !== false;
+  if (btnWeekday && txtWeekday) {
+    btnWeekday.classList.toggle('active', isWeekdayOn);
+    txtWeekday.textContent = isWeekdayOn ? 'ACTIVE' : 'OFF';
+    btnWeekday.style.background = isWeekdayOn ? 'rgba(79, 174, 132, 0.18)' : 'rgba(255, 255, 255, 0.04)';
+    btnWeekday.style.borderColor = isWeekdayOn ? 'var(--accent-emerald)' : 'var(--border-color)';
+    btnWeekday.style.color = isWeekdayOn ? 'var(--accent-emerald)' : 'var(--text-muted)';
+  }
+}
+
+async function quickToggleMarketSetting(fieldKey, labelName) {
+  try {
+    const getRes = await fetch('/settings/trading');
+    if (!getRes.ok) return;
+    const currentCfg = await getRes.json();
+    const currentVal = currentCfg[fieldKey] !== undefined ? currentCfg[fieldKey] : (fieldKey === 'trade_forex' ? false : true);
+    const newVal = !currentVal;
+
+    const payload = { ...currentCfg, [fieldKey]: newVal };
+    const postRes = await fetch('/settings/trading', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (postRes.ok) {
+      showToast(`${labelName} ${newVal ? 'ENABLED' : 'DISABLED'}`);
+      loadTradingSettings();
+    } else {
+      showToast(`Failed to update ${labelName}`, true);
+    }
+  } catch (err) {
+    console.error('quickToggleMarketSetting error:', err);
+    showToast(`Error updating ${labelName}`, true);
+  }
+}
+
+// -----------------------------------------------------------------------------
 // Kill Switch Toggle
 // -----------------------------------------------------------------------------
 async function toggleKillSwitch() {
   try {
     if (isKillActive) {
       await fetch('/risk/kill-switch/deactivate', { method: 'POST' });
-      showToast('✓ Global kill switch deactivated. Normal operations resumed.');
+      showToast('Kill switch released. Trading resumed.');
     } else {
       await fetch('/risk/kill-switch', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ reason: 'Manual operator emergency stop via Cockpit UI' }),
       });
-      showToast('🚨 Global kill switch triggered! Order placement blocked.', true);
+      showToast('Kill switch on. New orders are blocked.', true);
     }
     await fetchStatus();
   } catch (err) {
@@ -1422,19 +1682,25 @@ async function loadSkillsAnalysis() {
     const entryEl = document.getElementById('skill-entry-setup');
     const entryReasonEl = document.getElementById('skill-entry-reason');
     if (entryEl) {
-      entryEl.textContent = data.entry.triggered ? `⚡ ${data.entry.setup}` : 'Awaiting Setup';
+      entryEl.textContent = data.entry.triggered ? `${data.entry.setup}` : 'Awaiting Setup';
       entryEl.style.color = data.entry.triggered ? 'var(--accent-emerald)' : 'var(--accent-amber)';
     }
     if (entryReasonEl) entryReasonEl.textContent = data.entry.reason;
 
     // Exit Levels
+    const fmtSkillPx = (v) => {
+      const n = Number(v);
+      if (!Number.isFinite(n) || n <= 0) return '--';
+      const dec = n >= 100 ? 2 : (n >= 1 ? 4 : (n >= 0.01 ? 5 : 6));
+      return `$${n.toFixed(dec)}`;
+    };
     const exitTargetEl = document.getElementById('skill-exit-target');
     const exitStopEl = document.getElementById('skill-exit-stop');
     if (exitTargetEl && data.exit_plan) {
-      exitTargetEl.textContent = `TP: $${data.exit_plan.take_profit.toFixed(2)}`;
+      exitTargetEl.textContent = `TP: ${fmtSkillPx(data.exit_plan.take_profit)}`;
     }
     if (exitStopEl && data.exit_plan) {
-      exitStopEl.textContent = `SL: $${data.exit_plan.stop_loss.toFixed(2)} (${data.exit_plan.stop_distance_pct}% risk)`;
+      exitStopEl.textContent = `SL: ${fmtSkillPx(data.exit_plan.stop_loss)} (${data.exit_plan.stop_distance_pct}% risk)`;
     }
 
     // Time Machine Monte Carlo
@@ -1464,9 +1730,9 @@ async function loadSkillsAnalysis() {
       const reg = data.market_regime;
       const text = `${reg.regime} (${reg.turbulence_level})`;
       if (regimeEl) regimeEl.textContent = text;
-      if (regimeSubEl) regimeSubEl.textContent = `Vol Ratio: ${reg.volatility_ratio.toFixed(2)}x | Risk Mult: ${reg.risk_multiplier}x`;
+      if (regimeSubEl) regimeSubEl.textContent = `Vol Ratio: ${Number(reg.volatility_ratio ?? 0).toFixed(2)}x | Risk Mult: ${reg.risk_multiplier ?? '--'}x`;
       if (dashRegimeEl) dashRegimeEl.textContent = reg.regime;
-      if (dashRegimeSubEl) dashRegimeSubEl.textContent = `Turbulence: ${reg.volatility_ratio.toFixed(2)}x (${reg.turbulence_level})`;
+      if (dashRegimeSubEl) dashRegimeSubEl.textContent = `Turbulence: ${Number(reg.volatility_ratio ?? 0).toFixed(2)}x (${reg.turbulence_level ?? '--'})`;
     }
 
     // Order Book Toxicity (VPIN)
@@ -1572,7 +1838,7 @@ async function fetchSignalPipeline() {
   const streamStateEl = document.getElementById('pipeline-stream-state');
   if (btn) {
     btn.disabled = true;
-    btn.textContent = '↻ Scanning Agents...';
+    btn.textContent = 'Scanning Agents...';
   }
   if (streamStateEl) {
     streamStateEl.textContent = 'Pipeline Stream: AGENTS EVALUATING...';
@@ -1600,7 +1866,7 @@ async function fetchSignalPipeline() {
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.textContent = '⚡ Re-Run Research & Scan';
+      btn.textContent = 'Run research again';
     }
   }
 }
@@ -1651,7 +1917,7 @@ function triggerPipelineWaveAnimation() {
         }
         if (badge && i !== 4 && i !== 6) {
           badge.className = 'pipeline-live-scanner-tag verified';
-          badge.textContent = 'VERIFIED ●';
+          badge.textContent = 'Approved';
         }
         if (i === totalSteps) {
           isPipelineAnimating = false;
@@ -1680,13 +1946,13 @@ function renderSignalPipeline(sig) {
 
   if (typeBadge) {
     if (type === 'BUY') {
-      typeBadge.textContent = '🟢 STRONG BUY SIGNAL';
+      typeBadge.textContent = 'Buy signal';
       typeBadge.className = 'sig-type-pill buy';
     } else if (type === 'SELL') {
-      typeBadge.textContent = '🔴 REDUCE / SHORT SIGNAL';
+      typeBadge.textContent = 'Sell / reduce';
       typeBadge.className = 'sig-type-pill sell';
     } else {
-      typeBadge.textContent = '⚪ HOLD / ACCUMULATE';
+      typeBadge.textContent = 'Hold';
       typeBadge.className = 'sig-type-pill neutral';
     }
   }
@@ -1717,15 +1983,15 @@ function renderSignalPipeline(sig) {
     const sizeUsd = sig.position_size_usd || 50.0;
     if (type === 'BUY') {
       execBtn.className = 'btn-quick-execute buy';
-      execBtn.textContent = `⚡ Execute BUY / LONG ($${sizeUsd.toFixed(2)} USDT)`;
+      execBtn.textContent = `Buy ($${sizeUsd.toFixed(2)} USDT)`;
       execBtn.disabled = false;
     } else if (type === 'SELL') {
       execBtn.className = 'btn-quick-execute sell';
-      execBtn.textContent = `⚡ Execute SELL / SHORT ($${sizeUsd.toFixed(2)} USDT)`;
+      execBtn.textContent = `Sell ($${sizeUsd.toFixed(2)} USDT)`;
       execBtn.disabled = false;
     } else {
       execBtn.className = 'btn-quick-execute neutral';
-      execBtn.textContent = `⏳ Stand Aside / Awaiting Setup`;
+      execBtn.textContent = `Stand Aside / Awaiting Setup`;
       execBtn.disabled = true;
     }
   }
@@ -1799,7 +2065,7 @@ function renderSignalPipeline(sig) {
           gateEl.style.color = st.metrics.authorized ? 'var(--accent-emerald)' : 'var(--accent-red)';
         }
         if (badgeEl) {
-          badgeEl.textContent = st.metrics.authorized ? 'VERIFIED ●' : 'VETOED 🛡️';
+          badgeEl.textContent = st.metrics.authorized ? 'Approved' : 'Vetoed';
           badgeEl.className = st.metrics.authorized ? 'status-badge status-approved' : 'status-badge status-rejected';
         }
       } else if (stepNum === 5 && st.metrics) {
@@ -1878,7 +2144,7 @@ async function quickExecuteCurrentSignal() {
     btnSubmit.textContent = 'PLACE SELL / SHORT ORDER';
   }
 
-  showToast(`⚡ Submitting ${side.toUpperCase()} order for $${sizeUsd.toFixed(2)} based on AI Signal...`);
+  showToast(`Submitting ${side.toUpperCase()} order for $${sizeUsd.toFixed(2)} from signal…`);
   await placeOrderFromTicket();
   await fetchSignalPipeline();
 }
@@ -1911,6 +2177,12 @@ function setupNavigation() {
       } else if (targetId === 'view-agents') {
         loadSkillsCatalog();
         loadSkillsAnalysis();
+      } else if (targetId === 'view-ai-models') {
+        refreshAiModels();
+      } else if (targetId === 'view-architecture') {
+        if (typeof window.refreshSystemFlow === 'function') window.refreshSystemFlow();
+      } else if (targetId === 'view-pattern-lab-5y') {
+        if (typeof window.refreshPatternLab5Y === 'function') window.refreshPatternLab5Y();
       }
     });
   });
@@ -1925,7 +2197,7 @@ function updateClock() {
 document.addEventListener('DOMContentLoaded', () => {
   setupNavigation();
   if (!chartInstance) {
-    chartInstance = new CandlestickChart('market-chart');
+    chartInstance = (window.createCockpitChart && window.createCockpitChart()) || new CandlestickChart('market-chart');
   }
   fetchStatus();
   loadTradingSettings();
@@ -1954,6 +2226,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Kill Switch
   document.getElementById('kill-btn')?.addEventListener('click', toggleKillSwitch);
+
+  // Quick Market Routing Toggles (Cockpit Header)
+  document.getElementById('quick-toggle-gold-silver')?.addEventListener('click', () => {
+    quickToggleMarketSetting('trade_gold_silver', 'Gold & Silver Scalping');
+  });
+  document.getElementById('quick-toggle-crypto')?.addEventListener('click', () => {
+    quickToggleMarketSetting('trade_crypto', 'Crypto Markets');
+  });
+  document.getElementById('quick-toggle-forex')?.addEventListener('click', () => {
+    quickToggleMarketSetting('trade_forex', 'Forex Currencies');
+  });
+  document.getElementById('quick-toggle-weekday-focus')?.addEventListener('click', () => {
+    quickToggleMarketSetting('weekday_metals_focus', 'Weekday Metals Priority Focus');
+  });
 
   // Next Candle simulation button
   document.getElementById('btn-next-tick')?.addEventListener('click', advanceMarketTick);
@@ -1986,7 +2272,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (chartInstance) {
         chartInstance.panOffset = 0; // Snap to latest candles when switching timeframe
       }
-      showToast(`📊 Loading ${currentTimeframe.toUpperCase()} chart for ${currentInstrument}...`);
+      showToast(`Loading ${currentTimeframe.toUpperCase()} chart for ${currentInstrument}...`);
       await fetchMarketData(currentInstrument, currentTimeframe);
     });
   });
@@ -2036,7 +2322,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Section 25 Telemetry & Feed Refresh
   document.getElementById('refresh-feeds-btn')?.addEventListener('click', () => {
     fetchSection25Telemetry();
-    showToast('🔄 Refreshed Section 25 Market Feeds Telemetry');
+    showToast('Feeds refreshed');
   });
 
   // Polling Section 25 Feeds Telemetry
@@ -2135,7 +2421,9 @@ async function fetchSection25Telemetry() {
       const statusBadge = document.getElementById('cc-status');
 
       if (bMid) bMid.textContent = cc.binance_mid ? `$${cc.binance_mid.toFixed(2)}` : '--';
-      if (cMid) cMid.textContent = cc.coinbase_mid ? `$${cc.coinbase_mid.toFixed(2)}` : '--';
+      // The API returns the venue mids under other_venues (coinbase, bybit, ...), not a flat coinbase_mid.
+      const cbMid = cc.coinbase_mid ?? (cc.other_venues ? cc.other_venues.coinbase : null);
+      if (cMid) cMid.textContent = cbMid ? `$${Number(cbMid).toFixed(2)}` : '--';
       if (disp) disp.textContent = `${cc.dispersion_bps ? cc.dispersion_bps.toFixed(2) : '--'} bps`;
       if (statusBadge) {
         if (cc.is_divergent) {
@@ -2171,7 +2459,7 @@ async function fetchSection25Telemetry() {
 }
 
 // -----------------------------------------------------------------------------
-// 🌊 Liquidation Heatmap & Sweep Radar Renderer
+// Liquidation Heatmap & Sweep Radar Renderer
 // -----------------------------------------------------------------------------
 async function updateLiquidationHeatmap() {
   const symbol = currentInstrument || 'BTC-USDT';
@@ -2236,7 +2524,7 @@ async function updateLiquidationHeatmap() {
 
     if (radarBadge) {
       if (data.sweep_imminent) {
-        radarBadge.textContent = 'SWEEP IMMINENT ⚠️';
+        radarBadge.textContent = 'Sweep likely';
         radarBadge.style.color = '#f59e0b';
         radarBadge.style.borderColor = 'rgba(245, 158, 11, 0.5)';
         radarBadge.style.background = 'rgba(245, 158, 11, 0.2)';
@@ -2303,4 +2591,71 @@ async function updateLiquidationHeatmap() {
   }
 }
 
+// ---------------------------------------------------------------- AI models status
+function aiAge(sec) { return sec == null ? '--' : sec < 90 ? sec + 's ago' : sec < 5400 ? Math.round(sec / 60) + 'm ago' : Math.round(sec / 3600) + 'h ago'; }
+function aiEsc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+async function toggleAiModel(key, enable) {
+  try {
+    const res = await fetch('/api/v1/ai/toggle', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model_key: key, enabled: enable })
+    });
+    if (res.ok) {
+      if (typeof showToast === 'function') {
+        showToast(`Model ${key} ${enable ? 'enabled' : 'disabled'}`);
+      }
+      await refreshAiModels();
+    }
+  } catch (err) {
+    console.error('Failed to toggle AI model:', err);
+  }
+}
+window.toggleAiModel = toggleAiModel;
 
+async function refreshAiModels() {
+  const body = document.getElementById('ai-models-tbody');
+  if (!body) return;
+  try {
+    const r = await fetch('/api/v1/ai/status');
+    if (!r.ok) return;
+    const d = await r.json();
+    const cls = (st) => (st === 'AVAILABLE' ? 'badge-approved' : st === 'DOWN' ? 'badge-rejected' : st === 'DISABLED' ? 'badge-rejected' : 'badge-warning');
+    const ov = document.getElementById('ai-overall');
+    if (ov) { ov.textContent = d.overall; ov.className = 'badge-status ' + cls(d.overall); }
+    body.innerHTML = d.models.length ? d.models.map((m) => {
+      const isEn = m.enabled !== false;
+      const toggleBtn = `<button class="btn-secondary" style="padding:2px 8px;font-size:11px;background:${isEn ? 'rgba(222,107,98,0.15)' : 'rgba(79,174,132,0.15)'};color:${isEn ? '#de6b62' : '#4fae84'};border:1px solid ${isEn ? '#de6b62' : '#4fae84'};border-radius:4px;cursor:pointer;" onclick="toggleAiModel('${aiEsc(m.key)}', ${!isEn})">${isEn ? 'Disable' : 'Enable'}</button>`;
+      return `<tr>
+        <td><strong style="color:var(--text-primary);">${aiEsc(m.provider)}</strong></td><td>${aiEsc(m.model)}</td>
+        <td><span class="badge-status ${cls(m.state)}">${m.state}</span></td>
+        <td>${m.success_rate == null ? '--' : m.success_rate + '%'}</td><td>${m.calls} (${m.ok} / ${m.fail})</td>
+        <td>${m.p50_ms == null ? '--' : m.p50_ms + ' / ' + m.p95_ms + ' ms'}</td>
+        <td style="color:var(--text-muted);">${aiAge(m.last_ok_age_s)}</td>
+        <td style="color:var(--accent-rose);font-size:11px;">${m.last_error ? aiEsc(m.last_error) + ' (' + aiAge(m.last_fail_age_s) + ')' : ''}</td>
+        <td>${toggleBtn}</td></tr>`;
+    }).join('')
+      : '<tr><td colspan="9" style="text-align:center;padding:16px;color:var(--text-muted);">No model calls yet. Press "Test all now".</td></tr>';
+    const c = d.configured || {};
+    const line = document.getElementById('ai-config-line');
+    if (line) line.textContent = `Claude: key ${c.claude && c.claude.key_set ? 'set' : 'MISSING'} via ${(c.claude && c.claude.base_url) || 'default'} (${((c.claude && c.claude.models) || []).join(', ')}) · Groq: key ${c.groq && c.groq.key_set ? 'set' : 'MISSING'} (${((c.groq && c.groq.models) || []).join(', ')})`;
+    const rv = d.review || {}, t = rv.totals || {};
+    const badge = document.getElementById('ai-review-badge');
+    if (badge) { badge.textContent = rv.enabled ? 'ON' : 'OFF'; badge.className = 'badge-status ' + (rv.enabled ? 'badge-approved' : 'badge-warning'); }
+    const sum = document.getElementById('ai-review-summary');
+    if (sum) sum.textContent = `Every ${rv.interval_s}s per open trade · hold ${t.HOLD || 0} · stop moves ${t.SET_STOP || 0} · closes ${t.CLOSE || 0} · blocked by safety rules ${t.blocked || 0} · errors ${rv.errors || 0}`;
+    const rb = document.getElementById('ai-review-tbody');
+    if (rb && (rv.last || []).length) rb.innerHTML = rv.last.map((x) => `<tr><td>${aiEsc(x.time)}</td><td>${aiEsc(x.instrument_id)}</td><td>${aiEsc(x.model)}</td><td>${aiEsc(x.asked)}</td><td>${aiEsc(x.action)}${x.new_stop ? ' @ ' + x.new_stop : ''}</td><td>${Math.round((x.confidence || 0) * 100)}%</td><td>${x.unreal_r}R</td><td style="color:var(--text-muted);">${aiEsc(String(x.reason).slice(0, 110))}</td></tr>`).join('');
+  } catch (e) { /* dashboard must keep working if the endpoint is briefly unavailable */ }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  refreshAiModels();
+  setInterval(refreshAiModels, 10000);
+  const btn = document.getElementById('ai-probe-btn');
+  if (btn) btn.addEventListener('click', async () => {
+    btn.disabled = true; btn.textContent = 'Testing...';
+    try { await fetch('/api/v1/ai/probe', { method: 'POST' }); } catch (e) { /* ignore */ }
+    await refreshAiModels();
+    btn.disabled = false; btn.textContent = 'Test all now';
+  });
+});

@@ -3,6 +3,7 @@
 from datetime import datetime
 
 from trading_platform.common.models import FeatureSnapshot, MarketEvent, QualityStatus
+from trading_platform.features.flux_indicators import compute_flux_suite
 from trading_platform.features.indicators import (
     compute_adx,
     compute_atr,
@@ -10,12 +11,18 @@ from trading_platform.features.indicators import (
     compute_ema,
     compute_macd,
     compute_natr,
+    compute_relative_volume,
     compute_rsi,
     compute_sma,
     compute_supertrend,
     compute_ttm_squeeze,
+    compute_volume_delta,
     compute_vwap,
+    compute_vwap_bands,
 )
+
+# Order-book microstructure keys accepted from live trackers (see data/orderbook.py).
+MICROSTRUCTURE_KEYS = ("book_imbalance", "spread_bps", "micro_price", "ofi")
 
 
 class FeatureEngine:
@@ -34,8 +41,14 @@ class FeatureEngine:
         instrument_id: str,
         events: list[MarketEvent],
         as_of: datetime,
+        microstructure: dict[str, float] | None = None,
+        sma_periods: tuple[int, ...] | None = None,
     ) -> FeatureSnapshot | None:
-        """Calculate features using only events received on or before as_of."""
+        """Calculate features using only events received on or before as_of.
+
+        `microstructure` optionally carries live L2 features (book_imbalance in [-1, 1],
+        spread_bps, micro_price, ofi) observed at or before `as_of`.
+        """
         valid_events = [
             e
             for e in events
@@ -57,21 +70,30 @@ class FeatureEngine:
 
         values: dict[str, float] = {
             "close": closes[-1],
+            "high": highs[-1],
+            "low": lows[-1],
+            "open": float(valid_events[-1].payload.get("open", closes[-1])),
             "volume": volumes[-1],
         }
 
-        # Indicator calculations with warm-up handling
-        sma_fast = compute_sma(closes, period=9)
-        if sma_fast is not None:
-            values["sma_9"] = sma_fast
-
-        sma_slow = compute_sma(closes, period=21)
-        if sma_slow is not None:
-            values["sma_21"] = sma_slow
+        # Indicator calculations with warm-up handling (include candidate fast/slow SMA periods)
+        for period in sorted({9, 13, 21, 34, *(sma_periods or ())}):
+            if period > 0:
+                sma_val = compute_sma(closes, period=period)
+                if sma_val is not None:
+                    values[f"sma_{period}"] = sma_val
 
         ema_12 = compute_ema(closes, period=12)
         if ema_12 is not None:
             values["ema_12"] = ema_12
+
+        ema_9 = compute_ema(closes, period=9)
+        if ema_9 is not None:
+            values["ema_9"] = ema_9
+
+        ema_21 = compute_ema(closes, period=21)
+        if ema_21 is not None:
+            values["ema_21"] = ema_21
 
         rsi_14 = compute_rsi(closes, period=14)
         if rsi_14 is not None:
@@ -115,6 +137,27 @@ class FeatureEngine:
             values["ttm_squeeze_momentum"] = ttm["squeeze_momentum"]
             values["kc_upper"] = ttm["kc_upper"]
             values["kc_lower"] = ttm["kc_lower"]
+
+        # Scalping / order-flow features
+        vwap_bands = compute_vwap_bands(typical_prices, volumes, period=50)
+        if vwap_bands is not None:
+            values.update(vwap_bands)
+
+        delta = compute_volume_delta(highs, lows, closes, volumes, period=20)
+        if delta is not None:
+            values.update(delta)
+
+        rvol = compute_relative_volume(volumes, period=20)
+        if rvol is not None:
+            values["rvol_20"] = rvol
+
+        opens = [float(e.payload.get("open", e.payload["close"])) for e in valid_events]
+        values.update(compute_flux_suite(opens, highs, lows, closes, volumes))
+
+        if microstructure:
+            for key in MICROSTRUCTURE_KEYS:
+                if key in microstructure and microstructure[key] is not None:
+                    values[key] = float(microstructure[key])
 
         snap = FeatureSnapshot(
             instrument_id=instrument_id,

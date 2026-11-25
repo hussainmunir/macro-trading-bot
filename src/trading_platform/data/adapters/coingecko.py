@@ -10,7 +10,7 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
 
-import httpx
+from trading_platform.common.http_client import make_async_client
 
 from trading_platform.common.models import utc_now
 from trading_platform.data.contracts import ProviderStatus
@@ -43,7 +43,7 @@ class AggregatorAdapter:
         """Fetch Crypto Fear & Greed Index from Alternative.me."""
         url = f"{self.alternative_me_base}/fng/?limit=1"
         try:
-            async with httpx.AsyncClient(timeout=4.0) as client:
+            async with make_async_client(timeout=4.0) as client:
                 resp = await client.get(url)
                 if resp.status_code == 200:
                     data = resp.json()
@@ -67,7 +67,7 @@ class AggregatorAdapter:
         """Fetch top market rankings from CoinGecko."""
         url = f"{self.coingecko_base}/coins/markets?vs_currency={vs_currency}&order=market_cap_desc&per_page={limit}&page=1"
         try:
-            async with httpx.AsyncClient(timeout=5.0) as client:
+            async with make_async_client(timeout=5.0) as client:
                 resp = await client.get(url)
                 if resp.status_code == 200:
                     coins = resp.json()

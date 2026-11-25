@@ -1,0 +1,39 @@
+{
+ "summary": {
+  "run_id": "20261118T161447Z",
+  "started_at": "2026-11-18T16:14:47.207057+00:00",
+  "finished_at": "2026-11-18T16:33:05.017048+00:00",
+  "status": "completed",
+  "total_trades": 5317,
+  "runtime_seconds": 348.0,
+  "changes": [
+   {
+    "setup": "RangeBoundarySnapbackLong",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=415 winrate=21.9% avgR=-0.236 PF=0.249 (offline Binance 1m replay, research service, 2026-11-18)"
+   },
+   {
+    "setup": "TrendPullbackLong",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=69 winrate=13.0% avgR=-0.348 PF=0.091 (offline Binance 1m replay, research service, 2026-11-18)"
+   },
+   {
+    "setup": "TrendPullbackShort",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=42 winrate=23.8% avgR=-0.316 PF=0.230 (offline Binance 1m replay, research service, 2026-11-18)"
+   },
+   {
+    "setup": "RangeBoundarySnapbackShort",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=96 winrate=21.9% avgR=-0.210 PF=0.266 (offline Binance 1m replay, research service, 2026-11-18)",
+    "pass": "as_live"
+   }
+  ],
+  "error": null
+ },
+ "trigger": "scheduled"
+}

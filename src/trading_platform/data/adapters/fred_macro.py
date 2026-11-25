@@ -10,7 +10,7 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
 
-import httpx
+from trading_platform.common.http_client import make_async_client
 
 from trading_platform.common.models import utc_now
 from trading_platform.data.contracts import NormalizedMacroObservation, ProviderStatus
@@ -51,7 +51,7 @@ class FredMacroAdapter:
         if self.api_key:
             url = f"{self.base_url}/series/observations?series_id={series_id}&api_key={self.api_key}&file_type=json&sort_order=desc&limit=1"
             try:
-                async with httpx.AsyncClient(timeout=6.0, headers=headers) as client:
+                async with make_async_client(timeout=6.0, headers=headers) as client:
                     resp = await client.get(url)
                     if resp.status_code == 200:
                         data = resp.json()
@@ -82,7 +82,7 @@ class FredMacroAdapter:
         # 2. Keyless Public FRED Stream (Direct St. Louis Fed CSV feed)
         csv_url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
         try:
-            async with httpx.AsyncClient(timeout=6.0, headers=headers, follow_redirects=True) as client:
+            async with make_async_client(timeout=6.0, headers=headers, follow_redirects=True) as client:
                 resp = await client.get(csv_url)
                 if resp.status_code == 200 and resp.text:
                     lines = [ln.strip() for ln in resp.text.strip().splitlines() if ln.strip()]

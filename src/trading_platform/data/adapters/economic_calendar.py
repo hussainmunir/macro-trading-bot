@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-import httpx
+from trading_platform.common.http_client import make_async_client
 
 from trading_platform.common.models import utc_now
 
@@ -102,7 +102,7 @@ class EconomicCalendarShield:
         try:
             # Connect to public economic calendar feed or fallback to scheduled FOMC/CPI cycles
             url = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
-            async with httpx.AsyncClient(timeout=4.0) as client:
+            async with make_async_client(timeout=4.0) as client:
                 res = await client.get(url)
                 if res.status_code == 200:
                     data = res.json()

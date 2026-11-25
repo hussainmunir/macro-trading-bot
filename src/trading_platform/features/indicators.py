@@ -10,8 +10,6 @@ Formulas:
 
 from collections.abc import Sequence
 from typing import Any
-from typing import Any
-from typing import Any
 
 
 def compute_sma(values: Sequence[float], period: int) -> float | None:
@@ -419,3 +417,123 @@ def compute_ttm_squeeze(
     }
 
 
+
+
+# ---------------------------------------------------------------------------
+# Scalping / order-flow indicators
+# ---------------------------------------------------------------------------
+
+
+def compute_vwap_bands(
+    typical_prices: Sequence[float],
+    volumes: Sequence[float],
+    period: int = 50,
+) -> dict[str, float] | None:
+    """Rolling VWAP with volume-weighted standard-deviation bands (+-1 and +-2 sigma).
+
+    A rolling window is used instead of a daily reset because crypto trades 24/7 and the
+    midnight-UTC reset produces noisy early-session values.
+    """
+    n = len(typical_prices)
+    if period <= 1 or n < period or len(volumes) != n:
+        return None
+    prices = typical_prices[-period:]
+    vols = volumes[-period:]
+    total_vol = sum(vols)
+    if total_vol <= 0.0:
+        return None
+    vwap = sum(p * v for p, v in zip(prices, vols, strict=True)) / total_vol
+    variance = sum(v * (p - vwap) ** 2 for p, v in zip(prices, vols, strict=True)) / total_vol
+    std = variance**0.5
+    last = typical_prices[-1]
+    zscore = (last - vwap) / std if std > 0 else 0.0
+    return {
+        "vwap_roll": vwap,
+        "vwap_std": std,
+        "vwap_upper_1": vwap + std,
+        "vwap_lower_1": vwap - std,
+        "vwap_upper_2": vwap + 2.0 * std,
+        "vwap_lower_2": vwap - 2.0 * std,
+        "vwap_zscore": zscore,
+    }
+
+
+def estimate_bar_delta(high: float, low: float, close: float, volume: float) -> float:
+    """Approximate signed aggressor volume of one bar from its close location.
+
+    Without tick data, buy-minus-sell volume is estimated as volume * CLV, where
+    CLV = ((close - low) - (high - close)) / (high - low) in [-1, 1]. This is a proxy:
+    real CVD from the trade tape (see data/adapters/cvd_adapter.py) is preferred when available.
+    """
+    rng = high - low
+    if rng <= 0.0 or volume <= 0.0:
+        return 0.0
+    clv = ((close - low) - (high - close)) / rng
+    return volume * clv
+
+
+def compute_volume_delta(
+    highs: Sequence[float],
+    lows: Sequence[float],
+    closes: Sequence[float],
+    volumes: Sequence[float],
+    period: int = 20,
+    slope_lookback: int = 5,
+) -> dict[str, float] | None:
+    """Candle-approximated CVD over a rolling window, its slope, and a normalized last delta.
+
+    Also flags CVD/price divergence over the window:
+    - bullish: price prints a lower low in the recent half while CVD prints a higher low
+      (sellers are exhausted / passive buyers absorbing).
+    - bearish: price prints a higher high while CVD prints a lower high.
+    """
+    n = len(closes)
+    if n < period or len(highs) != n or len(lows) != n or len(volumes) != n or period < 4:
+        return None
+    deltas = [
+        estimate_bar_delta(highs[i], lows[i], closes[i], volumes[i]) for i in range(n - period, n)
+    ]
+    cvd: list[float] = []
+    running = 0.0
+    for d in deltas:
+        running += d
+        cvd.append(running)
+
+    lb = min(slope_lookback, period - 1)
+    cvd_slope = cvd[-1] - cvd[-1 - lb]
+    window_vol = sum(volumes[-period:])
+    avg_vol = window_vol / period if window_vol > 0 else 0.0
+
+    half = period // 2
+    w_lows, w_highs = lows[-period:], highs[-period:]
+    early_low_idx = min(range(half), key=lambda i: w_lows[i])
+    late_low_idx = min(range(half, period), key=lambda i: w_lows[i])
+    early_high_idx = max(range(half), key=lambda i: w_highs[i])
+    late_high_idx = max(range(half, period), key=lambda i: w_highs[i])
+
+    bullish_div = (
+        w_lows[late_low_idx] < w_lows[early_low_idx] and cvd[late_low_idx] > cvd[early_low_idx]
+    )
+    bearish_div = (
+        w_highs[late_high_idx] > w_highs[early_high_idx]
+        and cvd[late_high_idx] < cvd[early_high_idx]
+    )
+
+    return {
+        "cvd_window": cvd[-1],
+        "cvd_slope": cvd_slope,
+        "delta_last": deltas[-1],
+        "delta_last_norm": deltas[-1] / avg_vol if avg_vol > 0 else 0.0,
+        "cvd_bullish_divergence": 1.0 if bullish_div else 0.0,
+        "cvd_bearish_divergence": 1.0 if bearish_div else 0.0,
+    }
+
+
+def compute_relative_volume(volumes: Sequence[float], period: int = 20) -> float | None:
+    """Relative volume (RVOL): last bar volume divided by mean of the preceding `period` bars."""
+    if period <= 0 or len(volumes) < period + 1:
+        return None
+    baseline = sum(volumes[-period - 1 : -1]) / period
+    if baseline <= 0.0:
+        return None
+    return volumes[-1] / baseline

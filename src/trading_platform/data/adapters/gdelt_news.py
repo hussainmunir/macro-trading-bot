@@ -14,7 +14,7 @@ from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from typing import Any
 
-import httpx
+from trading_platform.common.http_client import make_async_client
 
 from trading_platform.common.models import utc_now
 from trading_platform.data.contracts import NormalizedNewsItem, ProviderStatus
@@ -54,7 +54,7 @@ class GdeltNewsAdapter:
         recv_time = utc_now()
         headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
-        async with httpx.AsyncClient(timeout=8.0, headers=headers, follow_redirects=True) as client:
+        async with make_async_client(timeout=8.0, headers=headers, follow_redirects=True) as client:
             for feed_url, source_label, category in self.FALLBACK_FEEDS:
                 try:
                     resp = await client.get(feed_url)
@@ -155,7 +155,7 @@ class GdeltNewsAdapter:
         new_items: list[NormalizedNewsItem] = []
 
         try:
-            async with httpx.AsyncClient(timeout=5.0, headers={"User-Agent": "Mozilla/5.0"}) as client:
+            async with make_async_client(timeout=5.0, headers={"User-Agent": "Mozilla/5.0"}) as client:
                 resp = await client.get(url)
                 if resp.status_code == 200:
                     data = resp.json()

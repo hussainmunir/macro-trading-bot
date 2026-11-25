@@ -1,0 +1,136 @@
+{
+ "generated_at": "2026-11-25T13:43:31Z",
+ "scored": 207,
+ "min_scored": 30,
+ "with_prediction_total": 207,
+ "legacy_features": [
+  {
+   "feature": "top_pattern_conf",
+   "n": 354,
+   "mean_win": 51.787,
+   "mean_loss": 47.339,
+   "r": 0.055
+  },
+  {
+   "feature": "patterns_confirmed",
+   "n": 354,
+   "mean_win": 0.465,
+   "mean_loss": 0.374,
+   "r": 0.06
+  },
+  {
+   "feature": "n_levels",
+   "n": 354,
+   "mean_win": 2.488,
+   "mean_loss": 2.401,
+   "r": 0.036
+  },
+  {
+   "feature": "atr_pct",
+   "n": 354,
+   "mean_win": 0.179,
+   "mean_loss": 0.155,
+   "r": 0.116
+  }
+ ],
+ "brier_model": 0.25,
+ "brier_baseline": 0.2311,
+ "skill": -0.0818,
+ "win_rate": 0.343,
+ "non_neutral_forecasts": 0,
+ "reliability": [
+  {
+   "bin": "48-52%",
+   "n": 207,
+   "predicted": 50.0,
+   "observed": 34.3
+  }
+ ],
+ "features": [
+  {
+   "feature": "composite_score",
+   "n": 207,
+   "mean_win": 3.843,
+   "mean_loss": 4.661,
+   "r": -0.209
+  },
+  {
+   "feature": "conviction_score",
+   "n": 207,
+   "mean_win": 4.351,
+   "mean_loss": 4.528,
+   "r": -0.203
+  },
+  {
+   "feature": "patterns_confirmed",
+   "n": 207,
+   "mean_win": 0.324,
+   "mean_loss": 0.154,
+   "r": 0.16
+  },
+  {
+   "feature": "rsi_14",
+   "n": 207,
+   "mean_win": 48.206,
+   "mean_loss": 51.0,
+   "r": -0.124
+  },
+  {
+   "feature": "obi_ratio",
+   "n": 207,
+   "mean_win": 2.06,
+   "mean_loss": 1.129,
+   "r": 0.123
+  },
+  {
+   "feature": "top_pattern_conf",
+   "n": 207,
+   "mean_win": 37.394,
+   "mean_loss": 29.037,
+   "r": 0.102
+  },
+  {
+   "feature": "vpin",
+   "n": 207,
+   "mean_win": 0.217,
+   "mean_loss": 0.193,
+   "r": 0.084
+  },
+  {
+   "feature": "macd_hist",
+   "n": 207,
+   "mean_win": 0.496,
+   "mean_loss": -0.207,
+   "r": 0.053
+  },
+  {
+   "feature": "cvd_buy_ratio",
+   "n": 207,
+   "mean_win": 49.427,
+   "mean_loss": 51.246,
+   "r": -0.044
+  },
+  {
+   "feature": "htf_aligned",
+   "n": 207,
+   "mean_win": 0.859,
+   "mean_loss": 0.868,
+   "r": -0.012
+  },
+  {
+   "feature": "kalman_trend",
+   "n": 207,
+   "mean_win": -0.042,
+   "mean_loss": -0.051,
+   "r": 0.008
+  },
+  {
+   "feature": "lead_lag_boost",
+   "n": 207,
+   "mean_win": 0.0,
+   "mean_loss": 0.0,
+   "r": 0.0
+  }
+ ],
+ "verdict": "neutral_only"
+}

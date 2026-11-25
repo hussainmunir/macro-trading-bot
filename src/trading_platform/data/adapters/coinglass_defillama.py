@@ -13,7 +13,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-import httpx
+from trading_platform.common.http_client import make_async_client
 
 from trading_platform.common.models import utc_now
 from trading_platform.data.contracts import ProviderStatus
@@ -75,7 +75,7 @@ class CoinGlassAdapter:
         # Fallback to direct Binance Futures open interest and funding rate if CoinGlass key is not configured
         try:
             if self.api_key:
-                async with httpx.AsyncClient(timeout=6.0) as client:
+                async with make_async_client(timeout=6.0) as client:
                     resp = await client.get(
                         f"{self.BASE_URL}/api/futures/openInterest/aggregated-history?symbol={symbol}&interval=1h",
                         headers=headers,
@@ -99,7 +99,7 @@ class CoinGlassAdapter:
                         return report
 
             # Free Fallback Aggregation via Binance + Bybit public derivatives
-            async with httpx.AsyncClient(timeout=5.0) as client:
+            async with make_async_client(timeout=5.0) as client:
                 r_oi = await client.get(f"https://fapi.binance.com/fapi/v1/openInterest?symbol={symbol}USDT")
                 r_fr = await client.get(f"https://fapi.binance.com/fapi/v1/premiumIndex?symbol={symbol}USDT")
                 
@@ -164,7 +164,7 @@ class DefiLlamaAdapter:
             return self._cached_report[1]
 
         try:
-            async with httpx.AsyncClient(timeout=8.0) as client:
+            async with make_async_client(timeout=8.0) as client:
                 resp = await client.get(f"{self.BASE_URL}/v2/chains")
                 if resp.status_code == 200:
                     chains = resp.json()

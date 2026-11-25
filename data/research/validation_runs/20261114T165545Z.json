@@ -1,0 +1,13 @@
+{
+ "summary": {
+  "run_id": "20261114T165545Z",
+  "started_at": "2026-11-14T16:55:45.722197+00:00",
+  "finished_at": "2026-11-14T17:02:36.545611+00:00",
+  "status": "completed",
+  "total_trades": 5446,
+  "runtime_seconds": 408.9,
+  "changes": [],
+  "error": null
+ },
+ "trigger": "scheduled"
+}

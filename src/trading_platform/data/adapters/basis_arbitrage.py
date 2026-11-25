@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
-import httpx
+from trading_platform.common.http_client import make_async_client
 
 from trading_platform.common.models import utc_now
 
@@ -75,7 +75,7 @@ class BasisArbitrageRadar:
             try:
                 # Query Binance Futures premium index for mark price & funding
                 url = f"https://fapi.binance.com/fapi/v1/premiumIndex?symbol={symbol}"
-                async with httpx.AsyncClient(timeout=3.5, headers={"User-Agent": "Mozilla/5.0"}) as client:
+                async with make_async_client(timeout=3.5, headers={"User-Agent": "Mozilla/5.0"}) as client:
                     res = await client.get(url)
                     if res.status_code == 200:
                         d = res.json()

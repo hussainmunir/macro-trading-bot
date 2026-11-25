@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
-import httpx
+from trading_platform.common.http_client import make_async_client
 
 from trading_platform.common.models import utc_now
 
@@ -58,17 +58,26 @@ class CrossAssetCorrelationAdapter:
         is_gold = "XAU" in instrument_id or "GOLD" in instrument_id
         is_btc = "BTC" in instrument_id
 
-        # Live proxy tracking (DXY via DX-Y.NYB, US10Y via ^TNX, QQQ via QQQ)
+        # Live proxy tracking (DXY via DX-Y.NYB, US10Y via FiscalData/TNX, QQQ via QQQ)
         dxy_price = 104.50
         dxy_chg = -0.15
-        us10y_yield = 4.38
+        us10y_yield = 3.85
         qqq_chg = +0.65
 
+        # Ingest verified official US Treasury Yields from FiscalData
         try:
-            # Query Yahoo Finance for real-time macro indices
+            from trading_platform.data.adapters.public_finance import public_finance_adapter
+            t_rates = await public_finance_adapter.get_treasury_rates()
+            if t_rates and t_rates.t_bonds_rate > 0:
+                us10y_yield = t_rates.t_notes_rate or t_rates.t_bonds_rate
+        except Exception as e:
+            logger.debug(f"[CrossAssetCorrelation] FiscalData yield lookup skipped: {e}")
+
+        try:
+            # Query Yahoo Finance for real-time macro indices if available
             syms = "DX-Y.NYB,^TNX,QQQ"
             url = f"https://query1.finance.yahoo.com/v7/finance/quote?symbols={syms}"
-            async with httpx.AsyncClient(timeout=3.5, headers={"User-Agent": "Mozilla/5.0"}) as client:
+            async with make_async_client(timeout=3.5, headers={"User-Agent": "Mozilla/5.0"}) as client:
                 res = await client.get(url)
                 if res.status_code == 200:
                     data = res.json().get("quoteResponse", {}).get("result", [])

@@ -13,7 +13,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-import httpx
+from trading_platform.common.http_client import make_async_client
 
 from trading_platform.data.health import ProviderHealthMonitor
 
@@ -74,7 +74,7 @@ class EiaEnergyAdapter:
             try:
                 # Petroleum weekly stocks
                 url = f"{self.BASE_URL}/petroleum/stoc/wstk/data/?api_key={self.api_key}&frequency=weekly&data[0]=value&sort[0][column]=period&sort[0][direction]=desc&length=2"
-                async with httpx.AsyncClient(timeout=8.0) as client:
+                async with make_async_client(timeout=8.0) as client:
                     resp = await client.get(url)
                     if resp.status_code == 200:
                         data = resp.json().get("response", {}).get("data", [])
