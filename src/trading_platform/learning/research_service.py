@@ -167,7 +167,7 @@ class ResearchService:
         tmp.replace(self.policy_path)
 
     @staticmethod
-    def _evidence_str(g: dict[str, Any]) -> str:
+    def _evidence_str(g: dict[str, Any], timeframe: str = "15m") -> str:
         o = g["overall"]
         wr = f"{o['win_rate'] * 100:.1f}%" if o.get("win_rate") is not None else "n/a"
         pf = f"{o['profit_factor']:.3f}" if o.get("profit_factor") is not None else "inf"
@@ -175,7 +175,7 @@ class ResearchService:
         avg_r_str = f"{avg_r:+.3f}" if avg_r is not None else "n/a"
         return (
             f"trades={o['trades']} winrate={wr} avgR={avg_r_str} PF={pf} "
-            f"(offline Binance 1m replay, research service, {datetime.now(UTC).date().isoformat()})"
+            f"(offline Binance {timeframe} replay, research service, {datetime.now(UTC).date().isoformat()})"
         )
 
     def _apply_results(self, report: dict[str, Any]) -> list[dict[str, Any]]:
@@ -189,6 +189,7 @@ class ResearchService:
         """
         policy = self._load_policy()
         setups = policy.setdefault("setups", {})
+        tf = str(report.get("primary_timeframe") or "15m")
         now = datetime.now(UTC)
         changes: list[dict[str, Any]] = []
         for name, g in report.get("by_setup", {}).items():
@@ -196,8 +197,8 @@ class ResearchService:
             if flag not in ("KEEP", "DISABLE"):
                 continue
             entry = setups.get(name)
-            if entry and entry.get("source") == "live_ledger":
-                continue  # real trades outrank a replay: only the live audit may change this entry
+            if entry and entry.get("source") in ("live_ledger", "operator"):
+                continue  # real trades and explicit operator policies outrank offline replays
             currently_disabled = bool(entry and str(entry.get("status", "")).upper() == "DISABLE")
             last_changed = entry.get("last_changed_at") if entry else None
             if last_changed:
@@ -207,7 +208,7 @@ class ResearchService:
                         continue
                 except ValueError:
                     pass
-            evidence = self._evidence_str(g)
+            evidence = self._evidence_str(g, timeframe=tf)
             if flag == "DISABLE" and not currently_disabled:
                 prev_status = entry.get("status", "ENABLE") if entry else "ENABLE"
                 setups[name] = {

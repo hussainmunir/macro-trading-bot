@@ -1,5 +1,5 @@
 {
-  "validator_version": "2026-11-13",
+  "validator_version": "2026-11-26-15m",
   "generated_from": "data/research/setup_validation.json",
   "setups": {
     "DailyTrend_MA10x50": {
@@ -19,9 +19,9 @@
     },
     "TTMSqueezeShort": {
       "status": "DISABLE",
-      "evidence": "live paper ledger: trades=14 winrate=7.1% PF=0.07 net=$-2.34 fees=$0.82 t=-4.4 early-stop (last 30d, 2026-11-22)",
-      "date": "2026-11-22",
-      "last_changed_at": "2026-11-22T11:06:51.873608+00:00",
+      "evidence": "live paper ledger: trades=14 winrate=7.1% PF=0.07 net=$-2.34 fees=$0.82 t=-4.4 early-stop (last 30d, 2026-11-25)",
+      "date": "2026-11-25",
+      "last_changed_at": "2026-11-25T14:11:19.668173+00:00",
       "source": "live_ledger"
     },
     "MACDMomentumAccelerationShort": {
@@ -37,7 +37,8 @@
     "ValueAreaLowRejection": {
       "status": "ENABLE",
       "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "source": "operator"
     },
     "DonchianATRBreakoutShort": {
       "status": "DISABLE",
@@ -52,20 +53,21 @@
     "OrderBlockRetestShort": {
       "status": "ENABLE",
       "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "source": "operator"
     },
     "VWAPMeanReversionSnapbackShort": {
       "status": "ENABLE",
       "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "source": "operator"
     },
     "OrderBlockRetestLong": {
-      "status": "ENABLE",
-      "evidence": "live window no longer negative (or no recent trades)",
-      "date": "2026-11-23",
-      "last_changed_at": "2026-11-23T14:37:18.661114+00:00",
-      "source": "live_ledger",
-      "note": "restored by live audit; supervisor exploration sizing applies"
+      "status": "DISABLE",
+      "evidence": "live paper ledger: trades=14 winrate=35.7% net=$-2.57 (2026-11-25 audit)",
+      "date": "2026-11-25",
+      "last_changed_at": "2026-11-25T19:09:00+05:00",
+      "source": "operator"
     },
     "BearishTrendContinuation": {
       "status": "DISABLE",
@@ -75,17 +77,20 @@
     "LiquiditySweepReversalShort": {
       "status": "ENABLE",
       "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "source": "operator"
     },
     "VWAPMeanReversionSnapbackLong": {
       "status": "ENABLE",
       "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "source": "operator"
     },
     "LiquiditySweepReversalLong": {
       "status": "ENABLE",
       "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "source": "operator"
     },
     "FairValueGapFillShort": {
       "status": "DISABLE",
@@ -115,9 +120,9 @@
     },
     "TTMSqueezeLong": {
       "status": "DISABLE",
-      "evidence": "live paper ledger: 0W/6L (0% WR), net=-.85 (2026-11-23 audit)",
-      "date": "2026-11-23",
-      "last_changed_at": "2026-11-23T08:16:29.865595+00:00",
+      "evidence": "live paper ledger: trades=10 winrate=10.0% PF=0.01 net=$-3.12 fees=$0.89 t=-4.8 early-stop (last 30d, 2026-11-25)",
+      "date": "2026-11-25",
+      "last_changed_at": "2026-11-25T14:11:19.668173+00:00",
       "source": "live_ledger"
     },
     "BearishBreakdown": {
@@ -201,18 +206,24 @@
       "source": "operator"
     },
     "Pattern_EngulfingHighVolShort": {
-      "status": "ENABLE",
-      "evidence": "live window no longer negative (or no recent trades)",
-      "date": "2026-11-23",
-      "last_changed_at": "2026-11-23T14:37:18.661114+00:00",
-      "source": "live_ledger",
-      "note": "restored by live audit; supervisor exploration sizing applies"
+      "status": "DISABLE",
+      "evidence": "live paper ledger: trades=5 winrate=20.0% net=$-1.63 (2026-11-25 audit)",
+      "date": "2026-11-25",
+      "last_changed_at": "2026-11-25T19:09:00+05:00",
+      "source": "operator"
+    },
+    "Pattern_StochRSICrossDownShort4h": {
+      "status": "DISABLE",
+      "evidence": "live paper ledger: trades=4 winrate=0.0% net=$-1.68 (2026-11-25 audit)",
+      "date": "2026-11-25",
+      "last_changed_at": "2026-11-25T19:09:00+05:00",
+      "source": "operator"
     },
     "Pattern_DeadCatBounceFadeShort": {
       "status": "DISABLE",
-      "evidence": "live paper ledger: trades=30 winrate=50.0% PF=0.28 net=$-3.39 fees=$4.21 (last 30d, 2026-11-22)",
-      "date": "2026-11-22",
-      "last_changed_at": "2026-11-22T11:06:51.873608+00:00",
+      "evidence": "live paper ledger: trades=30 winrate=50.0% PF=0.28 net=$-3.39 fees=$4.21 (last 30d, 2026-11-25)",
+      "date": "2026-11-25",
+      "last_changed_at": "2026-11-25T14:11:19.668173+00:00",
       "source": "live_ledger"
     },
     "BollingerSqueezeBreakoutLong": {
@@ -223,15 +234,17 @@
       "source": "offline_and_live"
     },
     "ChartPattern_BearFlag": {
-      "status": "ENABLE",
-      "evidence": "operator requested 5m / intraday scalp lane activation",
-      "date": "2026-11-17",
+      "status": "DISABLE",
+      "evidence": "live paper ledger: trades=14 winrate=42.9% net=$-4.20 (2026-11-25 audit)",
+      "date": "2026-11-25",
+      "last_changed_at": "2026-11-25T19:09:00+05:00",
       "source": "operator"
     },
     "ChartPattern_BullFlag": {
-      "status": "ENABLE",
-      "evidence": "operator requested 5m / intraday scalp lane activation",
-      "date": "2026-11-17",
+      "status": "DISABLE",
+      "evidence": "Disabled with 1m/intraday chart-flag family after negative live expectancy (2026-11-25 audit)",
+      "date": "2026-11-25",
+      "last_changed_at": "2026-11-25T19:09:00+05:00",
       "source": "operator"
     },
     "Pattern_MorningStarReversalLong": {
@@ -261,24 +274,27 @@
     "RangeBoundarySnapbackLong": {
       "status": "ENABLE",
       "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "source": "operator"
     },
     "RangeBoundarySnapbackShort": {
       "status": "ENABLE",
       "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "source": "operator"
     },
     "TrendPullbackLong": {
       "status": "DISABLE",
-      "evidence": "live paper ledger: 1W/9L (11% WR), net=-.90 (2026-11-23 audit)",
-      "date": "2026-11-23",
-      "last_changed_at": "2026-11-23T08:16:29.865595+00:00",
+      "evidence": "live paper ledger: trades=12 winrate=8.3% PF=0.01 net=$-4.69 fees=$0.86 t=-4.9 early-stop (last 30d, 2026-11-25)",
+      "date": "2026-11-25",
+      "last_changed_at": "2026-11-25T14:11:19.668173+00:00",
       "source": "live_ledger"
     },
     "TrendPullbackShort": {
       "status": "ENABLE",
       "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "source": "operator"
     },
     "CVDAbsorptionLong": {
       "status": "ENABLE",
@@ -295,17 +311,20 @@
     "BollingerMeanReversionLong": {
       "status": "ENABLE",
       "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "source": "operator"
     },
     "ValueAreaHighRejection": {
       "status": "ENABLE",
       "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19"
+      "date": "2026-11-19",
+      "source": "operator"
     },
     "ChartSignal_EMACrossLong": {
-      "status": "ENABLE",
-      "evidence": "Enabled via operator request: Chart BUY/SELL indicator gated by multi-agent swarm, Hummingbot, Risk Committee, and final AI confidence check.",
-      "date": "2026-11-22",
+      "status": "DISABLE",
+      "evidence": "live paper ledger: trades=3 winrate=0.0% net=$-0.91 (2026-11-25 audit)",
+      "date": "2026-11-25",
+      "last_changed_at": "2026-11-25T19:09:00+05:00",
       "source": "operator"
     },
     "ChartSignal_EMACrossShort": {
@@ -315,9 +334,10 @@
       "source": "operator"
     },
     "ChartSignal_BBReversionLong": {
-      "status": "ENABLE",
-      "evidence": "Enabled via operator request: Chart BUY/SELL indicator gated by multi-agent swarm, Hummingbot, Risk Committee, and final AI confidence check.",
-      "date": "2026-11-22",
+      "status": "DISABLE",
+      "evidence": "live paper ledger: 0% WR net=$-0.47 (2026-11-25 audit)",
+      "date": "2026-11-25",
+      "last_changed_at": "2026-11-25T19:09:00+05:00",
       "source": "operator"
     },
     "ChartSignal_BBReversionShort": {
@@ -333,9 +353,34 @@
       "source": "operator"
     },
     "ChartSignal_EngulfingShort": {
+      "status": "DISABLE",
+      "evidence": "live paper ledger: 0% WR net=$-0.22 (2026-11-25 audit)",
+      "date": "2026-11-25",
+      "last_changed_at": "2026-11-25T19:09:00+05:00",
+      "source": "operator"
+    },
+    "ICT_OTE_DiscountLong": {
       "status": "ENABLE",
-      "evidence": "Enabled via operator request: Chart BUY/SELL indicator gated by multi-agent swarm, Hummingbot, Risk Committee, and final AI confidence check.",
-      "date": "2026-11-22",
+      "evidence": "Operator enabled ICT/SMC strategy (OTE Discount/Premium, Sweep+MSS+FVG, Killzones).",
+      "date": "2026-11-28",
+      "source": "operator"
+    },
+    "ICT_OTE_PremiumShort": {
+      "status": "ENABLE",
+      "evidence": "Operator enabled ICT/SMC strategy (OTE Discount/Premium, Sweep+MSS+FVG, Killzones).",
+      "date": "2026-11-28",
+      "source": "operator"
+    },
+    "ICT_SweepMSS_FVGLong": {
+      "status": "ENABLE",
+      "evidence": "Operator enabled ICT/SMC strategy (OTE Discount/Premium, Sweep+MSS+FVG, Killzones).",
+      "date": "2026-11-28",
+      "source": "operator"
+    },
+    "ICT_SweepMSS_FVGShort": {
+      "status": "ENABLE",
+      "evidence": "Operator enabled ICT/SMC strategy (OTE Discount/Premium, Sweep+MSS+FVG, Killzones).",
+      "date": "2026-11-28",
       "source": "operator"
     }
   }

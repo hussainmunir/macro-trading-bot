@@ -47,20 +47,51 @@
    }
   },
   "2026-11-25": {
-   "calls": 334,
+   "calls": 422,
    "denied": 0,
-   "input_tokens": 401127,
-   "output_tokens": 17904,
+   "input_tokens": 512692,
+   "output_tokens": 22115,
    "by_purpose": {
     "debate_escalation": {
-     "calls": 333,
-     "input_tokens": 400334,
-     "output_tokens": 17827
+     "calls": 421,
+     "input_tokens": 511899,
+     "output_tokens": 22038
     },
     "gate_escalation": {
      "calls": 1,
      "input_tokens": 793,
      "output_tokens": 77
+    }
+   }
+  },
+  "2026-11-27": {
+   "calls": 2,
+   "denied": 0,
+   "input_tokens": 1511,
+   "output_tokens": 192,
+   "by_purpose": {
+    "gate_escalation": {
+     "calls": 2,
+     "input_tokens": 1511,
+     "output_tokens": 192
+    }
+   }
+  },
+  "2026-11-28": {
+   "calls": 12,
+   "denied": 0,
+   "input_tokens": 133084,
+   "output_tokens": 3440,
+   "by_purpose": {
+    "ask_model": {
+     "calls": 4,
+     "input_tokens": 1944,
+     "output_tokens": 1040
+    },
+    "vision_fallback": {
+     "calls": 8,
+     "input_tokens": 131140,
+     "output_tokens": 2400
     }
    }
   }

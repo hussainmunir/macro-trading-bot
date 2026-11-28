@@ -122,8 +122,21 @@ class MarketFeedManager:
         for listener in self._price_listeners:
             listener(trade.instrument_id, float(trade.price))
 
+    @staticmethod
+    def _normalize_venue_instrument(instrument_id: str) -> str:
+        if instrument_id.endswith("-USD"):
+            return f"{instrument_id[:-4]}-USDT"
+        return instrument_id
+
     def _on_venue_quote(self, quote: NormalizedQuote) -> None:
-        self._evaluate_cross_check(quote.instrument_id)
+        target_inst = self._normalize_venue_instrument(quote.instrument_id)
+        self._evaluate_cross_check(target_inst)
+        if target_inst in self.instruments and self.is_feed_stale(target_inst, max_age_seconds=8.0):
+            mid = (quote.bid_price + quote.ask_price) / Decimal("2")
+            price_float = float(mid)
+            if price_float > 0:
+                for listener in self._price_listeners:
+                    listener(target_inst, price_float)
 
     def _evaluate_cross_check(self, instrument_id: str) -> None:
         binance_q = self.binance_ws.latest_quotes.get(instrument_id)

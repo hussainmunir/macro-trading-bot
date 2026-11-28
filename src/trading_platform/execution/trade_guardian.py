@@ -54,6 +54,10 @@ def evaluate_trade_guardian(
     htf_1h_trend: str = "NEUTRAL",
     regime: str = "MEAN_REVERSION_RANGE",
     round_trip_cost_pct: float = 0.0035,
+    mfe_r: float = 0.0,
+    peak_net_usd: float = 0.0,
+    kronos_adverse: bool = False,
+    cur_net_usd: float | None = None,
 ) -> TradeGuardianDecision:
     """Assess live thesis health for an open trade and return protective stop/exit actions."""
     if entry_price <= 0.0 or current_price <= 0.0 or initial_risk <= 0.0:
@@ -166,8 +170,31 @@ def evaluate_trade_guardian(
                 summary=f"Guardian locked breakeven+cost (${new_stop}) on {adverse_count}/4 reversal signals",
             )
 
-    # Thesis Invalidation Early Exit: only after 60m, deep drawdown (<= -0.85R), and unanimous 4/4 reversal factors.
-    if held_seconds >= 3600.0 and unreal_r <= -0.85 and adverse_count >= 4:
+    # Early Dead-Trade Cut: cut zero-progress losers after 6m at -$0.45 net or -0.35R instead of riding to -1.0R
+    loss_breached = (unreal_r <= -0.35) or (cur_net_usd is not None and cur_net_usd <= -0.45)
+    if (
+        held_seconds >= 360.0
+        and mfe_r < 0.15
+        and peak_net_usd < 0.08
+        and loss_breached
+        and (adverse_count >= 2 or kronos_adverse)
+    ):
+        net_txt = f", net=${cur_net_usd:+.2f}" if cur_net_usd is not None else ""
+        factors_txt = ", ".join(adverse_factors) + (", Kronos adverse" if kronos_adverse else "")
+        reason = f"GUARDIAN_DEAD_TRADE_CUT ({unreal_r:+.2f}R{net_txt}, mfe={mfe_r:+.2f}R after {held_seconds / 60:.0f}m, {factors_txt})"
+        return TradeGuardianDecision(
+            status="REVERSAL_DETECTED",
+            action="EXIT_DEAD_TRADE_CUT",
+            new_stop_loss=new_stop,
+            should_exit=True,
+            exit_reason=reason,
+            adverse_count=adverse_count,
+            adverse_factors=adverse_factors,
+            summary=reason,
+        )
+
+    # Thesis Invalidation Early Exit: after 30m, -0.65R drawdown, and >= 3/4 adverse factors.
+    if held_seconds >= 1800.0 and unreal_r <= -0.65 and adverse_count >= 3:
         reason = f"GUARDIAN_THESIS_INVALIDATION ({unreal_r:+.2f}R, {', '.join(adverse_factors)})"
         return TradeGuardianDecision(
             status="REVERSAL_DETECTED",

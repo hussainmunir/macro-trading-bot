@@ -58,6 +58,11 @@ from trading_platform.simulation.fill_model import (
     realizable_net_pnl_usd,
     stop_price_for_target_net_pnl_usd,
 )
+from trading_platform.execution.retest_queue import (
+    PendingRetestOrder,
+    RetestEntryQueue,
+    compute_retest_zone,
+)
 from trading_platform.execution.trade_guardian import evaluate_trade_guardian
 from trading_platform.agents.ai_trade_gate import (
     evaluate_ai_trade_gate,
@@ -165,10 +170,14 @@ async def lifespan(app: FastAPI):
     # restarted automatically (see api/health_service.py), so the bot cannot silently stop trading.
     health_service.spawn("autonomous_daemon", run_autonomous_daemon, stale_after=AUTONOMOUS_STALE_AFTER_S)
     health_service.spawn("trade_guardian", run_trade_guardian_daemon, stale_after=GUARDIAN_STALE_AFTER_S)
+    health_service.spawn("safety_monitor", run_safety_monitor_daemon, stale_after=None)
     health_service.spawn("ai_position_review", run_ai_position_review_daemon, stale_after=600.0, critical=False)
     from trading_platform.api.dashboard_api import run_vision_auto_daemon
     health_service.spawn("vision_auto", run_vision_auto_daemon, stale_after=900.0, critical=False)
     health_service.spawn("research_service", research_service.background_loop, stale_after=None, critical=False)
+    from trading_platform.learning.jarvis_agent import jarvis_agent
+    import sys as _sys
+    health_service.spawn("jarvis_agent", lambda: jarvis_agent.background_loop(_sys.modules[__name__]), stale_after=600.0, critical=False)
     health_service.spawn("pattern_discovery_5y", run_5y_pattern_discovery_daemon, stale_after=None, critical=False)
     health_service.spawn("continuous_backtest", run_continuous_backtest_daemon, stale_after=1800.0, critical=False)  # a hung cycle is detected and the task restarted
     attach_feed_checks(health_service, feed_manager)
@@ -983,6 +992,23 @@ GUARDIAN_TICK_TIMEOUT_S = 30.0       # one position-management pass
 GUARDIAN_STALE_AFTER_S = 60.0
 health_service = HealthService(alert_fn=alerts_mod.raise_alert)
 
+from trading_platform.api import discord_notify  # noqa: E402
+from trading_platform.risk.safety_monitor import OrderDeduper, SafetyMonitor  # noqa: E402
+
+safety_monitor = SafetyMonitor(kill_switch, alert_fn=alerts_mod.raise_alert)
+order_deduper = OrderDeduper(Path("data/order_idempotency.json"))
+SAFETY_CHECK_INTERVAL_S = 15.0
+
+
+async def run_safety_monitor_daemon() -> None:
+    """KILL file + trailing 30-day loss checks every few seconds (slippage is checked on each fill)."""
+    while True:
+        try:
+            await asyncio.to_thread(safety_monitor.run_checks, list(trade_pnl_history), compute_equity())
+        except Exception as exc:
+            logger.warning(f"Safety monitor check failed: {exc}")
+        await asyncio.sleep(SAFETY_CHECK_INTERVAL_S)
+
 
 async def refresh_market_data() -> None:
     """Heal action: re-pull candles/prices for the crypto universe when the scanner is data-starved."""
@@ -1173,16 +1199,20 @@ def get_live_price(instrument_id: str) -> tuple[float | None, str]:
     import time
 
     try:
+        cb_lookup = {"BTC-USDT": "BTC-USD", "ETH-USDT": "ETH-USD"}.get(instrument_id, instrument_id)
         for ws_name, ws_adapter in (
             ("binance_ws", feed_manager.binance_ws),
+            ("bybit_ws", getattr(feed_manager, "bybit_ws", None)),
+            ("gateio_ws", getattr(feed_manager, "gateio_ws", None)),
+            ("bitfinex_ws", getattr(feed_manager, "bitfinex_ws", None)),
             ("coinbase_ws", getattr(feed_manager, "coinbase_ws", None)),
             ("okx_ws", getattr(feed_manager, "okx_ws", None)),
-            ("bybit_ws", getattr(feed_manager, "bybit_ws", None)),
             ("kraken_ws", getattr(feed_manager, "kraken_ws", None)),
         ):
             if ws_adapter is None:
                 continue
-            quote = ws_adapter.latest_quotes.get(instrument_id)
+            lookup_key = cb_lookup if ws_name == "coinbase_ws" else instrument_id
+            quote = ws_adapter.latest_quotes.get(lookup_key)
             if quote is not None and (utc_now() - quote.received_at).total_seconds() <= 10.0:
                 p = float((quote.bid_price + quote.ask_price) / 2)
                 if p > 0:
@@ -1332,6 +1362,10 @@ class TradingConfigPayload(BaseModel):
     high_conviction_boost: bool = Field(default=True, description="When every agent + AI model is very confident, size up to the largest safe lot")
     high_conviction_max_risk_pct: float = Field(default=2.0, ge=0.1, le=5.0, description="Max equity % lost at the stop on a high-conviction trade")
     position_size_multiplier: float = Field(default=1.0, ge=0.25, le=10.0, description="Operator lot-size multiplier applied on top of risk-based sizing (still capped by max notional / exposure / cash)")
+    max_risk_per_trade_usd: float = Field(default=0.65, gt=0, le=50.0, description="Hard net-of-fees dollar cap on initial risk per trade across all lanes")
+    max_net_loss_usd: float = Field(default=0.85, gt=0, le=50.0, description="Emergency realized-net-USD loss ceiling enforced per open trade in guardian loop")
+    partial_take_profit_enabled: bool = Field(default=True, description="Book 60% profit at early target and trail remaining 40% runner")
+    retest_entry_enabled: bool = Field(default=True, description="Queue pullback/retest entries instead of chasing extended impulse bars")
 
 
 
@@ -1359,6 +1393,7 @@ def normalize_mt_lot(lot: float, min_lot: float = 0.0001, max_lot: float = 50.0,
 # Pending signals queue for MT4/MT5 Expert Advisor polling
 mt_pending_signals: list[dict[str, Any]] = []
 mt_executed_tickets: list[dict[str, Any]] = []
+retest_entry_queue = RetestEntryQueue()
 
 
 # Persistent Config, Realized Trade Ledger, Positions & Audit Log File Paths
@@ -1617,6 +1652,8 @@ class OrderRequest(BaseModel):
     stop_loss_pct: float | None = None
     take_profit_pct: float | None = None
     exit_trigger: str | None = Field(default=None, description="Exit reason recorded on the closed trade")
+    expected_price: float | None = Field(default=None, description="Price the caller expects; slippage is measured against it")
+    idempotency_key: str | None = Field(default=None, description="Same key twice within 24h -> second order refused")
 
 
 class ClosePositionRequest(BaseModel):
@@ -1897,6 +1934,23 @@ def _sample_equity() -> None:
 @app.get("/api/v1/desk/equity")
 def get_desk_equity() -> dict[str, Any]:
     return {"points": _equity_points()}
+
+
+def _instrument_news_sentiment(instrument_id: str) -> dict[str, Any]:
+    """Per-instrument news verdict for the consensus engine: needs >= 2 tagged headlines and |mood| >= 25."""
+    try:
+        row = (_desk_news_intel().get("per_instrument") or {}).get(instrument_id) or {}
+    except Exception:
+        row = {}
+    n = int(row.get("headlines", 0) or 0)
+    mood = float(row.get("mood", 0) or 0)
+    sentiment = "NEUTRAL"
+    if n >= 2 and mood >= 25:
+        sentiment = "BULLISH"
+    elif n >= 2 and mood <= -25:
+        sentiment = "BEARISH"
+    return {"score": round(mood / 100.0, 2), "sentiment": sentiment, "flagged_events": [],
+            "headlines": n, "source": "desk_news_intel" if row else "no_headlines"}
 
 
 def _desk_news_intel() -> dict[str, Any]:
@@ -2392,10 +2446,20 @@ def trigger_kill_switch(req: KillSwitchRequest) -> dict[str, Any]:
     return {"status": "activated", "reason": req.reason}
 
 
+@app.get("/api/v1/safety/status")
+def safety_status() -> dict[str, Any]:
+    """Automatic kill-switch triggers, their limits and last readings, plus Discord delivery stats."""
+    out = safety_monitor.run_checks(list(trade_pnl_history), compute_equity())
+    out["kill_switch_reason"] = kill_switch.get_reason()
+    out["discord"] = {"enabled": discord_notify.enabled(), **{k: v for k, v in discord_notify.stats.items()}}
+    return out
+
+
 @app.post("/risk/kill-switch/deactivate")
 def release_kill_switch() -> dict[str, str]:
     """Release global kill switch."""
     kill_switch.deactivate()
+    safety_monitor.acknowledge()  # operator override: the 30-day loss trigger stays quiet for 24h
     alerts_mod.raise_alert("risk", "warning", "Kill switch released")
     return {"status": "deactivated"}
 
@@ -3205,11 +3269,21 @@ async def place_order(req: OrderRequest) -> dict[str, Any]:
         risk_decision_id=decision_id,
     )
 
-    executed_order = await order_manager.execute_intent(intent, risk_dec, inst)
+    # Never send the same order twice (re-run scripts, retried requests, double clicks).
+    dup_reason = order_deduper.claim(req.instrument_id, side, is_opening_new_risk, req.idempotency_key)
+    if dup_reason:
+        raise HTTPException(status_code=409, detail=dup_reason)
+    expected_price = float(req.expected_price or current_price)
+    try:
+        executed_order = await order_manager.execute_intent(intent, risk_dec, inst)
+    except Exception:
+        order_deduper.release(req.instrument_id, side, req.idempotency_key)
+        raise
 
     # Only a real, non-empty fill may touch FIFO lots, the ledger or learning.
     filled_qty = float(executed_order.filled_quantity or 0.0)
     if executed_order.state != OrderState.FILLED or filled_qty <= 1e-12:
+        order_deduper.release(req.instrument_id, side, req.idempotency_key)
         return {
             "status": "rejected",
             "reason": executed_order.error_message
@@ -3218,6 +3292,7 @@ async def place_order(req: OrderRequest) -> dict[str, Any]:
         }
 
     fill_price = float(executed_order.average_fill_price or current_price)
+    slippage_pct = safety_monitor.check_fill(req.instrument_id, side, expected_price, fill_price)
     fee_rate = _fee_rate(inst)
     # USD-base pairs (e.g. USD-JPY) carry quantity already in USD.
     def _fee_notional(q: float, px: float) -> float:
@@ -3278,7 +3353,11 @@ async def place_order(req: OrderRequest) -> dict[str, Any]:
         gross_pnl = (signed_move / fill_price) * matched_qty if usd_base else signed_move * matched_qty
         targets_now = active_position_targets.get(inst_id, {})
         full_close = abs(abs(existing_qty) - matched_qty) < 1e-9
-        funding_paid = float(targets_now.get("funding_paid", 0.0)) if full_close else 0.0
+        close_frac = 1.0 if full_close else (matched_qty / max(1e-12, abs(existing_qty)))
+        raw_funding = float(targets_now.get("funding_paid", 0.0))
+        funding_paid = raw_funding if full_close else round(raw_funding * close_frac, 6)
+        if not full_close and inst_id in active_position_targets:
+            active_position_targets[inst_id]["funding_paid"] = max(0.0, raw_funding - funding_paid)
         fees_usd = entry_fees + order_fee * (matched_qty / filled_qty) + funding_paid
         net_pnl = gross_pnl - fees_usd
         basis = matched_qty if usd_base else avg_entry_price * matched_qty
@@ -3299,6 +3378,10 @@ async def place_order(req: OrderRequest) -> dict[str, Any]:
         "pnl_pct": round(pnl_pct, 4),
         "price_source": price_source,
         "state": executed_order.state.value,
+        "expected_price": round(expected_price, 8),
+        "fill_price": round(fill_price, 8),
+        "slippage_pct": round(slippage_pct, 4),
+        "price_diff": round(fill_price - expected_price, 8),
     }
     execution_audit_log.insert(0, log_entry)
     if len(execution_audit_log) > 60:
@@ -3325,14 +3408,27 @@ async def place_order(req: OrderRequest) -> dict[str, Any]:
             "fees_usd": round(fees_usd, 6),
             "realized_pnl": round(net_pnl, 6),
             "pnl_pct": round(pnl_pct, 4),
-            "initial_risk_usd": targets.get("initial_risk_usd"),
+            "initial_risk_usd": (
+                round(float(targets["initial_risk_usd"]) * (1.0 if abs(venue_adapter.positions.get(inst_id, 0.0)) < 1e-12 else (matched_qty / max(1e-12, abs(existing_qty)))), 6)
+                if targets.get("initial_risk_usd") is not None
+                else None
+            ),
             "status": "PROFIT" if net_pnl > 0 else "LOSS",
             "trigger": req.exit_trigger or "MANUAL_OR_FILL_EXIT",
             "price_source": price_source,
+            "exit_expected_price": round(expected_price, 8),
+            "exit_slippage_pct": round(slippage_pct, 4),
             "stop_loss": targets.get("stop_loss"),
             "take_profit": targets.get("take_profit"),
             "entry_analysis": targets.get("entry_analysis"),
             "prediction": targets.get("prediction"),
+            # decision telemetry so each component can be judged on live results (scripts/component_attribution.py)
+            "lane": targets.get("lane"),
+            "timeframe": targets.get("timeframe"),
+            "domain_agent": targets.get("domain_agent"),
+            "size_multiplier": targets.get("size_multiplier"),
+            "high_conviction": targets.get("high_conviction"),
+            "decision_context": targets.get("decision_context"),
         }
         # Best price seen while open -> how much of the peak the exit kept (None when never in profit).
         try:
@@ -3357,6 +3453,18 @@ async def place_order(req: OrderRequest) -> dict[str, Any]:
             active_position_targets.pop(inst_id, None)
 
     save_persistent_positions()
+    try:
+        log_entry["account_value"] = round(compute_equity(), 2)
+    except Exception:
+        pass
+    save_persistent_audit_log(execution_audit_log)
+    discord_notify.send(
+        f"{'FILL' if not action_type else action_type.replace('_', ' ')} {side.upper()} {filled_qty:g} {inst_id} @ {fill_price:g}",
+        f"expected {expected_price:g} | slippage {slippage_pct:+.3f}% | fee ${order_fee:.4f}"
+        + (f" | P&L {net_pnl:+.2f} USD" if action_type else "")
+        + f" | account ${log_entry.get('account_value', 0):,.2f}",
+        "success" if (action_type and net_pnl > 0) else ("warning" if action_type else "info"),
+    )
     return {
         "status": "executed",
         "order": log_entry,
@@ -3740,6 +3848,23 @@ def _eval_mtf_confluence_for_instrument(
     return res, info
 
 
+def _get_primary_entry_events(instrument_id: str) -> tuple[list[MarketEvent], str]:
+    """Prefer closed 15m -> 5m bars for structure/setup detection; fall back to 1m on cold boot."""
+    tf_15m = _timeframe_candle_cache.get(f"{instrument_id}:15m") or []
+    if len(tf_15m) >= 31:
+        return tf_15m[:-1], "15m"
+    tf_5m = _timeframe_candle_cache.get(f"{instrument_id}:5m") or []
+    if len(tf_5m) >= 31:
+        return tf_5m[:-1], "5m"
+    return _market_candle_history.get(instrument_id, []), "1m"
+
+
+@app.get("/api/v1/retest-queue")
+def get_retest_queue() -> dict[str, Any]:
+    """Return pending pullback/retest entries waiting for confirmation."""
+    return {"count": len(retest_entry_queue), "pending": retest_entry_queue.snapshot()}
+
+
 @app.get("/skills/analyze")
 def analyze_skills_for_market(instrument_id: str = "BTC-USDT") -> dict[str, Any]:
     """Execute all active trading skills for the requested instrument."""
@@ -3750,18 +3875,19 @@ def analyze_skills_for_market(instrument_id: str = "BTC-USDT") -> dict[str, Any]
         inst_meta.market_type.value if inst_meta and hasattr(inst_meta.market_type, "value") else None,
     )
     events = _market_candle_history.get(instrument_id, [])
+    primary_events, primary_tf = _get_primary_entry_events(instrument_id)
     current_price = venue_adapter.current_market_prices.get(instrument_id, 0.0)
 
-    # Compute latest technicals
+    # Compute latest technicals on closed primary timeframe (15m -> 5m -> 1m fallback)
     snapshot = (
-        feature_engine.compute_snapshot(instrument_id, events, events[-1].event_time)
-        if events
+        feature_engine.compute_snapshot(instrument_id, primary_events, primary_events[-1].event_time)
+        if primary_events
         else None
     )
     vals = snapshot.values if snapshot else {}
 
-    # 1. Entry evaluation: use rolling 15-minute range instead of ancient bar 0
-    rolling_bars = events[-15:] if len(events) >= 15 else events
+    # 1. Entry evaluation: use rolling 15-bar range on primary entry timeframe
+    rolling_bars = primary_events[-15:] if len(primary_events) >= 15 else primary_events
     op_high = max(float(e.payload.get("high", current_price)) for e in rolling_bars) if rolling_bars else current_price
     op_low = min(float(e.payload.get("low", current_price)) for e in rolling_bars) if rolling_bars else current_price
 
@@ -3781,8 +3907,8 @@ def analyze_skills_for_market(instrument_id: str = "BTC-USDT") -> dict[str, Any]
         "sell_ratio_pct": cvd_pre_cached[1].sell_ratio_pct,
     } if cvd_pre_cached else None
 
-    # Pre-fetch pattern scanner results
-    candle_dicts_pre = [ev.payload for ev in events] if events else []
+    # Pre-fetch pattern scanner results on primary entry timeframe
+    candle_dicts_pre = [ev.payload for ev in primary_events] if primary_events else []
     pattern_pre_res = chart_pattern_scanner.scan_patterns(
         instrument_id=instrument_id,
         candles=candle_dicts_pre,
@@ -3800,10 +3926,10 @@ def analyze_skills_for_market(instrument_id: str = "BTC-USDT") -> dict[str, Any]
     }
 
     # Regime is detected BEFORE entry timing so setups are only taken in a fitting regime
-    opens_series = [float(ev.payload.get("open", current_price)) for ev in events]
-    prices = [float(ev.payload.get("close", current_price)) for ev in events]
-    highs_series = [float(ev.payload.get("high", current_price)) for ev in events]
-    lows_series = [float(ev.payload.get("low", current_price)) for ev in events]
+    opens_series = [float(ev.payload.get("open", current_price)) for ev in primary_events]
+    prices = [float(ev.payload.get("close", current_price)) for ev in primary_events]
+    highs_series = [float(ev.payload.get("high", current_price)) for ev in primary_events]
+    lows_series = [float(ev.payload.get("low", current_price)) for ev in primary_events]
     vol = vals.get("atr_14", 1.0) / max(1e-9, current_price)
     adx_val = vals.get("adx_14", 20.0)
     regime_data = skills_adapter.detect_market_regime(prices[-100:], vol, adx_trend_strength=adx_val)
@@ -3952,12 +4078,9 @@ def analyze_skills_for_market(instrument_id: str = "BTC-USDT") -> dict[str, Any]
         )
 
     # 5. News sentiment baseline
-    news_eval = skills_adapter.parse_news_sentiment(
-        [
-            f"{instrument_id} institutional volume accumulation pattern verified",
-            "Macro policy expectations steady; volatility compression across risk assets",
-        ]
-    )
+    # Real headlines (RSS/API feeds, 6h window, finance lexicon) tagged to this instrument. Until
+    # 2026-11-29 this scored two hard-coded placeholder sentences, so news never influenced a trade.
+    news_eval = _instrument_news_sentiment(instrument_id)
 
     # 6. Market regime already detected above (before entry timing)
 
@@ -4249,33 +4372,8 @@ def analyze_skills_for_market(instrument_id: str = "BTC-USDT") -> dict[str, Any]
         kronos_data=kronos_dict,
     )
 
-    # Attach LLM Intelligence & run Claude (primary) / Groq (fallback) Adversarial Research Judge
+    # Attach LLM Intelligence snapshot (adversarial research debate runs post-filter in execute_autonomous_cycle)
     consensus["llm_engine"] = groq_llm_client.status()
-    if entry_eval.triggered and consensus.get("consensus_action") in ("EXECUTE_LONG", "EXECUTE_SHORT"):
-        deb = consensus.get("research_debate") or {}
-        llm_deb = evaluate_claude_research_debate(
-            instrument_id=instrument_id,
-            direction=entry_eval.direction,
-            setup_name=entry_eval.setup_name,
-            bull_thesis=str(deb.get("bull_thesis", "")),
-            bear_thesis=str(deb.get("bear_thesis", "")),
-            kronos_signal=str(kronos_dict.get("signal", "NEUTRAL")),
-            kronos_move_pct=float(kronos_dict.get("expected_move_pct", 0.0) or 0.0),
-            htf_1h_trend=str(htf_data_dict.get("htf_1h_trend", "NEUTRAL")),
-            rsi_14=float(vals.get("rsi_14", 50.0) or 50.0),
-        )
-        if llm_deb.get("active"):
-            deb["llm_judge_model"] = llm_deb.get("model_used")
-            deb["llm_judge_reason"] = llm_deb.get("reason")
-            if llm_deb.get("veto"):
-                deb["debate_veto"] = True
-                deb["judge_verdict"] = f"CLAUDE_DEBATE_VETO ({llm_deb.get('model_used')})"
-                consensus["veto_applied"] = True
-                consensus["consensus_action"] = f"VETO_BY_CLAUDE_DEBATE_{entry_eval.direction}_WAIT"
-                consensus["conviction_score"] = min(2.2, float(consensus.get("conviction_score", 2.2)))
-            else:
-                deb["judge_verdict"] = f"CLAUDE_DEBATE_APPROVED ({llm_deb.get('model_used')}): {llm_deb.get('reason', '')[:80]}"
-            consensus["research_debate"] = deb
 
     # 10. Hummingbot Strategy Confluence Gate (Multi-Strategy Loss Prevention)
     is_mtf_exhaustion = bool(mtf_match is not None and entry_eval.setup_name == mtf_match.setup_name)
@@ -4561,6 +4659,8 @@ def analyze_skills_for_market(instrument_id: str = "BTC-USDT") -> dict[str, Any]
             "triggered": entry_eval.triggered,
             "setup": entry_eval.setup_name,
             "reason": entry_eval.reason,
+            "entry_tf": mtf_match.timeframe if is_mtf_exhaustion and mtf_match else primary_tf,
+            "ema_9": float(vals.get("ema_9", vals.get("sma_9", current_price)) or current_price),
             "timeframe": mtf_match.timeframe if is_mtf_exhaustion and mtf_match else None,
             "bar_ts": mtf_match.bar_ts if is_mtf_exhaustion and mtf_match else None,
             "tf_atr": mtf_match.tf_atr if is_mtf_exhaustion and mtf_match else None,
@@ -4739,6 +4839,21 @@ def get_health_live() -> dict[str, Any]:
     return health_service.live()
 
 
+@app.get("/api/v1/jarvis/status")
+def get_jarvis_status() -> dict[str, Any]:
+    """Return Jarvis continuous observer & self-improvement agent state."""
+    from trading_platform.learning.jarvis_agent import jarvis_agent
+    return jarvis_agent.status()
+
+
+@app.post("/api/v1/jarvis/run-now")
+async def trigger_jarvis_cycle() -> dict[str, Any]:
+    """Trigger an immediate Jarvis observation and self-improvement cycle."""
+    import sys as _sys
+    from trading_platform.learning.jarvis_agent import jarvis_agent
+    return await jarvis_agent.observe_and_improve(server_module=_sys.modules[__name__])
+
+
 @app.post("/autonomous/toggle")
 def toggle_autonomous_engine(req: AutonomousToggleRequest) -> dict[str, Any]:
     """Toggle or set autonomous background trading loop."""
@@ -4792,6 +4907,7 @@ def resume_bot_services() -> dict[str, Any]:
     autonomous_trading_enabled = True
     if kill_switch.is_active():
         kill_switch.deactivate()
+        safety_monitor.acknowledge()
     autonomous_engine_log.insert(
         0,
         {
@@ -5026,7 +5142,22 @@ async def _evaluate_and_manage_positions_locked() -> None:
                 quantity=abs(current_qty),
                 instrument=inst_meta,
                 entry_fees_usd=entry_fees_usd,
+                runner_mode=bool(targets.get("partial_booked")),
             )
+            sw_net_usd = realizable_net_pnl_usd(
+                direction=direction,
+                entry_price=entry_price,
+                trigger_price=new_price,
+                quantity=abs(current_qty),
+                instrument=inst_meta,
+                entry_fees_usd=entry_fees_usd,
+                funding_paid_usd=funding_paid_usd,
+                include_exit_slippage=True,
+            )
+            max_loss_cap = float(getattr(active_trading_config, "max_net_loss_usd", 0.85) or 0.85)
+            sw_trigger = sw_eval.trigger_reason
+            if not sw_trigger and sw_net_usd <= -max_loss_cap:
+                sw_trigger = f"MAX_USD_LOSS_CAP_HIT (${sw_net_usd:+.2f} <= -${max_loss_cap:.2f})"
             if sw_eval.tp_updated:
                 targets["take_profit"] = take_profit = sw_eval.new_take_profit
                 targets["initial_risk"] = initial_risk = sw_eval.new_initial_risk
@@ -5045,10 +5176,10 @@ async def _evaluate_and_manage_positions_locked() -> None:
                 })
 
             save_persistent_positions()
-            if sw_eval.trigger_reason:
+            if sw_trigger:
                 _log_engine({"event": "AUTO_EXIT_TRIGGERED", "instrument_id": inst_id, "direction": direction,
-                             "price": new_price, "reason": sw_eval.trigger_reason})
-                await close_position(ClosePositionRequest(instrument_id=inst_id, exit_price=new_price, exit_trigger=sw_eval.trigger_reason))
+                             "price": new_price, "reason": sw_trigger})
+                await close_position(ClosePositionRequest(instrument_id=inst_id, exit_price=new_price, exit_trigger=sw_trigger))
                 _daily_trend_state.setdefault("wait_for_cross", {})[inst_id] = direction
                 save_persistent_positions()
             continue
@@ -5090,9 +5221,9 @@ async def _evaluate_and_manage_positions_locked() -> None:
             initial_risk=initial_risk,
             round_trip_cost_pct=pos_rt_cost_pct,
             # Protect profits via direct USD dollar lock ($0.40 -> $0.30, $0.50 -> $0.40) and R scaling.
-            early_lock_at_r=0.40,
-            lock_at_r=0.80,
-            profit_lock_at_r=1.15,
+            early_lock_at_r=0.75,
+            lock_at_r=1.0,
+            profit_lock_at_r=1.30,
             pct_trail_activation=None,
             pct_trail_gap=float(strat_params.get("pct_trail_gap", 0.0025)),
             pct_trail_min_lock=float(strat_params.get("pct_trail_min_lock", 0.0035)),
@@ -5102,11 +5233,13 @@ async def _evaluate_and_manage_positions_locked() -> None:
             instrument=inst_meta,
             entry_fees_usd=entry_fees_usd,
             funding_paid_usd=funding_paid_usd,
+            runner_mode=bool(targets.get("partial_booked")),
         )
         if ch_eval.new_trailing_stop != stop_loss:
             targets["stop_loss"] = stop_loss = ch_eval.new_trailing_stop
             _log_engine({"event": f"TRAILING_STOP_{ch_eval.trailing_type}", "instrument_id": inst_id,
                          "detail": f"SL -> {stop_loss} ({direction} entry={entry_price})"})
+        triggered_reason = ch_eval.trigger_reason
 
         live_rsi, live_macd_hist, prev_macd_hist, live_bb_pct_b = 50.0, 0.0, 0.0, 0.5
         live_vwap: float | None = None
@@ -5181,7 +5314,91 @@ async def _evaluate_and_manage_positions_locked() -> None:
             except Exception:
                 pass
 
-        triggered_reason = ch_eval.trigger_reason
+        sign_pos = 1.0 if is_long else -1.0
+        unreal_r_now = sign_pos * (new_price - entry_price) / initial_risk
+        mfe_r = ((highest_p - entry_price) if is_long else (entry_price - lowest_p)) / initial_risk
+        cur_net_usd = realizable_net_pnl_usd(
+            direction=direction,
+            entry_price=entry_price,
+            trigger_price=new_price,
+            quantity=abs(current_qty),
+            instrument=inst_meta,
+            entry_fees_usd=entry_fees_usd,
+            funding_paid_usd=funding_paid_usd,
+            include_exit_slippage=True,
+        )
+        peak_net_usd = realizable_net_pnl_usd(
+            direction=direction,
+            entry_price=entry_price,
+            trigger_price=highest_p if is_long else lowest_p,
+            quantity=abs(current_qty),
+            instrument=inst_meta,
+            entry_fees_usd=entry_fees_usd,
+            funding_paid_usd=funding_paid_usd,
+            include_exit_slippage=True,
+        )
+
+        # Two-Tranche Exit: Book 60% profit early at +$0.45 net (or >= +0.85R & >= +$0.30 net)
+        # and move runner stop to >= +$0.12 net so the trade is guaranteed green.
+        if (
+            active_trading_config.partial_take_profit_enabled
+            and not targets.get("partial_booked")
+            and not triggered_reason
+            and (cur_net_usd >= 0.45 or (unreal_r_now >= 0.85 and cur_net_usd >= 0.30))
+        ):
+            abs_q = abs(current_qty)
+            close_qty = _floor_to_step(abs_q * 0.60, inst_meta.lot_size)
+            rem_qty = round(abs_q - close_qty, 8)
+            usd_base_pos = bool(inst_meta.base_asset == "USD" and new_price > 10.0)
+            close_notional = close_qty if usd_base_pos else (close_qty * new_price)
+            rem_notional = rem_qty if usd_base_pos else (rem_qty * new_price)
+            min_split_notional = max(12.0, float(getattr(inst_meta, "min_notional", 10.0)) * 1.25)
+            if (
+                close_qty >= inst_meta.lot_size
+                and rem_qty >= inst_meta.lot_size
+                and close_notional >= min_split_notional
+                and rem_notional >= min_split_notional
+            ):
+                p_res = await place_order(
+                    OrderRequest(
+                        instrument_id=inst_id,
+                        side="sell" if is_long else "buy",
+                        quantity=close_qty,
+                        price=new_price,
+                        order_type="market",
+                        exit_trigger=f"PARTIAL_PROFIT_BANK_60PCT (+${cur_net_usd:.2f} net)",
+                    )
+                )
+                if p_res.get("status") == "executed":
+                    current_qty = venue_adapter.positions.get(inst_id, 0.0)
+                    rem_abs = abs(current_qty)
+                    targets["partial_booked"] = True
+                    targets["allocated_usd"] = rem_abs if usd_base_pos else (rem_abs * entry_price)
+                    targets["initial_risk_usd"] = (
+                        (initial_risk / entry_price) * rem_abs if usd_base_pos else initial_risk * rem_abs
+                    )
+                    funding_paid_usd = float(targets.get("funding_paid", 0.0))
+                    entry_fees_usd = _position_entry_fees_usd(inst_id, rem_abs, entry_price, inst_meta)
+                    runner_sl = stop_price_for_target_net_pnl_usd(
+                        direction=direction,
+                        entry_price=entry_price,
+                        quantity=rem_abs,
+                        target_net_pnl_usd=0.12,
+                        instrument=inst_meta,
+                        entry_fees_usd=entry_fees_usd,
+                        funding_paid_usd=funding_paid_usd,
+                        round_decimals=price_decimals(entry_price),
+                    )
+                    if (is_long and runner_sl > stop_loss and runner_sl < new_price) or (
+                        not is_long and (stop_loss <= 0.0 or runner_sl < stop_loss) and runner_sl > new_price
+                    ):
+                        targets["stop_loss"] = stop_loss = runner_sl
+                    _log_engine({
+                        "event": "PARTIAL_PROFIT_BOOKED",
+                        "instrument_id": inst_id,
+                        "detail": f"Banked 60% ({close_qty:g}) at +${cur_net_usd:.2f} net; runner {rem_abs:g} SL -> {stop_loss}",
+                    })
+
         tp_eval = evaluate_dynamic_take_profit(
             direction=direction,
             entry_price=entry_price,
@@ -5220,7 +5437,7 @@ async def _evaluate_and_manage_positions_locked() -> None:
         else:
             # Kronos Active Position Intelligence (90s cached):
             # 1) Trend Extension: if Kronos strongly confirms our direction (>= 65% conf), skip early exhaustion harvest.
-            # 2) Profit Defense: if position is >= +0.85R and Kronos flips >= 80% adverse, lock fee-safe profit stop.
+            # 2) Profit Defense: if position is >= +$0.25 net and Kronos flips >= 80% adverse, lock direct USD profit stop.
             kronos_live: dict[str, Any] = {}
             try:
                 from trading_platform.learning.kronos_service import evaluate_kronos_market_signal
@@ -5244,18 +5461,6 @@ async def _evaluate_and_manage_positions_locked() -> None:
             )
             kronos_adverse = (is_long and k_live_sig == "BEARISH" and k_live_conf >= 0.80) or (
                 not is_long and k_live_sig == "BULLISH" and k_live_conf >= 0.80
-            )
-            sign_pos = 1.0 if is_long else -1.0
-            unreal_r_now = sign_pos * (new_price - entry_price) / initial_risk
-            cur_net_usd = realizable_net_pnl_usd(
-                direction=direction,
-                entry_price=entry_price,
-                trigger_price=new_price,
-                quantity=abs(current_qty),
-                instrument=inst_meta,
-                entry_fees_usd=entry_fees_usd,
-                funding_paid_usd=funding_paid_usd,
-                include_exit_slippage=True,
             )
             if kronos_adverse and cur_net_usd >= 0.25:
                 k_target_usd = max(0.12, round(cur_net_usd - 0.10, 4))
@@ -5304,6 +5509,10 @@ async def _evaluate_and_manage_positions_locked() -> None:
                 htf_1h_trend=live_htf_trend,
                 regime=live_regime,
                 round_trip_cost_pct=EXIT_FEE_BUFFER_PCT,
+                mfe_r=mfe_r,
+                peak_net_usd=peak_net_usd,
+                kronos_adverse=kronos_adverse,
+                cur_net_usd=cur_net_usd,
             )
             targets["guardian_status"] = guardian_eval.status
             targets["guardian_summary"] = guardian_eval.summary
@@ -5313,7 +5522,7 @@ async def _evaluate_and_manage_positions_locked() -> None:
                     targets["stop_loss"] = stop_loss = guardian_eval.new_stop_loss
                     _log_engine({"event": f"GUARDIAN_{guardian_eval.action}", "instrument_id": inst_id,
                                  "detail": guardian_eval.summary})
-            if not BRACKET_EXITS and not triggered_reason and guardian_eval.should_exit:
+            if not triggered_reason and guardian_eval.should_exit and (not BRACKET_EXITS or guardian_eval.action == "EXIT_DEAD_TRADE_CUT"):
                 triggered_reason = guardian_eval.exit_reason
 
             # Symmetric time stop in R — never market-dump a trade that already reached +0.5R MFE
@@ -5321,7 +5530,6 @@ async def _evaluate_and_manage_positions_locked() -> None:
             # Minimum 180m hold for 15m swing setups; never tighten SL inside -1.0R.
             sign = 1.0 if is_long else -1.0
             unreal_r = sign * (new_price - entry_price) / initial_risk
-            mfe_r = ((highest_p - entry_price) if is_long else (entry_price - lowest_p)) / initial_risk
             max_hold = max(180.0, active_trading_config.max_position_hold_minutes) * 60.0
             # Ledger review (29 time stops, median -0.11R): near-flat trades were closed for nothing but fees
             # (~$0.18 each). Only real losers (<= -0.25R) time out on schedule; near-flat ones get 2x the time.
@@ -5330,6 +5538,10 @@ async def _evaluate_and_manage_positions_locked() -> None:
                     triggered_reason = f"BRACKET_MAX_HOLD ({unreal_r:+.2f}R after {held_seconds / 60:.0f}m)"
             elif not triggered_reason and mfe_r < 0.5 and unreal_r <= -0.50 and held_seconds >= max_hold * 2.0:
                 triggered_reason = f"TIME_STOP_NO_PROGRESS ({unreal_r:+.2f}R after {held_seconds / 60:.0f}m)"
+
+        max_loss_cap = float(getattr(active_trading_config, "max_net_loss_usd", 0.85) or 0.85)
+        if not triggered_reason and cur_net_usd <= -max_loss_cap:
+            triggered_reason = f"MAX_USD_LOSS_CAP_HIT (${cur_net_usd:+.2f} <= -${max_loss_cap:.2f})"
 
         save_persistent_positions()
         if triggered_reason:
@@ -5370,8 +5582,7 @@ _SCAN_CONCURRENCY = 16  # bounded parallel swarm fan-out across domain agents
 
 def fast_scout_instrument(instrument_id: str) -> dict[str, Any]:
     """Stage 1 Ultra-Fast Scout: evaluate technicals, MTF patterns, SMC, and domain rules
-    in ~2-10ms using local memory & caches ONLY (zero PyTorch/Kronos, zero Monte Carlo, zero HTTP).
-    Only instruments that trigger a valid setup here advance to Stage 2 (deep Kronos + 13-agent consensus).
+    on closed 15m/5m bars in ~2-10ms using local memory & caches ONLY.
     """
     inst_meta = AVAILABLE_INSTRUMENTS.get(instrument_id)
     domain_agent = route_instrument_to_agent(
@@ -5379,14 +5590,15 @@ def fast_scout_instrument(instrument_id: str) -> dict[str, Any]:
         inst_meta.market_type.value if inst_meta and hasattr(inst_meta.market_type, "value") else None,
     )
     events = _market_candle_history.get(instrument_id, [])
+    primary_events, _primary_tf = _get_primary_entry_events(instrument_id)
     current_price = venue_adapter.current_market_prices.get(instrument_id, 0.0)
-    if not events or current_price <= 0:
+    if not primary_events or current_price <= 0:
         domain_agent.record_scan(instrument_id, triggered=False, setup_name=None)
         return {"triggered": False, "setup": "None", "direction": "NONE", "domain_agent": domain_agent.agent_id}
 
-    snapshot = feature_engine.compute_snapshot(instrument_id, events, events[-1].event_time)
+    snapshot = feature_engine.compute_snapshot(instrument_id, primary_events, primary_events[-1].event_time)
     vals = snapshot.values if snapshot else {}
-    rolling_bars = events[-15:] if len(events) >= 15 else events
+    rolling_bars = primary_events[-15:] if len(primary_events) >= 15 else primary_events
     op_high = max(float(e.payload.get("high", current_price)) for e in rolling_bars)
     op_low = min(float(e.payload.get("low", current_price)) for e in rolling_bars)
 
@@ -5404,7 +5616,7 @@ def fast_scout_instrument(instrument_id: str) -> dict[str, Any]:
         "sell_ratio_pct": cvd_pre_cached[1].sell_ratio_pct,
     } if cvd_pre_cached else None
 
-    candle_dicts_pre = [ev.payload for ev in events]
+    candle_dicts_pre = [ev.payload for ev in primary_events]
     pattern_pre_res = chart_pattern_scanner.scan_patterns(
         instrument_id=instrument_id,
         candles=candle_dicts_pre,
@@ -5421,10 +5633,10 @@ def fast_scout_instrument(instrument_id: str) -> dict[str, Any]:
         } if pattern_pre_res.primary_pattern else None
     }
 
-    opens_series = [float(ev.payload.get("open", current_price)) for ev in events]
-    prices = [float(ev.payload.get("close", current_price)) for ev in events]
-    highs_series = [float(ev.payload.get("high", current_price)) for ev in events]
-    lows_series = [float(ev.payload.get("low", current_price)) for ev in events]
+    opens_series = [float(ev.payload.get("open", current_price)) for ev in primary_events]
+    prices = [float(ev.payload.get("close", current_price)) for ev in primary_events]
+    highs_series = [float(ev.payload.get("high", current_price)) for ev in primary_events]
+    lows_series = [float(ev.payload.get("low", current_price)) for ev in primary_events]
     vol = vals.get("atr_14", 1.0) / max(1e-9, current_price)
     adx_val = vals.get("adx_14", 20.0)
     regime_data = skills_adapter.detect_market_regime(prices[-100:], vol, adx_trend_strength=adx_val)
@@ -5682,23 +5894,29 @@ async def _open_swing_position(inst_id: str, sig: dict[str, Any]) -> bool:
     if live_p is None:
         _note(inst_id, "NO_PRICE", "Daily trend: no fresh real price - entry skipped.")
         return False
-    guard = supervisor.portfolio_guard(
-        equity=compute_equity(), day_start_equity=day_start_equity(), open_positions=_open_positions_summary(),
-        max_daily_loss_usd=active_trading_config.max_daily_loss_usd, direction=direction, asset_class=asset_class_of(inst_id),
-        max_drawdown_percent=active_trading_config.max_drawdown_percent,
+    ok_gate, gate_reason, gate_mult, _gate_meta = validate_unified_entry_confluence(
+        inst_id=inst_id,
+        direction=direction,
+        setup_name=DAILY_TREND_SETUP,
+        cur_price=live_p,
+        conviction_pct=75.0,
+        regime="DAILY_TREND",
+        lane="swing",
     )
-    if not guard.allowed:
-        _note(inst_id, "PORTFOLIO_BLOCK", f"Supervisor portfolio guard: {guard.reason}")
+    if not ok_gate:
+        _note(inst_id, str(_gate_meta.get("code") or "PORTFOLIO_BLOCK"), gate_reason)
         return False
     exposure = sum(abs(q) * venue_adapter.current_market_prices.get(i, 0.0) for i, q in venue_adapter.positions.items())
     cash_now = await venue_adapter.get_balance("USDT")
     vol_scale = float(sig.get("vol_scale", 1.0) or 1.0)
+    max_swing_notional = float(active_trading_config.max_risk_per_trade_usd) / 0.05
     notional = min(
         active_trading_config.trading_slot_size_usd * vol_scale,  # volatility targeting (entry-time approximation)
+        max_swing_notional,
         active_trading_config.max_position_notional_usd,
         active_trading_config.max_total_exposure_usd - exposure,
         cash_now * 0.95 if is_long else cash_now * 1.4,
-    ) * guard.size_multiplier
+    ) * gate_mult
     qty = _floor_to_step(notional / live_p, inst.lot_size)
     if qty <= 0 or qty * live_p < getattr(inst, "min_notional", 10.0) * 1.5:
         _note(inst_id, "SIZE_TOO_SMALL", "Daily trend: slot below the venue minimum (never inflated).")
@@ -5739,7 +5957,7 @@ async def _open_swing_position(inst_id: str, sig: dict[str, Any]) -> bool:
         "take_profit": tp,
         "initial_risk": risk, "initial_risk_usd": risk * fqty, "opened_at": utc_now().isoformat(),
         "allocated_usd": fill * fqty, "asset_class": asset_class_of(inst_id), "setup": DAILY_TREND_SETUP,
-        "regime": "DAILY_TREND", "price_source": "binance_1d", "size_multiplier": guard.size_multiplier,
+        "regime": "DAILY_TREND", "price_source": "binance_1d", "size_multiplier": gate_mult,
         "highest_price": fill, "lowest_price": fill, "lane": "swing",
         "signal_strength": round(float(sig.get("strength", 0.0)), 5), "vol_scale": vol_scale,
     }
@@ -5823,6 +6041,335 @@ async def run_daily_trend_lane(force: bool = False) -> dict[str, Any]:
     return out
 
 
+def validate_unified_entry_confluence(
+    inst_id: str,
+    direction: str,
+    setup_name: str,
+    cur_price: float,
+    conviction_pct: float = 65.0,
+    regime: str = "NEUTRAL",
+    lane: str = "intraday",
+    htf_snap: dict[str, Any] | None = None,
+    adx_val: float | None = None,
+    max_positions_cap: int | None = None,
+) -> tuple[bool, str, float, dict[str, Any]]:
+    """Single unified confluence & portfolio-risk gate enforced across ALL trade lanes."""
+    inst_meta = AVAILABLE_INSTRUMENTS.get(inst_id)
+    if inst_meta is not None and _category_disabled(inst_meta):
+        return False, f"Market category disabled for {inst_id}.", 0.0, {"code": "CATEGORY_DISABLED"}
+    asset_class = asset_class_of(inst_id)
+    equity = compute_equity()
+    open_summary = _open_positions_summary()
+    cap = active_trading_config.max_concurrent_positions if max_positions_cap is None else max_positions_cap
+
+    guard = supervisor.portfolio_guard(
+        equity=equity,
+        day_start_equity=day_start_equity(),
+        open_positions=open_summary,
+        max_daily_loss_usd=active_trading_config.max_daily_loss_usd,
+        direction=direction,
+        asset_class=asset_class,
+        max_drawdown_percent=active_trading_config.max_drawdown_percent,
+        unlimited_slots=(cap == 0),
+    )
+    if not guard.allowed:
+        return False, f"Supervisor portfolio guard: {guard.reason}", 0.0, {"code": "PORTFOLIO_BLOCK", "guard": guard}
+
+    decision = supervisor.evaluate_entry(setup_name, regime, inst_id, direction, asset_class)
+    if not decision.allowed:
+        return False, f"Supervisor blocked {setup_name}: {decision.reason}", 0.0, {"code": "SETUP_BLOCK", "decision": decision}
+
+    same_dir_crypto = sum(
+        1 for p in open_summary
+        if p.get("asset_class") == "CRYPTO" and p.get("direction") == direction
+    )
+    if asset_class == "CRYPTO" and same_dir_crypto >= 4:
+        return (
+            False,
+            f"Already holding {same_dir_crypto} {direction} crypto positions (max 4).",
+            0.0,
+            {"code": "CORRELATED_CRYPTO_CAP"},
+        )
+
+    eff_adx = adx_val
+    if eff_adx is None:
+        ev_adx, _ = _get_primary_entry_events(inst_id)
+        if ev_adx:
+            snap_adx = feature_engine.compute_snapshot(inst_id, ev_adx, ev_adx[-1].event_time)
+            if snap_adx and "adx_14" in snap_adx.values:
+                eff_adx = float(snap_adx.values["adx_14"])
+    if eff_adx is not None and eff_adx < 14.0 and not setup_name.startswith("Hist5Y_") and lane != "swing":
+        return (
+            False,
+            f"Sideways chop (ADX {eff_adx:.1f} < 14.0); sitting in cash.",
+            0.0,
+            {"code": "CHOP_ADX_OFF_SWITCH", "adx": eff_adx},
+        )
+
+    if htf_snap is None:
+        _htf_o, htf_snap = _eval_mtf_confluence_for_instrument(
+            instrument_id=inst_id,
+            current_price=cur_price,
+            intended_direction=direction,
+            fallback_events=_market_candle_history.get(inst_id, []),
+        )
+    mtf_bias = str((htf_snap or {}).get("mtf_bias_direction", "NEUTRAL") or "NEUTRAL").upper()
+    mtf_target = (htf_snap or {}).get("mtf_target_price")
+    is_counter_mtf = mtf_bias in ("LONG", "SHORT") and direction != mtf_bias
+    if lane == "ai_vision":
+        req_counter_pct = 70.0
+    elif setup_name.startswith("Hist5Y_"):
+        req_counter_pct = 70.0
+    else:
+        req_counter_pct = 78.0
+    if is_counter_mtf and float(conviction_pct) < req_counter_pct:
+        return (
+            False,
+            f"{setup_name} ({direction}) opposes 15m/30m/1h/4h target ({mtf_bias}); requires >={req_counter_pct:.0f}% conf.",
+            0.0,
+            {"code": "MTF_COUNTER_TREND", "mtf_bias": mtf_bias, "mtf_target": mtf_target},
+        )
+
+    if asset_class == "CRYPTO" and inst_id != "BTC-USDT":
+        try:
+            btc_price = float(venue_adapter.current_market_prices.get("BTC-USDT") or _benchmark_market_prices.get("BTC-USDT") or 0.0)
+            btc_1h = _timeframe_candle_cache.get("BTC-USDT:1h") or []
+            btc_15m = _timeframe_candle_cache.get("BTC-USDT:15m") or []
+            btc_30m = _timeframe_candle_cache.get("BTC-USDT:30m") or []
+            btc_4h = _timeframe_candle_cache.get("BTC-USDT:4h_trend") or _timeframe_candle_cache.get("BTC-USDT:4h") or []
+            if btc_price > 0 and (btc_1h or btc_15m):
+                btc_htf = evaluate_htf_confluence(
+                    instrument_id="BTC-USDT",
+                    current_price=btc_price,
+                    intended_direction=direction,
+                    hourly_candles=[c.payload for c in btc_1h],
+                    candles_15m=[c.payload for c in btc_15m] if btc_15m else None,
+                    candles_30m=[c.payload for c in btc_30m] if btc_30m else None,
+                    candles_4h=[c.payload for c in btc_4h] if btc_4h else None,
+                )
+                btc_bias = str(getattr(btc_htf, "mtf_bias_direction", "NEUTRAL") or "NEUTRAL").upper()
+                if btc_bias in ("LONG", "SHORT") and direction != btc_bias:
+                    return (
+                        False,
+                        f"Altcoin {inst_id} {direction} opposes BTC-USDT 4-TF trend ({btc_bias}).",
+                        0.0,
+                        {"code": "BTC_LEADER_BLOCK"},
+                    )
+        except Exception:
+            pass
+
+    mtf_size_mult = 0.5 if is_counter_mtf else 1.0
+    session_mult = 0.75 if (asset_class != "CRYPTO" and utc_now().hour in (21, 22, 23, 0)) else 1.0
+    size_mult = round(decision.size_multiplier * guard.size_multiplier * mtf_size_mult * session_mult, 4)
+    return True, "OK", size_mult, {
+        "code": "OK",
+        "guard": guard,
+        "decision": decision,
+        "mtf_bias": mtf_bias,
+        "mtf_target": mtf_target,
+        "mtf_size_mult": mtf_size_mult,
+        "is_counter_mtf": is_counter_mtf,
+        "adx": eff_adx,
+    }
+
+
+async def _open_entry_with_targets(
+    *,
+    inst_id: str,
+    direction: str,
+    qty: float,
+    stop_dist: float,
+    tp_dist: float,
+    setup_name: str,
+    regime: str,
+    lane: str,
+    price_src: str = "",
+    analysis: dict[str, Any] | None = None,
+    entry_info: dict[str, Any] | None = None,
+    conviction: float = 0.0,
+    rr: float = 2.0,
+    hc_note: str = "",
+    size_mult: float = 1.0,
+    timeframe: str | None = None,
+) -> dict[str, Any] | None:
+    """Place a validated market order, record targets/telemetry, and update persistent positions."""
+    if abs(venue_adapter.positions.get(inst_id, 0.0)) > 1e-12:
+        return None
+    inst = AVAILABLE_INSTRUMENTS.get(inst_id)
+    if inst is None:
+        return None
+    is_long = direction == "LONG"
+    inst_meta = inst
+    domain_agent = route_instrument_to_agent(
+        inst_id,
+        inst_meta.market_type.value if hasattr(inst_meta.market_type, "value") else None,
+    )
+    try:
+        result = await place_order(OrderRequest(instrument_id=inst_id, side="buy" if is_long else "sell", quantity=qty, order_type="market"))
+    except HTTPException as he:
+        _log_engine({"event": "AUTO_ORDER_REFUSED", "instrument_id": inst_id, "detail": str(he.detail)})
+        _note(inst_id, "ORDER_REFUSED", f"Order refused: {str(he.detail)[:100]}")
+        return None
+    if result.get("status") != "executed":
+        return None
+
+    filled = result["order"]
+    fill_price = float(filled["price"])
+    filled_qty = float(filled["quantity"])
+    usd_base = inst.base_asset == "USD" and fill_price > 10.0
+    sl_f = fill_price - stop_dist if is_long else fill_price + stop_dist
+    tp_f = fill_price + tp_dist if is_long else fill_price - tp_dist
+    initial_risk_usd = (stop_dist / fill_price) * filled_qty if usd_base else stop_dist * filled_qty
+    alloc_usd = filled_qty if usd_base else filled_qty * fill_price
+
+    einfo = entry_info or {}
+    mtf_tf = einfo.get("timeframe") or timeframe
+    mtf_bar_ts = einfo.get("bar_ts")
+    mtf_atr = einfo.get("tf_atr")
+    if mtf_tf and mtf_bar_ts is not None:
+        _consumed_mtf_bar_signals.add((inst_id, str(mtf_tf), int(mtf_bar_ts)))
+        if len(_consumed_mtf_bar_signals) > 2000:
+            _consumed_mtf_bar_signals.clear()
+
+    active_position_targets[inst_id] = {
+        "entry_price": fill_price,
+        "direction": direction,
+        "stop_loss": sl_f,
+        "take_profit": tp_f,
+        "initial_risk": stop_dist,
+        "initial_risk_usd": initial_risk_usd,
+        "opened_at": utc_now().isoformat(),
+        "allocated_usd": alloc_usd,
+        "asset_class": asset_class_of(inst_id),
+        "setup": setup_name,
+        "regime": regime,
+        "price_source": price_src or filled.get("price_source") or "live",
+        "size_multiplier": size_mult,
+        "high_conviction": bool(hc_note.startswith(" HIGH_CONVICTION")),
+        "highest_price": fill_price,
+        "lowest_price": fill_price,
+        "timeframe": mtf_tf,
+        "entry_atr": mtf_atr,
+        "bar_ts": mtf_bar_ts,
+        "hold_bars": einfo.get("hold_bars"),
+        "lane": lane,
+        "domain_agent": domain_agent.agent_id,
+    }
+    domain_agent.record_trade_opened(inst_id, setup_name)
+    try:
+        from trading_platform.learning import decision_context as _dc
+
+        active_position_targets[inst_id]["decision_context"] = _dc.build(analysis, direction)
+    except Exception as exc:  # noqa: BLE001 - telemetry must never block an entry
+        logger.warning(f"decision context snapshot failed for {inst_id}: {exc}")
+    if analysis:
+        try:
+            from trading_platform.learning import prediction_audit
+
+            snap_analysis = analysis
+            if "rsi_14" not in (analysis.get("indicators") or {}):
+                _ev = _market_candle_history.get(inst_id) or []
+                _fs = feature_engine.compute_snapshot(inst_id, _ev, _ev[-1].event_time) if _ev else None
+                if _fs:
+                    snap_analysis = {**analysis, "indicators": dict(_fs.values)}
+            active_position_targets[inst_id]["prediction"] = prediction_audit.snapshot_from_analysis(
+                snap_analysis, direction, setup_name, str(regime)
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning(f"prediction snapshot failed for {inst_id}: {exc}")
+    try:
+        from trading_platform.agents.chart_analysis import analyze_chart, candles_from_events
+
+        snap = analyze_chart(candles_from_events(_market_candle_history.get(inst_id, [])), fill_price, inst_id)
+        snap.pop("swing_highs", None)
+        snap.pop("swing_lows", None)
+        snap["captured_at"] = utc_now().isoformat()
+        active_position_targets[inst_id]["entry_analysis"] = snap
+    except Exception as exc:
+        logger.warning(f"entry chart analysis snapshot failed for {inst_id}: {exc}")
+
+    save_persistent_positions()
+    _note(inst_id, "SIGNAL_TAKEN", f"Opened {direction} on {setup_name}.")
+    alerts_mod.raise_alert(
+        "trade", "info", f"Opened {direction} {inst_id}",
+        f"{setup_name} @ {fill_price:g}, SL {sl_f:g}, TP {tp_f:g}",
+    )
+    mt_pending_signals.insert(0, {
+        "signal_id": f"mt-sig-{uuid.uuid4().hex[:8]}",
+        "timestamp": utc_now().isoformat(),
+        "symbol": inst_id.replace("-", "").replace("USDT", "USD"),
+        "instrument_id": inst_id,
+        "action": "BUY" if is_long else "SELL",
+        "lot_size": filled_qty,
+        "entry_price": fill_price,
+        "stop_loss": sl_f,
+        "take_profit": tp_f,
+        "setup": setup_name,
+        "status": "PENDING",
+    })
+    if len(mt_pending_signals) > 50:
+        mt_pending_signals.pop()
+    _log_engine({
+        "event": "AUTO_ORDER_EXECUTED", "instrument_id": inst_id, "side": "BUY" if is_long else "SELL",
+        "direction": direction, "setup": setup_name, "price": fill_price,
+        "allocated_usd": round(alloc_usd, 2), "risk_usd": round(initial_risk_usd, 4),
+        "conviction": conviction, "sl": sl_f, "tp": tp_f, "rr": round(rr, 2), "regime": regime,
+    })
+    return result
+
+
+async def _process_pending_retest_queue() -> None:
+    """Evaluate queued pullback/retest entries on fresh ticks and execute confirmed bounces."""
+    cap = getattr(active_trading_config, "max_concurrent_positions", 6)
+    for inst_id in retest_entry_queue.list_ids():
+        if abs(venue_adapter.positions.get(inst_id, 0.0)) > 1e-12:
+            retest_entry_queue.remove(inst_id)
+            continue
+        live_p, psrc = await asyncio.to_thread(get_live_price, inst_id)
+        if live_p is None:
+            continue
+        action_q, item = retest_entry_queue.evaluate_tick(inst_id, live_p)
+        if item is None or action_q == "WAIT":
+            continue
+        if action_q.startswith("CANCEL_"):
+            _log_engine({
+                "event": f"RETEST_{action_q}",
+                "instrument_id": inst_id,
+                "detail": f"{item.direction} {item.setup_name} zone={item.zone_price:g} live={live_p:g}",
+            })
+            _note(inst_id, "NO_SETUP", f"Retest {action_q.lower()} @ {live_p:g}")
+            continue
+        if action_q == "FILL":
+            if cap > 0 and len(_open_positions_summary()) >= cap:
+                _note(inst_id, "PORTFOLIO_BLOCK", "Retest expired on max concurrent positions.")
+                continue
+            meta = item.metadata or {}
+            res = await _open_entry_with_targets(
+                inst_id=inst_id,
+                direction=item.direction,
+                qty=item.quantity,
+                stop_dist=item.stop_dist,
+                tp_dist=item.tp_dist,
+                setup_name=item.setup_name,
+                regime=item.regime,
+                lane=item.lane,
+                price_src=psrc,
+                analysis=meta.get("analysis"),
+                entry_info=meta.get("entry_info"),
+                conviction=float(meta.get("conviction") or meta.get("confidence_pct") or 0.0),
+                rr=float(meta.get("rr") or 2.0),
+                hc_note=str(meta.get("hc_note") or ""),
+                size_mult=float(meta.get("gate_mult") or 1.0),
+                timeframe=item.timeframe or None,
+            )
+            if res is not None:
+                _log_engine({
+                    "event": "RETEST_ENTRY_FILLED",
+                    "instrument_id": inst_id,
+                    "detail": f"{item.direction} {item.setup_name} retested @ {live_p:g} (sig={item.signal_price:g})",
+                })
+
+
 async def execute_autonomous_cycle() -> None:
     """One gated scan: manage exits, then concurrently swarm-scan every eligible instrument for a
     regime-appropriate, supervisor-approved entry, strongest signal first.
@@ -5851,6 +6398,8 @@ async def execute_autonomous_cycle() -> None:
     scan_candidates: list[str] = []
     for inst_id in tradeable_universe:
         if abs(venue_adapter.positions.get(inst_id, 0.0)) > 1e-12:
+            continue
+        if retest_entry_queue.has_pending(inst_id):
             continue
         if not is_instrument_market_open(inst_id):
             continue
@@ -5987,94 +6536,56 @@ async def execute_autonomous_cycle() -> None:
                 _note(inst_id, "TP_BELOW_COST", f"{setup_name}: target smaller than 5.0x round-trip costs.")
                 continue
 
-            # Supervisor gates
-            equity = compute_equity()
-            guard = supervisor.portfolio_guard(
-                equity=equity,
-                day_start_equity=day_start_equity(),
-                open_positions=_open_positions_summary(),
-                max_daily_loss_usd=active_trading_config.max_daily_loss_usd,
-                direction=direction,
-                asset_class=asset_class,
-                max_drawdown_percent=active_trading_config.max_drawdown_percent,
-                unlimited_slots=(max_positions_cap == 0),
-            )
-            if not guard.allowed:
-                _log_engine({"event": "SUPERVISOR_PORTFOLIO_BLOCK", "instrument_id": inst_id, "detail": guard.reason})
-                _note(inst_id, "PORTFOLIO_BLOCK", f"Supervisor portfolio guard: {guard.reason}")
-                continue
-            decision = supervisor.evaluate_entry(setup_name, regime, inst_id, direction, asset_class)
-            if not decision.allowed:
-                _log_engine({"event": "SUPERVISOR_SETUP_BLOCK", "instrument_id": inst_id, "detail": decision.reason})
-                _note(inst_id, "SETUP_BLOCK", f"Supervisor blocked {setup_name}: {decision.reason}")
-                continue
-
-            # Higher-Timeframe (15m/30m/1h/4h) Target Direction & Counter-Trend Filter
+            # Unified Confluence, Regime, HTF & Risk Funnel
             htf_snap = analysis.get("htf_volume_profile", {})
-            mtf_bias = str(htf_snap.get("mtf_bias_direction", "NEUTRAL") or "NEUTRAL").upper()
-            mtf_target = htf_snap.get("mtf_target_price")
-            is_counter_mtf = mtf_bias in ("LONG", "SHORT") and direction != mtf_bias
-            req_counter_conv = 4.0 if setup_name.startswith("Hist5Y_") else 4.75
-            if is_counter_mtf and conviction < req_counter_conv:
-                _note(
-                    inst_id,
-                    "MTF_COUNTER_TREND",
-                    f"{setup_name} ({direction}) opposes 15m/30m/1h/4h target ({mtf_bias}); requires >={req_counter_conv:.2f}/5 conviction.",
-                )
-                continue
-            same_dir_crypto = sum(
-                1 for p in _open_positions_summary()
-                if p.get("asset_class") == "CRYPTO" and p.get("direction") == direction
-            )
-            if asset_class == "CRYPTO" and same_dir_crypto >= 2:
-                _note(inst_id, "CORRELATED_CRYPTO_CAP", f"Already holding {same_dir_crypto} {direction} crypto positions (max 2).")
-                continue
-
-            # Hard Chop / Low-ADX Off-Switch: sit in cash during sideways chop (ADX < 20)
             adx_val = float(
                 (analysis.get("indicators") or {}).get("adx_14")
                 or (consensus.get("research_debate") or {}).get("adx_trend_strength")
                 or 20.0
             )
-            if adx_val < 20.0 and not setup_name.startswith("Hist5Y_"):
-                _note(inst_id, "CHOP_ADX_OFF_SWITCH", f"Sideways chop (ADX {adx_val:.1f} < 20.0); sitting in cash.")
+            mtf_tf = entry_info.get("timeframe")
+            lane_name = "mtf_pattern" if mtf_tf else "intraday"
+            ok_gate, gate_reason, gate_mult, gate_meta = validate_unified_entry_confluence(
+                inst_id=inst_id,
+                direction=direction,
+                setup_name=setup_name,
+                cur_price=cur_price,
+                conviction_pct=float(conviction / 5.0 * 100.0),
+                regime=str(regime or "NEUTRAL"),
+                lane=lane_name,
+                htf_snap=htf_snap,
+                adx_val=adx_val,
+                max_positions_cap=max_positions_cap,
+            )
+            if not ok_gate:
+                code = str(gate_meta.get("code") or "VETO")
+                if code in ("PORTFOLIO_BLOCK", "SETUP_BLOCK"):
+                    _log_engine({"event": f"SUPERVISOR_{code}", "instrument_id": inst_id, "detail": gate_reason})
+                _note(inst_id, code, gate_reason)
                 continue
 
-            # BTC Leader Filter: altcoin trades must align with BTC-USDT 4-TF trend direction
-            if asset_class == "CRYPTO" and inst_id != "BTC-USDT":
-                try:
-                    btc_price = float(venue_adapter.current_market_prices.get("BTC-USDT") or _benchmark_market_prices.get("BTC-USDT") or 0.0)
-                    btc_1h = _timeframe_candle_cache.get("BTC-USDT:1h") or []
-                    btc_15m = _timeframe_candle_cache.get("BTC-USDT:15m") or []
-                    btc_30m = _timeframe_candle_cache.get("BTC-USDT:30m") or []
-                    btc_4h = _timeframe_candle_cache.get("BTC-USDT:4h_trend") or _timeframe_candle_cache.get("BTC-USDT:4h") or []
-                    if btc_price > 0 and (btc_1h or btc_15m):
-                        btc_htf = evaluate_htf_confluence(
-                            instrument_id="BTC-USDT",
-                            current_price=btc_price,
-                            intended_direction=direction,
-                            hourly_candles=[c.payload for c in btc_1h],
-                            candles_15m=[c.payload for c in btc_15m] if btc_15m else None,
-                            candles_30m=[c.payload for c in btc_30m] if btc_30m else None,
-                            candles_4h=[c.payload for c in btc_4h] if btc_4h else None,
-                        )
-                        btc_bias = str(getattr(btc_htf, "mtf_bias_direction", "NEUTRAL") or "NEUTRAL").upper()
-                        if btc_bias in ("LONG", "SHORT") and direction != btc_bias:
-                            _note(inst_id, "BTC_LEADER_BLOCK", f"Altcoin {inst_id} {direction} opposes BTC-USDT 4-TF trend ({btc_bias}).")
-                            continue
-                except Exception:
-                    pass
-            mtf_size_mult = 0.5 if is_counter_mtf else 1.0
+            tuned = supervisor.tuned_parameters()
+            guard = gate_meta.get("guard")
+            decision = gate_meta.get("decision")
+            mtf_target = gate_meta.get("mtf_target")
+            mtf_bias = str(gate_meta.get("mtf_bias") or "NEUTRAL")
+            mtf_size_mult = float(gate_meta.get("mtf_size_mult") or 1.0)
 
-            # Fixed-fractional sizing: risk_usd / stop distance, capped by notional & exposure
-            # Operator risk % is authoritative; the supervisor's tuned value (1.0 at no drawdown -> 0.25 at 10% DD)
-            # now scales it down in drawdown instead of capping it at 1%. Then the dashboard lot multiplier.
+            # Fixed-fractional net-of-fees sizing: hard-capped by max_risk_per_trade_usd & exposure
+            equity = compute_equity()
             dd_scale = min(1.0, float(tuned["risk_per_trade_pct"]) / 1.0)
             risk_pct = active_trading_config.risk_per_trade_pct * dd_scale
-            risk_usd = (equity * risk_pct / 100.0 * decision.size_multiplier * guard.size_multiplier
-                        * active_trading_config.position_size_multiplier * mtf_size_mult)
+            cap_risk = float(active_trading_config.max_risk_per_trade_usd)
+            risk_usd = min(
+                equity * risk_pct / 100.0 * gate_mult * active_trading_config.position_size_multiplier,
+                cap_risk,
+            )
+            if equity >= 50.0 and cap_risk >= 1.0:
+                risk_usd = max(1.0, risk_usd)
             usd_base = inst.base_asset == "USD" and cur_price > 10.0
-            qty = risk_usd * cur_price / stop_dist if usd_base else risk_usd / stop_dist
+            rt_cost_sz = estimate_round_trip_cost_pct(inst, active_trading_config.trading_slot_size_usd)
+            eff_stop_unit = (stop_dist / cur_price + rt_cost_sz) if usd_base else (stop_dist + cur_price * rt_cost_sz)
+            qty = risk_usd / max(1e-9, eff_stop_unit)
 
             def notional_of(q: float) -> float:
                 return q if usd_base else q * cur_price
@@ -6089,14 +6600,14 @@ async def execute_autonomous_cycle() -> None:
             if notional_of(qty) > max_notional:
                 qty = max_notional if usd_base else max_notional / cur_price
             qty = _floor_to_step(qty, inst.lot_size)
-            if qty <= 0 or notional_of(qty) < getattr(inst, "min_notional", 10.0) * 1.5:
+            if qty <= 0 or notional_of(qty) < getattr(inst, "min_notional", 10.0):
                 _note(inst_id, "SIZE_TOO_SMALL", "Risk-based size is below the venue minimum (never inflated).")
                 continue  # never inflate size (and risk) just to meet broker minimums
 
             # Complete Pipeline Confirmation: Hummingbot Multi-Strategy Confluence & Risk Committee
             hb_snap = analysis.get("hummingbot_confluence") or {}
             rc_snap = analysis.get("risk_committee") or {}
-            debate_snap = consensus.get("research_debate") or {}
+            debate_snap = dict(consensus.get("research_debate") or {})
             is_mtf_validated = setup_name.startswith(("Pattern_", "Hist5Y_"))
             if hb_snap and not is_mtf_validated and not hb_snap.get("is_authorized", True):
                 _note(inst_id, "HUMMINGBOT_VETO", f"{setup_name}: {hb_snap.get('overall_confluence_summary', 'Hummingbot confluence denied')}")
@@ -6104,6 +6615,36 @@ async def execute_autonomous_cycle() -> None:
             if rc_snap and not rc_snap.get("committee_authorized", True):
                 _note(inst_id, "RISK_COMMITTEE_VETO", f"{setup_name}: {rc_snap.get('summary', 'Risk committee denied')}")
                 continue
+
+            # Run LLM Research Debate ONLY after all free deterministic/quant gates pass, using free models only
+            ind_snap = analysis.get("indicators", {})
+            kronos_snap = analysis.get("kronos_prediction") or consensus.get("kronos_prediction") or {}
+            llm_deb = await asyncio.to_thread(
+                evaluate_claude_research_debate,
+                instrument_id=inst_id,
+                direction=direction,
+                setup_name=setup_name,
+                bull_thesis=str(debate_snap.get("bull_thesis", "")),
+                bear_thesis=str(debate_snap.get("bear_thesis", "")),
+                kronos_signal=str(kronos_snap.get("signal", "NEUTRAL") or "NEUTRAL"),
+                kronos_move_pct=float(kronos_snap.get("expected_move_pct", 0.0) or 0.0),
+                htf_1h_trend=str(htf_snap.get("htf_1h_trend", "NEUTRAL") or "NEUTRAL"),
+                rsi_14=float(ind_snap.get("rsi_14", 50.0) or 50.0),
+                allow_claude=False,
+            )
+            if llm_deb.get("active"):
+                analysis["_debate"] = {"verdict": "VETO" if llm_deb.get("veto") else "APPROVE",
+                                       "confidence": llm_deb.get("confidence")}
+                debate_snap["llm_judge_model"] = llm_deb.get("model_used")
+                debate_snap["llm_judge_reason"] = llm_deb.get("reason")
+                if llm_deb.get("veto"):
+                    debate_snap["debate_veto"] = True
+                    debate_snap["judge_verdict"] = f"DEBATE_VETO ({llm_deb.get('model_used')})"
+                    _log_engine({"event": "AI_DEBATE_VETO", "instrument_id": inst_id,
+                                 "detail": f"[{llm_deb.get('model_used')}] {llm_deb.get('reason', '')}"[:220]})
+                    _note(inst_id, "DEBATE_VETO", f"{setup_name} vetoed by research judge: {str(llm_deb.get('reason', ''))[:85]}")
+                    continue
+                debate_snap["judge_verdict"] = f"DEBATE_APPROVED ({llm_deb.get('model_used')}): {str(llm_deb.get('reason', ''))[:80]}"
 
             mtf_tgt_str = f"${mtf_target:,.4g}" if isinstance(mtf_target, (int, float)) else "N/A"
             pipeline_summary = (
@@ -6117,10 +6658,8 @@ async def execute_autonomous_cycle() -> None:
             )
 
             # Final AI Pre-Trade Confirmation Gate (asks AI models whether setup has good confidence >= 60%)
-            ind_snap = analysis.get("indicators", {})
             cvd_snap = analysis.get("cvd_analysis", {})
             ob_snap = analysis.get("order_book_toxicity", {})
-            kronos_snap = analysis.get("kronos_prediction") or consensus.get("kronos_prediction") or {}
             recent_c = [float(c.payload.get("close", cur_price)) for c in (_market_candle_history.get(inst_id) or [])[-6:]]
             ai_dec = await asyncio.to_thread(
                 evaluate_ai_trade_gate,
@@ -6146,6 +6685,9 @@ async def execute_autonomous_cycle() -> None:
                 pipeline_summary=pipeline_summary,
             )
             ai_conf_pct = float(getattr(ai_dec, "confidence_pct", 75.0) or 0.0)
+            analysis["_ai_gate"] = {"model": ai_dec.model_used, "confidence_pct": ai_conf_pct,
+                                    "size_multiplier": float(getattr(ai_dec, "size_multiplier", 1.0) or 1.0),
+                                    "fallback": bool(ai_dec.fallback)}
             if not ai_dec.approved or ai_conf_pct < 60.0:
                 _log_engine({"event": "AI_TRADE_VETO", "instrument_id": inst_id,
                              "detail": f"[{ai_dec.model_used} conf={ai_conf_pct:.0f}%] {ai_dec.reason}"})
@@ -6157,7 +6699,7 @@ async def execute_autonomous_cycle() -> None:
                 if notional_of(scaled_qty) > max_notional:
                     scaled_qty = max_notional if usd_base else max_notional / cur_price
                 scaled_qty = _floor_to_step(scaled_qty, inst.lot_size)
-                if scaled_qty > 0 and notional_of(scaled_qty) >= getattr(inst, "min_notional", 10.0) * 1.5:
+                if scaled_qty > 0 and notional_of(scaled_qty) >= getattr(inst, "min_notional", 10.0):
                     qty = scaled_qty
             # High-conviction max-size: every agent and AI model strongly agrees -> largest lot the risk rails allow.
             hc_note = ""
@@ -6166,7 +6708,7 @@ async def execute_autonomous_cycle() -> None:
 
                 hc = _hc.evaluate(analysis, direction, setup_name, certainty_pct, ai_dec.approved, bool(ai_dec.fallback))
                 blockers = []
-                if guard.size_multiplier < 1.0 or decision.size_multiplier < 1.0:
+                if guard is not None and (guard.size_multiplier < 1.0 or (decision is not None and decision.size_multiplier < 1.0)):
                     blockers.append("supervisor is cutting size (drawdown)")
                 if _scores_antipredictive():
                     blockers.append("prediction audit says conviction scores are anti-predictive")
@@ -6185,112 +6727,84 @@ async def execute_autonomous_cycle() -> None:
                 if hc_note:
                     _log_engine({"event": "HIGH_CONVICTION_SIZE", "instrument_id": inst_id, "detail": hc_note.strip()[:240]})
 
+            max_qty_risk = _floor_to_step(float(active_trading_config.max_risk_per_trade_usd) / max(1e-9, eff_stop_unit), inst.lot_size)
+            if max_qty_risk > 0 and qty > max_qty_risk:
+                qty = max_qty_risk
+
             _log_engine({"event": "AI_TRADE_APPROVED" if not ai_dec.fallback else "AI_GATE_FALLBACK",
                          "instrument_id": inst_id,
                          "detail": f"[{ai_dec.model_used} {ai_dec.latency_ms:.0f}ms x{ai_size_mult:.2f}] {ai_dec.reason}"})
 
-            try:
-                result = await place_order(OrderRequest(instrument_id=inst_id, side="buy" if is_long else "sell", quantity=qty, order_type="market"))
-            except HTTPException as he:
-                _log_engine({"event": "AUTO_ORDER_REFUSED", "instrument_id": inst_id, "detail": str(he.detail)})
-                _note(inst_id, "ORDER_REFUSED", f"Order refused: {str(he.detail)[:100]}")
+            # Queue pullback retest if extended past EMA9 (skip chasing extended impulse bars; mean-reversion fills immediately)
+            atr_entry = float(entry_info.get("tf_atr") or ind_snap.get("atr_14") or 0.0)
+            ema9_entry = float(entry_info.get("ema_9") or ind_snap.get("sma_9") or cur_price)
+            is_mean_rev = any(k in setup_name for k in ("Reversion", "Snapback", "ValueArea", "Absorption", "Sweep"))
+            is_extended = atr_entry > 0 and (
+                (is_long and (cur_price - ema9_entry) > 0.12 * atr_entry)
+                or (not is_long and (ema9_entry - cur_price) > 0.12 * atr_entry)
+            )
+            if active_trading_config.retest_entry_enabled and not is_mean_rev and atr_entry > 0 and is_extended:
+                zone_p, inv_p, run_p = compute_retest_zone(direction, cur_price, atr_entry, stop_dist, ema9_entry)
+                entry_tf_str = str(entry_info.get("entry_tf") or mtf_tf or "15m")
+                ttl_s = 900.0 if entry_tf_str in ("1h", "4h") else 600.0
+                now_ts = utc_now().timestamp()
+                retest_entry_queue.enqueue(
+                    PendingRetestOrder(
+                        instrument_id=inst_id,
+                        direction=direction,
+                        lane=lane_name,
+                        setup_name=setup_name,
+                        regime=str(regime or "NEUTRAL"),
+                        timeframe=entry_tf_str,
+                        signal_price=cur_price,
+                        zone_price=zone_p,
+                        invalidation_price=inv_p,
+                        runaway_price=run_p,
+                        stop_loss=sl,
+                        take_profit=tp,
+                        stop_dist=stop_dist,
+                        tp_dist=tp_dist,
+                        quantity=qty,
+                        atr=atr_entry,
+                        created_ts=now_ts,
+                        expires_ts=now_ts + ttl_s,
+                        metadata={
+                            "price_src": price_src,
+                            "analysis": analysis,
+                            "entry_info": entry_info,
+                            "conviction": conviction,
+                            "rr": rr,
+                            "hc_note": hc_note,
+                            "gate_mult": (decision.size_multiplier if decision else 1.0) * (guard.size_multiplier if guard else 1.0),
+                        },
+                    )
+                )
+                _log_engine({
+                    "event": "RETEST_ENTRY_QUEUED",
+                    "instrument_id": inst_id,
+                    "detail": f"{direction} {setup_name} {qty:g} @ zone={zone_p:g} (sig={cur_price:g}, inv={inv_p:g}, risk=${risk_usd:.2f})",
+                })
+                _note(inst_id, "SIGNAL_TAKEN", f"Queued {direction} pullback retest @ {zone_p:g} ({setup_name}).")
                 continue
-            if result.get("status") != "executed":
-                continue
-            filled = result["order"]
-            fill_price = float(filled["price"])
-            filled_qty = float(filled["quantity"])
-            sl_f = fill_price - stop_dist if is_long else fill_price + stop_dist
-            tp_f = fill_price + tp_dist if is_long else fill_price - tp_dist
-            initial_risk_usd = (stop_dist / fill_price) * filled_qty if usd_base else stop_dist * filled_qty
-            mtf_tf = entry_info.get("timeframe")
-            mtf_bar_ts = entry_info.get("bar_ts")
-            mtf_atr = entry_info.get("tf_atr")
-            if mtf_tf and mtf_bar_ts is not None:
-                _consumed_mtf_bar_signals.add((inst_id, str(mtf_tf), int(mtf_bar_ts)))
-                if len(_consumed_mtf_bar_signals) > 2000:
-                    _consumed_mtf_bar_signals.clear()
 
-            active_position_targets[inst_id] = {
-                "entry_price": fill_price,
-                "direction": direction,
-                "stop_loss": sl_f,
-                "take_profit": tp_f,
-                "initial_risk": stop_dist,
-                "initial_risk_usd": initial_risk_usd,
-                "opened_at": utc_now().isoformat(),
-                "allocated_usd": notional_of(filled_qty),
-                "asset_class": asset_class,
-                "setup": setup_name,
-                "regime": regime,
-                "price_source": price_src,
-                "size_multiplier": decision.size_multiplier * guard.size_multiplier,
-                "high_conviction": bool(hc_note.startswith(" HIGH_CONVICTION")),
-                "highest_price": fill_price,
-                "lowest_price": fill_price,
-                "timeframe": mtf_tf,
-                "entry_atr": mtf_atr,
-                "bar_ts": mtf_bar_ts,
-                "hold_bars": entry_info.get("hold_bars"),
-                "lane": "mtf_pattern" if mtf_tf else "intraday",
-                "domain_agent": domain_agent.agent_id,
-            }
-            domain_agent.record_trade_opened(inst_id, setup_name)
-            # What the prediction model believed at entry, so its accuracy can be scored when the trade closes.
-            try:
-                from trading_platform.learning import prediction_audit
-
-                snap_analysis = analysis
-                if "rsi_14" not in (analysis.get("indicators") or {}):
-                    # indicators were missing from this analysis: recompute from the candle history so the audit
-                    # records real RSI/MACD instead of the 50 / 0 defaults
-                    _ev = _market_candle_history.get(inst_id) or []
-                    _fs = feature_engine.compute_snapshot(inst_id, _ev, _ev[-1].event_time) if _ev else None
-                    if _fs:
-                        snap_analysis = {**analysis, "indicators": dict(_fs.values)}
-                active_position_targets[inst_id]["prediction"] = prediction_audit.snapshot_from_analysis(
-                    snap_analysis, direction, setup_name, str(regime))
-            except Exception as exc:  # noqa: BLE001 - bookkeeping only
-                logger.warning(f"prediction snapshot failed for {inst_id}: {exc}")
-            # Record the lines the bot "drew" just before this trade, for display/review on the chart.
-            # Informational only: it never gates or sizes the trade.
-            try:
-                from trading_platform.agents.chart_analysis import analyze_chart, candles_from_events
-
-                snap = analyze_chart(candles_from_events(_market_candle_history.get(inst_id, [])), fill_price, inst_id)
-                snap.pop("swing_highs", None)
-                snap.pop("swing_lows", None)
-                snap["captured_at"] = utc_now().isoformat()
-                active_position_targets[inst_id]["entry_analysis"] = snap
-            except Exception as exc:  # decoration must never block bookkeeping of a real fill
-                logger.warning(f"entry chart analysis snapshot failed for {inst_id}: {exc}")
-            save_persistent_positions()
-            _note(inst_id, "SIGNAL_TAKEN", f"Opened {direction} on {setup_name}.")
-            alerts_mod.raise_alert("trade", "info", f"Opened {direction} {inst_id}",
-                                   f"{setup_name} @ {fill_price:g}, SL {sl_f:g}, TP {tp_f:g}")
-
-            mt_pending_signals.insert(0, {
-                "signal_id": f"mt-sig-{uuid.uuid4().hex[:8]}",
-                "timestamp": utc_now().isoformat(),
-                "symbol": inst_id.replace("-", "").replace("USDT", "USD"),
-                "instrument_id": inst_id,
-                "action": "BUY" if is_long else "SELL",
-                "lot_size": filled_qty,
-                "entry_price": fill_price,
-                "stop_loss": sl_f,
-                "take_profit": tp_f,
-                "setup": setup_name,
-                "status": "PENDING",
-            })
-            if len(mt_pending_signals) > 50:
-                mt_pending_signals.pop()
-
-            _log_engine({
-                "event": "AUTO_ORDER_EXECUTED", "instrument_id": inst_id, "side": "BUY" if is_long else "SELL",
-                "direction": direction, "setup": setup_name, "price": fill_price,
-                "allocated_usd": round(notional_of(filled_qty), 2), "risk_usd": round(initial_risk_usd, 4),
-                "conviction": conviction, "sl": sl_f, "tp": tp_f, "rr": round(rr, 2), "regime": regime,
-            })
+            await _open_entry_with_targets(
+                inst_id=inst_id,
+                direction=direction,
+                qty=qty,
+                stop_dist=stop_dist,
+                tp_dist=tp_dist,
+                setup_name=setup_name,
+                regime=str(regime or "NEUTRAL"),
+                lane=lane_name,
+                price_src=price_src,
+                analysis=analysis,
+                entry_info=entry_info,
+                conviction=conviction,
+                rr=rr,
+                hc_note=hc_note,
+                size_mult=(decision.size_multiplier if decision else 1.0) * (guard.size_multiplier if guard else 1.0),
+                timeframe=mtf_tf,
+            )
             if max_positions_cap > 0 and len(_open_positions_summary()) >= max_positions_cap:
                 break
         except Exception as scan_err:
@@ -6471,15 +6985,16 @@ def toggle_ai_review(enabled: bool) -> dict[str, Any]:
 
 
 async def run_trade_guardian_daemon() -> None:
-    """Dedicated 2.5s Trade Guardian loop for open positions, independent of the 27-symbol scan."""
-    logger.info("[TradeGuardian] Active per-position guardian daemon started (2.5s cadence).")
+    """Dedicated 2.5s Trade Guardian + Retest Queue loop, independent of the 27-symbol scan."""
+    logger.info("[TradeGuardian] Active per-position guardian & retest queue daemon started (2.5s cadence).")
     while True:
         health_service.beat("trade_guardian")
         try:
-            # Exits are managed even while autopilot is PAUSED (pause only stops new entries); only the
-            # kill switch (which blocks all orders) stands the guardian down.
-            if not kill_switch.is_active() and any(abs(q) > 1e-12 for q in venue_adapter.positions.values()):
-                await asyncio.wait_for(evaluate_and_manage_positions(), timeout=GUARDIAN_TICK_TIMEOUT_S)
+            if not kill_switch.is_active():
+                if autonomous_trading_enabled and len(retest_entry_queue) > 0:
+                    await asyncio.wait_for(_process_pending_retest_queue(), timeout=15.0)
+                if any(abs(q) > 1e-12 for q in venue_adapter.positions.values()):
+                    await asyncio.wait_for(evaluate_and_manage_positions(), timeout=GUARDIAN_TICK_TIMEOUT_S)
         except asyncio.CancelledError:
             logger.info("[TradeGuardian] Guardian daemon stopped.")
             break

@@ -78,13 +78,19 @@ def test_guardian_respects_stop_on_mild_pullback_and_exits_on_thesis_invalidatio
     adverse = dict(direction="SHORT", entry_price=100.0, initial_risk=1.0, current_stop=101.0, vwap=99.9, rsi_14=60.0,
                    macd_hist=0.1, prev_macd_hist=0.02, obi_ratio=1.8, cvd_aggression="BUYER_AGGRESSION")
 
-    # -0.55R after 10m with 3 adverse signals: no longer an early exit, the stop decides
-    d_mid = evaluate_trade_guardian(current_price=100.55, held_seconds=700.0, closes=_uptrend_closes(100.55), **adverse)
+    # -0.55R after 12m, never in profit (mfe 0), 3 adverse signals -> dead-trade cut instead of riding to -1R
+    d_dead = evaluate_trade_guardian(current_price=100.55, held_seconds=700.0, closes=_uptrend_closes(100.55), **adverse)
+    assert d_dead.should_exit and d_dead.action == "EXIT_DEAD_TRADE_CUT"
+    assert d_dead.exit_reason and d_dead.exit_reason.startswith("GUARDIAN_DEAD_TRADE_CUT")
+
+    # same -0.55R, but the trade had worked (+0.5R excursion) and it's only 12m in: the stop decides
+    d_mid = evaluate_trade_guardian(current_price=100.55, held_seconds=700.0, closes=_uptrend_closes(100.55),
+                                    mfe_r=0.5, **adverse)
     assert not d_mid.should_exit and d_mid.action == "HOLD"
 
-    # -0.90R after 60m with all 4 factors against the trade (incl. 1H trend) -> thesis invalidation exit
+    # -0.90R after 60m with all 4 factors against a trade that had worked -> thesis invalidation exit
     d_inv = evaluate_trade_guardian(current_price=100.9, held_seconds=3700.0, closes=_uptrend_closes(100.9),
-                                    htf_1h_trend="BULLISH", **adverse)
+                                    htf_1h_trend="BULLISH", mfe_r=0.5, **adverse)
     assert d_inv.should_exit
     assert d_inv.action == "EXIT_THESIS_INVALIDATED"
     assert d_inv.exit_reason and d_inv.exit_reason.startswith("GUARDIAN_THESIS_INVALIDATION")

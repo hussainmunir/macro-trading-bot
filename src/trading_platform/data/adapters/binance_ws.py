@@ -36,6 +36,17 @@ logger = logging.getLogger(__name__)
 class BinanceWebSocketAdapter(BaseAsyncAdapter):
     """Production Binance Spot WebSocket adapter supporting combined multi-symbol streams."""
 
+    WS_ENDPOINTS: tuple[str, ...] = (
+        "wss://data-stream.binance.vision:443/stream",
+        "wss://stream.binance.com:9443/stream",
+        "wss://stream.binance.com:443/stream",
+    )
+    REST_ENDPOINTS: tuple[str, ...] = (
+        "https://data-api.binance.vision/api/v3",
+        "https://api.binance.com/api/v3",
+        "https://api1.binance.com/api/v3",
+    )
+
     def __init__(
         self,
         instruments: list[str] | None = None,
@@ -48,6 +59,8 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
         super().__init__(provider_id="binance_spot_ws", health_monitor=health_monitor)
         self.instruments = instruments or ["BTC-USDT", "ETH-USDT", "SOL-USDT"]
         self.ws_base_url = ws_base_url
+        self._custom_ws_url = ws_base_url != self.WS_ENDPOINTS[0]
+        self._endpoint_idx = 0
         self.rest_base_url = rest_base_url
         self.on_quote = on_quote
         self.on_trade = on_trade
@@ -61,6 +74,22 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
         # Latest cached top quotes & prices
         self.latest_quotes: dict[str, NormalizedQuote] = {}
         self.latest_trades: dict[str, NormalizedTrade] = {}
+        self._watchdog_task: asyncio.Task[Any] | None = None
+
+    async def start(self) -> None:
+        await super().start()
+        if self._watchdog_task is None or self._watchdog_task.done():
+            self._watchdog_task = asyncio.create_task(self._quote_watchdog_loop())
+
+    async def stop(self) -> None:
+        if self._watchdog_task is not None:
+            self._watchdog_task.cancel()
+            try:
+                await self._watchdog_task
+            except asyncio.CancelledError:
+                pass
+            self._watchdog_task = None
+        await super().stop()
 
     def _symbol_to_binance(self, instrument_id: str) -> str:
         return instrument_id.replace("-", "").lower()
@@ -124,6 +153,85 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
         finally:
             setattr(self, f"_is_fetching_snapshot_{instrument_id}", False)
 
+    def _next_ws_url(self) -> str:
+        if self._custom_ws_url:
+            return self.ws_base_url
+        url = self.WS_ENDPOINTS[self._endpoint_idx % len(self.WS_ENDPOINTS)]
+        self._endpoint_idx = (self._endpoint_idx + 1) % len(self.WS_ENDPOINTS)
+        return url
+
+    async def refresh_quotes_via_rest(self) -> int:
+        """Fetch fresh Binance top-of-book quotes via REST as a WebSocket stall fallback."""
+        client = self._get_http_client()
+        target_map = {inst.replace("-", "").upper(): inst for inst in self.instruments}
+        symbols_json = json.dumps(list(target_map.keys()), separators=(",", ":"))
+        for base in self.REST_ENDPOINTS:
+            try:
+                resp = await client.get(
+                    f"{base}/ticker/bookTicker",
+                    params={"symbols": symbols_json},
+                    timeout=4.0,
+                )
+                if resp.status_code != 200:
+                    continue
+                rows = resp.json()
+                if not isinstance(rows, list):
+                    continue
+                recv_time = utc_now()
+                updated = 0
+                for row in rows:
+                    inst = target_map.get(str(row.get("symbol", "")).upper())
+                    if not inst:
+                        continue
+                    bid_p = Decimal(str(row.get("bidPrice") or "0"))
+                    bid_q = Decimal(str(row.get("bidQty") or "0"))
+                    ask_p = Decimal(str(row.get("askPrice") or "0"))
+                    ask_q = Decimal(str(row.get("askQty") or "0"))
+                    if bid_p <= 0 or ask_p <= 0:
+                        continue
+                    quote = NormalizedQuote(
+                        provider="binance",
+                        venue="binance_spot",
+                        instrument_id=inst,
+                        bid_price=bid_p,
+                        bid_quantity=bid_q,
+                        ask_price=ask_p,
+                        ask_quantity=ask_q,
+                        source_event_time=recv_time,
+                        received_at=recv_time,
+                        sequence=0,
+                    )
+                    self.latest_quotes[inst] = quote
+                    updated += 1
+                    if self.on_quote:
+                        self.on_quote(quote)
+                if updated > 0:
+                    self.health_monitor.record_message(self.provider_id, latency_ms=None)
+                    return updated
+            except Exception as err:
+                logger.debug(f"[binance_spot_ws] REST quote fallback {base} failed: {err}")
+        return 0
+
+    async def _quote_watchdog_loop(self) -> None:
+        """Keep quotes fresh via REST if the WebSocket stream stalls silently."""
+        await asyncio.sleep(5.0)
+        while self._is_running:
+            try:
+                now = utc_now()
+                quotes = list(self.latest_quotes.values())
+                newest_age = (
+                    min((now - q.received_at).total_seconds() for q in quotes)
+                    if quotes
+                    else 999.0
+                )
+                if newest_age > 10.0:
+                    await self.refresh_quotes_via_rest()
+            except asyncio.CancelledError:
+                break
+            except Exception as exc:
+                logger.debug(f"[binance_spot_ws] Watchdog error: {exc}")
+            await asyncio.sleep(8.0)
+
     async def _connect_and_listen(self) -> None:
         """Connect to combined WebSocket stream and process messages."""
         streams: list[str] = []
@@ -136,24 +244,30 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
             streams.append(f"{sym}@depth@1000ms")
 
         stream_param = "/".join(streams)
-        full_url = f"{self.ws_base_url}?streams={stream_param}"
+        ws_base = self._next_ws_url()
+        full_url = f"{ws_base}?streams={stream_param}"
 
-        logger.info(f"[binance_spot_ws] Connecting to WebSocket: {full_url}")
+        logger.info(f"[binance_spot_ws] Connecting to WebSocket: {ws_base}")
         async with websockets.connect(
             full_url,
             ping_interval=20,
-            ping_timeout=40,  # 8s was too tight: one slow pong forced a reconnect and a resync burst
+            ping_timeout=25,
             close_timeout=5,
             max_size=10_000_000,
         ) as ws:
             self._set_status(ProviderStatus.HEALTHY)
             self.health_monitor.record_connection(self.provider_id, connected=True)
 
-            # Initiate initial REST depth snapshots in background
+            # Initiate initial REST depth snapshots and top-of-book seed in background
+            asyncio.create_task(self.refresh_quotes_via_rest())
             for inst in self.instruments:
                 asyncio.create_task(self.fetch_depth_snapshot(inst))
 
-            async for msg_str in ws:
+            while self._is_running:
+                try:
+                    msg_str = await asyncio.wait_for(ws.recv(), timeout=15.0)
+                except asyncio.TimeoutError as timeout_err:
+                    raise TimeoutError("Binance WebSocket read timed out after 15s") from timeout_err
                 recv_time = utc_now()
                 try:
                     payload = json.loads(msg_str)

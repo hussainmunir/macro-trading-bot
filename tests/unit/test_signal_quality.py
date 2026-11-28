@@ -207,15 +207,20 @@ def test_memory_expectancy_veto_and_rebuild(tmp_path: Path) -> None:
 
 
 # --- exits --------------------------------------------------------------------
-def test_no_profit_lock_before_one_r() -> None:
-    # entry 100, stop 99 -> R = 1.0; peak +0.9R must not move the stop
-    ev = evaluate_chandelier_trailing_stop("LONG", 100.0, 100.5, 100.9, 99.5, 99.0, 102.0, 0.3, 5000, initial_risk=1.0)
-    assert ev.new_trailing_stop == 99.0 and not ev.is_time_decay_triggered
+def test_profit_lock_stages_respect_costs() -> None:
+    # entry 100, stop 99 -> R = 1.0, round-trip cost 0.35% = 0.35R.
+    # Below the early-lock threshold (max(0.40R, 1.7 x cost) = 0.595R) the stop must not move.
+    ev = evaluate_chandelier_trailing_stop("LONG", 100.0, 100.3, 100.35, 99.5, 99.0, 102.0, 0.3, 5000, initial_risk=1.0)
+    assert ev.new_trailing_stop == 99.0 and ev.trailing_type == "INITIAL" and not ev.is_time_decay_triggered
+    # +0.9R peak: the stop is locked into NET profit (above entry + costs) but stays below the live price
+    ev1 = evaluate_chandelier_trailing_stop("LONG", 100.0, 100.5, 100.9, 99.5, 99.0, 102.0, 0.3, 5000, initial_risk=1.0)
+    assert ev1.trailing_type == "BREAKEVEN_COST_LOCK" and 100.35 < ev1.new_trailing_stop < 100.5
     ev2 = evaluate_chandelier_trailing_stop("LONG", 100.0, 100.8, 101.1, 99.5, 99.0, 103.0, 0.3, 10, initial_risk=1.0)
-    assert abs(ev2.new_trailing_stop - 100.35) < 1e-6
+    assert abs(ev2.new_trailing_stop - 100.6) < 1e-6  # entry + cost + 0.25R
+    # +3R runner: adaptive chandelier trail, capped just under the live price
     ev3 = evaluate_chandelier_trailing_stop("LONG", 100.0, 102.0, 103.0, 99.5, 99.0, 105.0, 0.3, 10, initial_risk=1.0)
-    assert ev3.trailing_type == "CHANDELIER_ATR" and abs(ev3.new_trailing_stop - (103.0 - 0.75)) < 1e-6
-    short = evaluate_chandelier_trailing_stop("SHORT", 100.0, 99.5, 99.0, 99.1, 101.0, 98.0, 0.3, 5000, initial_risk=1.0)
+    assert ev3.trailing_type == "CHANDELIER_ATR" and 101.0 < ev3.new_trailing_stop < 102.0
+    short = evaluate_chandelier_trailing_stop("SHORT", 100.0, 99.7, 100.1, 99.65, 101.0, 98.0, 0.3, 5000, initial_risk=1.0)
     assert short.new_trailing_stop == 101.0 and not short.is_time_decay_triggered
 
 

@@ -43,19 +43,30 @@ DYNAMIC_HARVEST_MIN_R = 1.2
 MIN_TP_R = 1.5
 
 
-def compute_target_locked_profit_usd(peak_net_usd: float, peak_r: float = 0.0) -> float | None:
+def compute_target_locked_profit_usd(
+    peak_net_usd: float,
+    peak_r: float = 0.0,
+    runner_mode: bool = False,
+) -> float | None:
     """Return direct dollar net profit target to lock behind ``peak_net_usd``.
 
-    Bands (realizable net USD after entry/exit fees, funding & slippage):
-    - ``$0.25 <= peak < $0.40``: lock ``peak - $0.12``
-    - ``$0.40 <= peak <= $1.00``: lock ``peak - $0.10`` (e.g. ``$0.40 -> $0.30``, ``$0.50 -> $0.40``)
-    - ``peak > $1.00``: lock ``max(0.90, peak - min(1.50, max(0.10, 0.12 * peak)))``
-    - Micro-slot fallback (``peak_r >= 0.50`` and ``peak >= $0.08``): lock ``max(0.03, peak - 0.05)``
+    When ``runner_mode=True`` (remaining 40% runner after 60% partial profit banked),
+    gives wider breathing room so the runner can extend toward $1.00-$2.50+ targets
+    instead of getting stopped out on minor noise ticks.
     """
     peak = float(peak_net_usd)
-    if peak > 1.00:
-        buffer_usd = min(1.50, max(0.10, 0.12 * peak))
-        return round(max(0.90, peak - buffer_usd), 4)
+    if runner_mode:
+        if peak > 1.50:
+            return round(max(1.20, peak - min(2.00, 0.25 * peak)), 4)
+        if peak >= 0.60:
+            return round(max(0.15, peak - 0.30), 4)
+        if peak >= 0.20:
+            return 0.12
+        return None
+    if peak > 1.50:
+        return round(max(1.15, peak - min(1.75, 0.20 * peak)), 4)
+    if peak > 0.65:
+        return round(max(0.55, peak - max(0.18, 0.22 * peak)), 4)
     if peak >= 0.40:
         return round(peak - 0.10, 4)
     if peak >= 0.25:
@@ -77,6 +88,7 @@ def evaluate_dollar_profit_trail(
     entry_fees_usd: float | None = None,
     funding_paid_usd: float = 0.0,
     peak_r: float = 0.0,
+    runner_mode: bool = False,
 ) -> tuple[float | None, str | None, float, float, float | None]:
     """Solve exact stop trigger price locking net dollar profit behind peak realizable USD P&L."""
     qty = abs(float(quantity))
@@ -108,7 +120,7 @@ def evaluate_dollar_profit_trail(
         funding_paid_usd=funding_paid_usd,
         include_exit_slippage=True,
     )
-    target_lock_usd = compute_target_locked_profit_usd(peak_net_usd, peak_r=peak_r)
+    target_lock_usd = compute_target_locked_profit_usd(peak_net_usd, peak_r=peak_r, runner_mode=runner_mode)
     if target_lock_usd is None:
         return None, None, peak_net_usd, cur_net_usd, None
 
@@ -226,6 +238,7 @@ def evaluate_chandelier_trailing_stop(
     instrument: Any = None,
     entry_fees_usd: float | None = None,
     funding_paid_usd: float = 0.0,
+    runner_mode: bool = False,
 ) -> TrailingStopEvaluation:
     """Evaluate R-based Chandelier and exact USD net-profit trailing stop with zero-loss lock protection."""
     stop = current_stop
@@ -264,6 +277,7 @@ def evaluate_chandelier_trailing_stop(
             entry_fees_usd=entry_fees_usd,
             funding_paid_usd=funding_paid_usd,
             peak_r=peak_r,
+            runner_mode=runner_mode,
         )
 
     if is_long:
@@ -713,6 +727,7 @@ def evaluate_swing_profit_math(
     quantity: float = 0.0,
     instrument: Any = None,
     entry_fees_usd: float | None = None,
+    runner_mode: bool = False,
 ) -> SwingExitEvaluation:
     """Mathematical ATR/structure TP calibration, direct-USD & continuous profit ratchet for swing trades."""
     is_long = direction == "LONG"
@@ -772,6 +787,7 @@ def evaluate_swing_profit_math(
             entry_fees_usd=entry_fees_usd,
             funding_paid_usd=funding_paid_usd,
             peak_r=peak_r,
+            runner_mode=runner_mode,
         )
 
     # 2. Check active TP and SL first before computing new ratchet

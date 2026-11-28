@@ -77,6 +77,9 @@ def tracked(kind: str, model_arg: int = 1, base_arg: int | None = None) -> Calla
     return deco
 
 
+DOWN_COOLOFF_SEC = 900.0
+
+
 def _state(e: dict[str, Any], now: float) -> str:
     if not e["calls"]:
         return "UNTESTED"
@@ -89,6 +92,20 @@ def _state(e: dict[str, Any], now: float) -> str:
     if e["last_ok_at"] and now - e["last_ok_at"] > 6 * 3600:
         return "IDLE"
     return "AVAILABLE"
+
+
+def is_model_healthy_for_routing(key: str, cooloff_sec: float = DOWN_COOLOFF_SEC) -> bool:
+    """Return False when a model is disabled or in DOWN circuit-breaker cool-off."""
+    if not ai_model_policy.is_model_enabled(key):
+        return False
+    now = time.time()
+    with _lock:
+        e = _models.get(key)
+        if e is None:
+            return True
+        if e["consecutive_fail"] >= 3 and e["last_fail_at"] and (now - float(e["last_fail_at"])) < cooloff_sec:
+            return False
+    return True
 
 
 def _pct(vals: list[float], q: float) -> float | None:
@@ -126,6 +143,20 @@ def get_all_catalog_models() -> list[tuple[str, str, str, str]]:
     ant_m = os.getenv("ANTLING_MODEL", "Ling-3.2-flash").strip()
     if ant_k and ant_m:
         items.append((f"{ant_host}:{ant_m}", ant_host, ant_m, ant_host))
+
+    # Packet.ai
+    pkt_b = os.getenv("PACKET_BASE_URL", "https://api.packet.ai").strip()
+    pkt_host = urlparse(pkt_b).netloc or "api.packet.ai"
+    for k_env, m_env, m_def in (
+        ("PACKET_DEEPSEEK_API_KEY", "PACKET_DEEPSEEK_MODEL", "deepseek-ai-deepseek-v4-1-flash-1017"),
+        ("PACKET_NV_DEEPSEEK_API_KEY", "PACKET_NV_DEEPSEEK_MODEL", "nvidia-deepseek-v4-1-flash-nvfp4"),
+        ("PACKET_MINIMAX_API_KEY", "PACKET_MINIMAX_MODEL", "minimaxai-minimax-m3-1-flash"),
+        ("PACKET_QWEN_API_KEY", "PACKET_QWEN_MODEL", "qwen-qwen2-5-1-5b-instruct"),
+    ):
+        pk = os.getenv(k_env, "").strip()
+        pm = os.getenv(m_env, m_def).strip()
+        if pk and pm:
+            items.append((f"{pkt_host}:{pm}", pkt_host, pm, pkt_host))
 
     # NVIDIA NIM
     nv_k = os.getenv("NVIDIA_API_KEY", "").strip()
@@ -261,6 +292,20 @@ def probe_all(timeout: float = 12.0, include_claude: bool = False) -> list[dict[
     ant_m = os.getenv("ANTLING_MODEL", "Ling-3.2-flash").strip()
     if ant_k and ant_m and ai_model_policy.is_model_enabled(f"{ant_host}:{ant_m}"):
         jobs.append(lambda: atg._call_openai_compat("Reply with pong", ant_m, ant_k, ant_b, timeout))
+
+    # Packet.ai
+    pkt_b = os.getenv("PACKET_BASE_URL", "https://api.packet.ai").strip()
+    pkt_host = urlparse(pkt_b).netloc or "api.packet.ai"
+    for k_env, m_env, m_def in (
+        ("PACKET_DEEPSEEK_API_KEY", "PACKET_DEEPSEEK_MODEL", "deepseek-ai-deepseek-v4-1-flash-1017"),
+        ("PACKET_NV_DEEPSEEK_API_KEY", "PACKET_NV_DEEPSEEK_MODEL", "nvidia-deepseek-v4-1-flash-nvfp4"),
+        ("PACKET_MINIMAX_API_KEY", "PACKET_MINIMAX_MODEL", "minimaxai-minimax-m3-1-flash"),
+        ("PACKET_QWEN_API_KEY", "PACKET_QWEN_MODEL", "qwen-qwen2-5-1-5b-instruct"),
+    ):
+        pk = os.getenv(k_env, "").strip()
+        pm = os.getenv(m_env, m_def).strip()
+        if pk and pm and ai_model_policy.is_model_enabled(f"{pkt_host}:{pm}"):
+            jobs.append(lambda pm=pm, pk=pk: atg._call_openai_compat("Reply with pong", pm, pk, pkt_b, timeout))
 
     # NVIDIA NIM
     nv_k = os.getenv("NVIDIA_API_KEY", "").strip()

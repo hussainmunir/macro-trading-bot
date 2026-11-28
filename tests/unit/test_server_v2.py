@@ -38,6 +38,12 @@ def env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
     sup = LiveLearningSupervisor(tmp_path / "sup.json", tmp_path / "sup_events.jsonl")
     monkeypatch.setattr(srv, "supervisor", sup)
     monkeypatch.setattr(srv.kill_switch, "is_active", lambda: False)
+    # Fresh dedupe window per test, and safety trips go to a temp kill switch, never the real one.
+    from trading_platform.risk.kill_switch import KillSwitch
+    from trading_platform.risk.safety_monitor import OrderDeduper, SafetyMonitor
+    monkeypatch.setattr(srv, "order_deduper", OrderDeduper(None, window_s=0.0))
+    monkeypatch.setattr(srv, "safety_monitor", SafetyMonitor(KillSwitch(tmp_path / "ks.active"), kill_file=tmp_path / "KILL", state_path=None))
+    monkeypatch.setattr(srv.discord_notify, "send", lambda *a, **k: False)
 
     srv._live_price_cache.clear()
     srv._reentry_cooldown_until.clear()

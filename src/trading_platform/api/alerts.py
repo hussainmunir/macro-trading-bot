@@ -90,6 +90,17 @@ alert_center = AlertCenter()
 
 def raise_alert(kind: str, severity: str, title: str, detail: str = "", key: str | None = None) -> dict[str, Any] | None:
     try:
-        return alert_center.raise_alert(kind, severity, title, detail, key)
+        item = alert_center.raise_alert(kind, severity, title, detail, key)
     except Exception:  # pragma: no cover - alerts are best-effort
         return None
+    # Mirror risk / safety alerts and anything critical to Discord (no-op without a webhook).
+    if item is not None and (kind in DISCORD_KINDS or severity == "critical"):
+        try:
+            from trading_platform.api import discord_notify
+            discord_notify.send(title, detail, severity)
+        except Exception:
+            pass
+    return item
+
+
+DISCORD_KINDS = {"risk", "safety"}  # fills (opens/closes) are sent from place_order

@@ -1,0 +1,106 @@
+{
+  "spec": {
+    "strategy": "DailyTrend_MA10x50",
+    "fast": 10,
+    "slow": 50,
+    "mode": "long_short_always_in",
+    "signal_timing": "close t-1 -> return t",
+    "weighting": "equal weight across coins with data",
+    "holdout_start": "2025-01-01"
+  },
+  "spec_hash": "99ac2ef754000c2d",
+  "periods": {
+    "build": {
+      "strategy_1x_cost": {
+        "cagr_pct": 82.48,
+        "max_drawdown_pct": -64.3,
+        "worst_year": 2018,
+        "worst_year_pct": -17.6,
+        "total_return_pct": 8333.76,
+        "sharpe": 1.22,
+        "time_in_market_pct": 79.0,
+        "trades": 522,
+        "win_rate_pct": 34.1,
+        "avg_trade_pct": 19.8,
+        "profit_factor": 3.29
+      },
+      "strategy_2x_cost": {
+        "cagr_pct": 78.53,
+        "max_drawdown_pct": -65.0,
+        "worst_year": 2018,
+        "worst_year_pct": -19.42,
+        "total_return_pct": 7075.07,
+        "sharpe": 1.19,
+        "time_in_market_pct": 79.0,
+        "trades": 522,
+        "win_rate_pct": 33.9,
+        "avg_trade_pct": 19.54,
+        "profit_factor": 3.22
+      },
+      "buy_hold_equal_weight": {
+        "cagr_pct": 108.65,
+        "max_drawdown_pct": -85.84,
+        "worst_year": 2022,
+        "worst_year_pct": -75.19,
+        "total_return_pct": 22548.31,
+        "sharpe": 1.29,
+        "time_in_market_pct": 100.0
+      },
+      "buy_hold_btc": {
+        "cagr_pct": 51.93,
+        "max_drawdown_pct": -83.19,
+        "worst_year": 2018,
+        "worst_year_pct": -73.0,
+        "total_return_pct": 2083.76,
+        "sharpe": 0.95,
+        "time_in_market_pct": 100.0
+      }
+    },
+    "holdout": {
+      "strategy_1x_cost": {
+        "cagr_pct": 34.54,
+        "max_drawdown_pct": -30.17,
+        "worst_year": 2025,
+        "worst_year_pct": 22.6,
+        "total_return_pct": 74.01,
+        "sharpe": 0.81,
+        "time_in_market_pct": 100.0,
+        "trades": 179,
+        "win_rate_pct": 40.8,
+        "avg_trade_pct": 3.27,
+        "profit_factor": 1.56
+      },
+      "strategy_2x_cost": {
+        "cagr_pct": 31.41,
+        "max_drawdown_pct": -30.73,
+        "worst_year": 2025,
+        "worst_year_pct": 19.92,
+        "total_return_pct": 66.52,
+        "sharpe": 0.77,
+        "time_in_market_pct": 100.0,
+        "trades": 179,
+        "win_rate_pct": 40.2,
+        "avg_trade_pct": 3.01,
+        "profit_factor": 1.51
+      },
+      "buy_hold_equal_weight": {
+        "cagr_pct": -35.28,
+        "max_drawdown_pct": -66.47,
+        "worst_year": 2025,
+        "worst_year_pct": -35.12,
+        "total_return_pct": -55.62,
+        "sharpe": -0.31,
+        "time_in_market_pct": 100.0
+      },
+      "buy_hold_btc": {
+        "cagr_pct": -18.78,
+        "max_drawdown_pct": -52.97,
+        "worst_year": 2026,
+        "worst_year_pct": -27.59,
+        "total_return_pct": -32.18,
+        "sharpe": -0.26,
+        "time_in_market_pct": 100.0
+      }
+    }
+  }
+}

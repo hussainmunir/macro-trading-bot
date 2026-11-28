@@ -139,6 +139,17 @@ def ask_model(prompt: str, timeout: float = 12.0) -> Decision:
     if ant_key and ant_model:
         endpoints.append((f"antling:{ant_model}", ant_model, ant_key, ant_base))
 
+    pkt_base = os.getenv("PACKET_BASE_URL", "https://api.packet.ai").strip()
+    for lbl_p, k_env, m_env, m_def in (
+        ("packet:deepseek-v4.1-flash", "PACKET_DEEPSEEK_API_KEY", "PACKET_DEEPSEEK_MODEL", "deepseek-ai-deepseek-v4-1-flash-1017"),
+        ("packet:minimax-m3.1-flash", "PACKET_MINIMAX_API_KEY", "PACKET_MINIMAX_MODEL", "minimaxai-minimax-m3-1-flash"),
+        ("packet:nv-deepseek-v4.1-flash", "PACKET_NV_DEEPSEEK_API_KEY", "PACKET_NV_DEEPSEEK_MODEL", "nvidia-deepseek-v4-1-flash-nvfp4"),
+    ):
+        pk = os.getenv(k_env, "").strip()
+        pm = os.getenv(m_env, m_def).strip()
+        if pk and pm:
+            endpoints.append((lbl_p, pm, pk, pkt_base))
+
     hms_key = os.getenv("HMS_API_KEY", "").strip()
     hms_base = os.getenv("HMS_BASE_URL", "https://100milionseek.top").strip()
     if hms_key:
@@ -153,7 +164,7 @@ def ask_model(prompt: str, timeout: float = 12.0) -> Decision:
 
     for lbl, m, k, base in endpoints:
         host = urlparse(base).netloc or "openai-compat"
-        if not ai_model_policy.is_model_enabled(f"{host}:{m}"):
+        if not ai_status.is_model_healthy_for_routing(f"{host}:{m}"):
             continue
         is_nem = "nemotron" in m.lower()
         is_nv = "nvidia.com" in base.lower()
@@ -175,20 +186,23 @@ def ask_model(prompt: str, timeout: float = 12.0) -> Decision:
             "Accept": "application/json",
             "User-Agent": "MacroTradingBot/1.0",
         }
+        t_call = time.perf_counter()
         try:
             res = _post(base.rstrip("/") + "/v1/chat/completions", payload, headers, timeout=req_timeout)
             raw = str(res.get("choices", [{}])[0].get("message", {}).get("content") or "").strip()
             d = parse_decision(raw)
+            ai_status.record(host, m, True, (time.perf_counter() - t_call) * 1000.0, None, host)
             d.model, d.latency_ms = lbl, round((time.perf_counter() - t0) * 1000, 1)
             return d
         except Exception as e:
+            ai_status.record(host, m, False, (time.perf_counter() - t_call) * 1000.0, type(e).__name__, host)
             errors.append(f"{lbl}: {type(e).__name__}")
 
     # 2. Fallback: Groq (free)
     gkey = os.getenv("GROQ_API_KEY", "").strip()
     if gkey:
         for m in (os.getenv("GROQ_FALLBACK_MODEL", "openai/gpt-oss-20b").strip(), os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b").strip()):
-            if not m or not ai_model_policy.is_model_enabled(f"groq:{m}"):
+            if not m or not ai_status.is_model_healthy_for_routing(f"groq:{m}"):
                 continue
             try:
                 d = parse_decision(_groq(prompt, m, gkey, timeout))

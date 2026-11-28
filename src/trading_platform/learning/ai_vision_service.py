@@ -27,7 +27,10 @@ from pathlib import Path
 from typing import Any
 
 from trading_platform.learning.kronos_service import evaluate_kronos_market_signal
-from trading_platform.ui.chart_renderer import render_candlestick_chart_png
+from trading_platform.ui.chart_renderer import (
+    render_candlestick_chart_png,
+    render_mtf_composite_chart_png,
+)
 
 logger = logging.getLogger("ai_vision_service")
 
@@ -166,23 +169,32 @@ def call_vlm_chart_analysis(
     kronos_summary: str = "",
     indicator_summary: str = "",
     allow_claude: bool = True,
+    htf_summary: str = "",
+    is_composite: bool = False,
 ) -> dict[str, Any]:
     """Ask a vision model to read the chart. Free NVIDIA models first; Claude only if they all fail.
     Returns `available=False` (never a fake HOLD verdict) when no model could read the chart."""
     env = _load_api_keys()
     nvidia_key = env.get("NVIDIA_API_KEY") or os.getenv("NVIDIA_API_KEY", "")
     horizon = 6 * _TF_MIN.get(timeframe, 15)
+    view_desc = (
+        f"TOP panel is 1h macro structure and BOTTOM panel is {timeframe} execution chart"
+        if is_composite
+        else f"Chart shows {timeframe} candles"
+    )
+    htf_line = f"\n1h Macro Context: {htf_summary}" if htf_summary else ""
     prompt = (
-        f"You are a disciplined technical analyst. Chart: {instrument_id}, {timeframe} candles. "
+        f"You are a disciplined institutional technical analyst. Instrument: {instrument_id} ({view_desc}). "
         f"Current price {_fmt_p(current_price)}.\n"
-        f"Measured indicators (trust these numbers over visual estimates): {indicator_summary}\n"
+        f"Measured indicators (trust these numbers over visual estimates): {indicator_summary}{htf_line}\n"
         f"Kronos forecast for the next {horizon} minutes: {kronos_summary}.\n"
-        "The image shows candles, EMA 9 (cyan), EMA 21 (amber), Bollinger Bands 20/2 (purple), volume, RSI 14, "
-        "and dashed support (green) / resistance (red) lines.\n"
-        "Decide BUY (long), SELL (short) or HOLD. Recommend BUY/SELL only with a clear edge: trend and momentum aligned, "
-        "not chasing an extended move into support/resistance. For BUY the stop must be below price and the target above; "
-        "for SELL the reverse. Target distance should be at least 1.5x the stop distance.\n"
-        'Respond ONLY with JSON: {"signal": "BUY"|"SELL"|"HOLD", "confidence_pct": 0-100, "reason": "one sentence", '
+        "The chart shows candles, EMA 9 (cyan), EMA 21 (amber), EMA 50 (slate), VWAP (dashed gold), "
+        "Bollinger Bands 20/2 (purple), Volume, RSI 14, plus Support/Resistance, Volume Profile (POC/VAH/VAL), and Order Blocks.\n"
+        "Decide BUY (long), SELL (short) or HOLD. Recommend BUY/SELL ONLY when the 1h macro trend & execution setup align "
+        "at a clean structural pullback/breakout-retest — avoid chasing extended moves into S/R or counter-trend chops. "
+        "For BUY the stop must be below price and target above; for SELL the reverse (Target >= 1.5x stop distance).\n"
+        'Respond ONLY with JSON: {"signal": "BUY"|"SELL"|"HOLD", "confidence_pct": 0-100, '
+        '"setup_type": "TrendPullback"|"BreakoutRetest"|"MeanReversion", "reason": "one sentence", '
         '"support_level": number, "resistance_level": number, "target_price": number, "stop_price": number}'
     )
     t0 = time.time()
@@ -276,8 +288,11 @@ def analyze_ticker_chart(
     min_confidence: float = 65.0,
     min_rr: float = 1.5,
     allow_claude: bool = True,
+    candles_htf: list[dict[str, Any]] | None = None,
+    htf_levels: dict[str, Any] | None = None,
+    require_kronos_agreement: bool = False,
 ) -> VisionAnalysisResult:
-    """Render the chart, read it with a vision model, cross-check with Kronos and hard rules."""
+    """Render institutional MTF chart (1h + execution), read with VLM, and cross-check with Kronos & hard rules."""
     candles = [c for c in (candles or []) if _num(c.get("close"))]
     warnings: list[str] = []
     if candles and current_price <= 0:
@@ -285,6 +300,24 @@ def analyze_ticker_chart(
     closes = [float(c["close"]) for c in candles]
     highs = [float(c.get("high", c["close"])) for c in candles]
     lows = [float(c.get("low", c["close"])) for c in candles]
+
+    htf_clean = [c for c in (candles_htf or []) if _num(c.get("close"))]
+    htf_bias = "NEUTRAL"
+    htf_summary = ""
+    if len(htf_clean) >= 25:
+        h_closes = [float(c["close"]) for c in htf_clean]
+        h_ema9 = _ema_last(h_closes, 9)
+        h_ema21 = _ema_last(h_closes, 21)
+        h_ema50 = _ema_last(h_closes, 50) if len(h_closes) >= 50 else h_ema21
+        h_rsi = _rsi_last(h_closes, 14)
+        if h_closes[-1] > h_ema21 and h_ema9 > h_ema21:
+            htf_bias = "BULLISH"
+        elif h_closes[-1] < h_ema21 and h_ema9 < h_ema21:
+            htf_bias = "BEARISH"
+        htf_summary = (
+            f"1h bias={htf_bias} (close {_fmt_p(h_closes[-1])}, EMA9 {_fmt_p(h_ema9)}, "
+            f"EMA21 {_fmt_p(h_ema21)}, EMA50 {_fmt_p(h_ema50)}, RSI14 {h_rsi:.1f})"
+        )
 
     kronos_res: dict[str, Any] = {}
     if len(candles) >= 30:
@@ -300,18 +333,62 @@ def analyze_ticker_chart(
     atr = _atr(highs, lows, closes) if len(closes) >= 15 else current_price * 0.005
     res_level = max(highs[-25:]) if highs else current_price * 1.01
     sup_level = min(lows[-25:]) if lows else current_price * 0.99
+    ema9_val = _ema_last(closes, 9) if closes else current_price
     ind = ""
     if len(closes) >= 30:
-        ind = (f"EMA9 {_fmt_p(_ema_last(closes, 9))}, EMA21 {_fmt_p(_ema_last(closes, 21))}, RSI14 {_rsi_last(closes):.1f}, "
+        ind = (f"EMA9 {_fmt_p(ema9_val)}, EMA21 {_fmt_p(_ema_last(closes, 21))}, RSI14 {_rsi_last(closes):.1f}, "
                f"ATR14 {_fmt_p(atr)} ({atr / current_price * 100:.2f}%), 25-bar high {_fmt_p(res_level)}, low {_fmt_p(sup_level)}")
 
-    chart_png = render_candlestick_chart_png(
-        candles=candles, ticker=instrument_id, timeframe=timeframe, width=960, height=540,
-        analysis_drawings=[
-            {"type": "resistance", "price": res_level, "label": "Resistance"},
-            {"type": "support", "price": sup_level, "label": "Support"},
-        ],
-    )
+    ltf_drawings: list[dict[str, Any]] = [
+        {"type": "resistance", "price": res_level, "label": "Resistance"},
+        {"type": "support", "price": sup_level, "label": "Support"},
+    ]
+    htf_drawings: list[dict[str, Any]] = []
+    if isinstance(htf_levels, dict):
+        poc_p = _num(htf_levels.get("poc_price"))
+        vah_p = _num(htf_levels.get("vah_price"))
+        val_p = _num(htf_levels.get("val_price"))
+        sup_ob = _num(htf_levels.get("nearest_support_block"))
+        res_ob = _num(htf_levels.get("nearest_resistance_block"))
+        if poc_p:
+            ltf_drawings.append({"type": "poc", "price": poc_p, "label": "POC"})
+            htf_drawings.append({"type": "poc", "price": poc_p, "label": "POC"})
+        if vah_p:
+            ltf_drawings.append({"type": "vah", "price": vah_p, "label": "VAH"})
+            htf_drawings.append({"type": "vah", "price": vah_p, "label": "VAH"})
+        if val_p:
+            ltf_drawings.append({"type": "val", "price": val_p, "label": "VAL"})
+            htf_drawings.append({"type": "val", "price": val_p, "label": "VAL"})
+        if sup_ob:
+            ltf_drawings.append({"type": "order_block", "price": sup_ob, "label": "Bull OB"})
+        if res_ob:
+            ltf_drawings.append({"type": "order_block", "price": res_ob, "label": "Bear Supply OB"})
+
+    is_composite = len(htf_clean) >= 25
+    if is_composite:
+        if not htf_drawings:
+            h_hi = max(float(c.get("high", c["close"])) for c in htf_clean[-25:])
+            h_lo = min(float(c.get("low", c["close"])) for c in htf_clean[-25:])
+            htf_drawings = [
+                {"type": "resistance", "price": h_hi, "label": "1h Res"},
+                {"type": "support", "price": h_lo, "label": "1h Sup"},
+            ]
+        chart_png = render_mtf_composite_chart_png(
+            candles_htf=htf_clean,
+            candles_ltf=candles,
+            ticker=instrument_id,
+            htf_label="1h",
+            ltf_label=timeframe,
+            width=1100,
+            height=760,
+            htf_drawings=htf_drawings,
+            ltf_drawings=ltf_drawings,
+        )
+    else:
+        chart_png = render_candlestick_chart_png(
+            candles=candles, ticker=instrument_id, timeframe=timeframe, width=960, height=540,
+            analysis_drawings=ltf_drawings,
+        )
     b64_uri = f"data:image/png;base64,{base64.b64encode(chart_png).decode('utf-8')}"
     try:
         (_CAPTURES_DIR / f"{instrument_id}_{timeframe}_{int(time.time())}.png").write_bytes(chart_png)
@@ -323,7 +400,7 @@ def analyze_ticker_chart(
                                    "latency_ms": 0.0, "reason": f"Not enough {timeframe} candles to analyse ({len(candles)})"}
     else:
         vlm_res = call_vlm_chart_analysis(b64_uri, instrument_id, timeframe, current_price, kronos_summary, ind,
-                                          allow_claude=allow_claude)
+                                          allow_claude=allow_claude, htf_summary=htf_summary, is_composite=is_composite)
 
     sig = str(vlm_res.get("signal", "HOLD")).upper()
     sig = sig if sig in ("BUY", "SELL", "HOLD") else "HOLD"
@@ -363,7 +440,20 @@ def analyze_ticker_chart(
         blockers.append(f"R:R {rr:.2f} < {min_rr}")
     if (sig == "BUY" and k_sig == "BEARISH") or (sig == "SELL" and k_sig == "BULLISH"):
         blockers.append(f"Kronos disagrees ({k_sig})")
+
+    htf_aligned = (sig == "BUY" and htf_bias == "BULLISH") or (sig == "SELL" and htf_bias == "BEARISH")
+    if require_kronos_agreement and sig in ("BUY", "SELL"):
+        k_agrees = ((sig == "BUY" and k_sig == "BULLISH") or (sig == "SELL" and k_sig == "BEARISH")) and k_conf >= 0.52
+        strong_htf_neutral_override = (conf >= 82.0 and htf_aligned and k_sig == "NEUTRAL")
+        if not k_agrees and not strong_htf_neutral_override:
+            blockers.append(f"Kronos not aligned ({k_sig} {k_conf * 100:.0f}%)")
     meets_threshold = not blockers
+
+    raw_setup_type = str(vlm_res.get("setup_type") or "")
+    if raw_setup_type in ("TrendPullback", "BreakoutRetest") or htf_aligned:
+        setup_type = "Trend"
+    else:
+        setup_type = "Reversal"
 
     res = VisionAnalysisResult(
         instrument_id=instrument_id,
@@ -385,8 +475,12 @@ def analyze_ticker_chart(
         latency_ms=float(vlm_res.get("latency_ms", 0.0) or 0.0),
         meets_threshold=meets_threshold,
     )
-    extra = {"rr": round(rr, 2), "blockers": blockers, "warnings": warnings, "available": bool(vlm_res.get("available")),
-             "kronos_confidence": k_conf, "price_at_analysis": current_price, "atr": atr}
+    extra = {
+        "rr": round(rr, 2), "blockers": blockers, "warnings": warnings,
+        "available": bool(vlm_res.get("available")),
+        "kronos_confidence": k_conf, "price_at_analysis": current_price, "atr": atr,
+        "ema9": ema9_val, "htf_bias": htf_bias, "setup_type": setup_type, "composite": is_composite,
+    }
     with _lock:
         _vision_cache[f"{instrument_id}:{timeframe}"] = {**{k: getattr(res, k) for k in res.__dataclass_fields__}, **extra}
     res.extra = extra  # type: ignore[attr-defined]

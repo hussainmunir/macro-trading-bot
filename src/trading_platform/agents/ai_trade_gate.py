@@ -153,7 +153,7 @@ def _run_parallel_ensemble(
     """
     valid = [
         e for e in endpoints
-        if e[1] and e[2] and e[3] and ai_model_policy.is_model_enabled(_endpoint_model_key(e[0], e[1], e[3]))
+        if e[1] and e[2] and e[3] and ai_status.is_model_healthy_for_routing(_endpoint_model_key(e[0], e[1], e[3]))
     ]
     if not valid:
         return None
@@ -367,6 +367,17 @@ def evaluate_ai_trade_gate(
     if nv_nem_key and nv_nem_model:
         parallel_endpoints.append((f"nvidia:{nv_nem_model}", nv_nem_model, nv_nem_key, nv_base))
 
+    pkt_base = os.getenv("PACKET_BASE_URL", "https://api.packet.ai").strip()
+    for lbl_p, k_env, m_env, m_def in (
+        ("packet:deepseek-v4.1-flash", "PACKET_DEEPSEEK_API_KEY", "PACKET_DEEPSEEK_MODEL", "deepseek-ai-deepseek-v4-1-flash-1017"),
+        ("packet:nv-deepseek-v4.1-flash", "PACKET_NV_DEEPSEEK_API_KEY", "PACKET_NV_DEEPSEEK_MODEL", "nvidia-deepseek-v4-1-flash-nvfp4"),
+        ("packet:minimax-m3.1-flash", "PACKET_MINIMAX_API_KEY", "PACKET_MINIMAX_MODEL", "minimaxai-minimax-m3-1-flash"),
+    ):
+        pk = os.getenv(k_env, "").strip()
+        pm = os.getenv(m_env, m_def).strip()
+        if pk and pm:
+            parallel_endpoints.append((lbl_p, pm, pk, pkt_base))
+
     # Claude credit saver: Claude never joins the routine ensemble; it is a last-resort fallback only.
 
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
@@ -448,7 +459,7 @@ def evaluate_ai_trade_gate(
     # 2. Fallback Gate: Groq (free) LLM
     if groq_key:
         for model in (groq_primary, groq_fallback):
-            if not model or not ai_model_policy.is_model_enabled(f"groq:{model}"):
+            if not model or not ai_status.is_model_healthy_for_routing(f"groq:{model}"):
                 continue
             try:
                 raw = _call_groq(prompt, model=model, api_key=groq_key, timeout=3.5)
@@ -474,7 +485,7 @@ def evaluate_ai_trade_gate(
     # 3. Last-resort Gate: Claude via Anthropic / Fable AI (every free model failed)
     if anthropic_key:
         for model in (anthropic_primary, anthropic_fallback):
-            if not model or not ai_model_policy.is_model_enabled(f"claude:{model}"):
+            if not model or not ai_status.is_model_healthy_for_routing(f"claude:{model}", cooloff_sec=180.0):
                 continue
             try:
                 raw = _call_anthropic(prompt, model=model, api_key=anthropic_key, base_url=anthropic_base, timeout=5.0)
@@ -521,8 +532,9 @@ def evaluate_claude_research_debate(
     kronos_move_pct: float = 0.0,
     htf_1h_trend: str = "NEUTRAL",
     rsi_14: float = 50.0,
+    allow_claude: bool = False,
 ) -> dict[str, Any]:
-    """Run an adversarial Bull vs. Bear Research Judge using Claude (primary) with Groq fallback.
+    """Run an adversarial Bull vs. Bear Research Judge using free ensemble/Groq models (Claude only when allow_claude=True).
 
     Cached for 90s per (instrument_id, direction, setup_name) to protect latency and API usage.
     """
@@ -553,7 +565,8 @@ def evaluate_claude_research_debate(
     anthropic_fast = os.getenv("ANTHROPIC_FALLBACK_MODEL", "claude-haiku-5-5").strip()
     anthropic_main = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5").strip()
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
-    groq_model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
+    groq_model = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b").strip()
+    groq_fallback = os.getenv("GROQ_FALLBACK_MODEL", "openai/gpt-oss-20b").strip()
 
     parallel_endpoints: list[tuple[str, str, str, str]] = [
         (m, m, fm_key, fm_base) for m in fm_models if fm_key
@@ -571,9 +584,20 @@ def evaluate_claude_research_debate(
     if nv_nem_key and nv_nem_model:
         parallel_endpoints.append((f"nvidia:{nv_nem_model}", nv_nem_model, nv_nem_key, nv_nem_base))
 
+    pkt_base = os.getenv("PACKET_BASE_URL", "https://api.packet.ai").strip()
+    for lbl_p, k_env, m_env, m_def in (
+        ("packet:deepseek-v4.1-flash", "PACKET_DEEPSEEK_API_KEY", "PACKET_DEEPSEEK_MODEL", "deepseek-ai-deepseek-v4-1-flash-1017"),
+        ("packet:nv-deepseek-v4.1-flash", "PACKET_NV_DEEPSEEK_API_KEY", "PACKET_NV_DEEPSEEK_MODEL", "nvidia-deepseek-v4-1-flash-nvfp4"),
+        ("packet:minimax-m3.1-flash", "PACKET_MINIMAX_API_KEY", "PACKET_MINIMAX_MODEL", "minimaxai-minimax-m3-1-flash"),
+    ):
+        pk = os.getenv(k_env, "").strip()
+        pm = os.getenv(m_env, m_def).strip()
+        if pk and pm:
+            parallel_endpoints.append((lbl_p, pm, pk, pkt_base))
+
     # Claude credit saver: Claude never joins the routine debate ensemble.
 
-    if not parallel_endpoints and not anthropic_key and not groq_key:
+    if not parallel_endpoints and not (allow_claude and anthropic_key) and not groq_key:
         return {"active": False, "veto": False, "reason": "No LLM key configured", "model_used": "none"}
 
     # Ingest collective Swarm Blackboard messages from other agents
@@ -604,9 +628,9 @@ def evaluate_claude_research_debate(
         if ens is not None:
             approved, _sm, _conf, reason, model_label, *_rest = ens
             unclear = str(_rest[0]) if _rest else ""
-            if unclear and anthropic_key:
+            if unclear and allow_claude and anthropic_key:
                 for model in (anthropic_main, anthropic_fast):
-                    if not model or not ai_model_policy.is_model_enabled(f"claude:{model}"):
+                    if not model or not ai_status.is_model_healthy_for_routing(f"claude:{model}", cooloff_sec=180.0):
                         continue
                     try:
                         raw = _call_anthropic(prompt + f"\nFree-model panel was inconclusive ({unclear}): {reason}",
@@ -628,25 +652,28 @@ def evaluate_claude_research_debate(
             _debate_cache[cache_key] = (res, time.time())
             return res
 
-    if groq_key and groq_model and ai_model_policy.is_model_enabled(f"groq:{groq_model}"):
-        try:
-            raw = _call_groq(prompt, model=groq_model, api_key=groq_key, timeout=3.5)
-            approved, reason = _parse_json_decision(raw)
-            res = {
-                "active": True,
-                "veto": not approved,
-                "reason": reason,
-                "model_used": f"groq:{groq_model}",
-                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
-            }
-            _debate_cache[cache_key] = (res, time.time())
-            return res
-        except Exception:
-            pass
+    if groq_key:
+        for gm in (groq_model, groq_fallback):
+            if not gm or not ai_status.is_model_healthy_for_routing(f"groq:{gm}"):
+                continue
+            try:
+                raw = _call_groq(prompt, model=gm, api_key=groq_key, timeout=3.5)
+                approved, reason = _parse_json_decision(raw)
+                res = {
+                    "active": True,
+                    "veto": not approved,
+                    "reason": reason,
+                    "model_used": f"groq:{gm}",
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                _debate_cache[cache_key] = (res, time.time())
+                return res
+            except Exception:
+                continue
 
-    if anthropic_key:
+    if allow_claude and anthropic_key:
         for model in (anthropic_main, anthropic_fast):
-            if not model or not ai_model_policy.is_model_enabled(f"claude:{model}"):
+            if not model or not ai_status.is_model_healthy_for_routing(f"claude:{model}", cooloff_sec=180.0):
                 continue
             try:
                 raw = _call_anthropic(prompt, model=model, api_key=anthropic_key, base_url=anthropic_base, timeout=4.5)
@@ -690,14 +717,15 @@ def record_ai_trade_lesson(
     free: list[Callable[[], str]] = []
     gk = os.getenv("GROQ_API_KEY", "").strip()
     gm = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
-    if gk and gm and ai_model_policy.is_model_enabled(f"groq:{gm}"):
+    if gk and gm and ai_status.is_model_healthy_for_routing(f"groq:{gm}"):
         free.append(lambda: _call_groq(prompt, model=gm, api_key=gk, timeout=4.5))
     for kenv, benv, menv, bdef, mdef in (
+        ("PACKET_QWEN_API_KEY", "PACKET_BASE_URL", "PACKET_QWEN_MODEL", "https://api.packet.ai", "qwen-qwen2-5-1-5b-instruct"),
         ("ANTLING_API_KEY", "ANTLING_BASE_URL", "ANTLING_MODEL", "https://api.ant-ling.com", "Ling-3.2-flash"),
         ("EXPLABS_API_KEY", "EXPLABS_BASE_URL", "EXPLABS_MODEL", "https://api.experientiallabs.ai", "gpt-6-luna"),
     ):
         k, b, m = os.getenv(kenv, "").strip(), os.getenv(benv, bdef).strip(), os.getenv(menv, mdef).strip()
-        if k and m and ai_model_policy.is_model_enabled(_endpoint_model_key("x", m, b)):
+        if k and m and ai_status.is_model_healthy_for_routing(_endpoint_model_key("x", m, b)):
             free.append(lambda k=k, b=b, m=m: _call_openai_compat(prompt, m, k, b, 7.5))
     raw = ""
     for call in free:
@@ -744,7 +772,7 @@ def _claude_gate_decision(
 ) -> AITradeDecision | None:
     """Ask Claude to settle a gate decision the free models could not. None if Claude is unavailable."""
     for model in models:
-        if not model or not ai_model_policy.is_model_enabled(f"claude:{model}"):
+        if not model or not ai_status.is_model_healthy_for_routing(f"claude:{model}", cooloff_sec=180.0):
             continue
         try:
             raw = _call_anthropic(prompt, model, key, base, 8.0, purpose="gate_escalation")

@@ -73,3 +73,8 @@ data/backups/
 data/research/klines*/
 data/research/xau_history/
 
+
+# Safety runtime state
+/KILL
+data/safety_state.json
+data/order_idempotency.json

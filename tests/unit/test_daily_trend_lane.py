@@ -27,10 +27,15 @@ def test_signal_direction_and_strength():
 
 @pytest.fixture
 def lane_enabled(monkeypatch: pytest.MonkeyPatch) -> None:
-    """The live data/setup_policy.json may carry an operator DISABLE for the lane; tests must not depend on it."""
+    """The live data/setup_policy.json may carry an operator DISABLE for the lane, and the live
+    data/trading_config.json caps risk per trade; tests must depend on neither."""
     from trading_platform.agents import setup_policy
 
     monkeypatch.setattr(setup_policy, "is_disabled", lambda name: (False, ""))
+    # swing notional is capped at max_risk_per_trade_usd / 5%: $50 -> $1000, so the $150 slot x vol scale decides
+    monkeypatch.setattr(srv, "active_trading_config", srv.TradingConfigPayload(max_risk_per_trade_usd=50.0, max_net_loss_usd=50.0))
+    # the portfolio confluence gate is tested on its own; here it must not scale or block the lane
+    monkeypatch.setattr(srv, "validate_unified_entry_confluence", lambda **kw: (True, "", 1.0, {}))
 
 
 def test_lane_opens_flips_and_stops(env: dict[str, Any], lane_enabled: None, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -44,17 +49,19 @@ def test_lane_opens_flips_and_stops(env: dict[str, Any], lane_enabled: None, mon
     tg = srv.active_position_targets[INST]
     assert tg["lane"] == "swing" and tg["setup"] == srv.DAILY_TREND_SETUP and tg["direction"] == "LONG"
     assert srv.venue_adapter.positions[INST] > 0
-    assert tg["stop_loss"] == pytest.approx(tg["entry_price"] * 0.8)
+    # the 20% disaster risk is recalibrated to an ATR stop clamped to 3.5%..10% below entry
+    assert tg["entry_price"] * 0.899 <= tg["stop_loss"] <= tg["entry_price"] * 0.966
     # a steady ramp has almost no realised vol -> the vol-target multiplier clamps at 2x the $150 slot
     assert tg["vol_scale"] == 2.0 and tg["allocated_usd"] == pytest.approx(300.0, rel=0.02)
     assert srv.swing_vol_scale([100.0 * (1.15 ** (i % 2)) for i in range(40)]) == 0.25  # +-15%/day chop -> floor
     assert asyncio.run(srv.run_daily_trend_lane())["status"] == "skipped"  # once per day
 
-    # a -10% day is a normal trend-following drawdown: the guardian must NOT touch it
-    env["prices"][INST] = 45000.0
+    # a drawdown inside the ATR stop (here -2.5%, stops sit 3.5-10% away) is normal trend-following
+    # noise: the guardian's intraday logic must NOT touch a swing position
+    env["prices"][INST] = tg["entry_price"] * 0.975
     srv._live_price_cache.clear()
     asyncio.run(srv.evaluate_and_manage_positions())
-    assert srv.venue_adapter.positions[INST] > 0
+    assert srv.venue_adapter.positions[INST] > 0, (srv.trade_pnl_history[0]["trigger"], srv.trade_pnl_history[0]["exit_price"])
 
     # the daily cross turns: the long is closed and a short opened in the same pass
     trend["v"] = "down"
@@ -65,7 +72,7 @@ def test_lane_opens_flips_and_stops(env: dict[str, Any], lane_enabled: None, mon
     assert len(flips) == 1 and flips[0]["setup"] == srv.DAILY_TREND_SETUP
 
     # disaster stop: +25% against the short closes it
-    env["prices"][INST] = 45000.0 * 1.25
+    env["prices"][INST] = srv.active_position_targets[INST]["entry_price"] * 1.25
     srv._live_price_cache.clear()
     asyncio.run(srv.evaluate_and_manage_positions())
     assert abs(srv.venue_adapter.positions.get(INST, 0.0)) < 1e-12
@@ -80,12 +87,13 @@ def test_profit_lock_exit_then_wait_for_fresh_cross(env: dict[str, Any], lane_en
     assert asyncio.run(srv.run_daily_trend_lane())["opened"] == [INST]
     entry = srv.active_position_targets[INST]["entry_price"]
 
-    # +5% peak ratchets the stop to +2%; a fade back to +1% is a profit-defense exit, not a loss
+    # +5% peak ratchets the stop into net profit (past round-trip costs, below the live price);
+    # a fade back to +1% is a profit-defense exit, not a loss
     env["prices"][INST] = entry * 1.05
     srv._live_price_cache.clear()
     asyncio.run(srv.evaluate_and_manage_positions())
     assert srv.venue_adapter.positions[INST] > 0
-    assert srv.active_position_targets[INST]["stop_loss"] == pytest.approx(entry * 1.02, rel=1e-3)
+    assert entry * 1.0022 < srv.active_position_targets[INST]["stop_loss"] < entry * 1.05
     env["prices"][INST] = entry * 1.01
     srv._live_price_cache.clear()
     asyncio.run(srv.evaluate_and_manage_positions())

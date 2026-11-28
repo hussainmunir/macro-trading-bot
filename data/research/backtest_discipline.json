@@ -1,0 +1,383 @@
+{
+  "generated_at": "2026-11-28T17:58:32.890497+00:00",
+  "spec": {
+    "strategy": "DailyTrend_MA10x50",
+    "fast": 10,
+    "slow": 50,
+    "mode": "long_short_always_in",
+    "signal_timing": "close t-1 -> return t",
+    "weighting": "equal weight across coins with data",
+    "holdout_start": "2025-01-01"
+  },
+  "spec_hash": "99ac2ef754000c2d",
+  "cost_per_side": 0.0013,
+  "data_quality": [
+    {
+      "coin": "ADAUSDT",
+      "first": "2018-04-17",
+      "last": "2026-11-14",
+      "days": 3134,
+      "duplicates": 0,
+      "missing_days": 0,
+      "missing_sample": [],
+      "zero_prices": 0,
+      "broken_ohlc": 0,
+      "big_moves": [
+        {
+          "date": "2020-03-12",
+          "move_pct": 41.3
+        },
+        {
+          "date": "2025-03-02",
+          "move_pct": 72.2
+        }
+      ],
+      "status": "WARN",
+      "issues": []
+    },
+    {
+      "coin": "AVAXUSDT",
+      "first": "2020-09-22",
+      "last": "2026-11-14",
+      "days": 2245,
+      "duplicates": 0,
+      "missing_days": 0,
+      "missing_sample": [],
+      "zero_prices": 0,
+      "broken_ohlc": 0,
+      "big_moves": [
+        {
+          "date": "2021-02-10",
+          "move_pct": 71.3
+        }
+      ],
+      "status": "WARN",
+      "issues": []
+    },
+    {
+      "coin": "BNBUSDT",
+      "first": "2017-11-06",
+      "last": "2026-11-14",
+      "days": 3296,
+      "duplicates": 0,
+      "missing_days": 0,
+      "missing_sample": [],
+      "zero_prices": 0,
+      "broken_ohlc": 0,
+      "big_moves": [
+        {
+          "date": "2017-12-26",
+          "move_pct": 43.2
+        },
+        {
+          "date": "2018-01-05",
+          "move_pct": 62.9
+        },
+        {
+          "date": "2018-01-06",
+          "move_pct": 51.8
+        },
+        {
+          "date": "2020-03-12",
+          "move_pct": 44.1
+        },
+        {
+          "date": "2021-02-19",
+          "move_pct": 70.3
+        }
+      ],
+      "status": "WARN",
+      "issues": []
+    },
+    {
+      "coin": "BTCUSDT",
+      "first": "2017-08-17",
+      "last": "2026-11-14",
+      "days": 3377,
+      "duplicates": 0,
+      "missing_days": 0,
+      "missing_sample": [],
+      "zero_prices": 0,
+      "broken_ohlc": 0,
+      "big_moves": [],
+      "status": "PASS",
+      "issues": []
+    },
+    {
+      "coin": "DOGEUSDT",
+      "first": "2019-07-05",
+      "last": "2026-11-14",
+      "days": 2690,
+      "duplicates": 0,
+      "missing_days": 0,
+      "missing_sample": [],
+      "zero_prices": 0,
+      "broken_ohlc": 0,
+      "big_moves": [
+        {
+          "date": "2020-07-08",
+          "move_pct": 52.0
+        },
+        {
+          "date": "2021-01-02",
+          "move_pct": 85.3
+        },
+        {
+          "date": "2021-01-28",
+          "move_pct": 392.4
+        },
+        {
+          "date": "2021-02-04",
+          "move_pct": 42.0
+        },
+        {
+          "date": "2021-04-15",
+          "move_pct": 50.2
+        },
+        {
+          "date": "2021-04-16",
+          "move_pct": 100.4
+        },
+        {
+          "date": "2022-10-29",
+          "move_pct": 45.2
+        }
+      ],
+      "status": "WARN",
+      "issues": []
+    },
+    {
+      "coin": "ETHUSDT",
+      "first": "2017-08-17",
+      "last": "2026-11-14",
+      "days": 3377,
+      "duplicates": 0,
+      "missing_days": 0,
+      "missing_sample": [],
+      "zero_prices": 0,
+      "broken_ohlc": 0,
+      "big_moves": [
+        {
+          "date": "2020-03-12",
+          "move_pct": 44.6
+        }
+      ],
+      "status": "WARN",
+      "issues": []
+    },
+    {
+      "coin": "LINKUSDT",
+      "first": "2019-01-16",
+      "last": "2026-11-14",
+      "days": 2860,
+      "duplicates": 0,
+      "missing_days": 0,
+      "missing_sample": [],
+      "zero_prices": 0,
+      "broken_ohlc": 0,
+      "big_moves": [
+        {
+          "date": "2019-06-13",
+          "move_pct": 63.2
+        },
+        {
+          "date": "2020-03-12",
+          "move_pct": 47.8
+        }
+      ],
+      "status": "WARN",
+      "issues": []
+    },
+    {
+      "coin": "NEARUSDT",
+      "first": "2020-10-14",
+      "last": "2026-11-14",
+      "days": 2223,
+      "duplicates": 0,
+      "missing_days": 0,
+      "missing_sample": [],
+      "zero_prices": 0,
+      "broken_ohlc": 0,
+      "big_moves": [
+        {
+          "date": "2021-08-21",
+          "move_pct": 40.2
+        },
+        {
+          "date": "2021-09-07",
+          "move_pct": 42.2
+        }
+      ],
+      "status": "WARN",
+      "issues": []
+    },
+    {
+      "coin": "SOLUSDT",
+      "first": "2020-08-11",
+      "last": "2026-11-14",
+      "days": 2287,
+      "duplicates": 0,
+      "missing_days": 0,
+      "missing_sample": [],
+      "zero_prices": 0,
+      "broken_ohlc": 0,
+      "big_moves": [
+        {
+          "date": "2020-09-09",
+          "move_pct": 45.9
+        },
+        {
+          "date": "2022-11-09",
+          "move_pct": 42.2
+        }
+      ],
+      "status": "WARN",
+      "issues": []
+    },
+    {
+      "coin": "XRPUSDT",
+      "first": "2018-05-04",
+      "last": "2026-11-14",
+      "days": 3117,
+      "duplicates": 0,
+      "missing_days": 0,
+      "missing_sample": [],
+      "zero_prices": 0,
+      "broken_ohlc": 0,
+      "big_moves": [
+        {
+          "date": "2020-11-21",
+          "move_pct": 40.3
+        },
+        {
+          "date": "2020-12-23",
+          "move_pct": 41.6
+        },
+        {
+          "date": "2021-01-30",
+          "move_pct": 56.8
+        },
+        {
+          "date": "2021-04-05",
+          "move_pct": 44.2
+        },
+        {
+          "date": "2023-07-13",
+          "move_pct": 73.1
+        }
+      ],
+      "status": "WARN",
+      "issues": []
+    }
+  ],
+  "periods": {
+    "build": {
+      "strategy_1x_cost": {
+        "cagr_pct": 82.48,
+        "max_drawdown_pct": -64.3,
+        "worst_year": 2018,
+        "worst_year_pct": -17.6,
+        "total_return_pct": 8333.76,
+        "sharpe": 1.22,
+        "time_in_market_pct": 79.0,
+        "trades": 522,
+        "win_rate_pct": 34.1,
+        "avg_trade_pct": 19.8,
+        "profit_factor": 3.29
+      },
+      "strategy_2x_cost": {
+        "cagr_pct": 78.53,
+        "max_drawdown_pct": -65.0,
+        "worst_year": 2018,
+        "worst_year_pct": -19.42,
+        "total_return_pct": 7075.07,
+        "sharpe": 1.19,
+        "time_in_market_pct": 79.0,
+        "trades": 522,
+        "win_rate_pct": 33.9,
+        "avg_trade_pct": 19.54,
+        "profit_factor": 3.22
+      },
+      "buy_hold_equal_weight": {
+        "cagr_pct": 108.65,
+        "max_drawdown_pct": -85.84,
+        "worst_year": 2022,
+        "worst_year_pct": -75.19,
+        "total_return_pct": 22548.31,
+        "sharpe": 1.29,
+        "time_in_market_pct": 100.0
+      },
+      "buy_hold_btc": {
+        "cagr_pct": 51.93,
+        "max_drawdown_pct": -83.19,
+        "worst_year": 2018,
+        "worst_year_pct": -73.0,
+        "total_return_pct": 2083.76,
+        "sharpe": 0.95,
+        "time_in_market_pct": 100.0
+      }
+    },
+    "holdout": {
+      "strategy_1x_cost": {
+        "cagr_pct": 34.54,
+        "max_drawdown_pct": -30.17,
+        "worst_year": 2025,
+        "worst_year_pct": 22.6,
+        "total_return_pct": 74.01,
+        "sharpe": 0.81,
+        "time_in_market_pct": 100.0,
+        "trades": 179,
+        "win_rate_pct": 40.8,
+        "avg_trade_pct": 3.27,
+        "profit_factor": 1.56
+      },
+      "strategy_2x_cost": {
+        "cagr_pct": 31.41,
+        "max_drawdown_pct": -30.73,
+        "worst_year": 2025,
+        "worst_year_pct": 19.92,
+        "total_return_pct": 66.52,
+        "sharpe": 0.77,
+        "time_in_market_pct": 100.0,
+        "trades": 179,
+        "win_rate_pct": 40.2,
+        "avg_trade_pct": 3.01,
+        "profit_factor": 1.51
+      },
+      "buy_hold_equal_weight": {
+        "cagr_pct": -35.28,
+        "max_drawdown_pct": -66.47,
+        "worst_year": 2025,
+        "worst_year_pct": -35.12,
+        "total_return_pct": -55.62,
+        "sharpe": -0.31,
+        "time_in_market_pct": 100.0
+      },
+      "buy_hold_btc": {
+        "cagr_pct": -18.78,
+        "max_drawdown_pct": -52.97,
+        "worst_year": 2026,
+        "worst_year_pct": -27.59,
+        "total_return_pct": -32.18,
+        "sharpe": -0.26,
+        "time_in_market_pct": 100.0
+      }
+    }
+  },
+  "kill_switch_suggestion": {
+    "worst_5pct_month_return_pct": -14.79,
+    "worst_month_return_pct": -29.59,
+    "monthly_loss_limit_pct": 14.8,
+    "note": "Trip when the trailing 30-day loss exceeds the backtest's worst 5% of months."
+  },
+  "holdout_lock": {
+    "first_viewed_at": "2026-11-28T17:58:27.003638+00:00",
+    "spec_hash": "99ac2ef754000c2d",
+    "views": 2,
+    "last_viewed_at": "2026-11-28T17:58:32.890497+00:00",
+    "contaminated": false
+  },
+  "verdict": [
+    "Beats buy-and-hold on both return and drawdown - re-check costs and look-ahead before trusting it."
+  ]
+}

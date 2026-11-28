@@ -185,3 +185,35 @@ async def test_as_live_pass_failure_does_not_fail_the_run(tmp_path: Path) -> Non
     svc.live_mix_script = script
     result = await svc.run_once(trigger="manual")
     assert result["run"]["status"] == "completed" and result["run"]["changes"] == []
+
+
+@pytest.mark.asyncio
+async def test_operator_sourced_policy_is_protected_from_offline_replays(tmp_path: Path) -> None:
+    report = {
+        "runtime_seconds": 1.0,
+        "primary_timeframe": "15m",
+        "eval_step": 1,
+        "total_trades": 40,
+        "by_setup": {
+            "OperatorLockedSetup": _setup_block(40, 0.2, -0.3, 0.2, "DISABLE"),
+            "ReplayManagedSetup": _setup_block(40, 0.2, -0.3, 0.2, "DISABLE"),
+        },
+    }
+    svc = _service(tmp_path, report)
+    (tmp_path / "policy.json").write_text(
+        json.dumps(
+            {
+                "setups": {
+                    "OperatorLockedSetup": {"status": "ENABLE", "evidence": "operator override", "source": "operator"},
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    result = await svc.run_once(trigger="manual")
+    assert result["run"]["status"] == "completed"
+    changed = [c["setup"] for c in result["run"]["changes"]]
+    assert changed == ["ReplayManagedSetup"]
+    policy = json.loads((tmp_path / "policy.json").read_text(encoding="utf-8"))
+    assert policy["setups"]["OperatorLockedSetup"]["status"] == "ENABLE"
+    assert "15m replay" in policy["setups"]["ReplayManagedSetup"]["evidence"]

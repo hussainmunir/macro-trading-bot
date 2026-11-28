@@ -49,7 +49,8 @@ def test_exploration_then_full(tmp_path: Path) -> None:
 
 def test_negative_expectancy_disable_probation_restore(tmp_path: Path) -> None:
     sup, clock = make(tmp_path)
-    feed(sup, [1.0, -1.0, -1.0, -1.0] * 3)
+    # never 3 losses in a row (that is the loss-streak cooldown, tested separately)
+    feed(sup, [1.0, -1.0, -1.0] * 4)
     d = sup.evaluate_entry("S", "NEUTRAL", "ETH-USD", "LONG", "crypto")
     assert not d.allowed and "negative_expectancy" in d.reason
     assert "setup::S::NEUTRAL" in sup.snapshot()["disabled"]
@@ -62,7 +63,7 @@ def test_negative_expectancy_disable_probation_restore(tmp_path: Path) -> None:
 
 def test_probation_failure_doubles_cooldown(tmp_path: Path) -> None:
     sup, clock = make(tmp_path)
-    feed(sup, [1.0, -1.0, -1.0, -1.0] * 3)
+    feed(sup, [1.0, -1.0, -1.0] * 4)
     clock.t += timedelta(hours=7)
     sup.evaluate_entry("S", "NEUTRAL", "X", "LONG", "crypto")
     feed(sup, [-1.0, 0.5] * 4, inst="SOL-USD")
@@ -160,14 +161,16 @@ def test_persistence_roundtrip_and_corrupt(tmp_path: Path) -> None:
 
 
 def test_pooled_setup_gate_catches_a_loser_spread_over_regimes(tmp_path: Path) -> None:
-    """6-7 losing trades in each of two regimes: no single setup::regime key reaches the 12-trade gate,
-    the pooled setup_all key does."""
+    """7 trades (6 losers) in each of two regimes: no single setup::regime key reaches the MIN_N_GATE
+    trade gate, the pooled setup_all key does."""
     sup, clock = make(tmp_path)
     for i in range(7):
         sup.record_trade(trade(0.1 if i == 3 else -1.0, regime="BULLISH_TREND", inst=f"A{i}-USD"))
-        clock.t += timedelta(hours=1)  # let any 30-minute loss-streak cooldown lapse, as it does live
+        # 16 min per step: each key's 30-minute loss-streak cooldown lapses (32 min between its trades),
+        # while the whole run (~3.7h) stays inside the 6h disable cooldown of the pooled gate
+        clock.t += timedelta(minutes=16)
         sup.record_trade(trade(0.1 if i == 5 else -1.0, regime="DAY_TRADE_MOMENTUM", inst=f"B{i}-USD"))
-        clock.t += timedelta(hours=1)
+        clock.t += timedelta(minutes=16)
     snap = sup.snapshot()
     assert not any(v["reason"] == "negative_expectancy" for k, v in snap["disabled"].items() if k.startswith("setup::"))
     assert snap["disabled"]["setup_all::S"]["reason"] == "negative_expectancy"

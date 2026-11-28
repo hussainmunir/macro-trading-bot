@@ -1,5 +1,3225 @@
 [
   {
+    "trade_id": "535fc1794d33453cbba2967aacedf0bf",
+    "code_version": "v2-supervisor",
+    "time": "10:50:00",
+    "open_time": "2026-11-28T08:38:22.335521+00:00",
+    "close_time": "2026-11-28 10:50:00",
+    "instrument_id": "ETH-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_SHORT",
+    "quantity": 0.025,
+    "entry_price": 1653.73,
+    "exit_price": 1645.49,
+    "gross_pnl": 0.206,
+    "fees_usd": 0.04124,
+    "realized_pnl": 0.16476,
+    "pnl_pct": 0.3985,
+    "initial_risk_usd": 0.330831,
+    "status": "PROFIT",
+    "trigger": "SHORT_STOP_LOSS_HIT ($1644.99 >= SL $1644.83)",
+    "price_source": "binance_ws",
+    "stop_loss": 1644.83,
+    "take_profit": 1629.910168,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 1643.205,
+    "peak_gross_pnl": 0.263125,
+    "peak_kept_pct": 78.3
+  },
+  {
+    "trade_id": "447c42fd47ea4842a8b40c393a302963",
+    "code_version": "v2-supervisor",
+    "time": "10:49:44",
+    "open_time": "2026-11-28T08:38:22.335521+00:00",
+    "close_time": "2026-11-28 10:49:44",
+    "instrument_id": "ETH-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_SHORT",
+    "quantity": 0.036,
+    "entry_price": 1653.73,
+    "exit_price": 1643.86,
+    "gross_pnl": 0.35532,
+    "fees_usd": 0.059357,
+    "realized_pnl": 0.295963,
+    "pnl_pct": 0.4971,
+    "initial_risk_usd": 0.476397,
+    "status": "PROFIT",
+    "trigger": "PARTIAL_PROFIT_BANK_60PCT (+$0.50 net)",
+    "price_source": "binance_ws",
+    "stop_loss": 1644.83,
+    "take_profit": 1629.910168,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 1643.205,
+    "peak_gross_pnl": 0.3789,
+    "peak_kept_pct": 93.8
+  },
+  {
+    "trade_id": "7865867158bc41d7b871bc1b4a00dffa",
+    "code_version": "v2-supervisor",
+    "time": "08:17:58",
+    "open_time": "2026-11-28T07:12:38+00:00",
+    "close_time": "2026-11-28 08:17:58",
+    "instrument_id": "DOGE-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "ManualOrExecution",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_SHORT",
+    "quantity": 1770.0,
+    "entry_price": 0.05693,
+    "exit_price": 0.05676,
+    "gross_pnl": 0.3009,
+    "fees_usd": 0.100616,
+    "realized_pnl": 0.200284,
+    "pnl_pct": 0.1988,
+    "initial_risk_usd": null,
+    "status": "PROFIT",
+    "trigger": "SHORT_STOP_LOSS_HIT ($0.05674 >= SL $0.05673)",
+    "price_source": "binance_ws",
+    "stop_loss": 0.05673,
+    "take_profit": 0.055791400000000005,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 0.056675,
+    "peak_gross_pnl": 0.45135,
+    "peak_kept_pct": 66.7
+  },
+  {
+    "trade_id": "9de5dabcac2e4f1c923fd7d2cae0d2e5",
+    "code_version": "v2-supervisor",
+    "time": "07:02:16",
+    "open_time": "2026-11-27T19:01:43.925506+00:00",
+    "close_time": "2026-11-28 07:02:16",
+    "instrument_id": "BNB-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "TrendPullbackShort",
+    "regime": "DAY_TRADE_MOMENTUM",
+    "action": "CLOSED_SHORT",
+    "quantity": 0.13,
+    "entry_price": 552.66,
+    "exit_price": 552.72,
+    "gross_pnl": -0.0078,
+    "fees_usd": 0.079066,
+    "realized_pnl": -0.086866,
+    "pnl_pct": -0.1209,
+    "initial_risk_usd": 0.86255,
+    "status": "LOSS",
+    "trigger": "BRACKET_MAX_HOLD (+0.02R after 721m)",
+    "price_source": "binance_ws",
+    "stop_loss": 559.295,
+    "take_profit": 532.765,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 552.66,
+      "atr": 0.2007142857143143,
+      "structure": "RANGE",
+      "bias": "NEUTRAL",
+      "levels": [
+        {
+          "price": 552.5314285714286,
+          "low": 551.44,
+          "high": 553.3,
+          "touches": 14,
+          "recency": 0.9495798319327731,
+          "kind": "support",
+          "strength": 14.95,
+          "last_time": 1795805700
+        },
+        {
+          "price": 549.3675000000001,
+          "low": 548.9,
+          "high": 549.89,
+          "touches": 4,
+          "recency": 0.3697478991596639,
+          "kind": "support",
+          "strength": 4.37,
+          "last_time": 1795801560
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "support",
+          "touches": 4,
+          "x1": 1795803720,
+          "y1": 551.72,
+          "x2": 1795806060,
+          "y2": 551.9384,
+          "slope_pct_per_bar": 0.0010150076125569952,
+          "anchors": [
+            1795803720,
+            1795804140,
+            1795804560,
+            1795805220
+          ]
+        }
+      ],
+      "patterns": [],
+      "fib": {
+        "direction": "DOWN",
+        "from_time": 1795799580,
+        "from_price": 553.3,
+        "to_time": 1795801200,
+        "to_price": 548.9,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 549.9384
+          },
+          {
+            "ratio": 0.382,
+            "price": 550.5808
+          },
+          {
+            "ratio": 0.5,
+            "price": 551.0999999999999
+          },
+          {
+            "ratio": 0.618,
+            "price": 551.6192
+          },
+          {
+            "ratio": 0.786,
+            "price": 552.3584
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: range (11 swing highs, 7 swing lows).",
+        "Price is above its 50-bar average.",
+        "Support trendline with 4 touches is intact.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-27T19:01:43.926617+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "SHORT",
+      "setup": "TrendPullbackShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 12,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 42.9618905744004,
+        "macd_hist": -0.2733373808967343,
+        "vpin": 0.525,
+        "cvd_buy_ratio": 38.2,
+        "htf_aligned": 1.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 1.1,
+        "composite_score": 5.66,
+        "conviction_score": 4.9,
+        "top_pattern_conf": 75.0,
+        "patterns_confirmed": 0.0,
+        "kalman_trend": -0.0
+      }
+    },
+    "peak_price": 550.345,
+    "peak_gross_pnl": 0.30095,
+    "peak_kept_pct": -2.6
+  },
+  {
+    "trade_id": "3a888c16865e4cfa867a2afb7aa8a8ea",
+    "code_version": "v2-supervisor",
+    "time": "05:46:21",
+    "open_time": "2026-11-27T22:05:22.129722+00:00",
+    "close_time": "2026-11-28 05:46:21",
+    "instrument_id": "ETH-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_SHORT",
+    "quantity": 0.024,
+    "entry_price": 1660.45,
+    "exit_price": 1653.19,
+    "gross_pnl": 0.17424,
+    "fees_usd": 0.039764,
+    "realized_pnl": 0.134476,
+    "pnl_pct": 0.3374,
+    "initial_risk_usd": 0.318852,
+    "status": "PROFIT",
+    "trigger": "SHORT_STOP_LOSS_HIT ($1652.68 >= SL $1649.35)",
+    "price_source": "binance_ws",
+    "stop_loss": 1649.35,
+    "take_profit": 1636.536136,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 1647.69,
+    "peak_gross_pnl": 0.30624,
+    "peak_kept_pct": 56.9
+  },
+  {
+    "trade_id": "a46dd92684474e2cb70ab04786df0d5f",
+    "code_version": "v2-supervisor",
+    "time": "05:46:07",
+    "open_time": "2026-11-27T22:05:22.129722+00:00",
+    "close_time": "2026-11-28 05:46:07",
+    "instrument_id": "ETH-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_SHORT",
+    "quantity": 0.036,
+    "entry_price": 1660.45,
+    "exit_price": 1648.57,
+    "gross_pnl": 0.42768,
+    "fees_usd": 0.059562,
+    "realized_pnl": 0.368118,
+    "pnl_pct": 0.6158,
+    "initial_risk_usd": 0.478277,
+    "status": "PROFIT",
+    "trigger": "PARTIAL_PROFIT_BANK_60PCT (+$0.62 net)",
+    "price_source": "binance_ws",
+    "stop_loss": 1649.35,
+    "take_profit": 1636.536136,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 1647.69,
+    "peak_gross_pnl": 0.45936,
+    "peak_kept_pct": 93.1
+  },
+  {
+    "trade_id": "57c97fe6ff44449eafa70121e7a2f7a8",
+    "code_version": "v2-supervisor",
+    "time": "02:37:47",
+    "open_time": "2026-11-28T02:31:33.053919+00:00",
+    "close_time": "2026-11-28 02:37:47",
+    "instrument_id": "SOL-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 1.4,
+    "entry_price": 71.92,
+    "exit_price": 71.66,
+    "gross_pnl": -0.364,
+    "fees_usd": 0.100506,
+    "realized_pnl": -0.464506,
+    "pnl_pct": -0.4613,
+    "initial_risk_usd": 0.805112,
+    "status": "LOSS",
+    "trigger": "GUARDIAN_DEAD_TRADE_CUT (-0.41R, net=$-0.48, mfe=+0.00R after 6m, EMA9<EMA21 & <VWAP, Bearish momentum (RSI 21.2), Order flow SELL (OBI 0.59), Macro/HTF BEARISH/MEAN_REVERSION_RANGE)",
+    "price_source": "binance_ws",
+    "stop_loss": 71.34492,
+    "take_profit": 72.955144,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 71.92,
+    "peak_gross_pnl": 0.0,
+    "peak_kept_pct": null
+  },
+  {
+    "trade_id": "e44e531f02f94eac9e66ddcb01744cf2",
+    "code_version": "v2-supervisor",
+    "time": "02:30:19",
+    "open_time": "2026-11-28T01:46:10+00:00",
+    "close_time": "2026-11-28 02:30:19",
+    "instrument_id": "DOGE-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "ManualOrExecution",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 1730.0,
+    "entry_price": 0.05808,
+    "exit_price": 0.05783,
+    "gross_pnl": -0.4325,
+    "fees_usd": 0.100262,
+    "realized_pnl": -0.532762,
+    "pnl_pct": -0.5302,
+    "initial_risk_usd": null,
+    "status": "LOSS",
+    "trigger": "GUARDIAN_DEAD_TRADE_CUT (-0.37R, net=$-0.52, mfe=+0.03R after 44m, EMA9<EMA21 & <VWAP, Bearish momentum (RSI 37.2))",
+    "price_source": "binance_ws",
+    "stop_loss": 0.0574992,
+    "take_profit": 0.0592416,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 0.058095,
+    "peak_gross_pnl": 0.02595,
+    "peak_kept_pct": -1666.7
+  },
+  {
+    "trade_id": "c6c0bd201a7c4e28a86283712a6a75b5",
+    "code_version": "v2-supervisor",
+    "time": "00:21:20",
+    "open_time": "2026-11-27T23:38:55+00:00",
+    "close_time": "2026-11-28 00:21:20",
+    "instrument_id": "DOGE-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "ManualOrExecution",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 1750.0,
+    "entry_price": 0.05766,
+    "exit_price": 0.05776,
+    "gross_pnl": 0.175,
+    "fees_usd": 0.100993,
+    "realized_pnl": 0.074007,
+    "pnl_pct": 0.0733,
+    "initial_risk_usd": null,
+    "status": "PROFIT",
+    "trigger": "STOP_LOSS_HIT ($0.05779 <= SL $0.05784)",
+    "price_source": "binance_ws",
+    "stop_loss": 0.05784,
+    "take_profit": 0.0588132,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 0.057895,
+    "peak_gross_pnl": 0.41125,
+    "peak_kept_pct": 42.6
+  },
+  {
+    "trade_id": "6272e15c61f94cedbf8829f144613548",
+    "code_version": "v2-supervisor",
+    "time": "22:12:57",
+    "open_time": "2026-11-27T20:23:46.787339+00:00",
+    "close_time": "2026-11-27 22:12:57",
+    "instrument_id": "DOGE-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 1750.0,
+    "entry_price": 0.05768,
+    "exit_price": 0.05719,
+    "gross_pnl": -0.8575,
+    "fees_usd": 0.100511,
+    "realized_pnl": -0.958011,
+    "pnl_pct": -0.9491,
+    "initial_risk_usd": 0.80703,
+    "status": "LOSS",
+    "trigger": "STOP_LOSS_HIT ($0.05722 <= SL $0.05722)",
+    "price_source": "binance_ws",
+    "stop_loss": 0.05721884,
+    "take_profit": 0.058510088,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 0.057835,
+    "peak_gross_pnl": 0.27125,
+    "peak_kept_pct": -316.1
+  },
+  {
+    "trade_id": "80f6d7e1bf9240e3bf309304cba26755",
+    "code_version": "v2-supervisor",
+    "time": "21:52:47",
+    "open_time": "2026-11-27T19:05:25.909488+00:00",
+    "close_time": "2026-11-27 21:52:47",
+    "instrument_id": "ADA-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "TrendPullbackShort",
+    "regime": "DAY_TRADE_MOMENTUM",
+    "action": "CLOSED_SHORT",
+    "quantity": 443.0,
+    "entry_price": 0.1496,
+    "exit_price": 0.1491,
+    "gross_pnl": 0.2215,
+    "fees_usd": 0.066162,
+    "realized_pnl": 0.155338,
+    "pnl_pct": 0.2344,
+    "initial_risk_usd": 0.87271,
+    "status": "PROFIT",
+    "trigger": "SHORT_STOP_LOSS_HIT ($0.14900 >= SL $0.14890)",
+    "price_source": "bybit_ws",
+    "stop_loss": 0.1489,
+    "take_profit": 0.14587000000000003,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 0.1496,
+      "atr": 0.00011428571428571359,
+      "structure": "UPTREND",
+      "bias": "BULLISH",
+      "levels": [
+        {
+          "price": 0.14913333333333334,
+          "low": 0.1491,
+          "high": 0.1492,
+          "touches": 3,
+          "recency": 0.8319327731092437,
+          "kind": "support",
+          "strength": 3.83,
+          "last_time": 1795805100
+        },
+        {
+          "price": 0.148675,
+          "low": 0.1485,
+          "high": 0.1488,
+          "touches": 4,
+          "recency": 0.7563025210084033,
+          "kind": "support",
+          "strength": 4.76,
+          "last_time": 1795804560
+        },
+        {
+          "price": 0.14795,
+          "low": 0.1479,
+          "high": 0.148,
+          "touches": 2,
+          "recency": 0.3445378151260504,
+          "kind": "support",
+          "strength": 2.34,
+          "last_time": 1795801620
+        },
+        {
+          "price": 0.1496,
+          "low": 0.1495,
+          "high": 0.1498,
+          "touches": 4,
+          "recency": 0.9159663865546218,
+          "kind": "resistance",
+          "strength": 4.92,
+          "last_time": 1795805700
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "support",
+          "touches": 4,
+          "x1": 1795801200,
+          "y1": 0.148,
+          "x2": 1795806300,
+          "y2": 0.1492142857142857,
+          "slope_pct_per_bar": 0.009652509652509595,
+          "anchors": [
+            1795801200,
+            1795803720,
+            1795804080,
+            1795804560
+          ]
+        },
+        {
+          "kind": "resistance",
+          "touches": 2,
+          "x1": 1795802340,
+          "y1": 0.1498,
+          "x2": 1795806300,
+          "y2": 0.14944642857142856,
+          "slope_pct_per_bar": -0.0035761968338736735,
+          "anchors": [
+            1795802340,
+            1795805700
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "name": "InverseHeadAndShoulders",
+          "direction": "BULLISH",
+          "confidence_pct": 90.0,
+          "neckline": 0.1492,
+          "target": 0.1506,
+          "breakout_confirmed": true
+        },
+        {
+          "name": "AscendingTriangle",
+          "direction": "BULLISH",
+          "confidence_pct": 70.0,
+          "neckline": 0.1498,
+          "target": 0.1517,
+          "breakout_confirmed": false
+        },
+        {
+          "name": "DescendingTriangle",
+          "direction": "BEARISH",
+          "confidence_pct": 70.0,
+          "neckline": 0.1479,
+          "target": 0.146,
+          "breakout_confirmed": false
+        }
+      ],
+      "fib": {
+        "direction": "UP",
+        "from_time": 1795801620,
+        "from_price": 0.1479,
+        "to_time": 1795802340,
+        "to_price": 0.1498,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 0.1493516
+          },
+          {
+            "ratio": 0.382,
+            "price": 0.1490742
+          },
+          {
+            "ratio": 0.5,
+            "price": 0.14884999999999998
+          },
+          {
+            "ratio": 0.618,
+            "price": 0.1486258
+          },
+          {
+            "ratio": 0.786,
+            "price": 0.1483066
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: uptrend (7 swing highs, 6 swing lows).",
+        "Price is above its 50-bar average.",
+        "Support trendline with 4 touches is intact.",
+        "Resistance trendline with 2 touches is intact.",
+        "InverseHeadAndShoulders (bullish, 90% conf) - breakout confirmed.",
+        "AscendingTriangle (bullish, 70% conf) - not yet confirmed.",
+        "DescendingTriangle (bearish, 70% conf) - not yet confirmed.",
+        "Chart-derived idea: LONG to the nearest resistance, R:R 0.0 (below the 1.8 minimum - skip)."
+      ],
+      "plan": {
+        "side": "LONG",
+        "entry": 0.1496,
+        "stop": 0.14907142857142858,
+        "target": 0.1496,
+        "rr": 0.0,
+        "worth_taking": false
+      },
+      "captured_at": "2026-11-27T19:05:25.911610+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "SHORT",
+      "setup": "TrendPullbackShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 12,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 46.831649988482575,
+        "macd_hist": -0.00014454717318137752,
+        "vpin": 0.112,
+        "cvd_buy_ratio": 54.4,
+        "htf_aligned": 1.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 1.14,
+        "composite_score": 3.81,
+        "conviction_score": 4.2,
+        "top_pattern_conf": 0.0,
+        "patterns_confirmed": 0.0,
+        "kalman_trend": -0.0
+      }
+    },
+    "peak_price": 0.14875,
+    "peak_gross_pnl": 0.37655,
+    "peak_kept_pct": 58.8
+  },
+  {
+    "trade_id": "5caadf8ee297459ba93a68ce119f04eb",
+    "code_version": "v2-supervisor",
+    "time": "19:43:28",
+    "open_time": "2026-11-27T15:53:55.339524+00:00",
+    "close_time": "2026-11-27 19:43:28",
+    "instrument_id": "AVAX-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "Pattern_ThreeWhiteSoldiersLong",
+    "regime": "BULLISH_TREND",
+    "action": "CLOSED_LONG",
+    "quantity": 9.2,
+    "entry_price": 6.63,
+    "exit_price": 6.67,
+    "gross_pnl": 0.368,
+    "fees_usd": 0.06118,
+    "realized_pnl": 0.30682,
+    "pnl_pct": 0.503,
+    "initial_risk_usd": 0.8786,
+    "status": "PROFIT",
+    "trigger": "STOP_LOSS_HIT ($6.6695 <= SL $6.6700)",
+    "price_source": "binance_ws",
+    "stop_loss": 6.67,
+    "take_profit": 6.8145,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 6.63,
+      "atr": 0.012142857142857202,
+      "structure": "UPTREND",
+      "bias": "BULLISH",
+      "levels": [
+        {
+          "price": 6.6105,
+          "low": 6.606,
+          "high": 6.615,
+          "touches": 2,
+          "recency": 0.7563025210084033,
+          "kind": "support",
+          "strength": 2.76,
+          "last_time": 1795793040
+        },
+        {
+          "price": 6.574000000000001,
+          "low": 6.565,
+          "high": 6.582,
+          "touches": 3,
+          "recency": 0.7815126050420168,
+          "kind": "support",
+          "strength": 3.78,
+          "last_time": 1795793220
+        },
+        {
+          "price": 6.632,
+          "low": 6.632,
+          "high": 6.632,
+          "touches": 1,
+          "recency": 0.907563025210084,
+          "kind": "resistance",
+          "strength": 1.91,
+          "last_time": 1795794120
+        },
+        {
+          "price": 6.662,
+          "low": 6.657,
+          "high": 6.665,
+          "touches": 3,
+          "recency": 0.9243697478991597,
+          "kind": "resistance",
+          "strength": 3.92,
+          "last_time": 1795794240
+        },
+        {
+          "price": 6.781666666666667,
+          "low": 6.765,
+          "high": 6.798,
+          "touches": 6,
+          "recency": 0.3025210084033613,
+          "kind": "resistance",
+          "strength": 6.3,
+          "last_time": 1795789800
+        }
+      ],
+      "trendlines": [],
+      "patterns": [],
+      "fib": {
+        "direction": "DOWN",
+        "from_time": 1795787640,
+        "from_price": 6.802,
+        "to_time": 1795791900,
+        "to_price": 6.481,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 6.556756
+          },
+          {
+            "ratio": 0.382,
+            "price": 6.603622
+          },
+          {
+            "ratio": 0.5,
+            "price": 6.6415
+          },
+          {
+            "ratio": 0.618,
+            "price": 6.679378
+          },
+          {
+            "ratio": 0.786,
+            "price": 6.733306
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: uptrend (10 swing highs, 7 swing lows).",
+        "Price is above its 50-bar average.",
+        "Chart-derived idea: LONG to the nearest resistance, R:R 0.07 (below the 1.8 minimum - skip)."
+      ],
+      "plan": {
+        "side": "LONG",
+        "entry": 6.63,
+        "stop": 6.602964285714285,
+        "target": 6.632,
+        "rr": 0.07,
+        "worth_taking": false
+      },
+      "captured_at": "2026-11-27T15:53:55.341436+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "LONG",
+      "setup": "Pattern_ThreeWhiteSoldiersLong",
+      "regime": "BULLISH_TREND",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 0,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 38.6856194643345,
+        "macd_hist": -0.02152874719397914,
+        "vpin": 0.05,
+        "cvd_buy_ratio": 54.7,
+        "htf_aligned": 1.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 1.41,
+        "composite_score": 5.68,
+        "conviction_score": 4.0,
+        "top_pattern_conf": 85.0,
+        "patterns_confirmed": 1.0,
+        "kalman_trend": 0.0
+      }
+    },
+    "peak_price": 6.6785,
+    "peak_gross_pnl": 0.4462,
+    "peak_kept_pct": 82.5
+  },
+  {
+    "trade_id": "83940b829579401ba6410fba84f3f253",
+    "code_version": "v2-supervisor",
+    "time": "16:33:46",
+    "open_time": "2026-11-27T15:50:14.327986+00:00",
+    "close_time": "2026-11-27 16:33:46",
+    "instrument_id": "ADA-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "Pattern_ThreeWhiteSoldiersLong",
+    "regime": "BULLISH_TREND",
+    "action": "CLOSED_LONG",
+    "quantity": 379.0,
+    "entry_price": 0.1488,
+    "exit_price": 0.1496,
+    "gross_pnl": 0.3032,
+    "fees_usd": 0.056547,
+    "realized_pnl": 0.246653,
+    "pnl_pct": 0.4374,
+    "initial_risk_usd": 0.89065,
+    "status": "PROFIT",
+    "trigger": "STOP_LOSS_HIT ($0.14965 <= SL $0.14966)",
+    "price_source": "binance_ws",
+    "stop_loss": 0.14966,
+    "take_profit": 0.15354999999999996,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 0.1488,
+      "atr": 0.00030000000000000263,
+      "structure": "RANGE",
+      "bias": "NEUTRAL",
+      "levels": [
+        {
+          "price": 0.148725,
+          "low": 0.1486,
+          "high": 0.1489,
+          "touches": 4,
+          "recency": 0.9411764705882353,
+          "kind": "support",
+          "strength": 4.94,
+          "last_time": 1795794120
+        },
+        {
+          "price": 0.14745,
+          "low": 0.1474,
+          "high": 0.1475,
+          "touches": 2,
+          "recency": 0.7647058823529411,
+          "kind": "support",
+          "strength": 2.76,
+          "last_time": 1795792860
+        },
+        {
+          "price": 0.1496,
+          "low": 0.1496,
+          "high": 0.1496,
+          "touches": 2,
+          "recency": 0.957983193277311,
+          "kind": "resistance",
+          "strength": 2.96,
+          "last_time": 1795794240
+        }
+      ],
+      "trendlines": [],
+      "patterns": [
+        {
+          "name": "AscendingTriangle",
+          "direction": "BULLISH",
+          "confidence_pct": 70.0,
+          "neckline": 0.1496,
+          "target": 0.1513,
+          "breakout_confirmed": false
+        }
+      ],
+      "fib": {
+        "direction": "DOWN",
+        "from_time": 1795787400,
+        "from_price": 0.1531,
+        "to_time": 1795791900,
+        "to_price": 0.1457,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 0.1474464
+          },
+          {
+            "ratio": 0.382,
+            "price": 0.14852680000000001
+          },
+          {
+            "ratio": 0.5,
+            "price": 0.1494
+          },
+          {
+            "ratio": 0.618,
+            "price": 0.1502732
+          },
+          {
+            "ratio": 0.786,
+            "price": 0.15151640000000002
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: range (8 swing highs, 6 swing lows).",
+        "Price is above its 50-bar average.",
+        "AscendingTriangle (bullish, 70% conf) - not yet confirmed.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-27T15:50:14.329518+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "LONG",
+      "setup": "Pattern_ThreeWhiteSoldiersLong",
+      "regime": "BULLISH_TREND",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 0,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 38.07277245013191,
+        "macd_hist": -0.0004703358107881147,
+        "vpin": 0.128,
+        "cvd_buy_ratio": 34.2,
+        "htf_aligned": 1.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 0.85,
+        "composite_score": 4.32,
+        "conviction_score": 4.0,
+        "top_pattern_conf": 90.0,
+        "patterns_confirmed": 1.0,
+        "kalman_trend": -1.0
+      }
+    },
+    "peak_price": 0.15,
+    "peak_gross_pnl": 0.4548,
+    "peak_kept_pct": 66.7
+  },
+  {
+    "trade_id": "84f7cc2e06b44d59bdc613fab5c22aad",
+    "code_version": "v2-supervisor",
+    "time": "14:34:03",
+    "open_time": "2026-11-27T11:03:58.886568+00:00",
+    "close_time": "2026-11-27 14:34:03",
+    "instrument_id": "LINK-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "ChartSignal_1h_EngulfingShort",
+    "regime": "BULLISH_TREND",
+    "action": "CLOSED_SHORT",
+    "quantity": 1.0,
+    "entry_price": 9.55,
+    "exit_price": 9.36,
+    "gross_pnl": 0.19,
+    "fees_usd": 0.009455,
+    "realized_pnl": 0.180545,
+    "pnl_pct": 1.8905,
+    "initial_risk_usd": 0.1405,
+    "status": "PROFIT",
+    "trigger": "DYNAMIC_TP_EXHAUSTION_HARVEST (SHORT +1.33R, peak +1.33R, RSI=11.3, BB%B=-0.58, OBI=0.54)",
+    "price_source": "binance_ws",
+    "stop_loss": 9.4157,
+    "take_profit": 9.3635,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 9.55,
+      "atr": 0.006571428571428609,
+      "structure": "UPTREND",
+      "bias": "NEUTRAL",
+      "levels": [
+        {
+          "price": 9.574066666666665,
+          "low": 9.545,
+          "high": 9.596,
+          "touches": 15,
+          "recency": 0.9663865546218487,
+          "kind": "resistance",
+          "strength": 15.97,
+          "last_time": 1795777140
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "support",
+          "touches": 2,
+          "x1": 1795775280,
+          "y1": 9.545,
+          "x2": 1795777380,
+          "y2": 9.548888888888886,
+          "slope_pct_per_bar": 0.0011640765962393875,
+          "anchors": [
+            1795775280,
+            1795775820
+          ]
+        },
+        {
+          "kind": "resistance",
+          "touches": 2,
+          "x1": 1795774020,
+          "y1": 9.593,
+          "x2": 1795777380,
+          "y2": 9.585461538461539,
+          "slope_pct_per_bar": -0.0014032668051222592,
+          "anchors": [
+            1795774020,
+            1795777140
+          ]
+        }
+      ],
+      "patterns": [],
+      "fib": {
+        "direction": "DOWN",
+        "from_time": 1795772280,
+        "from_price": 9.644,
+        "to_time": 1795775280,
+        "to_price": 9.545,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 9.568364
+          },
+          {
+            "ratio": 0.382,
+            "price": 9.582818
+          },
+          {
+            "ratio": 0.5,
+            "price": 9.5945
+          },
+          {
+            "ratio": 0.618,
+            "price": 9.606182
+          },
+          {
+            "ratio": 0.786,
+            "price": 9.622814
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: uptrend (8 swing highs, 8 swing lows).",
+        "Price is below its 50-bar average.",
+        "Support trendline with 2 touches is intact.",
+        "Resistance trendline with 2 touches is intact.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-27T11:03:58.890985+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "SHORT",
+      "setup": "ChartSignal_1h_EngulfingShort",
+      "regime": "BULLISH_TREND",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 1,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 52.61919774845944,
+        "macd_hist": 0.011493322002657382,
+        "vpin": 0.32,
+        "cvd_buy_ratio": 66.5,
+        "htf_aligned": 0.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 2.98,
+        "composite_score": 2.37,
+        "conviction_score": 4.4,
+        "top_pattern_conf": 85.0,
+        "patterns_confirmed": 1.0,
+        "kalman_trend": -0.0
+      }
+    },
+    "peak_price": 9.3635,
+    "peak_gross_pnl": 0.1865,
+    "peak_kept_pct": 101.9
+  },
+  {
+    "trade_id": "a754227227564e21ac6ac7b0556bf50e",
+    "code_version": "v2-supervisor",
+    "time": "14:23:27",
+    "open_time": "2026-11-27T05:37:46.850518+00:00",
+    "close_time": "2026-11-27 14:23:27",
+    "instrument_id": "BNB-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 0.03,
+    "entry_price": 566.52,
+    "exit_price": 561.57,
+    "gross_pnl": -0.1485,
+    "fees_usd": 0.018612,
+    "realized_pnl": -0.167112,
+    "pnl_pct": -0.9833,
+    "initial_risk_usd": 0.135928,
+    "status": "LOSS",
+    "trigger": "STOP_LOSS_HIT ($561.74 <= SL $561.99)",
+    "price_source": "binance_ws",
+    "stop_loss": 561.98908,
+    "take_profit": 574.675656,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 568.255,
+    "peak_gross_pnl": 0.05205,
+    "peak_kept_pct": -285.3
+  },
+  {
+    "trade_id": "d8f8aa1250ac4815a7cfdbbbd8b4216e",
+    "code_version": "v2-supervisor",
+    "time": "14:22:22",
+    "open_time": "2026-11-27T14:03:23.748245+00:00",
+    "close_time": "2026-11-27 14:22:22",
+    "instrument_id": "DOGE-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 540.0,
+    "entry_price": 0.05906,
+    "exit_price": 0.05876,
+    "gross_pnl": -0.162,
+    "fees_usd": 0.031811,
+    "realized_pnl": -0.193811,
+    "pnl_pct": -0.6077,
+    "initial_risk_usd": 0.254902,
+    "status": "LOSS",
+    "trigger": "GUARDIAN_DEAD_TRADE_CUT (-0.58R, net=$-0.19, mfe=+0.10R after 19m, Bearish momentum (RSI 38.9), Order flow SELL (OBI 0.60))",
+    "price_source": "binance_ws",
+    "stop_loss": 0.05858796,
+    "take_profit": 0.059909672000000004,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 0.059105,
+    "peak_gross_pnl": 0.0243,
+    "peak_kept_pct": -666.7
+  },
+  {
+    "trade_id": "e2778adb129e4be3a43487c0c0647f67",
+    "code_version": "v2-supervisor",
+    "time": "13:58:52",
+    "open_time": "2026-11-27T12:27:18.779407+00:00",
+    "close_time": "2026-11-27 13:58:52",
+    "instrument_id": "ETH-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 0.018,
+    "entry_price": 1721.05,
+    "exit_price": 1725.25,
+    "gross_pnl": 0.0756,
+    "fees_usd": 0.031017,
+    "realized_pnl": 0.044583,
+    "pnl_pct": 0.1439,
+    "initial_risk_usd": 0.247737,
+    "status": "PROFIT",
+    "trigger": "STOP_LOSS_HIT ($1725.66 <= SL $1725.71)",
+    "price_source": "binance_ws",
+    "stop_loss": 1725.71,
+    "take_profit": 1745.823688,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 1728.475,
+    "peak_gross_pnl": 0.13365,
+    "peak_kept_pct": 56.6
+  },
+  {
+    "trade_id": "e76772bca0464ba0825c8f86ee61b978",
+    "code_version": "v2-supervisor",
+    "time": "13:50:06",
+    "open_time": "2026-11-27T11:01:38.688413+00:00",
+    "close_time": "2026-11-27 13:50:06",
+    "instrument_id": "SOL-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 0.43,
+    "entry_price": 73.23,
+    "exit_price": 73.38,
+    "gross_pnl": 0.0645,
+    "fees_usd": 0.031521,
+    "realized_pnl": 0.032979,
+    "pnl_pct": 0.1047,
+    "initial_risk_usd": 0.251894,
+    "status": "PROFIT",
+    "trigger": "STOP_LOSS_HIT ($73.4050 <= SL $73.4169)",
+    "price_source": "binance_ws",
+    "stop_loss": 73.4169,
+    "take_profit": 74.28444,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 73.525,
+    "peak_gross_pnl": 0.12685,
+    "peak_kept_pct": 50.8
+  },
+  {
+    "trade_id": "0f731876d993472ca4eca29c4904a4da",
+    "code_version": "v2-supervisor",
+    "time": "09:01:35",
+    "open_time": "2026-11-27T08:37:48.524973+00:00",
+    "close_time": "2026-11-27 09:01:35",
+    "instrument_id": "NEAR-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "ChartSignal_1h_EngulfingShort",
+    "regime": "BULLISH_TREND",
+    "action": "CLOSED_SHORT",
+    "quantity": 2.5,
+    "entry_price": 3.097,
+    "exit_price": 3.124,
+    "gross_pnl": -0.0675,
+    "fees_usd": 0.007776,
+    "realized_pnl": -0.075276,
+    "pnl_pct": -0.9722,
+    "initial_risk_usd": 0.17,
+    "status": "LOSS",
+    "trigger": "GUARDIAN_DEAD_TRADE_CUT (-0.38R, net=$-0.08, mfe=+0.01R after 24m, EMA9>EMA21 & >VWAP, Macro/HTF BULLISH/BULLISH_TREND)",
+    "price_source": "binance_ws",
+    "stop_loss": 3.165,
+    "take_profit": 2.9639,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 3.097,
+      "atr": 0.004142857142857194,
+      "structure": "RANGE",
+      "bias": "NEUTRAL",
+      "levels": [
+        {
+          "price": 3.0845000000000002,
+          "low": 3.082,
+          "high": 3.087,
+          "touches": 2,
+          "recency": 0.6722689075630253,
+          "kind": "support",
+          "strength": 2.67,
+          "last_time": 1795766280
+        },
+        {
+          "price": 3.100111111111111,
+          "low": 3.098,
+          "high": 3.105,
+          "touches": 9,
+          "recency": 0.9495798319327731,
+          "kind": "resistance",
+          "strength": 9.95,
+          "last_time": 1795768260
+        },
+        {
+          "price": 3.117,
+          "low": 3.112,
+          "high": 3.125,
+          "touches": 5,
+          "recency": 0.8487394957983193,
+          "kind": "resistance",
+          "strength": 5.85,
+          "last_time": 1795767540
+        }
+      ],
+      "trendlines": [],
+      "patterns": [
+        {
+          "name": "DoubleTop",
+          "direction": "BEARISH",
+          "confidence_pct": 85.0,
+          "neckline": 3.095,
+          "target": 3.077,
+          "breakout_confirmed": true
+        },
+        {
+          "name": "DoubleBottom",
+          "direction": "BULLISH",
+          "confidence_pct": 70.0,
+          "neckline": 3.125,
+          "target": 3.152,
+          "breakout_confirmed": false
+        }
+      ],
+      "fib": {
+        "direction": "UP",
+        "from_time": 1795765380,
+        "from_price": 3.075,
+        "to_time": 1795767540,
+        "to_price": 3.125,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 3.1132
+          },
+          {
+            "ratio": 0.382,
+            "price": 3.1059
+          },
+          {
+            "ratio": 0.5,
+            "price": 3.1
+          },
+          {
+            "ratio": 0.618,
+            "price": 3.0941
+          },
+          {
+            "ratio": 0.786,
+            "price": 3.0857
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: range (9 swing highs, 8 swing lows).",
+        "Price is below its 50-bar average.",
+        "DoubleTop (bearish, 85% conf) - breakout confirmed.",
+        "DoubleBottom (bullish, 70% conf) - not yet confirmed.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-27T08:37:48.528779+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "SHORT",
+      "setup": "ChartSignal_1h_EngulfingShort",
+      "regime": "BULLISH_TREND",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 0,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 51.79519170843961,
+        "macd_hist": 0.002784095400101794,
+        "vpin": 0.326,
+        "cvd_buy_ratio": 69.1,
+        "htf_aligned": 0.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 0.99,
+        "composite_score": 1.99,
+        "conviction_score": 4.3,
+        "top_pattern_conf": 85.0,
+        "patterns_confirmed": 1.0,
+        "kalman_trend": 1.0
+      }
+    },
+    "peak_price": 3.0965,
+    "peak_gross_pnl": 0.00125,
+    "peak_kept_pct": -5400.0
+  },
+  {
+    "trade_id": "9e6d613c0e0c4e9bac39de61e0dd3436",
+    "code_version": "v2-supervisor",
+    "time": "08:21:01",
+    "open_time": "2026-11-27T07:01:01.212821+00:00",
+    "close_time": "2026-11-27 08:21:01",
+    "instrument_id": "DOGE-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 360.0,
+    "entry_price": 0.05813,
+    "exit_price": 0.05843,
+    "gross_pnl": 0.108,
+    "fees_usd": 0.020981,
+    "realized_pnl": 0.087019,
+    "pnl_pct": 0.4158,
+    "initial_risk_usd": 0.167342,
+    "status": "PROFIT",
+    "trigger": "STOP_LOSS_HIT ($0.05847 <= SL $0.05848)",
+    "price_source": "binance_ws",
+    "stop_loss": 0.05848,
+    "take_profit": 0.058966712000000004,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 0.058605,
+    "peak_gross_pnl": 0.171,
+    "peak_kept_pct": 63.2
+  },
+  {
+    "trade_id": "c03f255f36a84bba8cbe5afadace6c04",
+    "code_version": "v2-supervisor",
+    "time": "05:11:10",
+    "open_time": "2026-11-27T04:41:40.394313+00:00",
+    "close_time": "2026-11-27 05:11:10",
+    "instrument_id": "BNB-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 0.03,
+    "entry_price": 564.74,
+    "exit_price": 565.74,
+    "gross_pnl": 0.03,
+    "fees_usd": 0.016957,
+    "realized_pnl": 0.013043,
+    "pnl_pct": 0.077,
+    "initial_risk_usd": 0.13551,
+    "status": "PROFIT",
+    "trigger": "STOP_LOSS_HIT ($565.95 <= SL $566.04)",
+    "price_source": "binance_ws",
+    "stop_loss": 566.04,
+    "take_profit": 572.8706,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 566.795,
+    "peak_gross_pnl": 0.06165,
+    "peak_kept_pct": 48.7
+  },
+  {
+    "trade_id": "c5cfef3eda784e60830e722fc2b76b43",
+    "code_version": "v2-supervisor",
+    "time": "04:13:20",
+    "open_time": "2026-11-27T03:03:19.407027+00:00",
+    "close_time": "2026-11-27 04:13:20",
+    "instrument_id": "NEAR-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "Pattern_EveningStarExhaustionShort",
+    "regime": "MEAN_REVERSION_RANGE",
+    "action": "CLOSED_SHORT",
+    "quantity": 2.5,
+    "entry_price": 3.121,
+    "exit_price": 3.115,
+    "gross_pnl": 0.015,
+    "fees_usd": 0.007795,
+    "realized_pnl": 0.007205,
+    "pnl_pct": 0.0923,
+    "initial_risk_usd": 0.118,
+    "status": "PROFIT",
+    "trigger": "SHORT_STOP_LOSS_HIT ($3.1135 >= SL $3.1127)",
+    "price_source": "binance_ws",
+    "stop_loss": 3.1127,
+    "take_profit": 3.0237,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 3.121,
+      "atr": 0.006928571428571332,
+      "structure": "DOWNTREND",
+      "bias": "BEARISH",
+      "levels": [
+        {
+          "price": 3.0795555555555554,
+          "low": 3.073,
+          "high": 3.089,
+          "touches": 9,
+          "recency": 0.5126050420168067,
+          "kind": "support",
+          "strength": 9.51,
+          "last_time": 1795745100
+        },
+        {
+          "price": 3.063,
+          "low": 3.062,
+          "high": 3.064,
+          "touches": 3,
+          "recency": 0.3949579831932773,
+          "kind": "support",
+          "strength": 3.39,
+          "last_time": 1795744260
+        },
+        {
+          "price": 3.12425,
+          "low": 3.119,
+          "high": 3.129,
+          "touches": 4,
+          "recency": 0.9243697478991597,
+          "kind": "resistance",
+          "strength": 4.92,
+          "last_time": 1795748040
+        },
+        {
+          "price": 3.14,
+          "low": 3.14,
+          "high": 3.14,
+          "touches": 1,
+          "recency": 0.8823529411764706,
+          "kind": "resistance",
+          "strength": 1.88,
+          "last_time": 1795747740
+        },
+        {
+          "price": 3.1494999999999997,
+          "low": 3.147,
+          "high": 3.152,
+          "touches": 2,
+          "recency": 0.8067226890756303,
+          "kind": "resistance",
+          "strength": 2.81,
+          "last_time": 1795747200
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "resistance",
+          "touches": 3,
+          "x1": 1795746720,
+          "y1": 3.152,
+          "x2": 1795748580,
+          "y2": 3.1301176470588237,
+          "slope_pct_per_bar": -0.02239474469991044,
+          "anchors": [
+            1795746720,
+            1795747200,
+            1795747740
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "name": "DoubleTop",
+          "direction": "BEARISH",
+          "confidence_pct": 85.0,
+          "neckline": 3.124,
+          "target": 3.1045,
+          "breakout_confirmed": true
+        },
+        {
+          "name": "DescendingTriangle",
+          "direction": "BEARISH",
+          "confidence_pct": 70.0,
+          "neckline": 3.112,
+          "target": 3.077,
+          "breakout_confirmed": false
+        }
+      ],
+      "fib": {
+        "direction": "UP",
+        "from_time": 1795743600,
+        "from_price": 3.062,
+        "to_time": 1795746360,
+        "to_price": 3.166,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 3.141456
+          },
+          {
+            "ratio": 0.382,
+            "price": 3.1262719999999997
+          },
+          {
+            "ratio": 0.5,
+            "price": 3.114
+          },
+          {
+            "ratio": 0.618,
+            "price": 3.101728
+          },
+          {
+            "ratio": 0.786,
+            "price": 3.084256
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: downtrend (10 swing highs, 10 swing lows).",
+        "Price is below its 50-bar average.",
+        "Resistance trendline with 3 touches is intact.",
+        "DoubleTop (bearish, 85% conf) - breakout confirmed.",
+        "DescendingTriangle (bearish, 70% conf) - not yet confirmed.",
+        "Chart-derived idea: SHORT to the nearest support, R:R 4.26."
+      ],
+      "plan": {
+        "side": "SHORT",
+        "entry": 3.121,
+        "stop": 3.1307321428571426,
+        "target": 3.0795555555555554,
+        "rr": 4.26,
+        "worth_taking": true
+      },
+      "captured_at": "2026-11-27T03:03:19.408162+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "SHORT",
+      "setup": "Pattern_EveningStarExhaustionShort",
+      "regime": "MEAN_REVERSION_RANGE",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 1,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 61.0289457342193,
+        "macd_hist": -0.007352672723168982,
+        "vpin": 0.301,
+        "cvd_buy_ratio": 76.5,
+        "htf_aligned": 0.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 0.93,
+        "composite_score": 0.63,
+        "conviction_score": 4.0,
+        "top_pattern_conf": 85.0,
+        "patterns_confirmed": 1.0,
+        "kalman_trend": -1.0
+      }
+    },
+    "peak_price": 3.0955,
+    "peak_gross_pnl": 0.06375,
+    "peak_kept_pct": 23.5
+  },
+  {
+    "trade_id": "9a6b3dab05b94b978d4ce7f04034ed24",
+    "code_version": "v2-supervisor",
+    "time": "03:56:56",
+    "open_time": "2026-11-27T03:35:01.981905+00:00",
+    "close_time": "2026-11-27 03:56:56",
+    "instrument_id": "BTC-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 0.0003,
+    "entry_price": 61598.48,
+    "exit_price": 61405.3,
+    "gross_pnl": -0.057954,
+    "fees_usd": 0.018451,
+    "realized_pnl": -0.076405,
+    "pnl_pct": -0.4135,
+    "initial_risk_usd": 0.147792,
+    "status": "LOSS",
+    "trigger": "GUARDIAN_DEAD_TRADE_CUT (-0.35R, net=$-0.08, mfe=+0.00R after 22m, EMA9<EMA21 & <VWAP, Bearish momentum (RSI 36.7))",
+    "price_source": "binance_ws",
+    "stop_loss": 61105.839960000005,
+    "take_profit": 62485.232072000006,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 61598.48,
+    "peak_gross_pnl": 0.0,
+    "peak_kept_pct": null
+  },
+  {
+    "trade_id": "af94b878320f415a80aa193098df3fb0",
+    "code_version": "v2-supervisor",
+    "time": "03:10:33",
+    "open_time": "2026-11-27T02:53:32.067635+00:00",
+    "close_time": "2026-11-27 03:10:33",
+    "instrument_id": "ETH-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 0.011,
+    "entry_price": 1723.04,
+    "exit_price": 1729.16,
+    "gross_pnl": 0.06732,
+    "fees_usd": 0.018987,
+    "realized_pnl": 0.048333,
+    "pnl_pct": 0.255,
+    "initial_risk_usd": 0.166265,
+    "status": "PROFIT",
+    "trigger": "STOP_LOSS_HIT ($1729.68 <= SL $1729.81)",
+    "price_source": "binance_ws",
+    "stop_loss": 1729.81,
+    "take_profit": 1750.247,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 1734.365,
+    "peak_gross_pnl": 0.124575,
+    "peak_kept_pct": 54.0
+  },
+  {
+    "trade_id": "dffeb2234c36416b8a6e516e1e1e7c20",
+    "code_version": "v2-supervisor",
+    "time": "02:26:50",
+    "open_time": "2026-11-27T02:15:34.214736+00:00",
+    "close_time": "2026-11-27 02:26:50",
+    "instrument_id": "ADA-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "FluxSuperTrendVolumeLong",
+    "regime": "BULLISH_TREND",
+    "action": "CLOSED_LONG",
+    "quantity": 101.0,
+    "entry_price": 0.1508,
+    "exit_price": 0.1517,
+    "gross_pnl": 0.0909,
+    "fees_usd": 0.015276,
+    "realized_pnl": 0.075624,
+    "pnl_pct": 0.4965,
+    "initial_risk_usd": 0.18281,
+    "status": "PROFIT",
+    "trigger": "STOP_LOSS_HIT ($0.15175 <= SL $0.15178)",
+    "price_source": "binance_ws",
+    "stop_loss": 0.15178,
+    "take_profit": 0.15622,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 0.1508,
+      "atr": 0.00031428571428571736,
+      "structure": "UPTREND",
+      "bias": "BULLISH",
+      "levels": [
+        {
+          "price": 0.14942666666666668,
+          "low": 0.149,
+          "high": 0.1499,
+          "touches": 15,
+          "recency": 0.907563025210084,
+          "kind": "support",
+          "strength": 15.91,
+          "last_time": 1795745040
+        },
+        {
+          "price": 0.151,
+          "low": 0.151,
+          "high": 0.151,
+          "touches": 1,
+          "recency": 0.9495798319327731,
+          "kind": "resistance",
+          "strength": 1.95,
+          "last_time": 1795745340
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "support",
+          "touches": 2,
+          "x1": 1795744260,
+          "y1": 0.1492,
+          "x2": 1795745700,
+          "y2": 0.14938461538461537,
+          "slope_pct_per_bar": 0.005155702206639977,
+          "anchors": [
+            1795744260,
+            1795745040
+          ]
+        }
+      ],
+      "patterns": [],
+      "fib": {
+        "direction": "UP",
+        "from_time": 1795738680,
+        "from_price": 0.1486,
+        "to_time": 1795745340,
+        "to_price": 0.151,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 0.1504336
+          },
+          {
+            "ratio": 0.382,
+            "price": 0.1500832
+          },
+          {
+            "ratio": 0.5,
+            "price": 0.1498
+          },
+          {
+            "ratio": 0.618,
+            "price": 0.1495168
+          },
+          {
+            "ratio": 0.786,
+            "price": 0.1491136
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: uptrend (8 swing highs, 9 swing lows).",
+        "Price is above its 50-bar average.",
+        "Support trendline with 2 touches is intact.",
+        "Chart-derived idea: LONG to the nearest resistance, R:R 0.11 (below the 1.8 minimum - skip)."
+      ],
+      "plan": {
+        "side": "LONG",
+        "entry": 0.1508,
+        "stop": 0.14892142857142857,
+        "target": 0.151,
+        "rr": 0.11,
+        "worth_taking": false
+      },
+      "captured_at": "2026-11-27T02:15:34.216026+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "LONG",
+      "setup": "FluxSuperTrendVolumeLong",
+      "regime": "BULLISH_TREND",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 1,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 64.9559251841999,
+        "macd_hist": 0.00012063251254166484,
+        "vpin": 0.154,
+        "cvd_buy_ratio": 49.4,
+        "htf_aligned": 1.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 0.73,
+        "composite_score": 3.7,
+        "conviction_score": 4.2,
+        "top_pattern_conf": 70.0,
+        "patterns_confirmed": 0.0,
+        "kalman_trend": 0.0
+      }
+    },
+    "peak_price": 0.15215,
+    "peak_gross_pnl": 0.13635,
+    "peak_kept_pct": 66.7
+  },
+  {
+    "trade_id": "398ac6f491004787a75d0c0bb1538f7c",
+    "code_version": "v2-supervisor",
+    "time": "02:07:53",
+    "open_time": "2026-11-27T00:50:14.310590+00:00",
+    "close_time": "2026-11-27 02:07:53",
+    "instrument_id": "NEAR-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "LiquiditySweepReversalLong",
+    "regime": "MEAN_REVERSION_RANGE",
+    "action": "CLOSED_LONG",
+    "quantity": 3.5,
+    "entry_price": 3.085,
+    "exit_price": 3.101,
+    "gross_pnl": 0.056,
+    "fees_usd": 0.010826,
+    "realized_pnl": 0.045175,
+    "pnl_pct": 0.4184,
+    "initial_risk_usd": 0.1302,
+    "status": "PROFIT",
+    "trigger": "STOP_LOSS_HIT ($3.1025 <= SL $3.1031)",
+    "price_source": "binance_ws",
+    "stop_loss": 3.1031,
+    "take_profit": 3.1859,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 3.085,
+      "atr": 0.003714285714285686,
+      "structure": "UPTREND",
+      "bias": "BULLISH",
+      "levels": [
+        {
+          "price": 3.076,
+          "low": 3.076,
+          "high": 3.076,
+          "touches": 1,
+          "recency": 0.9495798319327731,
+          "kind": "support",
+          "strength": 1.95,
+          "last_time": 1795740240
+        },
+        {
+          "price": 3.0628,
+          "low": 3.061,
+          "high": 3.065,
+          "touches": 5,
+          "recency": 0.8823529411764706,
+          "kind": "support",
+          "strength": 5.88,
+          "last_time": 1795739760
+        },
+        {
+          "price": 3.0436923076923077,
+          "low": 3.029,
+          "high": 3.054,
+          "touches": 13,
+          "recency": 0.8907563025210085,
+          "kind": "support",
+          "strength": 13.89,
+          "last_time": 1795739820
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "support",
+          "touches": 3,
+          "x1": 1795735740,
+          "y1": 3.029,
+          "x2": 1795740600,
+          "y2": 3.0563970588235296,
+          "slope_pct_per_bar": 0.011166566329404062,
+          "anchors": [
+            1795735740,
+            1795739340,
+            1795739820
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "name": "DoubleTop",
+          "direction": "BEARISH",
+          "confidence_pct": 70.0,
+          "neckline": 3.052,
+          "target": 3.0345,
+          "breakout_confirmed": false
+        }
+      ],
+      "fib": {
+        "direction": "UP",
+        "from_time": 1795735740,
+        "from_price": 3.029,
+        "to_time": 1795740600,
+        "to_price": 3.086,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 3.072548
+          },
+          {
+            "ratio": 0.382,
+            "price": 3.0642259999999997
+          },
+          {
+            "ratio": 0.5,
+            "price": 3.0575
+          },
+          {
+            "ratio": 0.618,
+            "price": 3.050774
+          },
+          {
+            "ratio": 0.786,
+            "price": 3.041198
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: uptrend (11 swing highs, 8 swing lows).",
+        "Price is above its 50-bar average.",
+        "Support trendline with 3 touches is intact.",
+        "DoubleTop (bearish, 70% conf) - not yet confirmed.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-27T00:50:14.313384+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "LONG",
+      "setup": "LiquiditySweepReversalLong",
+      "regime": "MEAN_REVERSION_RANGE",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 0,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 52.63462123344663,
+        "macd_hist": -0.0013928253200264466,
+        "vpin": 0.05,
+        "cvd_buy_ratio": 85.8,
+        "htf_aligned": 1.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 1.11,
+        "composite_score": 6.12,
+        "conviction_score": 5.0,
+        "top_pattern_conf": 70.0,
+        "patterns_confirmed": 0.0,
+        "kalman_trend": 1.0
+      }
+    },
+    "peak_price": 3.1175,
+    "peak_gross_pnl": 0.11375,
+    "peak_kept_pct": 49.2
+  },
+  {
+    "trade_id": "59053fa0e4f3452ba458e090bbadd7dd",
+    "code_version": "v2-supervisor",
+    "time": "01:50:58",
+    "open_time": "2026-11-27T01:34:23.187533+00:00",
+    "close_time": "2026-11-27 01:50:58",
+    "instrument_id": "XAU-USD",
+    "asset_class": "futures",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 0.01,
+    "entry_price": 3581.5,
+    "exit_price": 3584.1,
+    "gross_pnl": 0.026,
+    "fees_usd": 0.014331,
+    "realized_pnl": 0.011669,
+    "pnl_pct": 0.0326,
+    "initial_risk_usd": 0.102755,
+    "status": "PROFIT",
+    "trigger": "STOP_LOSS_HIT ($3584.40 <= SL $3584.96)",
+    "price_source": "binance_fapi",
+    "stop_loss": 3584.96,
+    "take_profit": 3627.0,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 3587.03,
+    "peak_gross_pnl": 0.0553,
+    "peak_kept_pct": 47.0
+  },
+  {
+    "trade_id": "1b537c3fc5e84951916355faca7c7af4",
+    "code_version": "v2-supervisor",
+    "time": "00:47:50",
+    "open_time": "2026-11-26T21:01:42.562299+00:00",
+    "close_time": "2026-11-27 00:47:50",
+    "instrument_id": "XAU-USD",
+    "asset_class": "futures",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 0.01,
+    "entry_price": 3580.5,
+    "exit_price": 3568.8,
+    "gross_pnl": -0.117,
+    "fees_usd": 0.014299,
+    "realized_pnl": -0.131299,
+    "pnl_pct": -0.3667,
+    "initial_risk_usd": 0.102739,
+    "status": "LOSS",
+    "trigger": "STOP_LOSS_HIT ($3569.54 <= SL $3570.23)",
+    "price_source": "binance_fapi_cached",
+    "stop_loss": 3570.2261175,
+    "take_profit": 3636.74,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 3582.82,
+    "peak_gross_pnl": 0.0232,
+    "peak_kept_pct": -504.3
+  },
+  {
+    "trade_id": "d7762f04d30245528b14c87a4f92735c",
+    "code_version": "v2-supervisor",
+    "time": "00:09:16",
+    "open_time": "2026-11-26T23:09:29.869636+00:00",
+    "close_time": "2026-11-27 00:09:16",
+    "instrument_id": "DOGE-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "ChartSignal_15m_EngulfingLong",
+    "regime": "BULLISH_TREND",
+    "action": "CLOSED_LONG",
+    "quantity": 220.0,
+    "entry_price": 0.05636,
+    "exit_price": 0.05647,
+    "gross_pnl": 0.0242,
+    "fees_usd": 0.012411,
+    "realized_pnl": 0.011789,
+    "pnl_pct": 0.0951,
+    "initial_risk_usd": 0.1309,
+    "status": "PROFIT",
+    "trigger": "STOP_LOSS_HIT ($0.05649 <= SL $0.05650)",
+    "price_source": "binance_ws",
+    "stop_loss": 0.0565,
+    "take_profit": 0.057665,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 0.05636,
+      "atr": 7.214285714285743e-05,
+      "structure": "DOWNTREND",
+      "bias": "BEARISH",
+      "levels": [
+        {
+          "price": 0.05656777777777777,
+          "low": 0.05638,
+          "high": 0.05675,
+          "touches": 9,
+          "recency": 0.9327731092436975,
+          "kind": "resistance",
+          "strength": 9.93,
+          "last_time": 1795734000
+        },
+        {
+          "price": 0.057024285714285715,
+          "low": 0.05694,
+          "high": 0.05711,
+          "touches": 7,
+          "recency": 0.3865546218487395,
+          "kind": "resistance",
+          "strength": 7.39,
+          "last_time": 1795730100
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "resistance",
+          "touches": 4,
+          "x1": 1795728900,
+          "y1": 0.05711,
+          "x2": 1795734480,
+          "y2": 0.05658605633802817,
+          "slope_pct_per_bar": -0.009864827205220406,
+          "anchors": [
+            1795728900,
+            1795729740,
+            1795733160,
+            1795733940
+          ]
+        }
+      ],
+      "patterns": [],
+      "fib": {
+        "direction": "DOWN",
+        "from_time": 1795728900,
+        "from_price": 0.05711,
+        "to_time": 1795734000,
+        "to_price": 0.05638,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 0.056552279999999996
+          },
+          {
+            "ratio": 0.382,
+            "price": 0.05665886
+          },
+          {
+            "ratio": 0.5,
+            "price": 0.056745000000000004
+          },
+          {
+            "ratio": 0.618,
+            "price": 0.05683114
+          },
+          {
+            "ratio": 0.786,
+            "price": 0.05695378
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: downtrend (7 swing highs, 9 swing lows).",
+        "Price is below its 50-bar average.",
+        "Resistance trendline with 4 touches is intact.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-26T23:09:29.873603+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "LONG",
+      "setup": "ChartSignal_15m_EngulfingLong",
+      "regime": "BULLISH_TREND",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 2,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 35.89269535596112,
+        "macd_hist": -5.964406711757862e-05,
+        "vpin": 0.091,
+        "cvd_buy_ratio": 50.0,
+        "htf_aligned": 1.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 0.86,
+        "composite_score": 4.4,
+        "conviction_score": 5.0,
+        "top_pattern_conf": 90.0,
+        "patterns_confirmed": 2.0,
+        "kalman_trend": 0.0
+      }
+    },
+    "peak_price": 0.056615,
+    "peak_gross_pnl": 0.0561,
+    "peak_kept_pct": 43.1
+  },
+  {
+    "trade_id": "ed651cbbd2364ef0a2d5d1af3e0207bd",
+    "code_version": "v2-supervisor",
+    "time": "00:00:58",
+    "open_time": "2026-11-26T22:15:17.660413+00:00",
+    "close_time": "2026-11-27 00:00:58",
+    "instrument_id": "AVAX-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "ChartSignal_15m_EngulfingShort",
+    "regime": "MEAN_REVERSION_RANGE",
+    "action": "CLOSED_SHORT",
+    "quantity": 2.0,
+    "entry_price": 6.63,
+    "exit_price": 6.6,
+    "gross_pnl": 0.06,
+    "fees_usd": 0.01323,
+    "realized_pnl": 0.04677,
+    "pnl_pct": 0.3527,
+    "initial_risk_usd": 0.127,
+    "status": "PROFIT",
+    "trigger": "SHORT_STOP_LOSS_HIT ($6.6015 >= SL $6.6015)",
+    "price_source": "binance_ws",
+    "stop_loss": 6.6015,
+    "take_profit": 6.4935,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 6.63,
+      "atr": 0.0052142857142855525,
+      "structure": "RANGE",
+      "bias": "NEUTRAL",
+      "levels": [
+        {
+          "price": 6.6585625,
+          "low": 6.629,
+          "high": 6.678,
+          "touches": 16,
+          "recency": 0.9243697478991597,
+          "kind": "resistance",
+          "strength": 16.92,
+          "last_time": 1795730700
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "resistance",
+          "touches": 4,
+          "x1": 1795727880,
+          "y1": 6.678,
+          "x2": 1795731240,
+          "y2": 6.66925,
+          "slope_pct_per_bar": -0.0023397723869421484,
+          "anchors": [
+            1795727880,
+            1795728900,
+            1795729320,
+            1795729800
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "name": "DescendingTriangle",
+          "direction": "BEARISH",
+          "confidence_pct": 70.0,
+          "neckline": 6.63,
+          "target": 6.58,
+          "breakout_confirmed": false
+        }
+      ],
+      "fib": {
+        "direction": "DOWN",
+        "from_time": 1795727880,
+        "from_price": 6.678,
+        "to_time": 1795731180,
+        "to_price": 6.618,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 6.63216
+          },
+          {
+            "ratio": 0.382,
+            "price": 6.64092
+          },
+          {
+            "ratio": 0.5,
+            "price": 6.648
+          },
+          {
+            "ratio": 0.618,
+            "price": 6.65508
+          },
+          {
+            "ratio": 0.786,
+            "price": 6.66516
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: range (8 swing highs, 8 swing lows).",
+        "Price is below its 50-bar average.",
+        "Resistance trendline with 4 touches is intact.",
+        "DescendingTriangle (bearish, 70% conf) - not yet confirmed.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-26T22:15:17.664509+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "SHORT",
+      "setup": "ChartSignal_15m_EngulfingShort",
+      "regime": "MEAN_REVERSION_RANGE",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 0,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 56.26136111566417,
+        "macd_hist": -0.0007471141412561701,
+        "vpin": 0.258,
+        "cvd_buy_ratio": 67.0,
+        "htf_aligned": 0.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 0.98,
+        "composite_score": 5.12,
+        "conviction_score": 5.0,
+        "top_pattern_conf": 85.0,
+        "patterns_confirmed": 1.0,
+        "kalman_trend": -0.0
+      }
+    },
+    "peak_price": 6.5725,
+    "peak_gross_pnl": 0.115,
+    "peak_kept_pct": 52.2
+  },
+  {
+    "trade_id": "2ea49e04dc5c4fd69fd3f5838f4c016b",
+    "code_version": "v2-supervisor",
+    "time": "23:16:50",
+    "open_time": "2026-11-26T23:00:01.953067+00:00",
+    "close_time": "2026-11-26 23:16:50",
+    "instrument_id": "ETH-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_5m_Trend",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 0.009,
+    "entry_price": 1691.96,
+    "exit_price": 1686.67,
+    "gross_pnl": -0.04761,
+    "fees_usd": 0.015204,
+    "realized_pnl": -0.062814,
+    "pnl_pct": -0.4125,
+    "initial_risk_usd": 0.121722,
+    "status": "LOSS",
+    "trigger": "GUARDIAN_DEAD_TRADE_CUT (-0.35R, net=$-0.06, mfe=+0.08R after 17m, EMA9<EMA21 & <VWAP, Bearish momentum (RSI 28.2), Macro/HTF BEARISH/MEAN_REVERSION_RANGE)",
+    "price_source": "binance_ws",
+    "stop_loss": 1678.43532,
+    "take_profit": 1716.304424,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 1693.095,
+    "peak_gross_pnl": 0.010215,
+    "peak_kept_pct": -466.1
+  },
+  {
+    "trade_id": "c83aaab9995243b19d56a1e51ea445c9",
+    "code_version": "v2-supervisor",
+    "time": "23:01:14",
+    "open_time": "2026-11-26T22:24:26.710658+00:00",
+    "close_time": "2026-11-26 23:01:14",
+    "instrument_id": "SOL-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "ChartSignal_15m_BBReversionShort",
+    "regime": "MEAN_REVERSION_RANGE",
+    "action": "CLOSED_SHORT",
+    "quantity": 0.11,
+    "entry_price": 71.28,
+    "exit_price": 71.14,
+    "gross_pnl": 0.0154,
+    "fees_usd": 0.007833,
+    "realized_pnl": 0.007567,
+    "pnl_pct": 0.0965,
+    "initial_risk_usd": 0.07975,
+    "status": "PROFIT",
+    "trigger": "SHORT_STOP_LOSS_HIT ($71.1150 >= SL $71.1083)",
+    "price_source": "binance_ws",
+    "stop_loss": 71.1083,
+    "take_profit": 69.655,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 71.28,
+      "atr": 0.05071428571428527,
+      "structure": "DOWNTREND",
+      "bias": "BEARISH",
+      "levels": [
+        {
+          "price": 71.5075,
+          "low": 71.08,
+          "high": 71.84,
+          "touches": 16,
+          "recency": 0.907563025210084,
+          "kind": "resistance",
+          "strength": 16.91,
+          "last_time": 1795731180
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "resistance",
+          "touches": 4,
+          "x1": 1795728900,
+          "y1": 71.84,
+          "x2": 1795731840,
+          "y2": 71.60565217391304,
+          "slope_pct_per_bar": -0.006657306090829829,
+          "anchors": [
+            1795728900,
+            1795729320,
+            1795729800,
+            1795730280
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "name": "InverseHeadAndShoulders",
+          "direction": "BULLISH",
+          "confidence_pct": 90.0,
+          "neckline": 71.28,
+          "target": 71.48,
+          "breakout_confirmed": true
+        }
+      ],
+      "fib": {
+        "direction": "DOWN",
+        "from_time": 1795728900,
+        "from_price": 71.84,
+        "to_time": 1795731180,
+        "to_price": 71.08,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 71.25936
+          },
+          {
+            "ratio": 0.382,
+            "price": 71.37032
+          },
+          {
+            "ratio": 0.5,
+            "price": 71.46000000000001
+          },
+          {
+            "ratio": 0.618,
+            "price": 71.54968
+          },
+          {
+            "ratio": 0.786,
+            "price": 71.67736000000001
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: downtrend (9 swing highs, 7 swing lows).",
+        "Price is below its 50-bar average.",
+        "Resistance trendline with 4 touches is intact.",
+        "InverseHeadAndShoulders (bullish, 90% conf) - breakout confirmed.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-26T22:24:26.711801+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "SHORT",
+      "setup": "ChartSignal_15m_BBReversionShort",
+      "regime": "MEAN_REVERSION_RANGE",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 0,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 46.18012380572671,
+        "macd_hist": 0.004052771903898633,
+        "vpin": 0.21,
+        "cvd_buy_ratio": 60.5,
+        "htf_aligned": 0.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 1.7,
+        "composite_score": 4.66,
+        "conviction_score": 5.0,
+        "top_pattern_conf": 85.0,
+        "patterns_confirmed": 1.0,
+        "kalman_trend": -0.0
+      }
+    },
+    "peak_price": 70.935,
+    "peak_gross_pnl": 0.03795,
+    "peak_kept_pct": 40.6
+  },
+  {
+    "trade_id": "c1ebca067ba04f8280be3ebc1b0ba835",
+    "code_version": "v2-supervisor",
+    "time": "22:55:31",
+    "open_time": "2026-11-26T22:48:31.119591+00:00",
+    "close_time": "2026-11-26 22:55:31",
+    "instrument_id": "DOGE-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "ChartSignal_15m_EngulfingLong",
+    "regime": "BULLISH_TREND",
+    "action": "CLOSED_LONG",
+    "quantity": 230.0,
+    "entry_price": 0.05669,
+    "exit_price": 0.05644,
+    "gross_pnl": -0.0575,
+    "fees_usd": 0.01301,
+    "realized_pnl": -0.07051,
+    "pnl_pct": -0.5408,
+    "initial_risk_usd": 0.13225,
+    "status": "LOSS",
+    "trigger": "GUARDIAN_DEAD_TRADE_CUT (-0.39R, net=$-0.07, mfe=+0.00R after 7m, EMA9<EMA21 & <VWAP, Macro/HTF BULLISH/BEARISH_TREND)",
+    "price_source": "binance_ws",
+    "stop_loss": 0.05611499999999999,
+    "take_profit": 0.05781499999999999,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 0.05669,
+      "atr": 3.2142857142858065e-05,
+      "structure": "DOWNTREND",
+      "bias": "NEUTRAL",
+      "levels": [
+        {
+          "price": 0.056602000000000006,
+          "low": 0.05648,
+          "high": 0.05675,
+          "touches": 5,
+          "recency": 0.8907563025210085,
+          "kind": "support",
+          "strength": 5.89,
+          "last_time": 1795732500
+        },
+        {
+          "price": 0.057013,
+          "low": 0.05693,
+          "high": 0.05711,
+          "touches": 10,
+          "recency": 0.5546218487394958,
+          "kind": "resistance",
+          "strength": 10.55,
+          "last_time": 1795730100
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "resistance",
+          "touches": 3,
+          "x1": 1795727880,
+          "y1": 0.05709,
+          "x2": 1795733280,
+          "y2": 0.057060967741935475,
+          "slope_pct_per_bar": -0.0005650387899131006,
+          "anchors": [
+            1795727880,
+            1795728900,
+            1795729740
+          ]
+        }
+      ],
+      "patterns": [],
+      "fib": {
+        "direction": "DOWN",
+        "from_time": 1795728900,
+        "from_price": 0.05711,
+        "to_time": 1795732500,
+        "to_price": 0.05648,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 0.05662868
+          },
+          {
+            "ratio": 0.382,
+            "price": 0.05672066
+          },
+          {
+            "ratio": 0.5,
+            "price": 0.056795
+          },
+          {
+            "ratio": 0.618,
+            "price": 0.056869340000000004
+          },
+          {
+            "ratio": 0.786,
+            "price": 0.05697518
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: downtrend (7 swing highs, 8 swing lows).",
+        "Price is above its 50-bar average.",
+        "Resistance trendline with 3 touches is intact.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-26T22:48:31.121437+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "LONG",
+      "setup": "ChartSignal_15m_EngulfingLong",
+      "regime": "BULLISH_TREND",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 1,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 38.89703506242038,
+        "macd_hist": -5.373017050882435e-05,
+        "vpin": 0.527,
+        "cvd_buy_ratio": 46.3,
+        "htf_aligned": 1.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 1.06,
+        "composite_score": 2.88,
+        "conviction_score": 4.6,
+        "top_pattern_conf": 90.0,
+        "patterns_confirmed": 2.0,
+        "kalman_trend": 0.0
+      }
+    },
+    "peak_price": 0.05669,
+    "peak_gross_pnl": 0.0,
+    "peak_kept_pct": null
+  },
+  {
+    "trade_id": "f9f54eddd82241aa982c66972bb55b5d",
+    "code_version": "v2-supervisor",
+    "time": "19:18:21",
+    "open_time": "2026-11-26T16:01:03.456953+00:00",
+    "close_time": "2026-11-26 19:18:21",
+    "instrument_id": "AVAX-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "ChartSignal_15m_BBReversionLong",
+    "regime": "BULLISH_TREND",
+    "action": "CLOSED_LONG",
+    "quantity": 1.3,
+    "entry_price": 6.6,
+    "exit_price": 6.67,
+    "gross_pnl": 0.091,
+    "fees_usd": 0.008626,
+    "realized_pnl": 0.082375,
+    "pnl_pct": 0.9601,
+    "initial_risk_usd": 0.08905,
+    "status": "PROFIT",
+    "trigger": "STAGNANT_PROFIT_RECYCLE (+1.00R after 5961 ticks)",
+    "price_source": "binance_ws",
+    "stop_loss": 6.6446,
+    "take_profit": 6.7315,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 6.6,
+      "atr": 0.00585714285714291,
+      "structure": "UPTREND",
+      "bias": "BULLISH",
+      "levels": [
+        {
+          "price": 6.593,
+          "low": 6.583,
+          "high": 6.6,
+          "touches": 4,
+          "recency": 0.9663865546218487,
+          "kind": "support",
+          "strength": 4.97,
+          "last_time": 1795708560
+        },
+        {
+          "price": 6.5494,
+          "low": 6.535,
+          "high": 6.562,
+          "touches": 5,
+          "recency": 0.8235294117647058,
+          "kind": "support",
+          "strength": 5.82,
+          "last_time": 1795707540
+        },
+        {
+          "price": 6.628666666666667,
+          "low": 6.62,
+          "high": 6.637,
+          "touches": 3,
+          "recency": 0.2605042016806723,
+          "kind": "resistance",
+          "strength": 3.26,
+          "last_time": 1795703520
+        },
+        {
+          "price": 6.6530000000000005,
+          "low": 6.651,
+          "high": 6.655,
+          "touches": 2,
+          "recency": 0.13445378151260504,
+          "kind": "resistance",
+          "strength": 2.13,
+          "last_time": 1795702620
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "support",
+          "touches": 2,
+          "x1": 1795705680,
+          "y1": 6.47,
+          "x2": 1795708800,
+          "y2": 6.5924516129032265,
+          "slope_pct_per_bar": 0.03639627062870838,
+          "anchors": [
+            1795705680,
+            1795707540
+          ]
+        },
+        {
+          "kind": "resistance",
+          "touches": 2,
+          "x1": 1795705020,
+          "y1": 6.6,
+          "x2": 1795708800,
+          "y2": 6.5903898305084745,
+          "slope_pct_per_bar": -0.002311248073959798,
+          "anchors": [
+            1795705020,
+            1795708560
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "name": "DoubleTop",
+          "direction": "BEARISH",
+          "confidence_pct": 70.0,
+          "neckline": 6.54,
+          "target": 6.51,
+          "breakout_confirmed": false
+        }
+      ],
+      "fib": {
+        "direction": "DOWN",
+        "from_time": 1795702260,
+        "from_price": 6.655,
+        "to_time": 1795705680,
+        "to_price": 6.47,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 6.51366
+          },
+          {
+            "ratio": 0.382,
+            "price": 6.5406699999999995
+          },
+          {
+            "ratio": 0.5,
+            "price": 6.5625
+          },
+          {
+            "ratio": 0.618,
+            "price": 6.5843300000000005
+          },
+          {
+            "ratio": 0.786,
+            "price": 6.61541
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: uptrend (8 swing highs, 7 swing lows).",
+        "Price is above its 50-bar average.",
+        "Support trendline with 2 touches is intact.",
+        "Resistance trendline with 2 touches is intact.",
+        "DoubleTop (bearish, 70% conf) - not yet confirmed.",
+        "Chart-derived idea: LONG to the nearest resistance, R:R 1.55 (below the 1.8 minimum - skip)."
+      ],
+      "plan": {
+        "side": "LONG",
+        "entry": 6.6,
+        "stop": 6.581535714285715,
+        "target": 6.628666666666667,
+        "rr": 1.55,
+        "worth_taking": false
+      },
+      "captured_at": "2026-11-26T16:01:03.477907+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "LONG",
+      "setup": "ChartSignal_15m_BBReversionLong",
+      "regime": "BULLISH_TREND",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 0,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 41.921779032279964,
+        "macd_hist": -0.00726743719641449,
+        "vpin": 0.215,
+        "cvd_buy_ratio": 45.0,
+        "htf_aligned": 0.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 1.46,
+        "composite_score": 4.56,
+        "conviction_score": 5.0,
+        "top_pattern_conf": 90.0,
+        "patterns_confirmed": 2.0,
+        "kalman_trend": 0.0
+      }
+    },
+    "peak_price": 6.6685,
+    "peak_gross_pnl": 0.08905,
+    "peak_kept_pct": 102.2
+  },
+  {
+    "trade_id": "8959bdf6601e4db09f776dbe3e38644c",
+    "code_version": "v2-supervisor",
+    "time": "22:32:47",
+    "open_time": "2026-11-25T19:30:37+00:00",
+    "close_time": "2026-11-25 22:32:47",
+    "instrument_id": "BNB-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "ManualOrExecution",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_SHORT",
+    "quantity": 0.01,
+    "entry_price": 553.86,
+    "exit_price": 552.71,
+    "gross_pnl": 0.0115,
+    "fees_usd": 0.005533,
+    "realized_pnl": 0.005967,
+    "pnl_pct": 0.1077,
+    "initial_risk_usd": null,
+    "status": "PROFIT",
+    "trigger": "SHORT_STOP_LOSS_HIT ($552.53 >= SL $552.53)",
+    "price_source": "binance_ws",
+    "stop_loss": 552.53,
+    "take_profit": 542.7828000000001,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 551.245,
+    "peak_gross_pnl": 0.02615,
+    "peak_kept_pct": 44.0
+  },
+  {
+    "trade_id": "2bb624c3fa8e4bcea0bc63d0c4289af1",
+    "code_version": "v2-supervisor",
+    "time": "21:07:28",
+    "open_time": "2026-11-25T17:15:35+00:00",
+    "close_time": "2026-11-25 21:07:28",
+    "instrument_id": "XRP-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "ManualOrExecution",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_SHORT",
+    "quantity": 29.0,
+    "entry_price": 0.9181,
+    "exit_price": 0.9464,
+    "gross_pnl": -0.8207,
+    "fees_usd": 0.027035,
+    "realized_pnl": -0.847735,
+    "pnl_pct": -3.184,
+    "initial_risk_usd": null,
+    "status": "LOSS",
+    "trigger": "SHORT_STOP_LOSS_HIT ($0.94610 >= SL $0.92728)",
+    "price_source": "binance_ws",
+    "stop_loss": 0.927281,
+    "take_profit": 0.899738,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 0.9181,
+    "peak_gross_pnl": 0.0,
+    "peak_kept_pct": null
+  },
+  {
+    "trade_id": "6901eba4299a450b9796f183b66d2595",
+    "code_version": "v2-supervisor",
+    "time": "14:08:18",
+    "open_time": "2026-11-25T13:48:11.913693+00:00",
+    "close_time": "2026-11-25 14:08:18",
+    "instrument_id": "BNB-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "TrendPullbackShort",
+    "regime": "DAY_TRADE_MOMENTUM",
+    "action": "CLOSED_SHORT",
+    "quantity": 0.03,
+    "entry_price": 535.87,
+    "exit_price": 534.81,
+    "gross_pnl": 0.0318,
+    "fees_usd": 0.01606,
+    "realized_pnl": 0.01574,
+    "pnl_pct": 0.0979,
+    "initial_risk_usd": 0.18945000000000162,
+    "status": "PROFIT",
+    "trigger": "SHORT_STOP_LOSS_HIT ($534.64 >= SL $534.53)",
+    "price_source": "binance_ws",
+    "stop_loss": 534.53,
+    "take_profit": 513.5350000000001,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 535.87,
+      "atr": 1.0349999999999926,
+      "structure": "RANGE",
+      "bias": "NEUTRAL",
+      "levels": [
+        {
+          "price": 535.54,
+          "low": 535.21,
+          "high": 535.87,
+          "touches": 2,
+          "recency": 0.9159663865546218,
+          "kind": "support",
+          "strength": 2.92,
+          "last_time": 1795613820
+        },
+        {
+          "price": 539.4635294117647,
+          "low": 537.4,
+          "high": 541.41,
+          "touches": 17,
+          "recency": 0.9411764705882353,
+          "kind": "resistance",
+          "strength": 17.94,
+          "last_time": 1795614000
+        }
+      ],
+      "trendlines": [],
+      "patterns": [
+        {
+          "name": "HeadAndShoulders",
+          "direction": "BEARISH",
+          "confidence_pct": 75.0,
+          "neckline": 535.54,
+          "target": 529.67,
+          "breakout_confirmed": false
+        },
+        {
+          "name": "InverseHeadAndShoulders",
+          "direction": "BULLISH",
+          "confidence_pct": 75.0,
+          "neckline": 541.02,
+          "target": 546.83,
+          "breakout_confirmed": false
+        },
+        {
+          "name": "DoubleTop",
+          "direction": "BEARISH",
+          "confidence_pct": 70.0,
+          "neckline": 535.21,
+          "target": 531.02,
+          "breakout_confirmed": false
+        },
+        {
+          "name": "DescendingTriangle",
+          "direction": "BEARISH",
+          "confidence_pct": 70.0,
+          "neckline": 535.21,
+          "target": 529.01,
+          "breakout_confirmed": false
+        }
+      ],
+      "fib": {
+        "direction": "DOWN",
+        "from_time": 1795613340,
+        "from_price": 541.41,
+        "to_time": 1795614360,
+        "to_price": 532.97,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 534.96184
+          },
+          {
+            "ratio": 0.382,
+            "price": 536.19408
+          },
+          {
+            "ratio": 0.5,
+            "price": 537.19
+          },
+          {
+            "ratio": 0.618,
+            "price": 538.18592
+          },
+          {
+            "ratio": 0.786,
+            "price": 539.60384
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: range (8 swing highs, 11 swing lows).",
+        "Price is below its 50-bar average.",
+        "HeadAndShoulders (bearish, 75% conf) - not yet confirmed.",
+        "InverseHeadAndShoulders (bullish, 75% conf) - not yet confirmed.",
+        "DoubleTop (bearish, 70% conf) - not yet confirmed.",
+        "DescendingTriangle (bearish, 70% conf) - not yet confirmed.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-25T13:48:11.918800+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "SHORT",
+      "setup": "TrendPullbackShort",
+      "regime": "DAY_TRADE_MOMENTUM",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 11,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 46.22995060242,
+        "macd_hist": 0.029093078067770173,
+        "vpin": 0.111,
+        "cvd_buy_ratio": 43.3,
+        "htf_aligned": 1.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 1.02,
+        "composite_score": 6.11,
+        "conviction_score": 5.0,
+        "top_pattern_conf": 75.0,
+        "patterns_confirmed": 0.0,
+        "kalman_trend": -1.0
+      }
+    },
+    "peak_price": 532.715,
+    "peak_gross_pnl": 0.09465,
+    "peak_kept_pct": 33.6
+  },
+  {
+    "trade_id": "1225e1bb88d84ed3bfb6f0e187f05724",
+    "code_version": "v2-supervisor",
+    "time": "14:02:07",
+    "open_time": "2026-11-25T14:00:45.787806+00:00",
+    "close_time": "2026-11-25 14:02:07",
+    "instrument_id": "XAU-USD",
+    "asset_class": "futures",
+    "setup": "AI_Vision_15m",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 0.08,
+    "entry_price": 3486.8,
+    "exit_price": 3490.7,
+    "gross_pnl": 0.312,
+    "fees_usd": 0.11164,
+    "realized_pnl": 0.20036,
+    "pnl_pct": 0.0718,
+    "initial_risk_usd": 1.3463999999999943,
+    "status": "PROFIT",
+    "trigger": "STOP_LOSS_HIT ($3491.44 <= SL $3492.04)",
+    "price_source": "binance_fapi_cached",
+    "stop_loss": 3492.04,
+    "take_profit": 3524.84,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 3493.5,
+    "peak_gross_pnl": 0.536,
+    "peak_kept_pct": 58.2
+  },
+  {
+    "trade_id": "706ce7e0a29146c8a1d0f69abfe3ffb6",
+    "code_version": "v2-supervisor",
+    "time": "13:46:58",
+    "open_time": "2026-11-25T13:31:09.687150+00:00",
+    "close_time": "2026-11-25 13:46:58",
+    "instrument_id": "BTC-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "ChartSignal_EngulfingShort",
+    "regime": "MEAN_REVERSION_RANGE",
+    "action": "CLOSED_SHORT",
+    "quantity": 0.0003,
+    "entry_price": 58473.34,
+    "exit_price": 58289.57,
+    "gross_pnl": 0.055131,
+    "fees_usd": 0.017514,
+    "realized_pnl": 0.037617,
+    "pnl_pct": 0.2144,
+    "initial_risk_usd": 0.2051504999999997,
+    "status": "PROFIT",
+    "trigger": "SHORT_STOP_LOSS_HIT ($58270.68 >= SL $58265.07)",
+    "price_source": "binance_ws",
+    "stop_loss": 58265.07,
+    "take_profit": 56024.094999999994,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 58473.34,
+      "atr": 83.13285714285666,
+      "structure": "UPTREND",
+      "bias": "NEUTRAL",
+      "levels": [
+        {
+          "price": 58669.97631578946,
+          "low": 58458.21,
+          "high": 58922.16,
+          "touches": 19,
+          "recency": 0.957983193277311,
+          "kind": "resistance",
+          "strength": 19.96,
+          "last_time": 1795613100
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "support",
+          "touches": 4,
+          "x1": 1795610520,
+          "y1": 58624.01,
+          "x2": 1795613400,
+          "y2": 58658.66333333333,
+          "slope_pct_per_bar": 0.0012314825349620195,
+          "anchors": [
+            1795610520,
+            1795611060,
+            1795611660,
+            1795612680
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "name": "InverseHeadAndShoulders",
+          "direction": "BULLISH",
+          "confidence_pct": 75.0,
+          "neckline": 58812.75,
+          "target": 59074.3,
+          "breakout_confirmed": false
+        },
+        {
+          "name": "DoubleBottom",
+          "direction": "BULLISH",
+          "confidence_pct": 70.0,
+          "neckline": 58897.3,
+          "target": 59194.01,
+          "breakout_confirmed": false
+        }
+      ],
+      "fib": {
+        "direction": "UP",
+        "from_time": 1795606260,
+        "from_price": 58456.25,
+        "to_time": 1795613100,
+        "to_price": 58922.16,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 58812.20524
+          },
+          {
+            "ratio": 0.382,
+            "price": 58744.182380000006
+          },
+          {
+            "ratio": 0.5,
+            "price": 58689.205
+          },
+          {
+            "ratio": 0.618,
+            "price": 58634.22762
+          },
+          {
+            "ratio": 0.786,
+            "price": 58555.95474
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: uptrend (9 swing highs, 10 swing lows).",
+        "Price is below its 50-bar average.",
+        "Support trendline with 4 touches is intact.",
+        "InverseHeadAndShoulders (bullish, 75% conf) - not yet confirmed.",
+        "DoubleBottom (bullish, 70% conf) - not yet confirmed.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-25T13:31:09.688250+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "SHORT",
+      "setup": "ChartSignal_EngulfingShort",
+      "regime": "MEAN_REVERSION_RANGE",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 0,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 42.39180631961069,
+        "macd_hist": 1.2911014685743751,
+        "vpin": 0.136,
+        "cvd_buy_ratio": 70.0,
+        "htf_aligned": 1.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 0.84,
+        "composite_score": 3.07,
+        "conviction_score": 4.7,
+        "top_pattern_conf": 75.0,
+        "patterns_confirmed": 0.0,
+        "kalman_trend": 1.0
+      }
+    },
+    "peak_price": 58098.72,
+    "peak_gross_pnl": 0.112386,
+    "peak_kept_pct": 49.1
+  },
+  {
+    "trade_id": "bd5739a40a824e35b607b52541607488",
+    "code_version": "v2-supervisor",
+    "time": "13:46:21",
+    "open_time": "2026-11-25T13:34:13.517906+00:00",
+    "close_time": "2026-11-25 13:46:21",
+    "instrument_id": "SOL-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_15m",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 4.38,
+    "entry_price": 67.37,
+    "exit_price": 66.78,
+    "gross_pnl": -2.5842,
+    "fees_usd": 0.293789,
+    "realized_pnl": -2.877989,
+    "pnl_pct": -0.9753,
+    "initial_risk_usd": 2.3587176,
+    "status": "LOSS",
+    "trigger": "STOP_LOSS_HIT ($66.7350 <= SL $66.8315)",
+    "price_source": "binance_ws",
+    "stop_loss": 66.83148,
+    "take_profit": 68.339336,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 67.475,
+    "peak_gross_pnl": 0.4599,
+    "peak_kept_pct": -561.9
+  },
+  {
+    "trade_id": "48b1c1d913c34e62bd621be77d86e53c",
+    "code_version": "v2-supervisor",
+    "time": "13:46:13",
+    "open_time": "2026-11-25T13:34:28.267379+00:00",
+    "close_time": "2026-11-25 13:46:13",
+    "instrument_id": "DOGE-USDT",
+    "asset_class": "crypto_spot",
+    "setup": "AI_Vision_15m",
+    "regime": "UNKNOWN",
+    "action": "CLOSED_LONG",
+    "quantity": 540.0,
+    "entry_price": 0.05333,
+    "exit_price": 0.05284,
+    "gross_pnl": -0.2646,
+    "fees_usd": 0.028666,
+    "realized_pnl": -0.293266,
+    "pnl_pct": -1.0183,
+    "initial_risk_usd": 0.2302776,
+    "status": "LOSS",
+    "trigger": "STOP_LOSS_HIT ($0.05289 <= SL $0.05290)",
+    "price_source": "binance_ws",
+    "stop_loss": 0.05290356,
+    "take_profit": 0.054265,
+    "entry_analysis": null,
+    "prediction": null,
+    "peak_price": 0.053395,
+    "peak_gross_pnl": 0.0351,
+    "peak_kept_pct": -753.8
+  },
+  {
     "trade_id": "d9e9b1c908f3439ba8af984ec5d0b276",
     "code_version": "v2-supervisor",
     "time": "13:31:37",

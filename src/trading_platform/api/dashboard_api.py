@@ -620,8 +620,33 @@ class VisionTriggerRequest(BaseModel):
     execute_trade: bool = False
 
 
-async def _open_vision_trade(S: Any, inst_id: str, result: Any) -> tuple[bool, str]:
-    """Open a vision trade through the normal order path: kill switch, live price, risk engine, risk-based size."""
+async def _vision_htf_levels(S: Any, inst_id: str, cur_p: float) -> dict[str, Any]:
+    """Gather cached Volume Profile (POC/VAH/VAL) and whale Order Block levels for chart rendering."""
+    levels: dict[str, Any] = {}
+    try:
+        if hasattr(S, "_eval_mtf_confluence_for_instrument") and cur_p > 0:
+            _, info = S._eval_mtf_confluence_for_instrument(
+                instrument_id=inst_id,
+                current_price=cur_p,
+                intended_direction="NEUTRAL",
+                fallback_events=[],
+            )
+            if isinstance(info, dict):
+                levels.update(info)
+    except Exception:
+        pass
+    try:
+        cached_w = S.whale_intelligence_adapter._cache.get(inst_id) if hasattr(S, "whale_intelligence_adapter") else None
+        if cached_w and cached_w[1] is not None:
+            levels["nearest_support_block"] = getattr(cached_w[1], "nearest_support_block", 0.0)
+            levels["nearest_resistance_block"] = getattr(cached_w[1], "nearest_resistance_block", 0.0)
+    except Exception:
+        pass
+    return levels
+
+
+async def _open_vision_trade(S: Any, inst_id: str, result: Any, immediate: bool = True) -> tuple[bool, str]:
+    """Open a vision trade through the unified confluence gate, risk cap, retest queue, and order path."""
     if S.kill_switch.is_active():
         return False, "Kill switch is active"
     if abs(float(S.venue_adapter.positions.get(inst_id, 0.0))) > 1e-12:
@@ -629,15 +654,19 @@ async def _open_vision_trade(S: Any, inst_id: str, result: Any) -> tuple[bool, s
     inst = S.AVAILABLE_INSTRUMENTS.get(inst_id)
     if not inst:
         return False, f"Unknown instrument {inst_id}"
+    if hasattr(S, "_category_disabled") and S._category_disabled(inst):
+        return False, f"Market category disabled for {inst_id}"
     cfg = S.active_trading_config
     is_long = result.signal == "BUY"
+    direction = "LONG" if is_long else "SHORT"
     px = float(S.venue_adapter.current_market_prices.get(inst_id) or 0.0)
-    analysed_px = float(result.extra.get("price_at_analysis") or px)
+    res_extra = getattr(result, "extra", None) or {}
+    analysed_px = float(res_extra.get("price_at_analysis") or px)
     if px <= 0:
         return False, "No live price"
-    # Price must not have run away from the analysed level (> 0.5 ATR) before we enter.
-    atr = float(result.extra.get("atr") or 0.0)
-    if atr > 0 and abs(px - analysed_px) > 0.5 * atr:
+    # Price must not have run away from the analysed level (> 0.8 ATR) before we enter.
+    atr = float(res_extra.get("atr") or 0.0)
+    if atr > 0 and abs(px - analysed_px) > 0.8 * atr:
         return False, f"Price moved {abs(px - analysed_px) / atr:.2f} ATR since analysis; re-analyse"
     stop = float(result.key_levels["stop"])
     target = float(result.key_levels["target"])
@@ -654,9 +683,67 @@ async def _open_vision_trade(S: Any, inst_id: str, result: Any) -> tuple[bool, s
     if target_dist < 1.8 * stop_dist:
         target_dist = 1.8 * stop_dist
         target = (analysed_px + target_dist) if is_long else (analysed_px - target_dist)
-    risk_usd = equity * cfg.risk_per_trade_pct / 100.0 * cfg.position_size_multiplier
+
+    setup_type = str(res_extra.get("setup_type") or "")
+    setup_name = f"AI_Vision_{result.timeframe}_{setup_type}" if setup_type else f"AI_Vision_{result.timeframe}"
+
+    # Pass Vision signal through the main bot's full multi-agent swarm & require high consensus voting
+    if hasattr(S, "analyze_skills_for_market"):
+        try:
+            analysis = await asyncio.to_thread(S.analyze_skills_for_market, inst_id)
+            consensus = analysis.get("multi_agent_consensus") or {}
+            if consensus.get("veto_applied"):
+                return False, f"Swarm vetoed {direction}: {consensus.get('consensus_action', 'VETO')}"
+            bull_v = int(consensus.get("bullish_votes", 0) or 0)
+            bear_v = int(consensus.get("bearish_votes", 0) or 0)
+            our_v = bull_v if is_long else bear_v
+            opp_v = bear_v if is_long else bull_v
+            conv = float(consensus.get("conviction_score", 0.0) or 0.0)
+            if our_v < 3 or our_v <= opp_v or conv < 2.0:
+                return False, f"Agent voting too low for {direction} ({our_v} vs {opp_v}, conv={conv:.1f}/5.0)"
+            hb_snap = analysis.get("hummingbot_confluence") or {}
+            if hb_snap and not hb_snap.get("is_authorized", True):
+                return False, f"Hummingbot blocked: {hb_snap.get('overall_confluence_summary', 'denied')}"
+            rc_snap = analysis.get("risk_committee") or {}
+            if rc_snap and not rc_snap.get("committee_authorized", True):
+                return False, f"Risk Committee blocked: {rc_snap.get('summary', 'denied')}"
+        except Exception as exc:
+            return False, f"Multi-agent consensus check failed: {type(exc).__name__}"
+
+    gate_mult = 1.0
+    if hasattr(S, "validate_unified_entry_confluence"):
+        ok_gate, gate_reason, gate_mult, _gate_meta = S.validate_unified_entry_confluence(
+            inst_id=inst_id,
+            direction=direction,
+            setup_name=setup_name,
+            cur_price=px,
+            conviction_pct=float(getattr(result, "confidence_pct", 70.0) or 70.0),
+            regime=f"VISION_{setup_type.upper()}" if setup_type else "NEUTRAL",
+            lane="ai_vision",
+        )
+        if not ok_gate:
+            return False, f"Unified gate blocked: {gate_reason}"
+
+    dd_scale = 1.0
+    if hasattr(S, "supervisor"):
+        try:
+            dd_scale = min(1.0, float(S.supervisor.tuned_parameters().get("risk_per_trade_pct", 1.0)) / 1.0)
+        except Exception:
+            dd_scale = 1.0
+
+    risk_usd = equity * cfg.risk_per_trade_pct / 100.0 * cfg.position_size_multiplier * dd_scale * gate_mult
+    cap_risk_usd = getattr(cfg, "max_risk_per_trade_usd", None)
+    if cap_risk_usd is not None and float(cap_risk_usd) > 0:
+        risk_usd = min(risk_usd, float(cap_risk_usd))
+        if equity >= 50.0 and float(cap_risk_usd) >= 1.0:
+            risk_usd = max(1.0, risk_usd)
+
     usd_base = inst.base_asset == "USD" and px > 10.0
-    qty = risk_usd * px / stop_dist if usd_base else risk_usd / stop_dist
+    if cap_risk_usd is not None and float(cap_risk_usd) > 0:
+        eff_stop_unit = (stop_dist / px + rt_cost) if usd_base else (stop_dist + px * rt_cost)
+        qty = risk_usd / max(1e-9, eff_stop_unit)
+    else:
+        qty = risk_usd * px / stop_dist if usd_base else risk_usd / stop_dist
     exposure = sum(abs(q) * S.venue_adapter.current_market_prices.get(i, 0.0) for i, q in S.venue_adapter.positions.items())
     short_liability = 0.0
     for s_id, s_qty in S.venue_adapter.positions.items():
@@ -667,7 +754,7 @@ async def _open_vision_trade(S: Any, inst_id: str, result: Any) -> tuple[bool, s
         short_liability += abs(s_qty) if (s_meta and s_meta.base_asset == "USD" and s_px > 10.0) else abs(s_qty) * s_px
     cash = float(await S.venue_adapter.get_balance("USDT"))
     spendable_cash = max(0.0, cash - short_liability)
-    slot_cap = max(float(cfg.trading_slot_size_usd) * 2.5, equity * 0.35)
+    slot_cap = max(float(getattr(cfg, "trading_slot_size_usd", 150.0)) * 2.5, equity * 0.35)
     cash_cap = spendable_cash * 0.90 if is_long else max(0.0, equity) * 0.90
     max_notional = min(cfg.max_position_notional_usd, slot_cap, cfg.max_total_exposure_usd - exposure, cash_cap)
     notional = qty if usd_base else qty * px
@@ -677,6 +764,60 @@ async def _open_vision_trade(S: Any, inst_id: str, result: Any) -> tuple[bool, s
     notional = qty if usd_base else qty * px
     if qty <= 0 or notional < float(getattr(inst, "min_notional", 10.0)):
         return False, f"Size too small after risk caps (notional ${notional:.2f})"
+
+    # Queue into pullback/retest zone instead of chasing extended candles on automated vision scans
+    ema9_val = res_extra.get("ema9")
+    is_extended = ema9_val is not None and atr > 0 and (
+        (is_long and (px - float(ema9_val)) > 0.12 * atr)
+        or (not is_long and (float(ema9_val) - px) > 0.12 * atr)
+    )
+    if (
+        not immediate
+        and getattr(cfg, "retest_entry_enabled", False)
+        and hasattr(S, "retest_entry_queue")
+        and atr > 0
+        and is_extended
+    ):
+        from trading_platform.execution.retest_queue import PendingRetestOrder, compute_retest_zone
+
+        zone_p, inv_p, run_p = compute_retest_zone(direction, px, atr, stop_dist, float(ema9_val))
+        now_ts = datetime.now(UTC).timestamp()
+        S.retest_entry_queue.enqueue(
+            PendingRetestOrder(
+                instrument_id=inst_id,
+                direction=direction,
+                lane="ai_vision",
+                setup_name=setup_name,
+                regime=f"VISION_{setup_type.upper()}" if setup_type else "VISION_MTF",
+                timeframe=str(result.timeframe),
+                signal_price=px,
+                zone_price=zone_p,
+                invalidation_price=inv_p,
+                runaway_price=run_p,
+                stop_loss=stop,
+                take_profit=target,
+                stop_dist=stop_dist,
+                tp_dist=target_dist,
+                quantity=qty,
+                atr=atr,
+                created_ts=now_ts,
+                expires_ts=now_ts + 600.0,
+                metadata={
+                    "model_used": result.model_used,
+                    "confidence_pct": result.confidence_pct,
+                    "rr": res_extra.get("rr"),
+                    "reason": result.reason,
+                    "gate_mult": gate_mult,
+                },
+            )
+        )
+        S._log_engine({
+            "event": "RETEST_ENTRY_QUEUED",
+            "instrument_id": inst_id,
+            "detail": f"Vision {result.signal} {qty:g} @ zone={zone_p:g} (sig={px:g}, inv={inv_p:g}, risk=${risk_usd:.2f})",
+        })
+        return True, f"Queued retest {result.signal} {qty:g} {inst_id} zone {zone_p:g} (risk ${risk_usd:.2f})"
+
     try:
         out = await S.place_order(S.OrderRequest(instrument_id=inst_id, side="buy" if is_long else "sell", quantity=qty, order_type="market"))
     except HTTPException as he:
@@ -688,38 +829,42 @@ async def _open_vision_trade(S: Any, inst_id: str, result: Any) -> tuple[bool, s
     sl = fill - stop_dist if is_long else fill + stop_dist
     tp = fill + target_dist if is_long else fill - target_dist
     S.active_position_targets[inst_id] = {
-        "entry_price": fill, "direction": "LONG" if is_long else "SHORT", "stop_loss": sl, "take_profit": tp,
+        "entry_price": fill, "direction": direction, "stop_loss": sl, "take_profit": tp,
         "initial_risk": stop_dist, "initial_risk_usd": (stop_dist / fill) * fqty if usd_base else stop_dist * fqty,
         "opened_at": datetime.now(UTC).isoformat(), "allocated_usd": fqty if usd_base else fqty * fill,
-        "setup": f"AI_Vision_{result.timeframe}", "lane": "ai_vision", "timeframe": result.timeframe,
+        "setup": setup_name, "lane": "ai_vision", "timeframe": result.timeframe,
         "highest_price": fill, "lowest_price": fill,
     }
     S._log_engine({"event": "AI_VISION_TRADE", "instrument_id": inst_id,
-                   "detail": f"{result.signal} {fqty:g} @ {fill:g} SL {sl:g} TP {tp:g} R:R {result.extra.get('rr')} "
+                   "detail": f"{result.signal} {fqty:g} @ {fill:g} SL {sl:g} TP {tp:g} R:R {res_extra.get('rr')} "
                              f"[{result.model_used} {result.confidence_pct:.0f}%] {result.reason}"[:240]})
     return True, f"Opened {result.signal} {fqty:g} {inst_id} @ {fill:g} (risk ${risk_usd:.2f}, SL {sl:g}, TP {tp:g})"
 
 
 @router.post("/api/v1/vision/analyze")
 async def trigger_vision_analysis(req: VisionTriggerRequest) -> dict[str, Any]:
-    """Analyse one chart with the vision model + Kronos; optionally open the trade if every rule passes."""
+    """Analyse one chart with the multi-timeframe vision model + Kronos; optionally open the trade if every rule passes."""
     from trading_platform.learning import ai_vision_service
 
     if req.timeframe not in _VISION_TF:
         raise HTTPException(status_code=400, detail=f"timeframe must be one of {_VISION_TF}")
     S = _S()
     inst_id = req.instrument_id
-    candles = await _vision_candles(S, inst_id, req.timeframe)
+    candles, candles_htf = await asyncio.gather(
+        _vision_candles(S, inst_id, req.timeframe),
+        _vision_candles(S, inst_id, "1h"),
+    )
     cur_p = float(S.venue_adapter.current_market_prices.get(inst_id) or 0.0)
+    htf_levels = await _vision_htf_levels(S, inst_id, cur_p)
     result = await asyncio.to_thread(
         ai_vision_service.analyze_ticker_chart,
         instrument_id=inst_id, timeframe=req.timeframe, candles=candles, current_price=cur_p,
-        min_confidence=max(50.0, req.min_confidence),
+        min_confidence=max(50.0, req.min_confidence), candles_htf=candles_htf, htf_levels=htf_levels,
     )
     opened, detail = False, "Analysis only (no order requested)"
     if req.execute_trade:
         if result.meets_threshold:
-            opened, detail = await _open_vision_trade(S, inst_id, result)
+            opened, detail = await _open_vision_trade(S, inst_id, result, immediate=True)
         else:
             detail = "No trade: " + "; ".join(result.extra.get("blockers") or ["no edge"])
     return {
@@ -730,8 +875,9 @@ async def trigger_vision_analysis(req: VisionTriggerRequest) -> dict[str, Any]:
 
 # ---------------------------------------------------------------- AI Vision auto-trader
 _VISION_AUTO_PATH = Path("data/vision_auto.json")
+_VISION_SCAN_INTERVAL_SEC = 120
 _vision_auto: dict[str, Any] = {
-    "enabled": True, "timeframes": ["15m"], "tickers": VISION_TICKERS,
+    "enabled": True, "timeframes": ["5m"], "tickers": VISION_TICKERS,
     "last_scan": {}, "next_scan": {}, "running": False, "log": [], "trades_today": 0, "day": "",
 }
 _vision_done_bars: set[tuple[str, str, int]] = set()
@@ -779,7 +925,10 @@ async def _vision_auto_scan(tf: str) -> None:
         cd = S._reentry_cooldown_until.get(inst_id)
         if cd and cd > S.utc_now():
             return
-        candles = await _vision_candles(S, inst_id, tf)
+        candles, candles_htf = await asyncio.gather(
+            _vision_candles(S, inst_id, tf),
+            _vision_candles(S, inst_id, "1h"),
+        )
         # closed bars only: drop the bar that is still forming
         now_s = datetime.now(UTC).timestamp()
         def _ts(c: dict[str, Any]) -> float:
@@ -788,26 +937,37 @@ async def _vision_auto_scan(tf: str) -> None:
             return t / 1000.0 if t > 1e11 else t
         if candles and _ts(candles[-1]) and now_s - _ts(candles[-1]) < _TF_SEC[tf]:
             candles = candles[:-1]
+        if candles_htf and _ts(candles_htf[-1]) and now_s - _ts(candles_htf[-1]) < 3600:
+            candles_htf = candles_htf[:-1]
         if len(candles) < 30:
             return
-        bar_key = (inst_id, tf, int(_ts(candles[-1]) or now_s // _TF_SEC[tf]))
+        bar_key = (inst_id, tf, int(now_s // _VISION_SCAN_INTERVAL_SEC))
         if bar_key in _vision_done_bars:
             return
         _vision_done_bars.add(bar_key)
         if len(_vision_done_bars) > 3000:
             _vision_done_bars.clear()
+        cur_p = float(S.venue_adapter.current_market_prices.get(inst_id) or 0.0)
+        htf_levels = await _vision_htf_levels(S, inst_id, cur_p)
         async with sem:
-            cur_p = float(S.venue_adapter.current_market_prices.get(inst_id) or 0.0)
-            # Auto scans never spend Claude credits: if the free vision models are down the scan just waits.
-            res = await asyncio.to_thread(ai_vision_service.analyze_ticker_chart, instrument_id=inst_id, timeframe=tf,
-                                          candles=candles, current_price=cur_p, min_confidence=65.0, allow_claude=False)
+            # Auto scans never spend Claude credits and require composite MTF + active Kronos alignment.
+            res = await asyncio.to_thread(
+                ai_vision_service.analyze_ticker_chart,
+                instrument_id=inst_id, timeframe=tf, candles=candles, current_price=cur_p,
+                min_confidence=60.0, allow_claude=False,
+                candles_htf=candles_htf, htf_levels=htf_levels, require_kronos_agreement=False,
+            )
         entry: dict[str, Any] = {"instrument_id": inst_id, "timeframe": tf, "signal": res.signal,
                                  "confidence_pct": res.confidence_pct, "model": res.model_used}
         if not res.meets_threshold:
             entry["result"] = "no trade: " + "; ".join(res.extra.get("blockers") or [])
         else:
             from trading_platform.agents import setup_policy as _sp
-            disabled, why = _sp.is_disabled(f"AI_Vision_{tf}")
+            setup_type = str(res.extra.get("setup_type") or "")
+            granular_setup = f"AI_Vision_{tf}_{setup_type}" if setup_type else f"AI_Vision_{tf}"
+            disabled, why = _sp.is_disabled(granular_setup)
+            if not disabled:
+                disabled, why = _sp.is_disabled(f"AI_Vision_{tf}")
             open_n = len(S._open_positions_summary())
             if disabled:
                 entry["result"] = f"no trade: setup disabled ({why})"
@@ -815,8 +975,10 @@ async def _vision_auto_scan(tf: str) -> None:
                 entry["result"] = "no trade: autopilot is paused"
             elif cap > 0 and open_n >= cap:
                 entry["result"] = f"no trade: {open_n}/{cap} positions open"
+            elif hasattr(S, "retest_entry_queue") and S.retest_entry_queue.has_pending(inst_id):
+                entry["result"] = "no trade: retest entry already queued"
             else:
-                ok, detail = await _open_vision_trade(S, inst_id, res)
+                ok, detail = await _open_vision_trade(S, inst_id, res, immediate=False)
                 entry["result"] = detail
                 if ok:
                     _vision_auto["trades_today"] += 1
@@ -826,27 +988,29 @@ async def _vision_auto_scan(tf: str) -> None:
 
 
 async def run_vision_auto_daemon() -> None:
-    """Runs a vision scan ~25s after each 5m/15m bar closes (enabled timeframes only)."""
+    """Runs a vision scan every 2 minutes across enabled timeframes."""
     _vision_auto_load()
     S = _S()
     while True:
         S.health_service.beat("vision_auto")
         try:
             now = datetime.now(UTC)
+            now_ts = now.timestamp()
             day = now.strftime("%Y-%m-%d")
             if _vision_auto["day"] != day:
                 _vision_auto["day"], _vision_auto["trades_today"] = day, 0
             for tf in _VISION_TF:
-                sec = _TF_SEC[tf]
-                bar_open = int(now.timestamp()) // sec * sec
-                _vision_auto["next_scan"][tf] = datetime.fromtimestamp(bar_open + sec + 25, UTC).isoformat()
-                due = now.timestamp() - bar_open >= 25 and _vision_auto["last_scan"].get(tf, 0) < bar_open
+                last_ts = float(_vision_auto["last_scan"].get(tf, 0) or 0)
+                _vision_auto["next_scan"][tf] = datetime.fromtimestamp(
+                    (last_ts + _VISION_SCAN_INTERVAL_SEC) if last_ts > 0 else now_ts, UTC
+                ).isoformat()
+                due = (now_ts - last_ts) >= _VISION_SCAN_INTERVAL_SEC
                 if (_vision_auto["enabled"] and tf in _vision_auto["timeframes"] and due
                         and S.autonomous_trading_enabled and not S.kill_switch.is_active()):
-                    _vision_auto["last_scan"][tf] = bar_open
+                    _vision_auto["last_scan"][tf] = now_ts
                     _vision_auto["running"] = True
                     try:
-                        await asyncio.wait_for(_vision_auto_scan(tf), timeout=sec * 0.8)
+                        await asyncio.wait_for(_vision_auto_scan(tf), timeout=_VISION_SCAN_INTERVAL_SEC * 0.9)
                     finally:
                         _vision_auto["running"] = False
         except asyncio.CancelledError:

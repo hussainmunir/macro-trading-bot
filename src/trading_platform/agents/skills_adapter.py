@@ -403,6 +403,7 @@ MEAN_REVERSION_SETUP_PREFIXES: tuple[str, ...] = (
     "FairValueGapFill",
     "FluxLiquiditySweep",
     "FluxFVGRetest",
+    "ICT_SweepMSS_FVG",
 )
 TREND_SETUP_PREFIXES: tuple[str, ...] = (
     "TrendContinuation",
@@ -420,6 +421,7 @@ TREND_SETUP_PREFIXES: tuple[str, ...] = (
     "OrderBlockRetest",
     "BreakOfStructure",
     "FluxSuperTrendVolume",
+    "ICT_OTE_",
 )
 RANGE_REGIMES: tuple[str, ...] = ("MEAN_REVERSION_RANGE", "NEUTRAL")
 
@@ -1237,6 +1239,29 @@ def evaluate_entry_timing(
     )
     if closes and highs and lows and opens:
         candidates.extend(evaluate_chart_indicator_signals(closes, highs, lows, opens))
+    if closes and highs and lows:
+        try:
+            from trading_platform.features.ict_strategies import evaluate_ict_strategies
+            ict_sigs = evaluate_ict_strategies(
+                closes=closes,
+                highs=highs,
+                lows=lows,
+                opens=opens,
+                atr=float(indicators.get("atr_14", 0.0) or 0.0),
+                htf_1h_trend=htf_1h,
+            )
+            for s in ict_sigs:
+                candidates.append(
+                    EntrySignal(
+                        triggered=True,
+                        setup_name=str(s["setup_name"]),
+                        direction=str(s["direction"]),
+                        suggested_entry_price=float(s["suggested_entry_price"]),
+                        reason=str(s["reason"]),
+                    )
+                )
+        except Exception:
+            pass
     if domain_agent is not None:
         candidates = domain_agent.filter_candidates(candidates)
     blocked: list[str] = []

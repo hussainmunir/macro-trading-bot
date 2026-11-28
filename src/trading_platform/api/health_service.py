@@ -392,7 +392,7 @@ class HealthService:
 
 
 # ---------------------------------------------------------------------- feed supervision
-def attach_feed_checks(svc: HealthService, fm: Any, quote_stale_after: float = 90.0) -> None:
+def attach_feed_checks(svc: HealthService, fm: Any, quote_stale_after: float = 45.0) -> None:
     """Watch every websocket adapter and the context poller of a MarketFeedManager and heal them."""
     from trading_platform.common.models import utc_now
 
@@ -400,6 +400,12 @@ def attach_feed_checks(svc: HealthService, fm: Any, quote_stale_after: float = 9
                 "bitfinex_ws": fm.bitfinex_ws, "gateio_ws": fm.gateio_ws}
 
     async def restart_adapter(ad: Any) -> None:
+        refresh_fn = getattr(ad, "refresh_quotes_via_rest", None)
+        if callable(refresh_fn):
+            try:
+                await refresh_fn()
+            except Exception:  # noqa: BLE001
+                pass
         try:
             await ad.stop()
         except Exception:  # noqa: BLE001 - a dead task re-raises its old error on await
@@ -428,7 +434,7 @@ def attach_feed_checks(svc: HealthService, fm: Any, quote_stale_after: float = 9
         return f"Binance quotes frozen for {newest:.0f}s" if newest > quote_stale_after else None
 
     svc.add_check("feed:binance_quotes", quotes_frozen, lambda: restart_adapter(adapters["binance_ws"]),
-                  critical=True, heal_cooldown=60.0)
+                  critical=True, heal_cooldown=25.0)
 
     def poller_dead() -> str | None:
         task = getattr(fm, "_polling_task", None)

@@ -52,8 +52,12 @@ ROUND_TRIP_COST_PCT = 2 * COST_PER_SIDE  # 0.30%
 RISK_USD_PER_TRADE = 5.0  # 0.5% of $1000
 from trading_platform.features.pattern_engine import chart_pattern_scanner as _PATTERN_SCANNER  # noqa: E402
 
-MAX_HOLD_MIN = 45
-EVAL_STEP = 2  # evaluate every 2nd closed 1m bar when flat (documented speed tradeoff)
+PRIMARY_INTERVAL = "15m"
+PRIMARY_BAR_SEC = 900
+PRIMARY_DAYS = 90
+HTF_DAYS = 120
+MAX_HOLD_MIN = 240
+EVAL_STEP = 1  # evaluate every closed 15m bar when flat to match live 15m primary scanner
 
 BINANCE_BASE = "https://api.binance.com/api/v3/klines"
 UA = "research-bot/1.0 (+offline validation script)"
@@ -118,8 +122,8 @@ def _fetch_klines(symbol: str, interval: str, days: int) -> list[list]:
 
 def load_symbol_data(symbol: str) -> tuple[dict, dict]:
     print(f"[{symbol}] loading klines...", flush=True)
-    m1 = _fetch_klines(symbol, "1m", 30)
-    h1 = _fetch_klines(symbol, "1h", 60)
+    m1 = _fetch_klines(symbol, PRIMARY_INTERVAL, PRIMARY_DAYS)
+    h1 = _fetch_klines(symbol, "1h", HTF_DAYS)
 
     def to_arrays(rows: list[list]) -> dict:
         o = np.array([float(r[1]) for r in rows], dtype=np.float64)
@@ -445,7 +449,7 @@ def run_symbol(symbol: str) -> list[dict]:
                 # ticks_held is compared against harvest_after_ticks/stagnant_after_ticks,
                 # which live increments ~once/second. Our "ticks" here are 1-min closed
                 # bars, so scale by 60 to keep the same wall-clock thresholds as live.
-                ticks_held=int(pos["ticks"]) * 60,
+                ticks_held=int(pos["ticks"]) * PRIMARY_BAR_SEC,
                 initial_risk=risk,
                 round_trip_cost_pct=ROUND_TRIP_COST_PCT,
             )
@@ -476,7 +480,7 @@ def run_symbol(symbol: str) -> list[dict]:
                 exit_price = bar_c
 
             pos["ticks"] += 1
-            held_sec = pos["ticks"] * 60.0
+            held_sec = pos["ticks"] * float(PRIMARY_BAR_SEC)
             sign = 1.0 if is_long else -1.0
             unreal_r = sign * (bar_c - entry_price) / risk
             mfe_r = ((pos["highest"] - entry_price) if is_long else (entry_price - pos["lowest"])) / risk
@@ -505,7 +509,7 @@ def run_symbol(symbol: str) -> list[dict]:
                 })
                 in_position = False
                 pos = None
-                cooldown_until_idx = i + (15 if pnl_r < 0 else 3)
+                cooldown_until_idx = i + (3 if pnl_r < 0 else 1)
             i += 1
             continue
 
@@ -771,9 +775,9 @@ def main() -> None:
 
     runtime_s = time.time() - t0
 
-    report: dict = {"runtime_seconds": round(runtime_s, 1), "eval_step": EVAL_STEP,
-                     "total_trades": len(all_trades), "by_setup": {}, "by_setup_regime": {},
-                     "by_symbol": {}}
+    report: dict = {"runtime_seconds": round(runtime_s, 1), "primary_timeframe": PRIMARY_INTERVAL,
+                     "eval_step": EVAL_STEP, "total_trades": len(all_trades),
+                     "by_setup": {}, "by_setup_regime": {}, "by_symbol": {}}
 
     def group(keyfn):
         groups: dict[str, list[dict]] = {}
@@ -840,7 +844,7 @@ def main() -> None:
     md_lines = [
         "# Setup Validation Report", "",
         f"Runtime: {runtime_s/60:.1f} min. Total trades: {len(all_trades)}. "
-        f"Eval step: every {EVAL_STEP} closed 1m bar(s) when flat.",
+        f"Eval step: every {EVAL_STEP} closed {PRIMARY_INTERVAL} bar(s) when flat.",
         "",
         "## Limitations",
         "- Orderbook OBI/CVD/whale walls, funding, and news inputs are unavailable offline and treated as neutral/absent.",

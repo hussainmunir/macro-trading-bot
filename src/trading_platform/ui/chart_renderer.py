@@ -55,6 +55,26 @@ def _chart_rsi(prices: list[float], period: int = 14) -> list[float | None]:
     return rsi_vals
 
 
+def _chart_vwap(bars: list[dict[str, Any]]) -> list[float | None]:
+    """Cumulative typical-price volume-weighted average price across visible bars."""
+    pv_sum = 0.0
+    v_sum = 0.0
+    out: list[float | None] = []
+    for b in bars:
+        h = float(b.get("high", 0.0) or 0.0)
+        l = float(b.get("low", 0.0) or 0.0)
+        c = float(b.get("close", 0.0) or 0.0)
+        v = float(b.get("volume", 0.0) or 0.0)
+        if v > 0.0 and c > 0.0:
+            tp = (h + l + c) / 3.0 if (h > 0.0 and l > 0.0) else c
+            pv_sum += tp * v
+            v_sum += v
+            out.append(pv_sum / v_sum)
+        else:
+            out.append(pv_sum / v_sum if v_sum > 0.0 else None)
+    return out
+
+
 def render_candlestick_chart_png(
     candles: list[dict[str, Any]],
     ticker: str,
@@ -91,6 +111,8 @@ def render_candlestick_chart_png(
     red_bear = (239, 68, 68)
     ema9_col = (56, 189, 248)    # Cyan
     ema21_col = (251, 191, 36)   # Amber
+    ema50_col = (148, 163, 184)  # Slate/Indigo
+    vwap_col = (245, 158, 11)    # Gold
     bb_col = (168, 85, 247)      # Purple
     rsi_col = (244, 114, 182)    # Pink
 
@@ -150,6 +172,8 @@ def render_candlestick_chart_png(
     # Calculate indicators
     ema9 = _chart_ema(all_closes, 9)[warm:]
     ema21 = _chart_ema(all_closes, 21)[warm:]
+    ema50 = _chart_ema(all_closes, 50)[warm:]
+    vwap_vals = _chart_vwap(bars)
     rsi14 = _chart_rsi(all_closes, 14)[warm:]
 
     # 1. Volume Histogram (subtle at bottom of main chart)
@@ -205,15 +229,21 @@ def render_candlestick_chart_png(
             bot_b = top_b + 1.0  # At least 1px height
         draw.rectangle([(x - bar_width / 2, top_b), (x + bar_width / 2, bot_b)], fill=col)
 
-    # 4. EMA 9 & EMA 21 Overlays
+    # 4. EMA 9, EMA 21, EMA 50 & VWAP Overlays
+    ema50_pts = [(idx_to_x(i), p_to_y_clip(v)) for i, v in enumerate(ema50) if v is not None]
+    if len(ema50_pts) >= 2:
+        draw.line(ema50_pts, fill=ema50_col, width=2)
     ema9_pts = [(idx_to_x(i), p_to_y_clip(v)) for i, v in enumerate(ema9) if v is not None]
     ema21_pts = [(idx_to_x(i), p_to_y_clip(v)) for i, v in enumerate(ema21) if v is not None]
     if len(ema9_pts) >= 2:
         draw.line(ema9_pts, fill=ema9_col, width=2)
     if len(ema21_pts) >= 2:
         draw.line(ema21_pts, fill=ema21_col, width=2)
+    vwap_pts = [(idx_to_x(i), p_to_y_clip(v)) for i, v in enumerate(vwap_vals) if v is not None]
+    for i in range(1, len(vwap_pts), 2):
+        draw.line([vwap_pts[i - 1], vwap_pts[i]], fill=vwap_col, width=2)
 
-    # 5. Analysis Drawings (Support/Resistance, Order Blocks, Liquidity Sweeps)
+    # 5. Analysis Drawings (Support/Resistance, POC/VAH/VAL, Order Blocks, Liquidity Sweeps)
     # Default Auto S/R Lines from recent high/low clusters if none provided
     if analysis_drawings is None:
         analysis_drawings = [
@@ -223,12 +253,33 @@ def render_candlestick_chart_png(
         ]
 
     for d in analysis_drawings:
-        dtype = d.get("type")
+        dtype = str(d.get("type") or "").lower()
         p = float(d.get("price") or 0.0)
+        p_lo = float(d.get("price_low") or 0.0)
+        p_hi = float(d.get("price_high") or 0.0)
         label = str(d.get("label") or "")
+
+        if dtype == "poc":
+            d_col = (250, 204, 21)
+        elif dtype in ("vah", "val"):
+            d_col = (96, 165, 250)
+        elif dtype in ("order_block", "fvg"):
+            d_col = (239, 68, 68) if "resist" in label.lower() or "bear" in label.lower() or "supply" in label.lower() else (16, 185, 129)
+        elif "resist" in dtype or "resist" in label.lower():
+            d_col = (239, 68, 68)
+        else:
+            d_col = (16, 185, 129)
+
+        if p_lo > 0 and p_hi > p_lo and p_hi >= y_min and p_lo <= y_max:
+            y1 = p_to_y_clip(p_hi)
+            y2 = p_to_y_clip(p_lo)
+            draw.rectangle([(chart_left, y1), (chart_right, max(y1 + 2, y2))], outline=d_col, width=1)
+            if label:
+                draw.text((chart_left + 10, max(chart_top + 2, y1 - 12)), f"[{label}]", fill=d_col)
+            continue
+
         if p > 0 and y_min <= p <= y_max:
             y = p_to_y(p)
-            d_col = (239, 68, 68) if "resist" in dtype or "resist" in label.lower() else (16, 185, 129)
             # Dashed line
             for dash_x in range(int(chart_left), int(chart_right), 12):
                 draw.line([(dash_x, y), (min(chart_right, dash_x + 6), y)], fill=d_col, width=1)
@@ -311,8 +362,10 @@ def render_candlestick_chart_png(
 
     # Legend
     draw.text((chart_left + 350, 10), "EMA(9)", fill=ema9_col)
-    draw.text((chart_left + 415, 10), "EMA(21)", fill=ema21_col)
-    draw.text((chart_left + 485, 10), "Bollinger(20,2)", fill=bb_col)
+    draw.text((chart_left + 405, 10), "EMA(21)", fill=ema21_col)
+    draw.text((chart_left + 465, 10), "EMA(50)", fill=ema50_col)
+    draw.text((chart_left + 525, 10), "VWAP", fill=vwap_col)
+    draw.text((chart_left + 575, 10), "BB(20,2)", fill=bb_col)
 
     now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     draw.text((chart_right - 180, 10), now_utc, fill=text_muted)
@@ -322,6 +375,56 @@ def render_candlestick_chart_png(
 
     buf = io.BytesIO()
     img.save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
+def render_mtf_composite_chart_png(
+    candles_htf: list[dict[str, Any]],
+    candles_ltf: list[dict[str, Any]],
+    ticker: str,
+    htf_label: str = "1h",
+    ltf_label: str = "15m",
+    width: int = 1100,
+    height: int = 760,
+    htf_drawings: list[dict[str, Any]] | None = None,
+    ltf_drawings: list[dict[str, Any]] | None = None,
+    dark_mode: bool = True,
+) -> bytes:
+    """Render stacked HTF macro context (top) + execution chart (bottom) PNG composite."""
+    htf_h = int(height * 0.38)
+    ltf_h = height - htf_h
+
+    top_bytes = render_candlestick_chart_png(
+        candles=candles_htf,
+        ticker=f"{ticker} [{htf_label} MACRO]",
+        timeframe=htf_label,
+        width=width,
+        height=htf_h,
+        analysis_drawings=htf_drawings,
+        signals=[],
+        dark_mode=dark_mode,
+    )
+    bot_bytes = render_candlestick_chart_png(
+        candles=candles_ltf,
+        ticker=f"{ticker} [{ltf_label} EXEC]",
+        timeframe=ltf_label,
+        width=width,
+        height=ltf_h,
+        analysis_drawings=ltf_drawings,
+        dark_mode=dark_mode,
+    )
+
+    bg_color = (13, 17, 23) if dark_mode else (255, 255, 255)
+    div_color = (64, 76, 92) if dark_mode else (200, 206, 214)
+    composite = Image.new("RGB", (width, height), color=bg_color)
+    with Image.open(io.BytesIO(top_bytes)) as top_img, Image.open(io.BytesIO(bot_bytes)) as bot_img:
+        composite.paste(top_img, (0, 0))
+        composite.paste(bot_img, (0, htf_h))
+    draw = ImageDraw.Draw(composite)
+    draw.line([(0, htf_h), (width, htf_h)], fill=div_color, width=2)
+
+    buf = io.BytesIO()
+    composite.save(buf, format="PNG", optimize=True)
     return buf.getvalue()
 
 

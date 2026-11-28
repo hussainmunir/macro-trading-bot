@@ -1,0 +1,264 @@
+{
+  "status": "idle",
+  "cycles": 1515,
+  "last_run_at": "2026-11-28T23:50:59.351498+00:00",
+  "last_tune_at": "2026-11-26T23:54:30.891518+00:00",
+  "observations": [
+    {
+      "at": "2026-11-28T23:50:59.374887+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:50:59.351934+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "6 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:48:59.338783+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:48:59.318599+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "6 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:46:59.301975+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:46:59.284747+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:44:59.277377+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:44:59.258695+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:42:59.255671+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:42:59.233887+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:40:59.219599+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:40:59.199059+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:38:59.184051+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:38:59.161218+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:36:59.150827+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:36:59.128840+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:34:59.119126+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:34:59.096566+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:32:59.089075+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:32:59.061465+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:30:59.048891+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:30:59.029848+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:28:59.026079+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:28:59.000777+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:26:58.994593+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:26:58.968832+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:24:58.952387+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:24:58.934661+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-28T23:22:58.925846+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-28T23:22:58.908737+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    }
+  ],
+  "actions": [
+    {
+      "at": "2026-11-27T17:24:15.095719+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=16.6s)"
+    },
+    {
+      "at": "2026-11-27T17:12:12.997033+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=22.0s)"
+    },
+    {
+      "at": "2026-11-27T17:02:11.220507+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=15.2s)"
+    },
+    {
+      "at": "2026-11-27T16:52:10.071655+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=17.3s)"
+    },
+    {
+      "at": "2026-11-27T16:50:09.256661+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=16.2s)"
+    },
+    {
+      "at": "2026-11-27T16:38:05.793937+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=31.0s)"
+    },
+    {
+      "at": "2026-11-27T16:34:02.588081+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=15.9s)"
+    },
+    {
+      "at": "2026-11-27T15:45:59.855694+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=15.4s)"
+    },
+    {
+      "at": "2026-11-26T23:54:30.899064+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 73.0 -> 75.0 (loss streak=10, net10=$-17.06)"
+    },
+    {
+      "at": "2026-11-26T23:38:30.498170+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 71.0 -> 73.0 (loss streak=10, net10=$-17.06)"
+    },
+    {
+      "at": "2026-11-26T23:22:30.164447+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 69.0 -> 71.0 (loss streak=10, net10=$-17.06)"
+    },
+    {
+      "at": "2026-11-26T23:06:40.217947+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 67.0 -> 69.0 (loss streak=10, net10=$-17.06)"
+    },
+    {
+      "at": "2026-11-26T22:50:39.718818+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 65.0 -> 67.0 (loss streak=10, net10=$-17.06)"
+    },
+    {
+      "at": "2026-11-26T22:34:39.440991+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 63.0 -> 65.0 (loss streak=10, net10=$-17.06)"
+    },
+    {
+      "at": "2026-11-26T22:18:39.171982+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 61.0 -> 63.0 (loss streak=10, net10=$-17.06)"
+    },
+    {
+      "at": "2026-11-26T22:02:38.904072+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 59.0 -> 61.0 (loss streak=10, net10=$-17.06)"
+    },
+    {
+      "at": "2026-11-26T21:46:38.142499+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 57.0 -> 59.0 (loss streak=10, net10=$-17.06)"
+    },
+    {
+      "at": "2026-11-26T21:30:28.300913+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 55.0 -> 57.0 (loss streak=10, net10=$-17.06)"
+    }
+  ],
+  "ai_models": {
+    "available": 9,
+    "down": 6,
+    "total": 17
+  },
+  "ledger_summary": {
+    "recent_10_wr_pct": 0.0,
+    "recent_10_net_usd": -17.06
+  },
+  "vision_summary": {
+    "recent": 12,
+    "holds": 11,
+    "low_vote_blocks": 0
+  }
+}

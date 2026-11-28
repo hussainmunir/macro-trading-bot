@@ -388,13 +388,13 @@ def detect_chart_indicator_signals_on_bars(
             if e9[i - 1] <= e21[i - 1] and e9[i] > e21[i] and (rv is None or 46.0 <= rv <= 70.0):
                 matched_name = f"ChartSignal_{timeframe}_EMACrossLong"
                 direction = "LONG"
-                reason = f"[{timeframe}] Chart BUY Indicator ({tag}): EMA(9) crossed above EMA(21) (RSI={rv:.1f if rv is not None else 50.0})"
+                reason = f"[{timeframe}] Chart BUY Indicator ({tag}): EMA(9) crossed above EMA(21) (RSI={(rv if rv is not None else 50.0):.1f})"
                 target_bar_ts = closed[i].ts
                 break
             elif e9[i - 1] >= e21[i - 1] and e9[i] < e21[i] and (rv is None or 30.0 <= rv <= 54.0):
                 matched_name = f"ChartSignal_{timeframe}_EMACrossShort"
                 direction = "SHORT"
-                reason = f"[{timeframe}] Chart SELL Indicator ({tag}): EMA(9) crossed below EMA(21) (RSI={rv:.1f if rv is not None else 50.0})"
+                reason = f"[{timeframe}] Chart SELL Indicator ({tag}): EMA(9) crossed below EMA(21) (RSI={(rv if rv is not None else 50.0):.1f})"
                 target_bar_ts = closed[i].ts
                 break
 
