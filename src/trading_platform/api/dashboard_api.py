@@ -534,7 +534,8 @@ def swing_lane() -> dict[str, Any]:
                      "position": ("LONG" if qty > 0 else "SHORT") if held else None, "setup": tg.get("setup") if held else None,
                      "entry": entry or None, "price": px or None, "pnl_pct": round(pnl, 2) if pnl is not None else None,
                      "opened_at": tg.get("opened_at") if held else None, "stop_loss": tg.get("stop_loss") if held else None,
-                     "wait_for_cross": (st.get("wait_for_cross") or {}).get(inst_id) == sig["direction"]})
+                     "wait_for_cross": (st.get("wait_for_cross") or {}).get(inst_id) == sig["direction"],
+                     "last_result": (st.get("last_result") or {}).get(inst_id)})
     return {"setup": S.DAILY_TREND_SETUP, "rule": "SMA10 vs SMA50 on completed daily closes, long and short; exit on the opposite cross",
             "max_positions": S.MAX_SWING_POSITIONS, "disaster_stop_pct": S.SWING_DISASTER_STOP_PCT * 100.0,
             "disabled": disabled, "disabled_reason": why, "ran_at": st.get("ran_at"), "last_run_date": st.get("last_run_date"),

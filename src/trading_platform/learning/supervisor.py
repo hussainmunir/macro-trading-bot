@@ -350,12 +350,16 @@ class LiveLearningSupervisor:
 
     # -------------------------------------------------------------- decisions
     def evaluate_entry(
-        self, setup: str, regime: str, instrument_id: str, direction: str, asset_class: str
+        self, setup: str, regime: str, instrument_id: str, direction: str, asset_class: str,
+        check_instrument: bool = True,
     ) -> EntryDecision:
+        """check_instrument=False skips the per-coin gate: a strategy on another timeframe (the daily swing
+        lane) must not be blocked because intraday setups lost on that coin; its own setup keys still apply."""
         with self._lock:
             size, reasons = 1.0, []
             setup_key = f"setup::{setup}::{regime}"
-            for key in (setup_key, f"setup_all::{setup}", f"instrument::{instrument_id}"):
+            keys = [setup_key, f"setup_all::{setup}"] + ([f"instrument::{instrument_id}"] if check_instrument else [])
+            for key in keys:
                 g = self._refresh_gate(key)
                 if g["status"] in ("disabled", "cooldown"):
                     return EntryDecision(False, 0.0, f"{key} {g['status']} ({g['reason']}) until {g['until']}")

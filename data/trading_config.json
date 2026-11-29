@@ -24,7 +24,7 @@
   "high_conviction_boost": true,
   "high_conviction_max_risk_pct": 2.0,
   "position_size_multiplier": 3.0,
-  "max_risk_per_trade_usd": 2.0,
+  "max_risk_per_trade_usd": 4.0,
   "max_net_loss_usd": 2.5,
   "partial_take_profit_enabled": true,
   "retest_entry_enabled": false

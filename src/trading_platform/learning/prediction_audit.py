@@ -105,7 +105,7 @@ def model_is_usable(path: Path | str = DEFAULT_PATH, max_age_s: float = 300.0) -
     return True, f"prediction audit: {v} (n={doc.get('scored')}, skill={doc.get('skill')})"
 
 
-def feature_is_antipredictive(feature: str, min_n: int = 50, r_max: float = -0.25,
+def feature_is_antipredictive(feature: str, min_n: int = 50, r_max: float = -0.15,
                               path: Path | str = DEFAULT_PATH, max_age_s: float = 900.0) -> bool:
     """True when a recent audit shows this feature correlating NEGATIVELY with winning on enough trades.
 

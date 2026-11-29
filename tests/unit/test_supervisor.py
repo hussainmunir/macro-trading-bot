@@ -189,3 +189,12 @@ def test_pooled_record_is_backfilled_from_existing_state(tmp_path: Path) -> None
     again = LiveLearningSupervisor(state_path=sup.state_path, events_path=sup.events_path)
     pooled = again.state["stats"]["setup_all::S"]
     assert pooled["n"] == 6 and pooled["wins"] == 3 and abs(pooled["sum_r"] + 1.5) < 1e-9
+
+
+def test_swing_lane_can_skip_the_per_coin_gate(tmp_path: Path) -> None:
+    sup = LiveLearningSupervisor(tmp_path / "state.json", tmp_path / "events.jsonl")
+    sup._disable("instrument::BNB-USDT", "probation_failed", {})
+    assert not sup.evaluate_entry("Intraday", "NEUTRAL", "BNB-USDT", "SHORT", "crypto").allowed
+    assert sup.evaluate_entry("DailyTrend_MA10x50", "DAILY_TREND", "BNB-USDT", "SHORT", "crypto", check_instrument=False).allowed
+    sup._disable("setup_all::DailyTrend_MA10x50", "probation_failed", {})  # the lane's own record still counts
+    assert not sup.evaluate_entry("DailyTrend_MA10x50", "DAILY_TREND", "BNB-USDT", "SHORT", "crypto", check_instrument=False).allowed

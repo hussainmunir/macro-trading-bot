@@ -3,9 +3,11 @@
   "generated_from": "data/research/setup_validation.json",
   "setups": {
     "DailyTrend_MA10x50": {
-      "status": "DISABLE",
-      "evidence": "Disabled: bypasses Kronos 30m forecast, Domain Agents, 13-agent consensus, and Groq AI gate; opens blind 20%-SL correlated crypto shorts at daily lows.",
-      "date": "2026-11-19"
+      "status": "ENABLE",
+      "evidence": "Re-enabled by operator 2026-11-29: only positive live setup (8 trades, 75% win, PF 1.55); holdout +34.5%/yr at 1x costs, +31.4% at 2x vs buy-and-hold -35.3%.",
+      "date": "2026-11-29",
+      "last_changed_at": "2026-11-29T00:09:59.118797+00:00",
+      "source": "operator"
     },
     "BollingerMeanReversionShort": {
       "status": "DISABLE",
@@ -169,10 +171,10 @@
     },
     "Sub1m_MicroMomentum": {
       "status": "DISABLE",
-      "evidence": "live paper ledger: trades=114 winrate=42.1% PF=0.16 net=$-26.08 fees=$15.79 (last 30d, 2026-11-15)",
-      "date": "2026-11-15",
-      "last_changed_at": "2026-11-15T21:39:45.665962+00:00",
-      "source": "live_ledger"
+      "evidence": "live paper ledger: net -27 USD, negative expectancy (component audit 2026-11-29)",
+      "date": "2026-11-29",
+      "last_changed_at": "2026-11-28T23:52:18.022069+00:00",
+      "source": "operator"
     },
     "OpeningRangeBreakout": {
       "status": "DISABLE",
@@ -381,6 +383,13 @@
       "status": "ENABLE",
       "evidence": "Operator enabled ICT/SMC strategy (OTE Discount/Premium, Sweep+MSS+FVG, Killzones).",
       "date": "2026-11-28",
+      "source": "operator"
+    },
+    "AI_Vision_15m": {
+      "status": "DISABLE",
+      "evidence": "live paper ledger: 22 trades, net -39 USD, PF 0.07 (component audit 2026-11-29)",
+      "date": "2026-11-29",
+      "last_changed_at": "2026-11-28T23:52:18.022069+00:00",
       "source": "operator"
     }
   }

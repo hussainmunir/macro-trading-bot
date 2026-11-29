@@ -122,3 +122,40 @@ def test_policy_switch_turns_lane_off(env: dict[str, Any], monkeypatch: pytest.M
     monkeypatch.setattr(setup_policy, "is_disabled", lambda name: (name == srv.DAILY_TREND_SETUP, "test"))
     assert asyncio.run(srv.run_daily_trend_lane())["status"] == "disabled"
     assert not srv.venue_adapter.positions
+
+
+def test_refused_entry_is_explained_and_retried_hourly(env: dict[str, Any], lane_enabled: None, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A transient gate refusal must be visible on the swing panel and retried within the day, not tomorrow."""
+    monkeypatch.setattr(srv, "fetch_candles_for_instrument", lambda inst, limit=80, timeframe="1m": _daily("up") if inst == INST else None)
+    monkeypatch.setattr(srv, "autonomous_trading_enabled", True)
+    monkeypatch.setattr(srv, "_daily_trend_state", {"last_run_date": None, "next_try_after": 0.0, "signals": {}, "ran_at": None})
+    blocked = {"v": True}
+    monkeypatch.setattr(srv, "validate_unified_entry_confluence",
+                        lambda **kw: (False, "Supervisor portfolio guard: test", 0.0, {"code": "PORTFOLIO_BLOCK"}) if blocked["v"] else (True, "", 1.0, {}))
+
+    out = asyncio.run(srv.run_daily_trend_lane())
+    assert out["opened"] == [] and out["refused"] == [INST]
+    assert srv._daily_trend_state["last_result"][INST]["code"] == "PORTFOLIO_BLOCK"
+    assert asyncio.run(srv.run_daily_trend_lane())["status"] == "skipped"  # not every tick
+    assert srv._daily_trend_state["next_try_after"] > srv.time.time() + 3000
+
+    blocked["v"] = False
+    srv._daily_trend_state["next_try_after"] = 0.0  # an hour later
+    out = asyncio.run(srv.run_daily_trend_lane())
+    assert out["opened"] == [INST] and srv._daily_trend_state["last_result"][INST]["code"] == "SIGNAL_TAKEN"
+    assert asyncio.run(srv.run_daily_trend_lane())["status"] == "skipped"  # filled: back to once per day
+
+
+def test_real_gate_lets_a_swing_entry_through(env: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
+    """End to end with the REAL confluence gate (only the policy and config are pinned)."""
+    from trading_platform.agents import setup_policy
+
+    monkeypatch.setattr(setup_policy, "is_disabled", lambda name: (False, ""))
+    monkeypatch.setattr(srv, "active_trading_config", srv.TradingConfigPayload(max_risk_per_trade_usd=50.0, max_net_loss_usd=50.0))
+    monkeypatch.setattr(srv, "fetch_candles_for_instrument", lambda inst, limit=80, timeframe="1m": _daily("up") if inst == INST else None)
+    monkeypatch.setattr(srv, "autonomous_trading_enabled", True)
+    monkeypatch.setattr(srv, "_daily_trend_state", {"last_run_date": None, "next_try_after": 0.0, "signals": {}, "ran_at": None})
+    out = asyncio.run(srv.run_daily_trend_lane())
+    why = srv._daily_trend_state.get("last_result", {}).get(INST)
+    assert out["opened"] == [INST], why
+    assert srv.active_position_targets[INST]["lane"] == "swing"

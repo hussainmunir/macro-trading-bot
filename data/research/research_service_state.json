@@ -2797,19 +2797,29 @@
    "changes": [],
    "trigger": "scheduled",
    "error": null
+  },
+  {
+   "run_id": "20261129T054355Z",
+   "started_at": "2026-11-29T05:43:55.296408+00:00",
+   "finished_at": "2026-11-29T05:48:52.870846+00:00",
+   "status": "completed",
+   "total_trades": 4047,
+   "changes": [],
+   "trigger": "scheduled",
+   "error": null
   }
  ],
  "status": "idle",
  "last_run": {
-  "run_id": "20261128T234051Z",
-  "started_at": "2026-11-28T23:40:51.958697+00:00",
-  "finished_at": "2026-11-28T23:43:51.983081+00:00",
+  "run_id": "20261129T054355Z",
+  "started_at": "2026-11-29T05:43:55.296408+00:00",
+  "finished_at": "2026-11-29T05:48:52.870846+00:00",
   "status": "completed",
-  "total_trades": 4284,
-  "runtime_seconds": 75.4,
+  "total_trades": 4047,
+  "runtime_seconds": 141.4,
   "changes": [],
   "error": null
  },
- "next_run_at": "2026-11-29T05:43:51.985403+00:00",
+ "next_run_at": "2026-11-29T11:48:52.877127+00:00",
  "current_run": null
 }

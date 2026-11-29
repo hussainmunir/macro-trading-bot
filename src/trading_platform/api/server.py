@@ -1292,7 +1292,9 @@ def compute_equity() -> float:
     for i, q in venue_adapter.positions.items():
         if abs(q) < 1e-12:
             continue
-        px = venue_adapter.current_market_prices.get(i, 0.0)
+        px = float(venue_adapter.current_market_prices.get(i, 0.0) or 0.0)
+        if px <= 0:
+            px = float((active_position_targets.get(i) or {}).get('entry_price') or _benchmark_market_prices.get(i, 0.0) or 0.0)
         inst = AVAILABLE_INSTRUMENTS.get(i)
         if inst and inst.base_asset == "USD" and px > 10.0:
             equity += q
@@ -5846,6 +5848,7 @@ async def _scan_one_instrument(inst_id: str, scan_semaphore: asyncio.Semaphore) 
 # -------------------------------------------------------------------------
 DAILY_TREND_SETUP = "DailyTrend_MA10x50"
 DAILY_TREND_FAST, DAILY_TREND_SLOW = 10, 50
+SWING_ENTRY_RETRY_S = 3600.0  # retry refused swing entries hourly while slots are free
 MAX_SWING_POSITIONS = 3
 SWING_DISASTER_STOP_PCT = 0.20  # safety net only; the research ran without a stop and flips on the cross
 _daily_trend_state: dict[str, Any] = {"last_run_date": None, "next_try_after": 0.0, "signals": {}, "ran_at": None}
@@ -5886,13 +5889,19 @@ def daily_trend_signal(closes: list[float]) -> tuple[str | None, float]:
     return ("LONG" if fast > slow else "SHORT"), abs(fast / slow - 1.0)
 
 
+def _swing_note(inst_id: str, code: str, reason: str) -> None:
+    """Scan note that also survives the intraday scan overwriting it: the swing panel shows why a signal was not taken."""
+    _note(inst_id, code, reason)
+    _daily_trend_state.setdefault("last_result", {})[inst_id] = {"code": code, "reason": reason, "at": utc_now().isoformat()}
+
+
 async def _open_swing_position(inst_id: str, sig: dict[str, Any]) -> bool:
     inst = AVAILABLE_INSTRUMENTS[inst_id]
     direction = str(sig["direction"])
     is_long = direction == "LONG"
     live_p, _src = await asyncio.to_thread(get_live_price, inst_id)
     if live_p is None:
-        _note(inst_id, "NO_PRICE", "Daily trend: no fresh real price - entry skipped.")
+        _swing_note(inst_id, "NO_PRICE", "Daily trend: no fresh real price - entry skipped.")
         return False
     ok_gate, gate_reason, gate_mult, _gate_meta = validate_unified_entry_confluence(
         inst_id=inst_id,
@@ -5904,7 +5913,7 @@ async def _open_swing_position(inst_id: str, sig: dict[str, Any]) -> bool:
         lane="swing",
     )
     if not ok_gate:
-        _note(inst_id, str(_gate_meta.get("code") or "PORTFOLIO_BLOCK"), gate_reason)
+        _swing_note(inst_id, str(_gate_meta.get("code") or "PORTFOLIO_BLOCK"), gate_reason)
         return False
     exposure = sum(abs(q) * venue_adapter.current_market_prices.get(i, 0.0) for i, q in venue_adapter.positions.items())
     cash_now = await venue_adapter.get_balance("USDT")
@@ -5919,13 +5928,13 @@ async def _open_swing_position(inst_id: str, sig: dict[str, Any]) -> bool:
     ) * gate_mult
     qty = _floor_to_step(notional / live_p, inst.lot_size)
     if qty <= 0 or qty * live_p < getattr(inst, "min_notional", 10.0) * 1.5:
-        _note(inst_id, "SIZE_TOO_SMALL", "Daily trend: slot below the venue minimum (never inflated).")
+        _swing_note(inst_id, "SIZE_TOO_SMALL", "Daily trend: slot below the venue minimum (never inflated).")
         return False
     try:
         result = await place_order(OrderRequest(instrument_id=inst_id, side="buy" if is_long else "sell", quantity=qty, order_type="market"))
     except HTTPException as he:
         _log_engine({"event": "AUTO_ORDER_REFUSED", "instrument_id": inst_id, "detail": f"{DAILY_TREND_SETUP}: {he.detail}"})
-        _note(inst_id, "ORDER_REFUSED", f"Order refused: {str(he.detail)[:100]}")
+        _swing_note(inst_id, "ORDER_REFUSED", f"Order refused: {str(he.detail)[:100]}")
         return False
     if result.get("status") != "executed":
         return False
@@ -5962,7 +5971,7 @@ async def _open_swing_position(inst_id: str, sig: dict[str, Any]) -> bool:
         "signal_strength": round(float(sig.get("strength", 0.0)), 5), "vol_scale": vol_scale,
     }
     save_persistent_positions()
-    _note(inst_id, "SIGNAL_TAKEN", f"Opened {direction} on {DAILY_TREND_SETUP} (daily SMA10/50 cross).")
+    _swing_note(inst_id, "SIGNAL_TAKEN", f"Opened {direction} on {DAILY_TREND_SETUP} (daily SMA10/50 cross).")
     _log_engine({"event": "SWING_ENTRY", "instrument_id": inst_id,
                  "detail": f"{direction} {DAILY_TREND_SETUP} @ {fill:g} SL={sl:g} TP={tp:g} strength={sig.get('strength', 0.0):.4f}"})
     alerts_mod.raise_alert("trade", "info", f"Opened {direction} {inst_id}",
@@ -6021,6 +6030,7 @@ async def run_daily_trend_lane(force: bool = False) -> dict[str, Any]:
             closed.append(inst_id)
 
     opened: list[str] = []
+    refused: list[str] = []
     n_swing = sum(1 for i, tg in active_position_targets.items()
                   if tg.get("lane") == "swing" and abs(venue_adapter.positions.get(i, 0.0)) > 1e-12)
     waiting: dict[str, str] = st.setdefault("wait_for_cross", {})
@@ -6030,13 +6040,22 @@ async def run_daily_trend_lane(force: bool = False) -> dict[str, Any]:
         if n_swing >= MAX_SWING_POSITIONS:
             break
         if abs(venue_adapter.positions.get(inst_id, 0.0)) > 1e-12:
+            _daily_trend_state.setdefault("last_result", {})[inst_id] = {"code": "POSITION_OPEN", "reason": "Another position already holds this coin.", "at": now.isoformat()}
             continue  # an intraday position (or an already-aligned swing one) owns this coin
         if waiting.get(inst_id) == sig["direction"]:
+            _daily_trend_state.setdefault("last_result", {})[inst_id] = {"code": "WAIT_FOR_CROSS", "reason": "Exited on this cross; waiting for a fresh one.", "at": now.isoformat()}
             continue  # stopped out on this same cross; wait for a fresh signal
         if await _open_swing_position(inst_id, sig):
             n_swing += 1
             opened.append(inst_id)
-    out = {"status": "ok", "signals": len(signals), "opened": opened, "closed": closed, "swing_positions": n_swing}
+        else:
+            refused.append(inst_id)
+    if refused and n_swing < MAX_SWING_POSITIONS:
+        # A gate refusal (drawdown guard, BTC leader, size...) is often transient: retry entries hourly, not tomorrow.
+        st["last_run_date"] = None
+        st["next_try_after"] = time.time() + SWING_ENTRY_RETRY_S
+    out = {"status": "ok", "signals": len(signals), "opened": opened, "closed": closed, "refused": refused,
+           "swing_positions": n_swing}
     logger.info(f"[daily_trend] {out}")
     return out
 
@@ -6075,7 +6094,8 @@ def validate_unified_entry_confluence(
     if not guard.allowed:
         return False, f"Supervisor portfolio guard: {guard.reason}", 0.0, {"code": "PORTFOLIO_BLOCK", "guard": guard}
 
-    decision = supervisor.evaluate_entry(setup_name, regime, inst_id, direction, asset_class)
+    decision = supervisor.evaluate_entry(setup_name, regime, inst_id, direction, asset_class,
+                                         check_instrument=(lane != "swing"))
     if not decision.allowed:
         return False, f"Supervisor blocked {setup_name}: {decision.reason}", 0.0, {"code": "SETUP_BLOCK", "decision": decision}
 
@@ -6507,7 +6527,8 @@ async def execute_autonomous_cycle() -> None:
                 inst_id, weekday_metals_focus=metals_focus, is_weekday=is_weekday
             )
             required_certainty = min(62.0, max(35.0, base_req + hurdle_delta))
-            if certainty_pct < required_certainty:
+            # Live audit: higher conviction has WON LESS often, so do not veto on it while that holds.
+            if certainty_pct < required_certainty and not _scores_antipredictive():
                 _note(
                     inst_id,
                     "LOW_CONVICTION",

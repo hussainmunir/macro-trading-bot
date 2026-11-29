@@ -35,8 +35,9 @@ from trading_platform.simulation.fill_model import (
 logger = logging.getLogger(__name__)
 
 DEFAULT_ROUND_TRIP_COST_PCT = 0.0035
-EARLY_LOCK_AT_R = 0.40
-LOCK_AT_R = 0.80
+# Raised 2026-11-29: live winners kept a median 32% of peak; give them room before locking.
+EARLY_LOCK_AT_R = 0.60
+LOCK_AT_R = 1.00
 TRAIL_AT_R = 1.50
 HARVEST_MIN_R = 1.0
 DYNAMIC_HARVEST_MIN_R = 1.2
