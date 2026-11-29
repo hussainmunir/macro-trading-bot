@@ -1857,3 +1857,5 @@
 {"time": "2026-11-29T06:07:04.567575+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 7/7 instruments failing on data (NO_PRICE)", "severity": "warning"}
 {"time": "2026-11-29T06:07:19.635334+00:00", "kind": "recovered", "component": "market_data", "detail": "was: 6/7 instruments failing on data (NO_PRICE)", "severity": "info"}
 {"time": "2026-11-29T07:10:13.039285+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~4.6s", "severity": "warning"}
+{"time": "2026-11-29T11:24:51.883151+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 4294967295", "severity": "critical"}
+{"time": "2026-11-29T21:17:04.196998+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~4.4s", "severity": "warning"}

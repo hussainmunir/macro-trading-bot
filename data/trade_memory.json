@@ -172,13 +172,13 @@
     },
     "ManualOrExecution::UNKNOWN": {
       "wins": 10,
-      "losses": 8,
-      "consecutive_losses": 1,
-      "total_pnl": -1.37,
+      "losses": 9,
+      "consecutive_losses": 2,
+      "total_pnl": -1.4,
       "cooldown_cycles": 0,
-      "n": 18,
-      "sum_pnl_pct": -4.6217,
-      "sumsq_pnl_pct": 21.870536710000007
+      "n": 19,
+      "sum_pnl_pct": -4.6521,
+      "sumsq_pnl_pct": 21.871460870000007
     },
     "Sub1m_MicroMomentum::BEARISH_TREND": {
       "wins": 7,
@@ -431,14 +431,14 @@
       "sumsq_pnl_pct": 13.44461897
     },
     "Pattern_ThreeCrowsExhaustionShort::MEAN_REVERSION_RANGE": {
-      "wins": 0,
+      "wins": 1,
       "losses": 2,
-      "consecutive_losses": 2,
-      "total_pnl": -0.35,
+      "consecutive_losses": 0,
+      "total_pnl": -0.15,
       "cooldown_cycles": 0,
-      "n": 2,
-      "sum_pnl_pct": -3.7277,
-      "sumsq_pnl_pct": 13.74817685
+      "n": 3,
+      "sum_pnl_pct": -3.457,
+      "sumsq_pnl_pct": 13.82145534
     },
     "TrendPullbackLong::BULLISH_TREND": {
       "wins": 0,
@@ -879,6 +879,46 @@
       "n": 1,
       "sum_pnl_pct": -1.209,
       "sumsq_pnl_pct": 1.4616810000000002
+    },
+    "Pattern_InsideBarBreakdownShort4h::BEARISH_TREND": {
+      "wins": 0,
+      "losses": 1,
+      "consecutive_losses": 1,
+      "total_pnl": -0.99,
+      "cooldown_cycles": 0,
+      "n": 1,
+      "sum_pnl_pct": -2.8246,
+      "sumsq_pnl_pct": 7.978365160000001
+    },
+    "Pattern_MorningStarReversalLong::BEARISH_TREND": {
+      "wins": 1,
+      "losses": 0,
+      "consecutive_losses": 0,
+      "total_pnl": 0.42,
+      "cooldown_cycles": 0,
+      "n": 1,
+      "sum_pnl_pct": 1.7559,
+      "sumsq_pnl_pct": 3.08318481
+    },
+    "ChartSignal_1h_EMACrossLong::BULLISH_TREND": {
+      "wins": 0,
+      "losses": 1,
+      "consecutive_losses": 1,
+      "total_pnl": -0.41,
+      "cooldown_cycles": 0,
+      "n": 1,
+      "sum_pnl_pct": -0.6462,
+      "sumsq_pnl_pct": 0.41757444
+    },
+    "ChartSignal_4h_EMACrossLong::BULLISH_TREND": {
+      "wins": 0,
+      "losses": 1,
+      "consecutive_losses": 1,
+      "total_pnl": -0.38,
+      "cooldown_cycles": 0,
+      "n": 1,
+      "sum_pnl_pct": -1.1636,
+      "sumsq_pnl_pct": 1.3539649599999999
     }
   },
   "episodic_reflections": {
@@ -888,9 +928,9 @@
       "lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 50), MID_BB (%B 0.50), HTF_ALIGNED: Hold until target."
     },
     "LONG::BULLISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED": {
-      "failures": 18,
+      "failures": 20,
       "successes": 12,
-      "lesson": "Win verified on LONG in BULLISH_TREND with MID_RSI (RSI 39), MID_BB (%B 0.22), HTF_ALIGNED: Hold until target."
+      "lesson": "Avoid LONG in BULLISH_TREND with MID_RSI (RSI 59), MID_BB (%B 0.60), HTF_ALIGNED: Stopped/exited via GUARDIAN_DEAD_TRADE_CUT (-0.37R, net=$-0.39, mfe=+0.01R after 58m, EMA9<EMA21 & <VWAP, Bearish momentum (RSI 15.7), Macro/HTF BULLISH/BEARISH_TREND) (-1.16%)."
     },
     "SHORT::BEARISH_TREND::OVERSOLD::LOWER_EXT::HTF_ALIGNED": {
       "failures": 9,
@@ -918,9 +958,9 @@
       "lesson": "Win verified on LONG in MEAN_REVERSION_RANGE with MID_RSI (RSI 53), MID_BB (%B 0.53), HTF_ALIGNED: Hold until target."
     },
     "SHORT::BEARISH_TREND::OVERBOUGHT::UPPER_EXT::HTF_ALIGNED": {
-      "failures": 1,
+      "failures": 2,
       "successes": 1,
-      "lesson": "Avoid SHORT in BEARISH_TREND with OVERBOUGHT (RSI 79), UPPER_EXT (%B 1.43), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($61307.62 >= SL $61305.44) (-1.49%)."
+      "lesson": "Avoid SHORT in BEARISH_TREND with OVERBOUGHT (RSI 77), UPPER_EXT (%B 1.43), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($0.94635 >= SL $0.94575) (-2.82%)."
     },
     "SHORT::MEAN_REVERSION_RANGE::MID_RSI::MID_BB::HTF_ALIGNED": {
       "failures": 3,
@@ -1043,9 +1083,9 @@
       "lesson": "Avoid LONG in MEAN_REVERSION_RANGE with OVERSOLD (RSI 29), LOWER_EXT (%B -0.08), HTF_ALIGNED: Stopped/exited via STOP_LOSS_HIT ($60517.49 <= SL $60529.00) (-1.47%)."
     },
     "SHORT::MEAN_REVERSION_RANGE::OVERBOUGHT::UPPER_EXT::HTF_ALIGNED": {
-      "failures": 3,
-      "successes": 1,
-      "lesson": "Avoid SHORT in MEAN_REVERSION_RANGE with OVERBOUGHT (RSI 72), UPPER_EXT (%B 1.40), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($42.36 >= SL $42.35) (-0.29%)."
+      "failures": 2,
+      "successes": 2,
+      "lesson": "Win verified on SHORT in MEAN_REVERSION_RANGE with OVERBOUGHT (RSI 72), UPPER_EXT (%B 1.23), HTF_ALIGNED: Hold until target."
     },
     "LONG::MEAN_REVERSION_RANGE::MID_RSI::LOWER_EXT::HTF_ALIGNED": {
       "failures": 1,
@@ -1118,12 +1158,95 @@
       "lesson": "Win verified on LONG in UNKNOWN with OVERBOUGHT (RSI 67), MID_BB (%B 0.79), HTF_ALIGNED: Hold until target."
     },
     "SHORT::UNKNOWN::MID_RSI::LOWER_EXT::HTF_ALIGNED": {
-      "failures": 1,
+      "failures": 2,
       "successes": 2,
-      "lesson": "Avoid SHORT in UNKNOWN with MID_RSI (RSI 39), LOWER_EXT (%B -0.03), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($1654.43 >= SL $1654.03) (-0.96%)."
+      "lesson": "Avoid SHORT in UNKNOWN with MID_RSI (RSI 45), LOWER_EXT (%B 0.13), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($0.14355 >= SL $0.14309) (-0.03%)."
+    },
+    "LONG::BEARISH_TREND::OVERBOUGHT::MID_BB::HTF_ALIGNED": {
+      "failures": 0,
+      "successes": 1,
+      "lesson": "Win verified on LONG in BEARISH_TREND with OVERBOUGHT (RSI 66), MID_BB (%B 0.81), HTF_ALIGNED: Hold until target."
     }
   },
   "trade_logs": [
+    {
+      "instrument_id": "ADA-USDT",
+      "setup_name": "ManualOrExecution",
+      "regime": "UNKNOWN",
+      "direction": "SHORT",
+      "realized_pnl": -0.026845,
+      "pnl_pct": -0.0304,
+      "exit_reason": "SHORT_STOP_LOSS_HIT ($0.14355 >= SL $0.14309)",
+      "is_win": false,
+      "situation_signature": "SHORT::UNKNOWN::MID_RSI::LOWER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Avoid SHORT in UNKNOWN with MID_RSI (RSI 45), LOWER_EXT (%B 0.13), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($0.14355 >= SL $0.14309) (-0.03%).",
+      "trade_id": "3de3a7f6d81c4acabbb73605706ff02a"
+    },
+    {
+      "instrument_id": "SOL-USDT",
+      "setup_name": "ChartSignal_4h_EMACrossLong",
+      "regime": "BULLISH_TREND",
+      "direction": "LONG",
+      "realized_pnl": -0.378889,
+      "pnl_pct": -1.1636,
+      "exit_reason": "GUARDIAN_DEAD_TRADE_CUT (-0.37R, net=$-0.39, mfe=+0.01R after 58m, EMA9<EMA21 & <VWAP, Bearish momentum (RSI 15.7), Macro/HTF BULLISH/BEARISH_TREND)",
+      "is_win": false,
+      "situation_signature": "LONG::BULLISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Avoid LONG in BULLISH_TREND with MID_RSI (RSI 59), MID_BB (%B 0.60), HTF_ALIGNED: Stopped/exited via GUARDIAN_DEAD_TRADE_CUT (-0.37R, net=$-0.39, mfe=+0.01R after 58m, EMA9<EMA21 & <VWAP, Bearish momentum (RSI 15.7), Macro/HTF BULLISH/BEARISH_TREND) (-1.16%).",
+      "trade_id": "a9b82894cea64383af17320c02f3159e"
+    },
+    {
+      "instrument_id": "ADA-USDT",
+      "setup_name": "ChartSignal_1h_EMACrossLong",
+      "regime": "BULLISH_TREND",
+      "direction": "LONG",
+      "realized_pnl": -0.405834,
+      "pnl_pct": -0.6462,
+      "exit_reason": "GUARDIAN_DEAD_TRADE_CUT (-0.37R, net=$-0.41, mfe=+0.02R after 7m, EMA9<EMA21 & <VWAP, Bearish momentum (RSI 30.1), Macro/HTF BULLISH/BEARISH_TREND)",
+      "is_win": false,
+      "situation_signature": "LONG::BULLISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Avoid LONG in BULLISH_TREND with MID_RSI (RSI 64), MID_BB (%B 0.82), HTF_ALIGNED: Stopped/exited via GUARDIAN_DEAD_TRADE_CUT (-0.37R, net=$-0.41, mfe=+0.02R after 7m, EMA9<EMA21 & <VWAP, Bearish momentum (RSI 30.1), Macro/HTF BULLISH/BEARISH_TREND) (-0.65%).",
+      "trade_id": "613b3f532f594ba0ac112eef5eb86612"
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "setup_name": "Pattern_MorningStarReversalLong",
+      "regime": "BEARISH_TREND",
+      "direction": "LONG",
+      "realized_pnl": 0.41824,
+      "pnl_pct": 1.7559,
+      "exit_reason": "STOP_LOSS_HIT ($60697.44 <= SL $60718.14)",
+      "is_win": true,
+      "situation_signature": "LONG::BEARISH_TREND::OVERBOUGHT::MID_BB::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on LONG in BEARISH_TREND with OVERBOUGHT (RSI 66), MID_BB (%B 0.81), HTF_ALIGNED: Hold until target.",
+      "trade_id": "e031c9e33c554c5091710c1f92e37558"
+    },
+    {
+      "instrument_id": "NEAR-USDT",
+      "setup_name": "Pattern_ThreeCrowsExhaustionShort",
+      "regime": "MEAN_REVERSION_RANGE",
+      "direction": "SHORT",
+      "realized_pnl": 0.196894,
+      "pnl_pct": 0.2707,
+      "exit_reason": "SHORT_STOP_LOSS_HIT ($2.9565 >= SL $2.9545)",
+      "is_win": true,
+      "situation_signature": "SHORT::MEAN_REVERSION_RANGE::OVERBOUGHT::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Win verified on SHORT in MEAN_REVERSION_RANGE with OVERBOUGHT (RSI 72), UPPER_EXT (%B 1.23), HTF_ALIGNED: Hold until target.",
+      "trade_id": "d05d37e94e434354892968572b936d6d"
+    },
+    {
+      "instrument_id": "XRP-USDT",
+      "setup_name": "Pattern_InsideBarBreakdownShort4h",
+      "regime": "BEARISH_TREND",
+      "direction": "SHORT",
+      "realized_pnl": -0.989302,
+      "pnl_pct": -2.8246,
+      "exit_reason": "SHORT_STOP_LOSS_HIT ($0.94635 >= SL $0.94575)",
+      "is_win": false,
+      "situation_signature": "SHORT::BEARISH_TREND::OVERBOUGHT::UPPER_EXT::HTF_ALIGNED",
+      "reflection_lesson": "Avoid SHORT in BEARISH_TREND with OVERBOUGHT (RSI 77), UPPER_EXT (%B 1.43), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($0.94635 >= SL $0.94575) (-2.82%).",
+      "trade_id": "180aa1f1fa6a48f9ba2509c675395d44"
+    },
     {
       "instrument_id": "BNB-USDT",
       "setup_name": "AI_Vision_5m_Trend",
@@ -2995,84 +3118,6 @@
       "situation_signature": "SHORT::BULLISH_TREND::MID_RSI::MID_BB::HTF_ALIGNED",
       "reflection_lesson": "Win verified on SHORT in BULLISH_TREND with MID_RSI (RSI 56), MID_BB (%B 0.21), HTF_ALIGNED: Hold until target.",
       "trade_id": "3dcc1580bbe74b24a200743018c8ca5d"
-    },
-    {
-      "instrument_id": "SOL-USDT",
-      "setup_name": "TrendPullbackShort",
-      "regime": "DAY_TRADE_MOMENTUM",
-      "direction": "SHORT",
-      "realized_pnl": -0.408005,
-      "pnl_pct": -1.4877,
-      "exit_reason": "SHORT_STOP_LOSS_HIT ($66.08 >= SL $66.08)",
-      "is_win": false,
-      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
-      "reflection_lesson": "Avoid SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 43), MID_BB (%B 0.34), HTF_ALIGNED: Stopped/exited via SHORT_STOP_LOSS_HIT ($66.08 >= SL $66.08) (-1.49%).",
-      "trade_id": "7fcefb58af4d48f392aaa1396c08d3c4"
-    },
-    {
-      "instrument_id": "DOGE-USDT",
-      "setup_name": "TrendPullbackShort",
-      "regime": "DAY_TRADE_MOMENTUM",
-      "direction": "SHORT",
-      "realized_pnl": 0.128601,
-      "pnl_pct": 0.48,
-      "exit_reason": "SHORT_STOP_LOSS_HIT ($0.05 >= SL $0.05)",
-      "is_win": true,
-      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
-      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 44), MID_BB (%B 0.44), HTF_ALIGNED: Hold until target.",
-      "trade_id": "338d276e8940492a9f5e1229ff7a018b"
-    },
-    {
-      "instrument_id": "ADA-USDT",
-      "setup_name": "RangeBoundarySnapbackShort",
-      "regime": "MEAN_REVERSION_RANGE",
-      "direction": "SHORT",
-      "realized_pnl": 0.039144,
-      "pnl_pct": 0.1493,
-      "exit_reason": "SHORT_STOP_LOSS_HIT ($0.14 >= SL $0.14)",
-      "is_win": true,
-      "situation_signature": "SHORT::MEAN_REVERSION_RANGE::MID_RSI::UPPER_EXT::HTF_ALIGNED",
-      "reflection_lesson": "Win verified on SHORT in MEAN_REVERSION_RANGE with MID_RSI (RSI 63), UPPER_EXT (%B 1.12), HTF_ALIGNED: Hold until target.",
-      "trade_id": "1bc8313eda8e4bffb28d8d26ec1492b3"
-    },
-    {
-      "instrument_id": "BTC-USDT",
-      "setup_name": "TrendPullbackShort",
-      "regime": "DAY_TRADE_MOMENTUM",
-      "direction": "SHORT",
-      "realized_pnl": 0.061988,
-      "pnl_pct": 0.2627,
-      "exit_reason": "SHORT_STOP_LOSS_HIT ($58686.99 >= SL $58683.66)",
-      "is_win": true,
-      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
-      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 38), MID_BB (%B 0.33), HTF_ALIGNED: Hold until target.",
-      "trade_id": "fab38cd7fb924fdd8714324ad26f295a"
-    },
-    {
-      "instrument_id": "BNB-USDT",
-      "setup_name": "TrendPullbackShort",
-      "regime": "DAY_TRADE_MOMENTUM",
-      "direction": "SHORT",
-      "realized_pnl": 0.117713,
-      "pnl_pct": 0.4363,
-      "exit_reason": "SHORT_STOP_LOSS_HIT ($535.87 >= SL $535.86)",
-      "is_win": true,
-      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
-      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 44), MID_BB (%B 0.31), HTF_ALIGNED: Hold until target.",
-      "trade_id": "7ac196c15c81465383b1f571cb070ff3"
-    },
-    {
-      "instrument_id": "AVAX-USDT",
-      "setup_name": "TrendPullbackShort",
-      "regime": "DAY_TRADE_MOMENTUM",
-      "direction": "SHORT",
-      "realized_pnl": 0.072885,
-      "pnl_pct": 0.2592,
-      "exit_reason": "SHORT_STOP_LOSS_HIT ($6.51 >= SL $6.51)",
-      "is_win": true,
-      "situation_signature": "SHORT::DAY_TRADE_MOMENTUM::MID_RSI::MID_BB::HTF_ALIGNED",
-      "reflection_lesson": "Win verified on SHORT in DAY_TRADE_MOMENTUM with MID_RSI (RSI 44), MID_BB (%B 0.55), HTF_ALIGNED: Hold until target.",
-      "trade_id": "aec53c597ba14bdc9c231754dc769770"
     }
   ],
   "backtest_stats": {},
@@ -3580,6 +3625,12 @@
     "live:067f1dc35832407e821204c5dfe97079",
     "live:7684398373834677a288b18e56602ed1",
     "live:7bd96fa40c334474af29a873a36bea3b",
-    "live:89f2e3006bad40cc9cc0f55a7dc88c2f"
+    "live:89f2e3006bad40cc9cc0f55a7dc88c2f",
+    "live:180aa1f1fa6a48f9ba2509c675395d44",
+    "live:d05d37e94e434354892968572b936d6d",
+    "live:e031c9e33c554c5091710c1f92e37558",
+    "live:613b3f532f594ba0ac112eef5eb86612",
+    "live:a9b82894cea64383af17320c02f3159e",
+    "live:3de3a7f6d81c4acabbb73605706ff02a"
   ]
 }

@@ -501,7 +501,13 @@
     "067f1dc35832407e821204c5dfe97079",
     "7684398373834677a288b18e56602ed1",
     "7bd96fa40c334474af29a873a36bea3b",
-    "89f2e3006bad40cc9cc0f55a7dc88c2f"
+    "89f2e3006bad40cc9cc0f55a7dc88c2f",
+    "180aa1f1fa6a48f9ba2509c675395d44",
+    "d05d37e94e434354892968572b936d6d",
+    "e031c9e33c554c5091710c1f92e37558",
+    "613b3f532f594ba0ac112eef5eb86612",
+    "a9b82894cea64383af17320c02f3159e",
+    "3de3a7f6d81c4acabbb73605706ff02a"
   ],
   "stats": {
     "setup::ChartPattern_DoubleTop::DAY_TRADE_MOMENTUM": {
@@ -529,19 +535,13 @@
       "last_trade_at": null
     },
     "asset_class::crypto_spot": {
-      "n": 450,
-      "wins": 184,
-      "sum_r": -173.08449999999974,
-      "sum_r2": 356.0492790699996,
-      "net_pnl": -117.22383200000002,
-      "ewma_r": -0.14353179636926894,
+      "n": 456,
+      "wins": 186,
+      "sum_r": -174.34899999999973,
+      "sum_r2": 357.8946283799996,
+      "net_pnl": -118.40956800000001,
+      "ewma_r": -0.1516590986321344,
       "last_r": [
-        -1.2656,
-        0.1506,
-        -1.2735,
-        -1.2201,
-        0.1834,
-        0.0831,
         -3.184,
         0.1077,
         0.925,
@@ -585,10 +585,16 @@
         0.075,
         -0.6886,
         0.3305,
-        0.6382
+        0.6382,
+        -1.0825,
+        0.2316,
+        0.488,
+        -0.4615,
+        -0.4097,
+        -0.0304
       ],
-      "consecutive_losses": 0,
-      "last_trade_at": "2026-11-29T10:10:24.923725+00:00"
+      "consecutive_losses": 3,
+      "last_trade_at": "2026-11-29T21:01:13.234761+00:00"
     },
     "setup::ChartPattern_HeadAndShoulders::DAY_TRADE_MOMENTUM": {
       "n": 2,
@@ -691,17 +697,19 @@
       "last_trade_at": "2026-11-13T00:15:45.972917+00:00"
     },
     "instrument::ADA-USDT": {
-      "n": 1,
+      "n": 3,
       "wins": 1,
-      "sum_r": 0.3141,
-      "sum_r2": 0.09865881,
-      "net_pnl": 0.263677,
-      "ewma_r": 0.3141,
+      "sum_r": -0.17780000000000004,
+      "sum_r2": 0.31256522000000003,
+      "net_pnl": -0.16900199999999999,
+      "ewma_r": 0.28892148560091563,
       "last_r": [
-        0.3141
+        0.3141,
+        -0.4615,
+        -0.0304
       ],
-      "consecutive_losses": 0,
-      "last_trade_at": "2026-11-29T02:37:06.667610+00:00"
+      "consecutive_losses": 2,
+      "last_trade_at": "2026-11-29T21:01:13.234761+00:00"
     },
     "instrument::ETH-USDT": {
       "n": 10,
@@ -726,15 +734,17 @@
       "last_trade_at": "2026-11-29T08:30:14.333656+00:00"
     },
     "instrument::XRP-USDT": {
-      "n": 0,
+      "n": 1,
       "wins": 0,
-      "sum_r": 0.0,
-      "sum_r2": 0.0,
-      "net_pnl": 0.0,
-      "ewma_r": 0.0,
-      "last_r": [],
-      "consecutive_losses": 0,
-      "last_trade_at": null
+      "sum_r": -1.0825,
+      "sum_r2": 1.17180625,
+      "net_pnl": -0.989302,
+      "ewma_r": -1.0825,
+      "last_r": [
+        -1.0825
+      ],
+      "consecutive_losses": 1,
+      "last_trade_at": "2026-11-29T13:29:59.551855+00:00"
     },
     "setup::TSMomentumVolScaledLong::BULLISH_TREND": {
       "n": 1,
@@ -776,20 +786,21 @@
       "last_trade_at": "2026-11-14T14:02:13.733404+00:00"
     },
     "instrument::NEAR-USDT": {
-      "n": 4,
-      "wins": 3,
-      "sum_r": 0.13749999999999993,
-      "sum_r2": 0.34986689000000004,
-      "net_pnl": 0.121371,
-      "ewma_r": 0.31914543590377076,
+      "n": 5,
+      "wins": 4,
+      "sum_r": 0.36909999999999993,
+      "sum_r2": 0.40350545000000004,
+      "net_pnl": 0.318265,
+      "ewma_r": 0.31714589538429094,
       "last_r": [
         0.347,
         0.0611,
         -0.4428,
-        0.1722
+        0.1722,
+        0.2316
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-11-29T04:01:21.713972+00:00"
+      "last_trade_at": "2026-11-29T14:18:31.427673+00:00"
     },
     "setup::ChartPattern_BearFlag::BEARISH_TREND": {
       "n": 2,
@@ -952,12 +963,12 @@
       "last_trade_at": "2026-11-13T19:15:16.900536+00:00"
     },
     "instrument::SOL-USDT": {
-      "n": 8,
+      "n": 9,
       "wins": 4,
-      "sum_r": -0.33030000000000015,
-      "sum_r2": 5.25218889,
-      "net_pnl": -3.2001760000000004,
-      "ewma_r": -1.0182030494278513,
+      "sum_r": -0.7400000000000002,
+      "sum_r2": 5.42004298,
+      "net_pnl": -3.5790650000000004,
+      "ewma_r": -1.0043048205710616,
       "last_r": [
         -1.2201,
         0.0949,
@@ -966,10 +977,11 @@
         -0.4181,
         1.1738,
         1.1738,
-        -0.6886
+        -0.6886,
+        -0.4097
       ],
-      "consecutive_losses": 1,
-      "last_trade_at": "2026-11-29T09:16:26.995098+00:00"
+      "consecutive_losses": 2,
+      "last_trade_at": "2026-11-29T20:59:59.534733+00:00"
     },
     "setup::TTMSqueezeLong::BULLISH_TREND": {
       "n": 9,
@@ -1033,15 +1045,17 @@
       "last_trade_at": "2026-11-14T13:45:14.944884+00:00"
     },
     "instrument::BTC-USDT": {
-      "n": 0,
-      "wins": 0,
-      "sum_r": 0.0,
-      "sum_r2": 0.0,
-      "net_pnl": 0.0,
-      "ewma_r": 0.0,
-      "last_r": [],
+      "n": 1,
+      "wins": 1,
+      "sum_r": 0.488,
+      "sum_r2": 0.238144,
+      "net_pnl": 0.41824,
+      "ewma_r": 0.488,
+      "last_r": [
+        0.488
+      ],
       "consecutive_losses": 0,
-      "last_trade_at": null
+      "last_trade_at": "2026-11-29T18:30:31.152024+00:00"
     },
     "setup::ChartPattern_HeadAndShoulders::MEAN_REVERSION_RANGE": {
       "n": 1,
@@ -1087,12 +1101,12 @@
       "last_trade_at": "2026-11-29T10:10:24.923725+00:00"
     },
     "setup::ManualOrExecution::UNKNOWN": {
-      "n": 7,
+      "n": 8,
       "wins": 5,
-      "sum_r": 1.5085999999999995,
-      "sum_r2": 3.5673885,
-      "net_pnl": 0.24061900000000008,
-      "ewma_r": 0.12451418007969386,
+      "sum_r": 1.4781999999999995,
+      "sum_r2": 3.5683126599999997,
+      "net_pnl": 0.21377400000000008,
+      "ewma_r": 0.12097593531669075,
       "last_r": [
         0.1077,
         0.0733,
@@ -1100,10 +1114,11 @@
         0.1988,
         1.1738,
         1.1738,
-        -0.6886
+        -0.6886,
+        -0.0304
       ],
-      "consecutive_losses": 1,
-      "last_trade_at": "2026-11-29T09:16:26.995098+00:00"
+      "consecutive_losses": 2,
+      "last_trade_at": "2026-11-29T21:01:13.234761+00:00"
     },
     "setup::Sub1m_MicroMomentum::BEARISH_TREND": {
       "n": 3,
@@ -1420,12 +1435,12 @@
       "last_trade_at": "2026-11-14T11:53:07.847757+00:00"
     },
     "setup_all::ManualOrExecution": {
-      "n": 7,
+      "n": 8,
       "wins": 5,
-      "sum_r": 1.5085999999999995,
-      "sum_r2": 3.5673885,
-      "net_pnl": 0.24061900000000008,
-      "ewma_r": 0.12451418007969386,
+      "sum_r": 1.4781999999999995,
+      "sum_r2": 3.5683126599999997,
+      "net_pnl": 0.21377400000000008,
+      "ewma_r": 0.12097593531669075,
       "last_r": [
         0.1077,
         0.0733,
@@ -1433,10 +1448,11 @@
         0.1988,
         1.1738,
         1.1738,
-        -0.6886
+        -0.6886,
+        -0.0304
       ],
-      "consecutive_losses": 1,
-      "last_trade_at": "2026-11-29T09:16:26.995098+00:00"
+      "consecutive_losses": 2,
+      "last_trade_at": "2026-11-29T21:01:13.234761+00:00"
     },
     "setup_all::Sub1m_MicroMomentum": {
       "n": 6,
@@ -1852,21 +1868,22 @@
       "last_trade_at": "2026-11-21T08:35:22.825584+00:00"
     },
     "setup_all::Pattern_ThreeCrowsExhaustionShort": {
-      "n": 5,
-      "wins": 2,
-      "sum_r": -0.7399,
-      "sum_r2": 1.27524993,
-      "net_pnl": -0.186168,
-      "ewma_r": -0.027373324286623417,
+      "n": 6,
+      "wins": 3,
+      "sum_r": -0.5083,
+      "sum_r2": 1.32888849,
+      "net_pnl": 0.010726000000000013,
+      "ewma_r": -0.02145836538522867,
       "last_r": [
         -0.0115,
         -0.0028,
         0.1242,
         0.2454,
-        -1.0952
+        -1.0952,
+        0.2316
       ],
-      "consecutive_losses": 1,
-      "last_trade_at": "2026-11-22T12:17:46.728355+00:00"
+      "consecutive_losses": 0,
+      "last_trade_at": "2026-11-29T14:18:31.427673+00:00"
     },
     "setup::TrendPullbackLong::DAY_TRADE_MOMENTUM": {
       "n": 7,
@@ -1899,18 +1916,19 @@
       "last_trade_at": null
     },
     "setup::Pattern_ThreeCrowsExhaustionShort::MEAN_REVERSION_RANGE": {
-      "n": 2,
-      "wins": 0,
-      "sum_r": -1.0979999999999999,
-      "sum_r2": 1.19947088,
-      "net_pnl": -0.352826,
-      "ewma_r": -0.02775045048242977,
+      "n": 3,
+      "wins": 1,
+      "sum_r": -0.8663999999999998,
+      "sum_r2": 1.25310944,
+      "net_pnl": -0.15593199999999996,
+      "ewma_r": -0.021826878006818526,
       "last_r": [
         -0.0028,
-        -1.0952
+        -1.0952,
+        0.2316
       ],
-      "consecutive_losses": 2,
-      "last_trade_at": "2026-11-22T12:17:46.728355+00:00"
+      "consecutive_losses": 0,
+      "last_trade_at": "2026-11-29T14:18:31.427673+00:00"
     },
     "setup::TrendPullbackLong::BULLISH_TREND": {
       "n": 5,
@@ -2075,17 +2093,18 @@
       "last_trade_at": "2026-11-19T22:25:19.947882+00:00"
     },
     "setup_all::Pattern_MorningStarReversalLong": {
-      "n": 1,
-      "wins": 0,
-      "sum_r": -0.5997,
-      "sum_r2": 0.35964009,
-      "net_pnl": -0.192045,
-      "ewma_r": -0.5997,
+      "n": 2,
+      "wins": 1,
+      "sum_r": -0.11170000000000002,
+      "sum_r2": 0.59778409,
+      "net_pnl": 0.226195,
+      "ewma_r": -0.5748568976659293,
       "last_r": [
-        -0.5997
+        -0.5997,
+        0.488
       ],
-      "consecutive_losses": 1,
-      "last_trade_at": "2026-11-19T22:25:19.947882+00:00"
+      "consecutive_losses": 0,
+      "last_trade_at": "2026-11-29T18:30:31.152024+00:00"
     },
     "setup::Pattern_ThreeWhiteSoldiersLong::MEAN_REVERSION_RANGE": {
       "n": 1,
@@ -2986,6 +3005,97 @@
       ],
       "consecutive_losses": 1,
       "last_trade_at": "2026-11-29T07:30:29.651736+00:00"
+    },
+    "setup::Pattern_InsideBarBreakdownShort4h::BEARISH_TREND": {
+      "n": 1,
+      "wins": 0,
+      "sum_r": -1.0825,
+      "sum_r2": 1.17180625,
+      "net_pnl": -0.989302,
+      "ewma_r": -1.0825,
+      "last_r": [
+        -1.0825
+      ],
+      "consecutive_losses": 1,
+      "last_trade_at": "2026-11-29T13:29:59.551855+00:00"
+    },
+    "setup_all::Pattern_InsideBarBreakdownShort4h": {
+      "n": 1,
+      "wins": 0,
+      "sum_r": -1.0825,
+      "sum_r2": 1.17180625,
+      "net_pnl": -0.989302,
+      "ewma_r": -1.0825,
+      "last_r": [
+        -1.0825
+      ],
+      "consecutive_losses": 1,
+      "last_trade_at": "2026-11-29T13:29:59.551855+00:00"
+    },
+    "setup::Pattern_MorningStarReversalLong::BEARISH_TREND": {
+      "n": 1,
+      "wins": 1,
+      "sum_r": 0.488,
+      "sum_r2": 0.238144,
+      "net_pnl": 0.41824,
+      "ewma_r": 0.488,
+      "last_r": [
+        0.488
+      ],
+      "consecutive_losses": 0,
+      "last_trade_at": "2026-11-29T18:30:31.152024+00:00"
+    },
+    "setup::ChartSignal_1h_EMACrossLong::BULLISH_TREND": {
+      "n": 1,
+      "wins": 0,
+      "sum_r": -0.4615,
+      "sum_r2": 0.21298225,
+      "net_pnl": -0.405834,
+      "ewma_r": -0.4615,
+      "last_r": [
+        -0.4615
+      ],
+      "consecutive_losses": 1,
+      "last_trade_at": "2026-11-29T19:22:12.906170+00:00"
+    },
+    "setup_all::ChartSignal_1h_EMACrossLong": {
+      "n": 1,
+      "wins": 0,
+      "sum_r": -0.4615,
+      "sum_r2": 0.21298225,
+      "net_pnl": -0.405834,
+      "ewma_r": -0.4615,
+      "last_r": [
+        -0.4615
+      ],
+      "consecutive_losses": 1,
+      "last_trade_at": "2026-11-29T19:22:12.906170+00:00"
+    },
+    "setup::ChartSignal_4h_EMACrossLong::BULLISH_TREND": {
+      "n": 1,
+      "wins": 0,
+      "sum_r": -0.4097,
+      "sum_r2": 0.16785409,
+      "net_pnl": -0.378889,
+      "ewma_r": -0.4097,
+      "last_r": [
+        -0.4097
+      ],
+      "consecutive_losses": 1,
+      "last_trade_at": "2026-11-29T20:59:59.534733+00:00"
+    },
+    "setup_all::ChartSignal_4h_EMACrossLong": {
+      "n": 1,
+      "wins": 0,
+      "sum_r": -0.4097,
+      "sum_r2": 0.16785409,
+      "net_pnl": -0.378889,
+      "ewma_r": -0.4097,
+      "last_r": [
+        -0.4097
+      ],
+      "consecutive_losses": 1,
+      "last_trade_at": "2026-11-29T20:59:59.534733+00:00"
     }
   },
   "gates": {
@@ -3032,7 +3142,9 @@
       "reason": "probation_failed",
       "disable_count": 2,
       "probation_r": [
-        0.3141
+        0.3141,
+        -0.4615,
+        -0.0304
       ]
     },
     "instrument::ETH-USDT": {
@@ -3047,7 +3159,9 @@
       "until": null,
       "reason": "probation_failed",
       "disable_count": 5,
-      "probation_r": []
+      "probation_r": [
+        -1.0825
+      ]
     },
     "setup::TSMomentumVolScaledLong::BULLISH_TREND": {
       "status": "active",
@@ -3081,7 +3195,8 @@
         0.347,
         0.0611,
         -0.4428,
-        0.1722
+        0.1722,
+        0.2316
       ]
     },
     "setup::ChartPattern_BearFlag::BEARISH_TREND": {
@@ -3155,19 +3270,11 @@
       "probation_r": []
     },
     "instrument::SOL-USDT": {
-      "status": "probation",
+      "status": "active",
       "until": null,
-      "reason": "probation_failed",
-      "disable_count": 3,
-      "probation_r": [
-        0.0949,
-        0.1309,
-        -0.5769,
-        -0.4181,
-        1.1738,
-        1.1738,
-        -0.6886
-      ]
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
     },
     "setup::TTMSqueezeLong::BULLISH_TREND": {
       "status": "active",
@@ -3202,7 +3309,9 @@
       "until": null,
       "reason": "probation_failed",
       "disable_count": 3,
-      "probation_r": []
+      "probation_r": [
+        0.488
+      ]
     },
     "setup::ChartPattern_HeadAndShoulders::MEAN_REVERSION_RANGE": {
       "status": "active",
@@ -3239,7 +3348,8 @@
         0.1988,
         1.1738,
         1.1738,
-        -0.6886
+        -0.6886,
+        -0.0304
       ]
     },
     "setup::Sub1m_MicroMomentum::MEAN_REVERSION_RANGE": {
@@ -3746,7 +3856,8 @@
         0.1988,
         1.1738,
         1.1738,
-        -0.6886
+        -0.6886,
+        -0.0304
       ]
     },
     "setup::Pattern_MorningStarReversalLong::BEARISH_TREND": {
@@ -4511,21 +4622,43 @@
       "reason": "",
       "disable_count": 0,
       "probation_r": []
+    },
+    "setup::ChartSignal_1h_EMACrossLong::BULLISH_TREND": {
+      "status": "active",
+      "until": null,
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
+    },
+    "setup_all::ChartSignal_1h_EMACrossLong": {
+      "status": "active",
+      "until": null,
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
+    },
+    "setup::ChartSignal_4h_EMACrossLong::BULLISH_TREND": {
+      "status": "active",
+      "until": null,
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
+    },
+    "setup_all::ChartSignal_4h_EMACrossLong": {
+      "status": "active",
+      "until": null,
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
     }
   },
   "drift_alarms": {},
   "portfolio": {
-    "consecutive_losses": 0,
+    "consecutive_losses": 3,
     "pause_until": "2026-11-24T03:36:17.608653+00:00",
     "equity_peak": 401.93,
-    "drawdown_pct": 0.1950643122319789,
+    "drawdown_pct": 0.20175867409150647,
     "recent_r": [
-      -1.2201,
-      0.1834,
-      0.1488,
-      0.0831,
-      -3.184,
-      0.1077,
       0.925,
       -0.5332,
       0.0949,
@@ -4569,15 +4702,21 @@
       0.075,
       -0.6886,
       0.3305,
-      0.6382
+      0.6382,
+      -1.0825,
+      0.2316,
+      0.488,
+      -0.4615,
+      -0.4097,
+      -0.0304
     ],
-    "n": 501
+    "n": 507
   },
   "params": {
-    "min_conviction_percent": 67.865,
+    "min_conviction_percent": 65.6899,
     "risk_per_trade_pct": 1.0,
-    "reward_risk_target": 2.0865
+    "reward_risk_target": 1.8691
   },
   "last_tune_n": 480,
-  "last_tune_at": "2026-11-27T19:43:28.202251+00:00"
+  "last_tune_at": "2026-11-29T21:01:13.243254+00:00"
 }
