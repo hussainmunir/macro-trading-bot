@@ -51,7 +51,8 @@ def is_disabled(setup_name: str) -> tuple[bool, str]:
     if not entry:
         # Fail-closed (policy "default": "DISABLE"): a setup no validator has graded may not trade.
         # Hist5Y_* carry their own 6-year walk-forward promotion; MANUAL positions are not entries.
-        if str(policy.get("default", "")).upper() == "DISABLE" and not str(setup_name).startswith(UNVALIDATED_OK_PREFIXES):
+        ok_prefixes = UNVALIDATED_OK_PREFIXES + tuple(str(x) for x in (policy.get("allow_unvalidated_prefixes") or []))
+        if str(policy.get("default", "")).upper() == "DISABLE" and not str(setup_name).startswith(ok_prefixes):
             return True, "unvalidated: no replay evidence yet (policy default DISABLE)"
         return False, ""
     if str(entry.get("status", "")).upper() == "DISABLE":

@@ -107,7 +107,7 @@ def _call_openai_compat(
     payload: dict[str, Any] = {
         "model": model,
         "temperature": 0.1,
-        "max_tokens": 512 if (is_nvidia or is_mistral_reasoning or is_nemotron) else 110,
+        "max_tokens": 512 if (is_nvidia or is_mistral_reasoning or is_nemotron) else 200,  # 110 cut off verbose JSON
         "messages": [
             {"role": "system", "content": _SYSTEM_PROMPT},
             {"role": "user", "content": prompt},
@@ -130,7 +130,11 @@ def _call_openai_compat(
     )
     with urllib.request.urlopen(req, timeout=req_timeout) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    return str(data["choices"][0]["message"].get("content") or "").strip()
+    msg = data["choices"][0]["message"]
+    out = str(msg.get("content") or "").strip()
+    if "{" not in out:  # some reasoning models return the JSON only in reasoning_content
+        out = str(msg.get("reasoning_content") or msg.get("reasoning") or out).strip()
+    return out
 
 
 def _endpoint_model_key(label: str, model: str, base_url: str) -> str:

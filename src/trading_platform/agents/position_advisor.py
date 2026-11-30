@@ -176,7 +176,7 @@ def ask_model(prompt: str, timeout: float = 12.0) -> Decision:
                 {"role": "user", "content": prompt},
             ],
             "temperature": 0.1,
-            "max_tokens": 512 if (is_nv or is_nem) else 220,
+            "max_tokens": 512,  # 220 truncated the JSON of verbose models (Ling, gpt-6-luna) -> ValueError
         }
         if is_nem:
             payload["reasoning_budget"] = 128
@@ -189,7 +189,10 @@ def ask_model(prompt: str, timeout: float = 12.0) -> Decision:
         t_call = time.perf_counter()
         try:
             res = _post(base.rstrip("/") + "/v1/chat/completions", payload, headers, timeout=req_timeout)
-            raw = str(res.get("choices", [{}])[0].get("message", {}).get("content") or "").strip()
+            msg = res.get("choices", [{}])[0].get("message", {}) or {}
+            raw = str(msg.get("content") or "").strip()
+            if "{" not in raw:  # reasoning models sometimes put the answer only in reasoning_content
+                raw = str(msg.get("reasoning_content") or msg.get("reasoning") or raw).strip()
             d = parse_decision(raw)
             ai_status.record(host, m, True, (time.perf_counter() - t_call) * 1000.0, None, host)
             d.model, d.latency_ms = lbl, round((time.perf_counter() - t0) * 1000, 1)

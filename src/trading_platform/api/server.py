@@ -1126,7 +1126,7 @@ def _fetch_live_price_raw(instrument_id: str) -> tuple[float | None, str]:
             q = fetch_binance_vision_price(BINANCE_SYMBOLS[instrument_id])
             if q:
                 return q.price, q.provider
-        if instrument_id in ("XAU-USD", "XAG-SILVER", "HG-COPPER"):
+        if instrument_id in ("XAU-USD", "XAG-SILVER", "HG-COPPER", "WTI-CRUDE"):
             p, src = fetch_metal_price(instrument_id)
             if p:
                 return p, src

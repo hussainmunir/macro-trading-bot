@@ -222,6 +222,7 @@ def fetch_binance_vision_price(binance_symbol: str) -> NormalizedQuote | None:
 _BINANCE_METAL_SYMBOLS = {
     "XAU-USD": "XAUUSDT",
     "XAG-SILVER": "XAGUSDT",
+    "WTI-CRUDE": "CLUSDT",  # WTI crude perp: Yahoo CL=F is ~10 min delayed, so the scanner saw it as stale
 }
 
 

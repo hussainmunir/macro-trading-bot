@@ -37,10 +37,10 @@
       "date": "2026-11-13"
     },
     "ValueAreaLowRejection": {
-      "status": "ENABLE",
-      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19",
-      "source": "operator"
+      "status": "DISABLE",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:35:22.488597+00:00",
+      "evidence": "User-approved 2026-11-30: disabled the Nov 19 operator enable; replay trades=33 avgR=-0.5181 flag=DISABLE"
     },
     "DonchianATRBreakoutShort": {
       "status": "DISABLE",
@@ -53,16 +53,10 @@
       "date": "2026-11-13"
     },
     "OrderBlockRetestShort": {
-      "status": "ENABLE",
-      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19",
-      "source": "operator"
-    },
-    "VWAPMeanReversionSnapbackShort": {
-      "status": "ENABLE",
-      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19",
-      "source": "operator"
+      "status": "DISABLE",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:35:22.488597+00:00",
+      "evidence": "User-approved 2026-11-30: disabled the Nov 19 operator enable; replay trades=296 avgR=-0.3904 flag=DISABLE"
     },
     "OrderBlockRetestLong": {
       "status": "DISABLE",
@@ -77,16 +71,10 @@
       "date": "2026-11-13"
     },
     "LiquiditySweepReversalShort": {
-      "status": "ENABLE",
-      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19",
-      "source": "operator"
-    },
-    "VWAPMeanReversionSnapbackLong": {
-      "status": "ENABLE",
-      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19",
-      "source": "operator"
+      "status": "DISABLE",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:35:22.488597+00:00",
+      "evidence": "User-approved 2026-11-30: disabled the Nov 19 operator enable; replay trades=35 avgR=-0.2439 flag=DISABLE"
     },
     "LiquiditySweepReversalLong": {
       "status": "DISABLE",
@@ -190,24 +178,6 @@
       "last_changed_at": "2026-11-17T05:41:37.437852+00:00",
       "source": "live_ledger"
     },
-    "Pattern_MatHoldBearBreakdown": {
-      "status": "ENABLE",
-      "evidence": "operator requested 5m / intraday scalp lane activation",
-      "date": "2026-11-17",
-      "source": "operator"
-    },
-    "Pattern_ThreeCrowsExhaustionShort": {
-      "status": "ENABLE",
-      "evidence": "operator requested 5m / intraday scalp lane activation",
-      "date": "2026-11-17",
-      "source": "operator"
-    },
-    "Pattern_EveningStarExhaustionShort": {
-      "status": "ENABLE",
-      "evidence": "operator requested 5m / intraday scalp lane activation",
-      "date": "2026-11-17",
-      "source": "operator"
-    },
     "Pattern_EngulfingHighVolShort": {
       "status": "DISABLE",
       "evidence": "live paper ledger: trades=5 winrate=20.0% net=$-1.63 (2026-11-25 audit)",
@@ -250,41 +220,17 @@
       "last_changed_at": "2026-11-25T19:09:00+05:00",
       "source": "operator"
     },
-    "Pattern_MorningStarReversalLong": {
-      "status": "ENABLE",
-      "evidence": "operator requested multi-setup market coverage activation (bullish exhaustion/spring)",
-      "date": "2026-11-18",
-      "source": "operator"
-    },
-    "Pattern_BullishEngulfingVolLong": {
-      "status": "ENABLE",
-      "evidence": "operator requested multi-setup market coverage activation (bullish exhaustion/spring)",
-      "date": "2026-11-18",
-      "source": "operator"
-    },
-    "Pattern_ThreeWhiteSoldiersLong": {
-      "status": "ENABLE",
-      "evidence": "operator requested multi-setup market coverage activation (bullish exhaustion/spring)",
-      "date": "2026-11-18",
-      "source": "operator"
-    },
-    "Pattern_BearTrapSpringLong": {
-      "status": "ENABLE",
-      "evidence": "operator requested multi-setup market coverage activation (bullish exhaustion/spring)",
-      "date": "2026-11-18",
-      "source": "operator"
-    },
     "RangeBoundarySnapbackLong": {
-      "status": "ENABLE",
-      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19",
-      "source": "operator"
+      "status": "DISABLE",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:35:22.488597+00:00",
+      "evidence": "User-approved 2026-11-30: disabled the Nov 19 operator enable; replay trades=93 avgR=-0.3938 flag=DISABLE"
     },
     "RangeBoundarySnapbackShort": {
-      "status": "ENABLE",
-      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19",
-      "source": "operator"
+      "status": "DISABLE",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:35:22.488597+00:00",
+      "evidence": "User-approved 2026-11-30: disabled the Nov 19 operator enable; replay trades=20 avgR=-0.2573 flag=INSUFFICIENT"
     },
     "TrendPullbackLong": {
       "status": "DISABLE",
@@ -300,29 +246,11 @@
       "last_changed_at": "2026-11-30T13:17:56.871058+00:00",
       "source": "operator"
     },
-    "CVDAbsorptionLong": {
-      "status": "ENABLE",
-      "evidence": "operator requested multi-setup market coverage activation (range snapback & trend pullback)",
-      "date": "2026-11-18",
-      "source": "operator"
-    },
-    "CVDAbsorptionShort": {
-      "status": "ENABLE",
-      "evidence": "operator requested multi-setup market coverage activation (range snapback & trend pullback)",
-      "date": "2026-11-18",
-      "source": "operator"
-    },
-    "BollingerMeanReversionLong": {
-      "status": "ENABLE",
-      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19",
-      "source": "operator"
-    },
     "ValueAreaHighRejection": {
-      "status": "ENABLE",
-      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19",
-      "source": "operator"
+      "status": "DISABLE",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:35:22.488597+00:00",
+      "evidence": "User-approved 2026-11-30: disabled the Nov 19 operator enable; replay trades=2 avgR=-0.5591 flag=INSUFFICIENT"
     },
     "ChartSignal_EMACrossLong": {
       "status": "DISABLE",
@@ -331,29 +259,11 @@
       "last_changed_at": "2026-11-25T19:09:00+05:00",
       "source": "operator"
     },
-    "ChartSignal_EMACrossShort": {
-      "status": "ENABLE",
-      "evidence": "Enabled via operator request: Chart BUY/SELL indicator gated by multi-agent swarm, Hummingbot, Risk Committee, and final AI confidence check.",
-      "date": "2026-11-22",
-      "source": "operator"
-    },
     "ChartSignal_BBReversionLong": {
       "status": "DISABLE",
       "evidence": "live paper ledger: 0% WR net=$-0.47 (2026-11-25 audit)",
       "date": "2026-11-25",
       "last_changed_at": "2026-11-25T19:09:00+05:00",
-      "source": "operator"
-    },
-    "ChartSignal_BBReversionShort": {
-      "status": "ENABLE",
-      "evidence": "Enabled via operator request: Chart BUY/SELL indicator gated by multi-agent swarm, Hummingbot, Risk Committee, and final AI confidence check.",
-      "date": "2026-11-22",
-      "source": "operator"
-    },
-    "ChartSignal_EngulfingLong": {
-      "status": "ENABLE",
-      "evidence": "Enabled via operator request: Chart BUY/SELL indicator gated by multi-agent swarm, Hummingbot, Risk Committee, and final AI confidence check.",
-      "date": "2026-11-22",
       "source": "operator"
     },
     "ChartSignal_EngulfingShort": {
@@ -364,28 +274,28 @@
       "source": "operator"
     },
     "ICT_OTE_DiscountLong": {
-      "status": "ENABLE",
-      "evidence": "Operator enabled ICT/SMC strategy (OTE Discount/Premium, Sweep+MSS+FVG, Killzones).",
-      "date": "2026-11-28",
-      "source": "operator"
+      "status": "DISABLE",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:35:22.488597+00:00",
+      "evidence": "User-approved 2026-11-30: disabled the Nov 19 operator enable; replay trades=164 avgR=-0.4611 flag=DISABLE"
     },
     "ICT_OTE_PremiumShort": {
-      "status": "ENABLE",
-      "evidence": "Operator enabled ICT/SMC strategy (OTE Discount/Premium, Sweep+MSS+FVG, Killzones).",
-      "date": "2026-11-28",
-      "source": "operator"
+      "status": "DISABLE",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:35:22.488597+00:00",
+      "evidence": "User-approved 2026-11-30: disabled the Nov 19 operator enable; replay trades=163 avgR=-0.386 flag=DISABLE"
     },
     "ICT_SweepMSS_FVGLong": {
-      "status": "ENABLE",
-      "evidence": "Operator enabled ICT/SMC strategy (OTE Discount/Premium, Sweep+MSS+FVG, Killzones).",
-      "date": "2026-11-28",
-      "source": "operator"
+      "status": "DISABLE",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:35:22.488597+00:00",
+      "evidence": "User-approved 2026-11-30: disabled the Nov 19 operator enable; replay trades=12 avgR=-0.179 flag=INSUFFICIENT"
     },
     "ICT_SweepMSS_FVGShort": {
-      "status": "ENABLE",
-      "evidence": "Operator enabled ICT/SMC strategy (OTE Discount/Premium, Sweep+MSS+FVG, Killzones).",
-      "date": "2026-11-28",
-      "source": "operator"
+      "status": "DISABLE",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:35:22.488597+00:00",
+      "evidence": "User-approved 2026-11-30: disabled the Nov 19 operator enable; replay trades=3 avgR=-0.4467 flag=INSUFFICIENT"
     },
     "AI_Vision_15m": {
       "status": "DISABLE",
@@ -434,8 +344,19 @@
       "last_changed_at": "2026-11-30T13:18:09.373975+00:00",
       "source": "mtf_validator",
       "note": "WATCH: positive replay expectancy, not yet the full KEEP bar"
+    },
+    "AI_Vision_5m_Trend": {
+      "status": "ENABLE",
+      "source": "operator",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:35:22.488597+00:00",
+      "evidence": "User-approved 2026-11-30: keep on; LLM chart vision cannot be replayed offline, judged on live ledger (20 trades, 60% win, -0.12R)."
     }
   },
   "default": "DISABLE",
-  "default_note": "Fail-closed since 2026-11-30: a setup trades only after a validator grades it (Hist5Y_* use their own walk-forward)."
+  "default_note": "Fail-closed since 2026-11-30: a setup trades only after a validator grades it (Hist5Y_* use their own walk-forward).",
+  "allow_unvalidated_prefixes": [
+    "AI_Vision_5m"
+  ],
+  "allow_unvalidated_note": "User decision 2026-11-30: keep AI vision (5m, every setup type) on; it cannot be replayed offline. AI_Vision_15m stays DISABLE by its own entry."
 }

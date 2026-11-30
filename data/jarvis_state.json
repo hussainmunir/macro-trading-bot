@@ -1,9 +1,44 @@
 {
   "status": "idle",
-  "cycles": 2641,
-  "last_run_at": "2026-11-30T13:22:03.547949+00:00",
+  "cycles": 2686,
+  "last_run_at": "2026-11-30T14:50:17.384015+00:00",
   "last_tune_at": "2026-11-29T02:34:13.853498+00:00",
   "observations": [
+    {
+      "at": "2026-11-30T14:26:07.787447+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "8 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, api.packet.ai:deepseek-ai-deepseek-v4-1-flash-1017, api.packet.ai:minimaxai-minimax-m3-1-flash"
+    },
+    {
+      "at": "2026-11-30T14:24:07.746711+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "8 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, api.packet.ai:deepseek-ai-deepseek-v4-1-flash-1017, api.packet.ai:minimaxai-minimax-m3-1-flash"
+    },
+    {
+      "at": "2026-11-30T14:22:07.648573+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "8 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, api.packet.ai:deepseek-ai-deepseek-v4-1-flash-1017, api.packet.ai:minimaxai-minimax-m3-1-flash"
+    },
+    {
+      "at": "2026-11-30T14:20:07.626128+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "8 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, api.packet.ai:deepseek-ai-deepseek-v4-1-flash-1017, api.packet.ai:minimaxai-minimax-m3-1-flash"
+    },
+    {
+      "at": "2026-11-30T14:18:07.596008+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "8 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, api.packet.ai:deepseek-ai-deepseek-v4-1-flash-1017, api.packet.ai:minimaxai-minimax-m3-1-flash"
+    },
+    {
+      "at": "2026-11-30T14:16:07.574961+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "7 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, api.packet.ai:deepseek-ai-deepseek-v4-1-flash-1017, api.packet.ai:minimaxai-minimax-m3-1-flash"
+    },
+    {
+      "at": "2026-11-30T14:14:07.541218+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "7 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, api.packet.ai:deepseek-ai-deepseek-v4-1-flash-1017, api.packet.ai:minimaxai-minimax-m3-1-flash"
+    },
     {
       "at": "2026-11-30T12:57:31.515331+00:00",
       "kind": "LOSS_STREAK",
@@ -118,41 +153,6 @@
       "at": "2026-11-30T12:35:30.878071+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
-    },
-    {
-      "at": "2026-11-30T12:35:30.859741+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
-    },
-    {
-      "at": "2026-11-30T12:33:30.845205+00:00",
-      "kind": "LOSS_STREAK",
-      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
-    },
-    {
-      "at": "2026-11-30T12:33:30.823776+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
-    },
-    {
-      "at": "2026-11-30T12:31:30.817763+00:00",
-      "kind": "LOSS_STREAK",
-      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
-    },
-    {
-      "at": "2026-11-30T12:31:30.794201+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
-    },
-    {
-      "at": "2026-11-30T12:29:30.791101+00:00",
-      "kind": "LOSS_STREAK",
-      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
-    },
-    {
-      "at": "2026-11-30T12:29:30.772666+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     }
   ],
   "actions": [
@@ -308,16 +308,16 @@
     }
   ],
   "ai_models": {
-    "available": 6,
+    "available": 9,
     "down": 0,
     "total": 17
   },
   "ledger_summary": {
     "recent_10_wr_pct": 50.0,
-    "recent_10_net_usd": 0.6
+    "recent_10_net_usd": 0.13
   },
   "vision_summary": {
-    "recent": 4,
+    "recent": 12,
     "holds": 4,
     "low_vote_blocks": 0
   }

@@ -784,3 +784,5 @@
 {"ts": "2026-11-30T12:40:47.791274+00:00", "event": "setup_cooldown", "key": "setup::ChartSignal_4h_EMACrossLong::BULLISH_TREND", "reason": "loss_streak", "minutes": 30}
 {"ts": "2026-11-30T12:40:47.839368+00:00", "event": "setup_cooldown", "key": "setup_all::ChartSignal_4h_EMACrossLong", "reason": "loss_streak", "minutes": 30}
 {"ts": "2026-11-30T12:40:47.849665+00:00", "event": "trade_recorded", "trade_id": "8fb439a5d0034e1b96f1bd02e489f367", "key": "setup::ChartSignal_4h_EMACrossLong::BULLISH_TREND", "r": -0.0313, "net_pnl": -0.029582, "fees": 0.015582, "exit_reason": "BRACKET_MAX_HOLD (-0.01R after 720m)"}
+{"ts": "2026-11-30T13:33:01.806187+00:00", "event": "gate_released", "key": "setup::AI_Vision_5m_Trend::UNKNOWN", "new_status": "probation"}
+{"ts": "2026-11-30T13:33:01.842831+00:00", "event": "trade_recorded", "trade_id": "61ed9717603544cea2198f434ae894cd", "key": "setup::AI_Vision_5m_Trend::UNKNOWN", "r": -1.1828, "net_pnl": -0.849445, "fees": 0.087445, "exit_reason": "STOP_LOSS_HIT ($3637.40 <= SL $3637.93)"}

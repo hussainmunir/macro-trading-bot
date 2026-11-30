@@ -41,7 +41,12 @@ def _trend_bars(n: int = 120, step: float = 0.1) -> tuple[list[float], list[floa
 
 
 # --- regime gating -------------------------------------------------------------
-def test_mean_reversion_blocked_in_trend_regime() -> None:
+def test_mean_reversion_blocked_in_trend_regime(monkeypatch: pytest.MonkeyPatch) -> None:
+    from trading_platform.agents import setup_policy
+    # detector/regime test: isolate from the live fail-closed policy (BollingerMeanReversionLong is ungraded)
+    real = setup_policy.is_disabled
+    monkeypatch.setattr(setup_policy, "is_disabled",
+                        lambda name: (False, "") if name == "BollingerMeanReversionLong" else real(name))
     sig = evaluate_entry_timing("BTC-USD", 99.9, OVERSOLD, regime="BEARISH_TREND")
     assert not sig.setup_name.startswith("BollingerMeanReversion")
     # BollingerMeanReversionLong is a legitimate, symmetric mean-reversion setup and fires
