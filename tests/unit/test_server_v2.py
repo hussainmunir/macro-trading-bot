@@ -51,6 +51,8 @@ def env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
     monkeypatch.setattr(srv.venue_adapter, "cash", 1000.0)
     monkeypatch.setattr(srv, "position_entry_history", {})
     monkeypatch.setattr(srv, "active_position_targets", {})
+    # daily-trend signals gate intraday entries; never inherit them from another test or the live state
+    monkeypatch.setattr(srv, "_daily_trend_state", {"last_run_date": None, "next_try_after": 0.0, "signals": {}, "ran_at": None, "wait_for_cross": {}})
     srv.trade_pnl_history.clear()
     srv.feed_manager.binance_ws.latest_quotes.pop(INST, None)
     return {"prices": prices, "supervisor": sup, "client": TestClient(srv.app)}
@@ -232,6 +234,12 @@ def test_swarm_scan_covers_all_candidates_and_trades_highest_conviction_first(
         lambda **kw: AITradeDecision(approved=True, reason="test", model_used="none", latency_ms=0.0),
     )
     monkeypatch.setattr(srv, "autonomous_trading_enabled", True)
+    # the daily swing lane runs first in the cycle; it has its own tests and must not take the only slot here
+    async def _no_lane(force: bool = False) -> dict[str, Any]:
+        return {"status": "skipped"}
+    monkeypatch.setattr(srv, "run_daily_trend_lane", _no_lane)
+    # the LLM research debate is a live network judge (it flipped this test ~1 run in 5): approve deterministically
+    monkeypatch.setattr(srv, "evaluate_claude_research_debate", lambda **kw: {"veto": False, "model_used": "none", "reason": "test", "confidence": 0.9})
     monkeypatch.setattr(active_config := srv.active_trading_config, "max_concurrent_positions", 1)
 
     asyncio.run(srv.execute_autonomous_cycle())
@@ -240,7 +248,7 @@ def test_swarm_scan_covers_all_candidates_and_trades_highest_conviction_first(
     assert set(scanned) == {weak_id, strong_id}
     # Only one position opened (cap=1), and it is the higher-conviction instrument.
     open_positions = {i for i, q in srv.venue_adapter.positions.items() if abs(q) > 1e-12}
-    assert open_positions == {strong_id}
+    assert open_positions == {strong_id}, {i: srv.scan_status.get(i) for i in (weak_id, strong_id)}
     assert srv.active_position_targets[strong_id]["setup"] == "StrongSetup"
 
 

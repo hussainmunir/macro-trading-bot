@@ -49,7 +49,7 @@ class BybitWebSocketAdapter(BaseAsyncAdapter):
     async def _connect_and_listen(self) -> None:
         """Connect to Bybit V5 public WebSocket feed and stream tickers."""
         logger.info(f"[bybit_public_ws] Connecting to {self.ws_url}")
-        async with websockets.connect(self.ws_url, ping_interval=20, ping_timeout=10) as ws:
+        async with websockets.connect(self.ws_url, ping_interval=20, ping_timeout=10, compression=None) as ws:
             self._set_status(ProviderStatus.HEALTHY)
             self.health_monitor.record_connection(self.provider_id, connected=True)
 

@@ -1859,3 +1859,325 @@
 {"time": "2026-11-29T07:10:13.039285+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~4.6s", "severity": "warning"}
 {"time": "2026-11-29T11:24:51.883151+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 4294967295", "severity": "critical"}
 {"time": "2026-11-29T21:17:04.196998+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~4.4s", "severity": "warning"}
+{"time": "2026-11-29T21:30:26.406122+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 4294967295", "severity": "critical"}
+{"time": "2026-11-29T21:36:09.689199+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 4294967295", "severity": "critical"}
+{"time": "2026-11-29T21:37:52.678096+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~9.5s", "severity": "warning"}
+{"time": "2026-11-29T21:48:02.473394+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~4.4s", "severity": "warning"}
+{"time": "2026-11-29T21:49:13.883212+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~7.6s", "severity": "warning"}
+{"time": "2026-11-29T21:50:26.909849+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~4.1s", "severity": "warning"}
+{"time": "2026-11-29T21:52:51.359634+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~3.9s", "severity": "warning"}
+{"time": "2026-11-29T21:53:07.233927+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~5.8s", "severity": "warning"}
+{"time": "2026-11-29T21:53:19.541493+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~7.2s", "severity": "warning"}
+{"time": "2026-11-29T21:53:30.051018+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~5.5s", "severity": "warning"}
+{"time": "2026-11-29T21:55:33.096582+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~3.8s", "severity": "warning"}
+{"time": "2026-11-29T22:18:32.685922+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~4.4s", "severity": "warning"}
+{"time": "2026-11-29T22:23:47.807093+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~6.1s", "severity": "warning"}
+{"time": "2026-11-29T22:33:51.576379+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~3.3s", "severity": "warning"}
+{"time": "2026-11-29T22:39:10.822401+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~5.0s", "severity": "warning"}
+{"time": "2026-11-29T22:43:48.330412+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~4.1s", "severity": "warning"}
+{"time": "2026-11-29T22:43:57.254991+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~3.9s", "severity": "warning"}
+{"time": "2026-11-29T22:44:23.530243+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~6.1s", "severity": "warning"}
+{"time": "2026-11-29T22:53:06.367571+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~3.1s", "severity": "warning"}
+{"time": "2026-11-29T22:54:38.278137+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~4.3s", "severity": "warning"}
+{"time": "2026-11-29T23:00:10.761476+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~6.2s", "severity": "warning"}
+{"time": "2026-11-29T23:03:13.514894+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~4.9s", "severity": "warning"}
+{"time": "2026-11-29T23:04:50.222668+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~5.6s", "severity": "warning"}
+{"time": "2026-11-30T02:43:56.697754+00:00", "kind": "problem", "component": "market_data", "detail": "9/9 instruments failing on data (NO_PRICE)", "severity": "critical"}
+{"time": "2026-11-30T02:43:56.713536+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T02:44:21.740580+00:00", "kind": "problem", "component": "feed:binance_quotes", "detail": "Binance quotes frozen for 46s", "severity": "critical"}
+{"time": "2026-11-30T02:44:21.759332+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 46s", "severity": "warning"}
+{"time": "2026-11-30T02:44:46.832587+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 71s", "severity": "warning"}
+{"time": "2026-11-30T02:45:11.886716+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 96s", "severity": "warning"}
+{"time": "2026-11-30T02:45:26.953172+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T02:45:36.993120+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 121s", "severity": "warning"}
+{"time": "2026-11-30T02:46:02.097041+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 146s", "severity": "warning"}
+{"time": "2026-11-30T02:46:27.270686+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 171s", "severity": "warning"}
+{"time": "2026-11-30T02:46:52.368345+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 196s", "severity": "warning"}
+{"time": "2026-11-30T02:46:57.396399+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T02:47:17.447808+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 221s", "severity": "warning"}
+{"time": "2026-11-30T02:47:42.583914+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 247s", "severity": "warning"}
+{"time": "2026-11-30T02:48:13.438913+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 272s", "severity": "warning"}
+{"time": "2026-11-30T02:48:28.658602+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T02:48:33.964761+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 298s", "severity": "warning"}
+{"time": "2026-11-30T02:48:59.035431+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 323s", "severity": "warning"}
+{"time": "2026-11-30T02:49:24.180772+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 348s", "severity": "warning"}
+{"time": "2026-11-30T02:49:49.464581+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 373s", "severity": "warning"}
+{"time": "2026-11-30T02:49:59.487424+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T02:50:14.612988+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 399s", "severity": "warning"}
+{"time": "2026-11-30T02:50:39.832772+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 424s", "severity": "warning"}
+{"time": "2026-11-30T02:51:05.032009+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 449s", "severity": "warning"}
+{"time": "2026-11-30T02:51:30.126156+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T02:51:30.153389+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 474s", "severity": "warning"}
+{"time": "2026-11-30T02:51:55.199047+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 499s", "severity": "warning"}
+{"time": "2026-11-30T02:52:20.698298+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 524s", "severity": "warning"}
+{"time": "2026-11-30T02:52:46.124732+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 550s", "severity": "warning"}
+{"time": "2026-11-30T02:53:01.253073+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T02:53:11.286153+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 575s", "severity": "warning"}
+{"time": "2026-11-30T02:53:37.957860+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 602s", "severity": "warning"}
+{"time": "2026-11-30T02:54:02.995668+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 627s", "severity": "warning"}
+{"time": "2026-11-30T02:54:28.038001+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 652s", "severity": "warning"}
+{"time": "2026-11-30T02:54:33.069245+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T02:54:53.114674+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 677s", "severity": "warning"}
+{"time": "2026-11-30T02:55:18.173633+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 702s", "severity": "warning"}
+{"time": "2026-11-30T02:55:43.238820+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 727s", "severity": "warning"}
+{"time": "2026-11-30T02:56:03.532542+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T02:56:08.607395+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 753s", "severity": "warning"}
+{"time": "2026-11-30T02:56:33.723656+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 778s", "severity": "warning"}
+{"time": "2026-11-30T02:56:58.767283+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 803s", "severity": "warning"}
+{"time": "2026-11-30T02:57:23.826128+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 828s", "severity": "warning"}
+{"time": "2026-11-30T02:57:33.912756+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T02:57:48.950802+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 853s", "severity": "warning"}
+{"time": "2026-11-30T02:58:14.009695+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 878s", "severity": "warning"}
+{"time": "2026-11-30T02:58:41.611857+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 905s", "severity": "warning"}
+{"time": "2026-11-30T02:59:06.651909+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T02:59:06.668447+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 931s", "severity": "warning"}
+{"time": "2026-11-30T02:59:32.016888+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 956s", "severity": "warning"}
+{"time": "2026-11-30T02:59:57.502813+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 981s", "severity": "warning"}
+{"time": "2026-11-30T03:00:22.573418+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1007s", "severity": "warning"}
+{"time": "2026-11-30T03:00:37.607232+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:00:47.632981+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1032s", "severity": "warning"}
+{"time": "2026-11-30T03:01:12.696592+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1057s", "severity": "warning"}
+{"time": "2026-11-30T03:01:38.139682+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1082s", "severity": "warning"}
+{"time": "2026-11-30T03:02:03.189984+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1107s", "severity": "warning"}
+{"time": "2026-11-30T03:02:08.215932+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:02:28.504630+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1132s", "severity": "warning"}
+{"time": "2026-11-30T03:02:53.654127+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1158s", "severity": "warning"}
+{"time": "2026-11-30T03:03:18.746759+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1183s", "severity": "warning"}
+{"time": "2026-11-30T03:03:38.998372+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:03:52.443002+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1208s", "severity": "warning"}
+{"time": "2026-11-30T03:04:12.762093+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1237s", "severity": "warning"}
+{"time": "2026-11-30T03:04:38.530644+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1262s", "severity": "warning"}
+{"time": "2026-11-30T03:05:03.616288+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1288s", "severity": "warning"}
+{"time": "2026-11-30T03:05:13.697996+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:05:28.750826+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1313s", "severity": "warning"}
+{"time": "2026-11-30T03:05:53.819431+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1338s", "severity": "warning"}
+{"time": "2026-11-30T03:06:18.966528+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1363s", "severity": "warning"}
+{"time": "2026-11-30T03:06:44.147292+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:06:44.159843+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1388s", "severity": "warning"}
+{"time": "2026-11-30T03:07:09.421845+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1413s", "severity": "warning"}
+{"time": "2026-11-30T03:07:34.467993+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1438s", "severity": "warning"}
+{"time": "2026-11-30T03:07:59.557138+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1463s", "severity": "warning"}
+{"time": "2026-11-30T03:08:14.824911+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:08:25.094846+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1489s", "severity": "warning"}
+{"time": "2026-11-30T03:08:50.521355+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1514s", "severity": "warning"}
+{"time": "2026-11-30T03:09:05.455515+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~4.9s", "severity": "warning"}
+{"time": "2026-11-30T03:09:15.825242+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1540s", "severity": "warning"}
+{"time": "2026-11-30T03:09:40.891601+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1565s", "severity": "warning"}
+{"time": "2026-11-30T03:09:46.432022+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:10:06.453170+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1590s", "severity": "warning"}
+{"time": "2026-11-30T03:10:31.495444+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1615s", "severity": "warning"}
+{"time": "2026-11-30T03:10:56.584382+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1640s", "severity": "warning"}
+{"time": "2026-11-30T03:11:16.677220+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:11:21.701514+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1666s", "severity": "warning"}
+{"time": "2026-11-30T03:11:46.756199+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1691s", "severity": "warning"}
+{"time": "2026-11-30T03:12:11.818096+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1716s", "severity": "warning"}
+{"time": "2026-11-30T03:12:36.889063+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1741s", "severity": "warning"}
+{"time": "2026-11-30T03:12:46.913345+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:13:01.959292+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1766s", "severity": "warning"}
+{"time": "2026-11-30T03:13:27.197285+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1791s", "severity": "warning"}
+{"time": "2026-11-30T03:13:52.273562+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1816s", "severity": "warning"}
+{"time": "2026-11-30T03:14:18.791367+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:14:20.325846+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1843s", "severity": "warning"}
+{"time": "2026-11-30T03:14:45.375141+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1869s", "severity": "warning"}
+{"time": "2026-11-30T03:15:10.427782+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1894s", "severity": "warning"}
+{"time": "2026-11-30T03:15:35.479512+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1919s", "severity": "warning"}
+{"time": "2026-11-30T03:15:50.517171+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:16:00.551467+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1944s", "severity": "warning"}
+{"time": "2026-11-30T03:16:25.596578+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1970s", "severity": "warning"}
+{"time": "2026-11-30T03:16:50.649958+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 1995s", "severity": "warning"}
+{"time": "2026-11-30T03:17:15.815934+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2020s", "severity": "warning"}
+{"time": "2026-11-30T03:17:21.202299+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:17:41.280748+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2045s", "severity": "warning"}
+{"time": "2026-11-30T03:18:06.326126+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2070s", "severity": "warning"}
+{"time": "2026-11-30T03:18:32.021963+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2095s", "severity": "warning"}
+{"time": "2026-11-30T03:18:52.107611+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:18:57.361345+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2121s", "severity": "warning"}
+{"time": "2026-11-30T03:19:30.283428+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2149s", "severity": "warning"}
+{"time": "2026-11-30T03:19:50.452348+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2174s", "severity": "warning"}
+{"time": "2026-11-30T03:20:15.499804+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2199s", "severity": "warning"}
+{"time": "2026-11-30T03:20:25.515066+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:20:40.553126+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2224s", "severity": "warning"}
+{"time": "2026-11-30T03:21:05.797204+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2250s", "severity": "warning"}
+{"time": "2026-11-30T03:21:30.957602+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2275s", "severity": "warning"}
+{"time": "2026-11-30T03:21:56.266895+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:21:56.285412+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2300s", "severity": "warning"}
+{"time": "2026-11-30T03:22:21.345584+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2325s", "severity": "warning"}
+{"time": "2026-11-30T03:22:46.389336+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2350s", "severity": "warning"}
+{"time": "2026-11-30T03:23:11.460155+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2375s", "severity": "warning"}
+{"time": "2026-11-30T03:23:26.505992+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:23:37.035302+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2401s", "severity": "warning"}
+{"time": "2026-11-30T03:24:02.237394+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2426s", "severity": "warning"}
+{"time": "2026-11-30T03:24:27.311099+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2451s", "severity": "warning"}
+{"time": "2026-11-30T03:24:55.384680+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2479s", "severity": "warning"}
+{"time": "2026-11-30T03:25:00.412653+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:25:20.638014+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2504s", "severity": "warning"}
+{"time": "2026-11-30T03:25:45.704971+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2530s", "severity": "warning"}
+{"time": "2026-11-30T03:26:10.908621+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2555s", "severity": "warning"}
+{"time": "2026-11-30T03:26:31.166843+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:26:36.194399+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2580s", "severity": "warning"}
+{"time": "2026-11-30T03:27:01.246626+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2605s", "severity": "warning"}
+{"time": "2026-11-30T03:27:26.464808+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2630s", "severity": "warning"}
+{"time": "2026-11-30T03:27:51.668505+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2656s", "severity": "warning"}
+{"time": "2026-11-30T03:28:01.691723+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:28:16.923439+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2681s", "severity": "warning"}
+{"time": "2026-11-30T03:28:42.006572+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2706s", "severity": "warning"}
+{"time": "2026-11-30T03:29:07.061553+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2731s", "severity": "warning"}
+{"time": "2026-11-30T03:29:32.258856+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:29:32.307813+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2756s", "severity": "warning"}
+{"time": "2026-11-30T03:29:59.908289+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2784s", "severity": "warning"}
+{"time": "2026-11-30T03:30:25.002651+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2809s", "severity": "warning"}
+{"time": "2026-11-30T03:30:50.064792+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2834s", "severity": "warning"}
+{"time": "2026-11-30T03:31:05.099999+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:31:15.131665+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2859s", "severity": "warning"}
+{"time": "2026-11-30T03:31:40.194273+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2884s", "severity": "warning"}
+{"time": "2026-11-30T03:32:05.239432+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2909s", "severity": "warning"}
+{"time": "2026-11-30T03:32:30.287311+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2934s", "severity": "warning"}
+{"time": "2026-11-30T03:32:35.607917+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:32:55.662360+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2960s", "severity": "warning"}
+{"time": "2026-11-30T03:33:20.711175+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 2985s", "severity": "warning"}
+{"time": "2026-11-30T03:33:45.800035+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3010s", "severity": "warning"}
+{"time": "2026-11-30T03:34:05.847161+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:34:10.878535+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3035s", "severity": "warning"}
+{"time": "2026-11-30T03:34:35.946419+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3060s", "severity": "warning"}
+{"time": "2026-11-30T03:35:01.851195+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3086s", "severity": "warning"}
+{"time": "2026-11-30T03:35:27.039272+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3111s", "severity": "warning"}
+{"time": "2026-11-30T03:35:37.237804+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:35:52.423456+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3136s", "severity": "warning"}
+{"time": "2026-11-30T03:36:17.648832+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3162s", "severity": "warning"}
+{"time": "2026-11-30T03:36:42.719274+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3187s", "severity": "warning"}
+{"time": "2026-11-30T03:37:08.223838+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:37:08.246684+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3212s", "severity": "warning"}
+{"time": "2026-11-30T03:37:33.587737+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3237s", "severity": "warning"}
+{"time": "2026-11-30T03:37:58.819726+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3263s", "severity": "warning"}
+{"time": "2026-11-30T03:38:23.890631+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3288s", "severity": "warning"}
+{"time": "2026-11-30T03:38:38.917814+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:38:48.966539+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3313s", "severity": "warning"}
+{"time": "2026-11-30T03:39:14.046273+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3338s", "severity": "warning"}
+{"time": "2026-11-30T03:39:39.458862+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3363s", "severity": "warning"}
+{"time": "2026-11-30T03:40:07.224705+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3391s", "severity": "warning"}
+{"time": "2026-11-30T03:40:12.280536+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:40:32.313541+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3416s", "severity": "warning"}
+{"time": "2026-11-30T03:40:57.671864+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3441s", "severity": "warning"}
+{"time": "2026-11-30T03:41:22.743381+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3467s", "severity": "warning"}
+{"time": "2026-11-30T03:41:42.928818+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:41:47.949736+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3492s", "severity": "warning"}
+{"time": "2026-11-30T03:42:13.066023+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3517s", "severity": "warning"}
+{"time": "2026-11-30T03:42:38.140406+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3542s", "severity": "warning"}
+{"time": "2026-11-30T03:43:03.191504+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3567s", "severity": "warning"}
+{"time": "2026-11-30T03:43:13.216230+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:43:28.336702+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3592s", "severity": "warning"}
+{"time": "2026-11-30T03:43:53.532121+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3617s", "severity": "warning"}
+{"time": "2026-11-30T03:44:18.605507+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3643s", "severity": "warning"}
+{"time": "2026-11-30T03:44:43.723382+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:44:43.744852+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3668s", "severity": "warning"}
+{"time": "2026-11-30T03:45:18.151021+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3693s", "severity": "warning"}
+{"time": "2026-11-30T03:45:38.214965+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3722s", "severity": "warning"}
+{"time": "2026-11-30T03:46:03.305044+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3747s", "severity": "warning"}
+{"time": "2026-11-30T03:46:18.375250+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:46:28.412538+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3772s", "severity": "warning"}
+{"time": "2026-11-30T03:46:53.539433+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3797s", "severity": "warning"}
+{"time": "2026-11-30T03:47:18.702520+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3823s", "severity": "warning"}
+{"time": "2026-11-30T03:47:43.837303+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3848s", "severity": "warning"}
+{"time": "2026-11-30T03:47:48.872501+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:48:08.915248+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3873s", "severity": "warning"}
+{"time": "2026-11-30T03:48:34.086692+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3898s", "severity": "warning"}
+{"time": "2026-11-30T03:48:59.178168+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3923s", "severity": "warning"}
+{"time": "2026-11-30T03:49:19.209365+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:49:24.228363+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3948s", "severity": "warning"}
+{"time": "2026-11-30T03:49:49.549698+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3973s", "severity": "warning"}
+{"time": "2026-11-30T03:50:14.820634+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 3999s", "severity": "warning"}
+{"time": "2026-11-30T03:50:41.546584+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4025s", "severity": "warning"}
+{"time": "2026-11-30T03:50:51.572539+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:51:06.841960+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4051s", "severity": "warning"}
+{"time": "2026-11-30T03:51:31.904343+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4076s", "severity": "warning"}
+{"time": "2026-11-30T03:51:56.952359+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4101s", "severity": "warning"}
+{"time": "2026-11-30T03:52:22.019563+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:52:22.047730+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4126s", "severity": "warning"}
+{"time": "2026-11-30T03:52:47.145493+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4151s", "severity": "warning"}
+{"time": "2026-11-30T03:53:12.204086+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4176s", "severity": "warning"}
+{"time": "2026-11-30T03:53:37.295367+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4201s", "severity": "warning"}
+{"time": "2026-11-30T03:53:52.422794+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:54:02.455044+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4226s", "severity": "warning"}
+{"time": "2026-11-30T03:54:27.487185+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4251s", "severity": "warning"}
+{"time": "2026-11-30T03:54:52.908650+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4277s", "severity": "warning"}
+{"time": "2026-11-30T03:55:17.956030+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4302s", "severity": "warning"}
+{"time": "2026-11-30T03:55:22.984548+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:55:44.359211+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4328s", "severity": "warning"}
+{"time": "2026-11-30T03:56:09.414767+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4353s", "severity": "warning"}
+{"time": "2026-11-30T03:56:34.473094+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4378s", "severity": "warning"}
+{"time": "2026-11-30T03:56:54.517966+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:56:59.572436+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4403s", "severity": "warning"}
+{"time": "2026-11-30T03:57:25.516850+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4429s", "severity": "warning"}
+{"time": "2026-11-30T03:57:50.755252+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4455s", "severity": "warning"}
+{"time": "2026-11-30T03:58:15.865591+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4480s", "severity": "warning"}
+{"time": "2026-11-30T03:58:25.889997+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:58:40.926044+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4505s", "severity": "warning"}
+{"time": "2026-11-30T03:59:05.985146+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4530s", "severity": "warning"}
+{"time": "2026-11-30T03:59:31.149363+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4555s", "severity": "warning"}
+{"time": "2026-11-30T03:59:56.406677+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T03:59:56.420247+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4580s", "severity": "warning"}
+{"time": "2026-11-30T04:00:21.481994+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4605s", "severity": "warning"}
+{"time": "2026-11-30T04:00:50.856680+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4631s", "severity": "warning"}
+{"time": "2026-11-30T04:01:16.978875+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4661s", "severity": "warning"}
+{"time": "2026-11-30T04:01:27.447086+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T04:01:42.484061+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4686s", "severity": "warning"}
+{"time": "2026-11-30T04:02:07.582255+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4712s", "severity": "warning"}
+{"time": "2026-11-30T04:02:32.761861+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4737s", "severity": "warning"}
+{"time": "2026-11-30T04:02:57.823832+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T04:02:57.847803+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4762s", "severity": "warning"}
+{"time": "2026-11-30T04:03:23.736253+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4787s", "severity": "warning"}
+{"time": "2026-11-30T04:03:48.786708+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4813s", "severity": "warning"}
+{"time": "2026-11-30T04:04:13.827653+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4838s", "severity": "warning"}
+{"time": "2026-11-30T04:04:28.862744+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T04:04:38.895132+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4863s", "severity": "warning"}
+{"time": "2026-11-30T04:05:03.948721+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4888s", "severity": "warning"}
+{"time": "2026-11-30T04:05:29.024657+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4913s", "severity": "warning"}
+{"time": "2026-11-30T04:05:54.092350+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4938s", "severity": "warning"}
+{"time": "2026-11-30T04:05:59.577747+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T04:06:19.636911+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4964s", "severity": "warning"}
+{"time": "2026-11-30T04:06:44.695210+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 4989s", "severity": "warning"}
+{"time": "2026-11-30T04:07:10.289080+00:00", "kind": "recovered", "component": "feed:binance_quotes", "detail": "was: Binance quotes frozen for 5009s", "severity": "info"}
+{"time": "2026-11-30T04:07:15.324018+00:00", "kind": "recovered", "component": "market_data", "detail": "was: 9/9 instruments failing on data (NO_PRICE)", "severity": "info"}
+{"time": "2026-11-30T04:43:03.039816+00:00", "kind": "problem", "component": "market_data", "detail": "9/9 instruments failing on data (NO_PRICE)", "severity": "critical"}
+{"time": "2026-11-30T04:43:03.063174+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T04:43:33.120429+00:00", "kind": "problem", "component": "feed:binance_quotes", "detail": "Binance quotes frozen for 46s", "severity": "critical"}
+{"time": "2026-11-30T04:43:33.147061+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 46s", "severity": "warning"}
+{"time": "2026-11-30T04:43:58.298722+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 71s", "severity": "warning"}
+{"time": "2026-11-30T04:44:23.576363+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 96s", "severity": "warning"}
+{"time": "2026-11-30T04:44:33.619749+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T04:44:48.883091+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 122s", "severity": "warning"}
+{"time": "2026-11-30T04:45:13.924149+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 147s", "severity": "warning"}
+{"time": "2026-11-30T04:45:38.997392+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 172s", "severity": "warning"}
+{"time": "2026-11-30T04:46:04.040933+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T04:46:04.063172+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 197s", "severity": "warning"}
+{"time": "2026-11-30T04:46:29.592831+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 222s", "severity": "warning"}
+{"time": "2026-11-30T04:46:56.510217+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 249s", "severity": "warning"}
+{"time": "2026-11-30T04:47:21.597823+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 274s", "severity": "warning"}
+{"time": "2026-11-30T04:47:36.704620+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T04:47:46.734295+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 299s", "severity": "warning"}
+{"time": "2026-11-30T04:48:11.862385+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 324s", "severity": "warning"}
+{"time": "2026-11-30T04:48:36.928829+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 350s", "severity": "warning"}
+{"time": "2026-11-30T04:49:02.038425+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 375s", "severity": "warning"}
+{"time": "2026-11-30T04:49:07.135969+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T04:49:27.210068+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 400s", "severity": "warning"}
+{"time": "2026-11-30T04:49:52.395219+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 425s", "severity": "warning"}
+{"time": "2026-11-30T04:50:17.503700+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 450s", "severity": "warning"}
+{"time": "2026-11-30T04:50:37.634759+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T04:50:42.655666+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 475s", "severity": "warning"}
+{"time": "2026-11-30T04:51:07.792519+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 500s", "severity": "warning"}
+{"time": "2026-11-30T04:51:32.860833+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 526s", "severity": "warning"}
+{"time": "2026-11-30T04:51:51.401628+00:00", "kind": "loop_lag", "component": "event_loop", "detail": "event loop was blocked for ~3.4s", "severity": "warning"}
+{"time": "2026-11-30T04:52:01.700714+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 554s", "severity": "warning"}
+{"time": "2026-11-30T04:52:11.763678+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T04:52:26.843266+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 579s", "severity": "warning"}
+{"time": "2026-11-30T04:52:51.968457+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 605s", "severity": "warning"}
+{"time": "2026-11-30T04:53:17.032310+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 630s", "severity": "warning"}
+{"time": "2026-11-30T04:53:42.088982+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T04:53:42.094955+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 655s", "severity": "warning"}
+{"time": "2026-11-30T04:54:07.132869+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 680s", "severity": "warning"}
+{"time": "2026-11-30T04:54:32.196765+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 705s", "severity": "warning"}
+{"time": "2026-11-30T04:54:57.265488+00:00", "kind": "heal", "component": "feed:binance_quotes", "detail": "healing action run for: Binance quotes frozen for 730s", "severity": "warning"}
+{"time": "2026-11-30T04:55:14.621911+00:00", "kind": "heal", "component": "market_data", "detail": "healing action run for: 9/9 instruments failing on data (NO_PRICE)", "severity": "warning"}
+{"time": "2026-11-30T04:55:14.624348+00:00", "kind": "recovered", "component": "feed:binance_quotes", "detail": "was: Binance quotes frozen for 740s", "severity": "info"}
+{"time": "2026-11-30T04:55:24.640541+00:00", "kind": "recovered", "component": "market_data", "detail": "was: 9/9 instruments failing on data (NO_PRICE)", "severity": "info"}
+{"time": "2026-11-30T09:37:07.564968+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 4294967295", "severity": "critical"}

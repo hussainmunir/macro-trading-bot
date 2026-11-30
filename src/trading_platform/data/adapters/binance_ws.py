@@ -238,7 +238,7 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
         for inst in self.instruments:
             sym = self._symbol_to_binance(inst)
             streams.append(f"{sym}@bookTicker")
-            streams.append(f"{sym}@trade")
+            streams.append(f"{sym}@aggTrade")  # aggregated: ~5-10x fewer messages than raw @trade
             # 1s book updates: the bot decides every few seconds, and 100ms updates on a dozen symbols cost
             # enough CPU (decompress + Decimal parsing on the event loop) to freeze the server for seconds.
             streams.append(f"{sym}@depth@1000ms")
@@ -254,6 +254,7 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
             ping_timeout=25,
             close_timeout=5,
             max_size=10_000_000,
+            compression=None,  # permessage-deflate decompression on the event loop was the main cause of 3-10s stalls
         ) as ws:
             self._set_status(ProviderStatus.HEALTHY)
             self.health_monitor.record_connection(self.provider_id, connected=True)
@@ -263,7 +264,11 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
             for inst in self.instruments:
                 asyncio.create_task(self.fetch_depth_snapshot(inst))
 
+            n_msgs = 0
             while self._is_running:
+                n_msgs += 1
+                if n_msgs % 50 == 0:
+                    await asyncio.sleep(0)  # a buffered backlog never yields on its own: let stops/scans run
                 try:
                     msg_str = await asyncio.wait_for(ws.recv(), timeout=15.0)
                 except asyncio.TimeoutError as timeout_err:
@@ -285,7 +290,7 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
 
                     if "@bookTicker" in stream_name:
                         self._handle_book_ticker(data, recv_time)
-                    elif "@trade" in stream_name:
+                    elif "@aggTrade" in stream_name or "@trade" in stream_name:
                         self._handle_trade(data, recv_time)
                     elif "@depth" in stream_name:
                         await self._handle_depth(data, recv_time)
@@ -321,7 +326,7 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
         inst = self._binance_to_symbol(data.get("s", ""))
         price = Decimal(str(data["p"]))
         qty = Decimal(str(data["q"]))
-        trade_id = str(data.get("t", ""))
+        trade_id = str(data.get("a", data.get("t", "")))
         is_buyer_maker = bool(data.get("m", False))
         side = "sell" if is_buyer_maker else "buy"
         event_time = datetime.fromtimestamp(data["E"] / 1000.0, tz=UTC)
@@ -336,7 +341,7 @@ class BinanceWebSocketAdapter(BaseAsyncAdapter):
             side=side,
             source_event_time=event_time,
             received_at=recv_time,
-            sequence=int(data.get("t", 0)),
+            sequence=int(data.get("a", data.get("t", 0))),
         )
         self.latest_trades[inst] = trade
         if self.on_trade:

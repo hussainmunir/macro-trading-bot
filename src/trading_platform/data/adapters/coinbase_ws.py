@@ -49,7 +49,7 @@ class CoinbaseWebSocketAdapter(BaseAsyncAdapter):
     async def _connect_and_listen(self) -> None:
         """Connect to Coinbase WebSocket feed and subscribe."""
         logger.info(f"[coinbase_exchange_ws] Connecting to {self.ws_url}")
-        async with websockets.connect(self.ws_url, ping_interval=25, ping_timeout=15) as ws:
+        async with websockets.connect(self.ws_url, ping_interval=25, ping_timeout=15, compression=None) as ws:
             self._set_status(ProviderStatus.HEALTHY)
             self.health_monitor.record_connection(self.provider_id, connected=True)
 

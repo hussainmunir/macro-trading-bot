@@ -48,7 +48,7 @@ class BitfinexWebSocketAdapter(BaseAsyncAdapter):
     async def _connect_and_listen(self) -> None:
         """Connect to Bitfinex v2 WebSocket feed and subscribe."""
         logger.info(f"[bitfinex_public_ws] Connecting to {self.ws_url}")
-        async with websockets.connect(self.ws_url, ping_interval=20, ping_timeout=10) as ws:
+        async with websockets.connect(self.ws_url, ping_interval=20, ping_timeout=10, compression=None) as ws:
             self._set_status(ProviderStatus.HEALTHY)
             self.health_monitor.record_connection(self.provider_id, connected=True)
             self._chan_map.clear()

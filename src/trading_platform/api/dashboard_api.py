@@ -676,7 +676,7 @@ async def _open_vision_trade(S: Any, inst_id: str, result: Any, immediate: bool 
         return False, "Stop is on the wrong side of the live price"
     equity = float(S.compute_equity())
     rt_cost = estimate_round_trip_cost_pct(inst, max(100.0, equity * 0.25))
-    min_stop_dist = px * max(0.0025 if not inst_id.endswith("-USDT") else 0.0080, 3.5 * rt_cost)
+    min_stop_dist = px * max(0.0025 if not inst_id.endswith("-USDT") else 0.0080, 4.0 * rt_cost)  # trade_rules.MIN_STOP_COST_MULT
     if stop_dist < min_stop_dist:
         stop_dist = min_stop_dist
         stop = px - stop_dist if is_long else px + stop_dist

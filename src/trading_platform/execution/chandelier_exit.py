@@ -42,6 +42,7 @@ TRAIL_AT_R = 1.50
 HARVEST_MIN_R = 1.0
 DYNAMIC_HARVEST_MIN_R = 1.2
 MIN_TP_R = 1.5
+from trading_platform.execution.trade_rules import MIN_PROFIT_LOCK_R, SWING_LOCK_ACTIVATION_PCT  # noqa: E402
 
 
 def compute_target_locked_profit_usd(
@@ -56,6 +57,9 @@ def compute_target_locked_profit_usd(
     instead of getting stopped out on minor noise ticks.
     """
     peak = float(peak_net_usd)
+    if not runner_mode and peak_r < MIN_PROFIT_LOCK_R:
+        # Loss review 2026-11-30: dollar locks at +$0.08..0.25 (~0.2R) turned would-be winners into +$0.01 exits.
+        return None
     if runner_mode:
         if peak > 1.50:
             return round(max(1.20, peak - min(2.00, 0.25 * peak)), 4)
@@ -815,7 +819,10 @@ def evaluate_swing_profit_math(
     # 3. Direct dollar net profit lock + continuous mathematical profit-retention stop + 4h Chandelier trail
     cand_r: float | None = None
     cand_label = trailing_type
-    act_pct = max(0.011, total_cost_pct + 0.006)
+    # Daily-trend trades are held for days: no lock until +4% (a +0.88% lock after 10 min killed the edge).
+    act_pct = max(SWING_LOCK_ACTIVATION_PCT, total_cost_pct + 0.006)
+    if peak_pct < act_pct:
+        usd_stop = usd_label = None
     if peak_pct >= act_pct:
         keep = min(0.72, max(0.46, 0.46 + max(0.0, peak_pct - 0.012) * 3.5))
         lock_pct = max(total_cost_pct + 0.0045, peak_pct * keep)

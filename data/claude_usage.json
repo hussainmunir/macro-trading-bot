@@ -107,6 +107,24 @@
      "output_tokens": 110
     }
    }
+  },
+  "2026-11-30": {
+   "calls": 5,
+   "denied": 0,
+   "input_tokens": 7698,
+   "output_tokens": 300,
+   "by_purpose": {
+    "ask_model": {
+     "calls": 4,
+     "input_tokens": 6882,
+     "output_tokens": 241
+    },
+    "gate_escalation": {
+     "calls": 1,
+     "input_tokens": 816,
+     "output_tokens": 59
+    }
+   }
   }
  }
 }

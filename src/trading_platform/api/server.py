@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 
 from trading_platform.agents import agent_reports, ai_model_policy, ai_status, position_advisor, skills_adapter, whale_scanner
 from trading_platform.data.news_intel import build_news_intel
+from trading_platform.execution import trade_rules as _trade_rules
 from trading_platform.agents.llm.client import MultiProviderLLMClient
 from trading_platform.agents.workflow import IndependentCriticAgent
 from trading_platform.common.http_client import get_shared_ssl_context
@@ -171,6 +172,7 @@ async def lifespan(app: FastAPI):
     health_service.spawn("autonomous_daemon", run_autonomous_daemon, stale_after=AUTONOMOUS_STALE_AFTER_S)
     health_service.spawn("trade_guardian", run_trade_guardian_daemon, stale_after=GUARDIAN_STALE_AFTER_S)
     health_service.spawn("safety_monitor", run_safety_monitor_daemon, stale_after=None)
+    health_service.spawn("fast_stop", run_fast_stop_daemon, stale_after=None)
     health_service.spawn("ai_position_review", run_ai_position_review_daemon, stale_after=600.0, critical=False)
     from trading_platform.api.dashboard_api import run_vision_auto_daemon
     health_service.spawn("vision_auto", run_vision_auto_daemon, stale_after=900.0, critical=False)
@@ -3072,6 +3074,9 @@ def _parse_ts(value: Any) -> datetime | None:
 
 def _record_closed_trade(trade: dict[str, Any], targets: dict[str, Any]) -> None:
     """Feed one completed LIVE trade exactly once to trade memory and the supervisor."""
+    if str(trade.get("setup")) in (_trade_rules.MANUAL_SETUP, "ManualOrExecution"):
+        _reentry_cooldown_until[trade["instrument_id"]] = utc_now() + timedelta(seconds=900 if float(trade["realized_pnl"]) <= 0 else 300)
+        return  # manual / API orders are not a strategy: keep them out of setup statistics and gates
     direction = "LONG" if trade["action"] == "CLOSED_LONG" else "SHORT"
     net = float(trade["realized_pnl"])
     risk_usd = float(targets.get("initial_risk_usd") or 0.0)
@@ -3440,6 +3445,19 @@ async def place_order(req: OrderRequest) -> dict[str, Any]:
                 trade_record["peak_price"] = round(float(best), 6)
                 trade_record["peak_gross_pnl"] = round(max(0.0, peak_gross), 6)
                 trade_record["peak_kept_pct"] = round(gross_pnl / peak_gross * 100.0, 1) if peak_gross > 0 else None
+        except (TypeError, ValueError):
+            pass
+        # Stop fills beyond the stop are a hidden cost: record them and flag anything worse than 0.25R.
+        try:
+            if "STOP" in str(trade_record["trigger"]).upper() and targets.get("stop_loss") and targets.get("initial_risk"):
+                ov = _trade_rules.stop_overshoot_r("SHORT" if action_type == "CLOSED_SHORT" else "LONG",
+                                                   float(targets["stop_loss"]), fill_price, float(targets["initial_risk"]))
+                trade_record["stop_overshoot_r"] = round(ov, 3)
+                if ov > _trade_rules.STOP_OVERSHOOT_ALERT_R:
+                    alerts_mod.raise_alert(
+                        "safety", "warning", f"Stop overshoot {ov:.2f}R on {inst_id}",
+                        f"stop {float(targets['stop_loss']):g}, filled {fill_price:g} ({trade_record['setup']})",
+                        key=f"overshoot:{trade_record['trade_id']}")
         except (TypeError, ValueError):
             pass
         trade_pnl_history.insert(0, trade_record)
@@ -5070,6 +5088,16 @@ async def _evaluate_and_manage_positions_locked() -> None:
             entry_price = (sum(float(lot["qty"]) * float(lot["price"]) for lot in lots) / tot) if tot > 0 else live_p
             targets["entry_price"] = entry_price
         default_risk = entry_price * active_trading_config.default_stop_loss_pct / 100.0
+        if not targets.get("setup"):
+            # Opened outside the entry pipeline (manual / API order): tag it so it never pollutes strategy
+            # statistics, and give it a stop sized like a normal trade (>= 4x round-trip costs).
+            default_risk = max(default_risk, entry_price * _trade_rules.MIN_STOP_COST_MULT
+                               * estimate_round_trip_cost_pct(inst_meta, abs(current_qty) * entry_price))
+            targets.update(setup=_trade_rules.MANUAL_SETUP, lane="manual", direction=direction,
+                           opened_at=targets.get("opened_at") or utc_now().isoformat())
+            targets.setdefault("initial_risk_usd", round(default_risk * abs(current_qty), 4))
+            _log_engine({"event": "MANUAL_POSITION_ADOPTED", "instrument_id": inst_id,
+                         "detail": f"{direction} {abs(current_qty):g} @ {entry_price:g}: tagged MANUAL, stop {default_risk / entry_price:.2%} away"})
         stop_loss = float(targets.get("stop_loss") or (entry_price - default_risk if is_long else entry_price + default_risk))
         take_profit = float(targets.get("take_profit") or (entry_price + 2 * default_risk if is_long else entry_price - 2 * default_risk))
         initial_risk = float(targets.get("initial_risk") or abs(entry_price - stop_loss) or default_risk)
@@ -5223,9 +5251,9 @@ async def _evaluate_and_manage_positions_locked() -> None:
             initial_risk=initial_risk,
             round_trip_cost_pct=pos_rt_cost_pct,
             # Protect profits via direct USD dollar lock ($0.40 -> $0.30, $0.50 -> $0.40) and R scaling.
-            early_lock_at_r=0.75,
-            lock_at_r=1.0,
-            profit_lock_at_r=1.30,
+            early_lock_at_r=_trade_rules.MIN_PROFIT_LOCK_R,  # no breakeven move before +1R (loss review 2026-11-30)
+            lock_at_r=1.30,
+            profit_lock_at_r=1.60,
             pct_trail_activation=None,
             pct_trail_gap=float(strat_params.get("pct_trail_gap", 0.0025)),
             pct_trail_min_lock=float(strat_params.get("pct_trail_min_lock", 0.0035)),
@@ -5346,7 +5374,7 @@ async def _evaluate_and_manage_positions_locked() -> None:
             active_trading_config.partial_take_profit_enabled
             and not targets.get("partial_booked")
             and not triggered_reason
-            and (cur_net_usd >= 0.45 or (unreal_r_now >= 0.85 and cur_net_usd >= 0.30))
+            and unreal_r_now >= _trade_rules.PARTIAL_BANK_AT_R and cur_net_usd > 0.0
         ):
             abs_q = abs(current_qty)
             close_qty = _floor_to_step(abs_q * 0.60, inst_meta.lot_size)
@@ -5464,7 +5492,7 @@ async def _evaluate_and_manage_positions_locked() -> None:
             kronos_adverse = (is_long and k_live_sig == "BEARISH" and k_live_conf >= 0.80) or (
                 not is_long and k_live_sig == "BULLISH" and k_live_conf >= 0.80
             )
-            if kronos_adverse and cur_net_usd >= 0.25:
+            if kronos_adverse and cur_net_usd >= 0.25 and unreal_r_now >= _trade_rules.MIN_PROFIT_LOCK_R:
                 k_target_usd = max(0.12, round(cur_net_usd - 0.10, 4))
                 be_cost_stop = stop_price_for_target_net_pnl_usd(
                     direction=direction,
@@ -6094,6 +6122,11 @@ def validate_unified_entry_confluence(
     if not guard.allowed:
         return False, f"Supervisor portfolio guard: {guard.reason}", 0.0, {"code": "PORTFOLIO_BLOCK", "guard": guard}
 
+    if lane != "swing" and _trade_rules.daily_trend_conflict(direction, (_daily_trend_state.get("signals") or {}).get(inst_id)):
+        d_dir = _daily_trend_state["signals"][inst_id]["direction"]
+        return (False, f"{setup_name} {direction} fights the daily SMA10/50 trend ({d_dir}).", 0.0,
+                {"code": "DAILY_TREND_COUNTER", "daily_direction": d_dir})
+
     decision = supervisor.evaluate_entry(setup_name, regime, inst_id, direction, asset_class,
                                          check_instrument=(lane != "swing"))
     if not decision.allowed:
@@ -6103,10 +6136,10 @@ def validate_unified_entry_confluence(
         1 for p in open_summary
         if p.get("asset_class") == "CRYPTO" and p.get("direction") == direction
     )
-    if asset_class == "CRYPTO" and same_dir_crypto >= 4:
+    if asset_class == "CRYPTO" and same_dir_crypto >= _trade_rules.MAX_SAME_DIRECTION_CRYPTO:
         return (
             False,
-            f"Already holding {same_dir_crypto} {direction} crypto positions (max 4).",
+            f"Already holding {same_dir_crypto} {direction} crypto positions (max {_trade_rules.MAX_SAME_DIRECTION_CRYPTO}).",
             0.0,
             {"code": "CORRELATED_CRYPTO_CAP"},
         )
@@ -6553,6 +6586,13 @@ async def execute_autonomous_cycle() -> None:
             if rr < 1.50:
                 _note(inst_id, "RR_TOO_LOW", f"{setup_name}: reward/risk {rr:.2f} below the 1.50 minimum.")
                 continue
+            stop_dist, stop_ok, stop_why = _trade_rules.cost_aware_stop(
+                cur_price, stop_dist, tp_dist, estimate_round_trip_cost_pct(inst, active_trading_config.trading_slot_size_usd))
+            if not stop_ok:
+                _note(inst_id, "STOP_INSIDE_COSTS", f"{setup_name}: {stop_why}.")
+                continue
+            sl = (cur_price - stop_dist) if is_long else (cur_price + stop_dist)
+            rr = tp_dist / stop_dist
             if tp_dist < cur_price * 5.0 * ROUND_TRIP_COST_PCT:
                 _note(inst_id, "TP_BELOW_COST", f"{setup_name}: target smaller than 5.0x round-trip costs.")
                 continue
@@ -7003,6 +7043,61 @@ def get_ai_review_status() -> dict[str, Any]:
 def toggle_ai_review(enabled: bool) -> dict[str, Any]:
     _ai_review["enabled"] = bool(enabled)
     return {"enabled": _ai_review["enabled"]}
+
+
+FAST_STOP_INTERVAL_S = 0.5
+_fast_stop_closing: set[str] = set()
+
+
+async def fast_stop_check_once() -> list[str]:
+    """Exit any position whose live price has touched its stop, without waiting for the 2.5s guardian pass
+    (which also fetches candles and can lag several seconds).  Loss review 2026-11-30: stop exits filled a
+    median 0.14R beyond the stop.  Returns the instruments closed."""
+    closed: list[str] = []
+    for inst_id, qty in list(venue_adapter.positions.items()):
+        if abs(qty) < 1e-12 or inst_id in _fast_stop_closing:
+            continue
+        tg = active_position_targets.get(inst_id) or {}
+        stop = float(tg.get("stop_loss") or 0.0)
+        if stop <= 0:
+            continue
+        inst = AVAILABLE_INSTRUMENTS.get(inst_id)
+        if inst is None or (inst.market_type != MarketType.CRYPTO_SPOT and not is_instrument_market_open(inst_id)):
+            continue
+        direction = str(tg.get("direction") or ("LONG" if qty > 0 else "SHORT"))
+        px, _src = await asyncio.to_thread(get_live_price, inst_id)
+        if px is None or not _trade_rules.stop_touched(direction, px, stop):
+            continue
+        is_swing = str(tg.get("lane") or "") == "swing"
+        entry = float(tg.get("entry_price") or 0.0)
+        in_profit = entry > 0 and ((px > entry) if direction == "LONG" else (px < entry))
+        if is_swing:
+            trig = f"{'SWING_PROFIT_DEFENSE' if in_profit else 'SWING_DISASTER_STOP'} (fast stop {px:g} vs SL {stop:g})"
+        else:
+            trig = f"{'STOP_LOSS_HIT' if direction == 'LONG' else 'SHORT_STOP_LOSS_HIT'} (fast stop ${px:g} vs SL ${stop:g})"
+        _fast_stop_closing.add(inst_id)
+        try:
+            _log_engine({"event": "AUTO_EXIT_TRIGGERED", "instrument_id": inst_id, "direction": direction, "price": px, "reason": trig})
+            await close_position(ClosePositionRequest(instrument_id=inst_id, exit_price=px, exit_trigger=trig))
+            if is_swing:
+                _daily_trend_state.setdefault("wait_for_cross", {})[inst_id] = direction
+            closed.append(inst_id)
+        finally:
+            _fast_stop_closing.discard(inst_id)
+    return closed
+
+
+async def run_fast_stop_daemon() -> None:
+    while True:
+        health_service.beat("fast_stop")
+        try:
+            if any(abs(q) > 1e-12 for q in venue_adapter.positions.values()):
+                await asyncio.wait_for(fast_stop_check_once(), timeout=10.0)
+        except asyncio.CancelledError:
+            break
+        except Exception as e:  # noqa: BLE001 - never let the stop watchdog die
+            logger.warning(f"[FastStop] non-fatal error: {e}")
+        await asyncio.sleep(FAST_STOP_INTERVAL_S)
 
 
 async def run_trade_guardian_daemon() -> None:

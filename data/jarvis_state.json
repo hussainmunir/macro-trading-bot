@@ -1,158 +1,158 @@
 {
   "status": "idle",
-  "cycles": 2158,
-  "last_run_at": "2026-11-29T21:17:28.976707+00:00",
+  "cycles": 2535,
+  "last_run_at": "2026-11-30T09:51:28.381802+00:00",
   "last_tune_at": "2026-11-29T02:34:13.853498+00:00",
   "observations": [
     {
-      "at": "2026-11-29T21:17:29.019508+00:00",
+      "at": "2026-11-30T09:51:28.399391+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T21:17:28.978331+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:mistralai/mistral-large-4-1t-a52b"
-    },
-    {
-      "at": "2026-11-29T21:15:28.969589+00:00",
+      "at": "2026-11-30T09:49:28.374025+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T21:15:28.939415+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:mistralai/mistral-large-4-1t-a52b"
-    },
-    {
-      "at": "2026-11-29T21:13:28.927237+00:00",
+      "at": "2026-11-30T09:47:28.342874+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T21:13:28.905049+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:mistralai/mistral-large-4-1t-a52b"
-    },
-    {
-      "at": "2026-11-29T21:11:28.899569+00:00",
+      "at": "2026-11-30T09:45:28.320575+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T21:11:28.880248+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:mistralai/mistral-large-4-1t-a52b"
-    },
-    {
-      "at": "2026-11-29T21:09:28.874334+00:00",
+      "at": "2026-11-30T09:43:28.292383+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T21:09:28.854615+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:mistralai/mistral-large-4-1t-a52b"
-    },
-    {
-      "at": "2026-11-29T21:07:28.845761+00:00",
+      "at": "2026-11-30T09:41:28.268943+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T21:07:28.826912+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:mistralai/mistral-large-4-1t-a52b"
-    },
-    {
-      "at": "2026-11-29T21:05:28.810972+00:00",
+      "at": "2026-11-30T09:39:28.240823+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T21:05:28.792197+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:mistralai/mistral-large-4-1t-a52b"
-    },
-    {
-      "at": "2026-11-29T21:03:28.781029+00:00",
+      "at": "2026-11-30T09:37:28.219554+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T21:03:28.761184+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:mistralai/mistral-large-4-1t-a52b"
-    },
-    {
-      "at": "2026-11-29T21:01:28.752995+00:00",
+      "at": "2026-11-30T09:36:11.412650+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T21:01:28.714579+00:00",
+      "at": "2026-11-30T09:36:11.387424+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:mistralai/mistral-large-4-1t-a52b"
+      "detail": "4 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-11-29T20:59:28.698962+00:00",
+      "at": "2026-11-30T09:34:11.351727+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T20:59:28.675897+00:00",
+      "at": "2026-11-30T09:34:11.331823+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:z-ai/glm-5.3-flash"
+      "detail": "4 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-11-29T20:57:28.669139+00:00",
+      "at": "2026-11-30T09:32:11.327532+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T20:57:28.646895+00:00",
+      "at": "2026-11-30T09:32:11.307439+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:z-ai/glm-5.3-flash"
+      "detail": "4 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-11-29T20:55:28.634055+00:00",
+      "at": "2026-11-30T09:30:11.299731+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T20:55:28.612717+00:00",
+      "at": "2026-11-30T09:30:11.280712+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:z-ai/glm-5.3-flash"
+      "detail": "4 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-11-29T20:53:28.596964+00:00",
+      "at": "2026-11-30T09:28:11.125544+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T20:53:28.577010+00:00",
+      "at": "2026-11-30T09:28:11.103945+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:z-ai/glm-5.3-flash"
+      "detail": "4 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-11-29T20:51:28.560613+00:00",
+      "at": "2026-11-30T09:26:11.097980+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T20:51:28.539794+00:00",
+      "at": "2026-11-30T09:26:11.078194+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:z-ai/glm-5.3-flash"
+      "detail": "4 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-11-29T20:49:28.537434+00:00",
+      "at": "2026-11-30T09:24:11.068844+00:00",
       "kind": "LOSS_STREAK",
       "detail": "Detected 10 consecutive losses (last10=$-17.06)"
     },
     {
-      "at": "2026-11-29T20:49:28.517399+00:00",
+      "at": "2026-11-30T09:24:11.049792+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, integrate.api.nvidia.com:z-ai/glm-5.3-flash"
+      "detail": "4 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-30T09:22:11.043055+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-30T09:22:11.024789+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "4 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-30T09:20:11.020574+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-30T09:20:11.001433+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "4 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-30T09:18:10.999370+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-30T09:18:10.978699+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "4 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+    },
+    {
+      "at": "2026-11-30T09:16:10.960685+00:00",
+      "kind": "LOSS_STREAK",
+      "detail": "Detected 10 consecutive losses (last10=$-17.06)"
+    },
+    {
+      "at": "2026-11-30T09:16:10.934802+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "4 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     }
   ],
   "actions": [
@@ -308,8 +308,8 @@
     }
   ],
   "ai_models": {
-    "available": 10,
-    "down": 4,
+    "available": 9,
+    "down": 0,
     "total": 17
   },
   "ledger_summary": {
@@ -318,7 +318,7 @@
   },
   "vision_summary": {
     "recent": 12,
-    "holds": 2,
-    "low_vote_blocks": 5
+    "holds": 9,
+    "low_vote_blocks": 0
   }
 }
