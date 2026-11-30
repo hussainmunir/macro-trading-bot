@@ -2187,3 +2187,7 @@
 {"time": "2026-11-30T13:36:37.964076+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 4294967295", "severity": "critical"}
 {"time": "2026-11-30T13:45:42.114394+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 4294967295", "severity": "critical"}
 {"time": "2026-11-30T14:27:55.291503+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 4294967295", "severity": "critical"}
+{"time": "2026-11-30T18:29:19.787677+00:00", "kind": "recovered", "component": "operator_pause", "detail": "was: Kill switch is ACTIVE - no new trades until you release it (operator control, not auto-healed).", "severity": "info"}
+{"time": "2026-11-30T18:29:19.788456+00:00", "kind": "recovered", "component": "unguarded_positions", "detail": "was: 3 open position(s) while the kill switch is active - exits are NOT being managed.", "severity": "info"}
+{"time": "2026-11-30T18:31:26.946474+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 1", "severity": "critical"}
+{"time": "2026-11-30T18:39:21.854883+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 1", "severity": "critical"}

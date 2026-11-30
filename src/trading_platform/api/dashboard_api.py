@@ -835,6 +835,9 @@ async def _open_vision_trade(S: Any, inst_id: str, result: Any, immediate: bool 
         "opened_at": datetime.now(UTC).isoformat(), "allocated_usd": fqty if usd_base else fqty * fill,
         "setup": setup_name, "lane": "ai_vision", "timeframe": result.timeframe,
         "highest_price": fill, "lowest_price": fill,
+        "decision_context": {"source": "ai_vision", "model": result.model_used,
+                             "confidence_pct": result.confidence_pct, "rr": res_extra.get("rr"),
+                             "reason": str(result.reason)[:400], "gate_mult": gate_mult},
     }
     S._log_engine({"event": "AI_VISION_TRADE", "instrument_id": inst_id,
                    "detail": f"{result.signal} {fqty:g} @ {fill:g} SL {sl:g} TP {tp:g} R:R {res_extra.get('rr')} "

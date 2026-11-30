@@ -1,21 +1,10 @@
 {
   "positions": {
-    "BTC-USDT": -0.0005,
     "AVAX-USDT": -6.3,
     "BNB-USDT": -0.07,
-    "HG-COPPER": -7.0,
-    "XAU-USD": 0.06
+    "HG-COPPER": -7.0
   },
   "entries": {
-    "BTC-USDT": [
-      {
-        "price": 59677.77,
-        "qty": 0.0005,
-        "fee": 0.0149194425,
-        "direction": "SHORT",
-        "opened_at": "2026-11-29 21:28:26"
-      }
-    ],
     "AVAX-USDT": [
       {
         "price": 6.29,
@@ -42,15 +31,6 @@
         "direction": "SHORT",
         "opened_at": "2026-11-30 13:21:22"
       }
-    ],
-    "XAU-USD": [
-      {
-        "price": 3623.0,
-        "qty": 0.06,
-        "fee": 0.043476,
-        "direction": "LONG",
-        "opened_at": "2026-11-30 14:30:17"
-      }
     ]
   },
   "targets": {
@@ -73,7 +53,7 @@
       "lane": "swing",
       "signal_strength": 0.20924,
       "vol_scale": 0.5886,
-      "ticks": 39979,
+      "ticks": 47437,
       "funding_periods_charged": 3,
       "funding_paid": 0.012215070000000001
     },
@@ -96,32 +76,9 @@
       "lane": "swing",
       "signal_strength": 0.17316,
       "vol_scale": 0.9674,
-      "ticks": 39979,
+      "ticks": 47437,
       "funding_periods_charged": 3,
       "funding_paid": 0.011692520000000001
-    },
-    "BTC-USDT": {
-      "entry_price": 59677.77,
-      "direction": "SHORT",
-      "stop_loss": 65444.52,
-      "take_profit": 57237.88,
-      "initial_risk": 5766.75,
-      "initial_risk_usd": 2.883375,
-      "opened_at": "2026-11-29T21:28:26.024085+00:00",
-      "allocated_usd": 29.838884999999998,
-      "asset_class": "crypto_spot",
-      "setup": "DailyTrend_MA10x50",
-      "regime": "DAILY_TREND",
-      "price_source": "binance_1d",
-      "size_multiplier": 0.375,
-      "highest_price": 60638.535,
-      "lowest_price": 58804.875,
-      "lane": "swing",
-      "signal_strength": 0.18264,
-      "vol_scale": 1.1203,
-      "ticks": 38011,
-      "funding_periods_charged": 2,
-      "funding_paid": 0.0059991765
     },
     "HG-COPPER": {
       "entry_price": 5.564,
@@ -139,7 +96,7 @@
       "size_multiplier": 0.175,
       "high_conviction": false,
       "highest_price": 5.564974,
-      "lowest_price": 5.482042,
+      "lowest_price": 5.474557,
       "timeframe": "4h",
       "entry_atr": 0.08383401152086327,
       "bar_ts": 1796025600,
@@ -300,36 +257,18 @@
         "plan": null,
         "captured_at": "2026-11-30T13:21:22.894638+00:00"
       },
-      "ticks": 3318
-    },
-    "XAU-USD": {
-      "entry_price": 3623.0,
-      "direction": "LONG",
-      "stop_loss": 3611.1192496,
-      "take_profit": 3658.97,
-      "initial_risk": 11.880750399999998,
-      "initial_risk_usd": 0.7128450239999998,
-      "opened_at": "2026-11-30T14:30:17.784291+00:00",
-      "allocated_usd": 217.38,
-      "setup": "AI_Vision_5m_Reversal",
-      "lane": "ai_vision",
-      "timeframe": "5m",
-      "highest_price": 3630.65,
-      "lowest_price": 3620.68,
-      "ticks": 779,
-      "guardian_status": "CAUTION",
-      "guardian_summary": "Guardian CAUTION (+0.57R, 3/4 adverse)",
-      "guardian_adverse_count": 3
+      "ticks": 10792
     }
   },
-  "cash": 251.79401262590068,
+  "cash": 440.2416376259007,
   "swing_wait_for_cross": {
     "NEAR-USDT": "SHORT",
     "SOL-USDT": "SHORT",
     "ADA-USDT": "SHORT",
     "XRP-USDT": "SHORT",
     "DOGE-USDT": "SHORT",
-    "ETH-USDT": "SHORT"
+    "ETH-USDT": "SHORT",
+    "BTC-USDT": "SHORT"
   },
-  "saved_at": "2026-11-30T14:50:26.827453+00:00"
+  "saved_at": "2026-11-30T18:57:05.510946+00:00"
 }

@@ -705,6 +705,7 @@ def record_ai_trade_lesson(
     regime: str,
     pnl_usd: float,
     exit_reason: str,
+    context: str = "",
 ) -> str | None:
     """Generate a 1-sentence post-trade autopsy lesson via a free model (never Claude) when a trade closes in loss
     and persist it to data/ai_trade_lessons.json (rolling last 15 lessons) so future pre-trade gates
@@ -715,7 +716,8 @@ def record_ai_trade_lesson(
     prompt = (
         f"Losing trade autopsy: {instrument_id} {direction} via {setup_name} in {regime}, "
         f"PnL=${pnl_usd:+.2f}, exit={exit_reason}. "
-        'Reply ONLY with JSON: {"approve": false, "reason": "one concrete 12-word lesson to avoid repeating this loss"}.'
+        + (f"Measured facts: {context}. Base the lesson on these facts. " if context else "")
+        + 'Reply ONLY with JSON: {"approve": false, "reason": "one concrete 12-word lesson to avoid repeating this loss"}.'
     )
     # Free models only: lessons are frequent and low-stakes, so they never spend Claude credits.
     free: list[Callable[[], str]] = []
@@ -761,6 +763,7 @@ def record_ai_trade_lesson(
             "instrument_id": instrument_id,
             "setup": setup_name,
             "pnl_usd": round(pnl_usd, 2),
+            "facts": context[:300],
             "lesson": f"{instrument_id} ({setup_name}): {lesson}",
         })
         p.parent.mkdir(parents=True, exist_ok=True)

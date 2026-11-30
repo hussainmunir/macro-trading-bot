@@ -108,6 +108,7 @@ from trading_platform.data.feed_manager import MarketFeedManager
 from trading_platform.learning.registry import ExperimentRegistry
 from trading_platform.learning.research_service import ResearchService
 from trading_platform.learning.supervisor import LiveLearningSupervisor, TradeOutcome
+from trading_platform.learning import trade_postmortem as _postmortem
 from trading_platform.common.models import OrderState
 from trading_platform.risk import session_calendar
 from trading_platform.security.gatekeeper import ReleaseGatekeeper
@@ -1482,6 +1483,11 @@ def save_persistent_trades(trades: list[dict[str, Any]]) -> None:
 
 # Realized Trade History with PnL tracking (Institutional persistent paper ledger)
 trade_pnl_history: list[dict[str, Any]] = load_persistent_trades()
+mistake_memory = _postmortem.MistakeMemory()
+try:
+    _postmortem.backfill(trade_pnl_history, mistake_memory)
+except Exception as _bf_exc:  # never block startup on the review log
+    logger.warning(f"post-mortem backfill failed: {_bf_exc}")
 # Synchronize venue adapter cash balance with initial capital + all historical realized profit
 _total_ledger_profit = sum(t.get("realized_pnl", 0.0) for t in trade_pnl_history)
 venue_adapter.cash = round(1000.0 + _total_ledger_profit, 2)
@@ -3132,6 +3138,18 @@ def _record_closed_trade(trade: dict[str, Any], targets: dict[str, Any]) -> None
         logger.warning(f"supervisor ingest failed: {e}")
     # Per-instrument re-entry cooldown: 15m after a loss, 5m after a win (reduces fee bleed & overtrading)
     _reentry_cooldown_until[trade["instrument_id"]] = utc_now() + timedelta(seconds=900 if net <= 0 else 300)
+    # Post-mortem: tag the mistake, remember it for the entry gate, and give the AI lesson writer the facts.
+    try:
+        merged = {**trade, "initial_risk_usd": trade.get("initial_risk_usd") or risk_usd}
+        d_dir = ((_daily_trend_state.get("signals") or {}).get(trade["instrument_id"]) or {}).get("direction")
+        pm = mistake_memory.record(merged, trade_pnl_history[1:60], d_dir)
+        if pm and net < 0:
+            threading.Thread(target=record_ai_trade_lesson, daemon=True, kwargs=dict(
+                instrument_id=trade["instrument_id"], direction=direction, setup_name=str(trade["setup"]),
+                regime=str(trade.get("regime") or "UNKNOWN"), pnl_usd=net, exit_reason=str(trade["trigger"])[:80],
+                context=_postmortem.lesson_context(pm))).start()
+    except Exception as e:
+        logger.warning(f"post-mortem failed: {e}")
 
 
 @app.post("/orders")
@@ -3515,25 +3533,7 @@ async def close_position(req: ClosePositionRequest) -> dict[str, Any]:
         order_type="market",
         exit_trigger=req.exit_trigger or "MANUAL_CLOSE",
     )
-    prev_meta = dict(active_position_targets.get(req.instrument_id) or {})
     res = await place_order(order_req)
-    try:
-        if closed_trades_history:
-            last_closed = closed_trades_history[0]
-            if last_closed.get("instrument_id") == req.instrument_id and float(last_closed.get("realized_pnl", 0.0) or 0.0) < 0:
-                asyncio.create_task(
-                    asyncio.to_thread(
-                        record_ai_trade_lesson,
-                        instrument_id=req.instrument_id,
-                        direction=str(prev_meta.get("direction") or ("LONG" if current_qty > 0 else "SHORT")),
-                        setup_name=str(prev_meta.get("setup") or last_closed.get("setup") or "Unknown"),
-                        regime=str(prev_meta.get("regime") or last_closed.get("regime") or "UNKNOWN"),
-                        pnl_usd=float(last_closed.get("realized_pnl", 0.0)),
-                        exit_reason=str(req.exit_trigger or "CLOSE"),
-                    )
-                )
-    except Exception:
-        pass
     return res
 
 
@@ -5238,7 +5238,7 @@ async def _evaluate_and_manage_positions_locked() -> None:
             initial_risk=initial_risk,
             round_trip_cost_pct=pos_rt_cost_pct,
             # Protect profits via direct USD dollar lock ($0.40 -> $0.30, $0.50 -> $0.40) and R scaling.
-            early_lock_at_r=_trade_rules.MIN_PROFIT_LOCK_R,  # no breakeven move before +1R (loss review 2026-11-30)
+            early_lock_at_r=_trade_rules.BREAKEVEN_SHIELD_R,  # net-breakeven stop at +0.8R; dollar locks still wait for +1R
             lock_at_r=1.30,
             profit_lock_at_r=1.60,
             pct_trail_activation=None,
@@ -6110,6 +6110,10 @@ def validate_unified_entry_confluence(
         d_dir = _daily_trend_state["signals"][inst_id]["direction"]
         return (False, f"{setup_name} {direction} fights the daily SMA10/50 trend ({d_dir}).", 0.0,
                 {"code": "DAILY_TREND_COUNTER", "daily_direction": d_dir})
+
+    repeat = mistake_memory.entry_block(inst_id, direction)
+    if repeat:
+        return False, f"Repeat-mistake guard: {repeat}", 0.0, {"code": "REPEAT_LOSS_GUARD"}
 
     decision = supervisor.evaluate_entry(setup_name, regime, inst_id, direction, asset_class,
                                          check_instrument=(lane != "swing"))

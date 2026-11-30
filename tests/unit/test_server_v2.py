@@ -52,6 +52,9 @@ def env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
     monkeypatch.setattr(srv, "position_entry_history", {})
     monkeypatch.setattr(srv, "active_position_targets", {})
     # daily-trend signals gate intraday entries; never inherit them from another test or the live state
+    from trading_platform.learning.trade_postmortem import MistakeMemory
+    monkeypatch.setattr(srv, "mistake_memory", MistakeMemory(tmp_path / "mistakes.json", tmp_path / "postmortems.jsonl"))
+    monkeypatch.setattr(srv, "record_ai_trade_lesson", lambda **k: None)
     monkeypatch.setattr(srv, "_daily_trend_state", {"last_run_date": None, "next_try_after": 0.0, "signals": {}, "ran_at": None, "wait_for_cross": {}})
     srv.trade_pnl_history.clear()
     srv.feed_manager.binance_ws.latest_quotes.pop(INST, None)

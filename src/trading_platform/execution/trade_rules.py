@@ -16,6 +16,7 @@ MIN_STOP_COST_MULT = 4.0          # stop distance >= 4x round-trip cost: fees st
 MIN_REWARD_RISK = 1.5
 MAX_SAME_DIRECTION_CRYPTO = 2     # crypto moves as one bet; a third same-side position adds no diversification
 MIN_PROFIT_LOCK_R = 1.0           # intraday: no breakeven / dollar lock before the trade has earned +1R
+BREAKEVEN_SHIELD_R = 0.8         # stop to net breakeven at +0.8R (XAU 2026-11-30: +0.84R winner became a full -1R loss)
 PARTIAL_BANK_AT_R = 1.0           # bank 60% at +1R instead of moving the stop to breakeven
 SWING_LOCK_ACTIVATION_PCT = 0.04  # daily-trend swing trades: no profit lock until +4% from entry
 STOP_OVERSHOOT_ALERT_R = 0.25     # flag stop fills more than 0.25R beyond the stop

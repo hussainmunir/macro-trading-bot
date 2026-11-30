@@ -151,3 +151,40 @@ def test_policy_fail_closed_blocks_unvalidated_setups(tmp_path: Any, monkeypatch
         assert not sp.is_disabled("Hist5Y_1d_Something")[0] and not sp.is_disabled("MANUAL")[0]
     finally:
         sp.reset_cache()
+
+
+def test_postmortem_tags_and_repeat_guard(tmp_path: Any) -> None:
+    """Nov 30 XAU case: a long gave back +0.84R, then a second long 94m later was stopped again."""
+    from datetime import UTC, datetime
+    from trading_platform.learning import trade_postmortem as pm
+    mem = pm.MistakeMemory(tmp_path / "m.json", tmp_path / "pm.jsonl")
+    t1 = {"trade_id": "1", "instrument_id": "XAU-USD", "action": "CLOSED_LONG", "setup": "AI_Vision_5m_Trend",
+          "open_time": "2026-11-30T12:18:41+00:00", "close_time": "2026-11-30 13:33:01", "realized_pnl": -0.85,
+          "initial_risk_usd": 0.718, "peak_gross_pnl": 0.6048, "fees_usd": 0.087, "trigger": "STOP_LOSS_HIT"}
+    r1 = mem.record(t1)
+    assert [t["code"] for t in r1["tags"]] == ["GAVE_BACK_WINNER"]
+    # 94 minutes later the same idea is blocked
+    at = datetime(2026, 11, 30, 15, 7, tzinfo=UTC)
+    assert "stopped out" in mem.entry_block("XAU-USD", "LONG", at)
+    assert mem.entry_block("XAU-USD", "SHORT", at) is None
+    t2 = {**t1, "trade_id": "2", "open_time": "2026-11-30T15:07:54+00:00", "close_time": "2026-11-30 16:26:39",
+          "realized_pnl": -0.96, "initial_risk_usd": 0.835, "peak_gross_pnl": 0.04}
+    codes = [t["code"] for t in mem.record(t2, [t1])["tags"]]
+    assert "NEVER_WORKED" in codes and "REPEATED_LOSING_IDEA" in codes
+    # two losses in 24h: blocked for a day, not just 4h
+    assert "24h" in mem.entry_block("XAU-USD", "LONG", datetime(2026, 11, 30, 22, 0, tzinfo=UTC))
+    assert mem.entry_block("XAU-USD", "LONG", datetime(2026, 12, 1, 17, 0, tzinfo=UTC)) is None
+    assert mem.record({**t1, "setup": "MANUAL"}) is None
+
+
+def test_breakeven_shield_at_point_eight_r() -> None:
+    """XAU 2026-11-30: peaked +0.84R then hit the full stop. Now the stop moves to net breakeven at +0.8R."""
+    from trading_platform.execution.chandelier_exit import evaluate_chandelier_trailing_stop
+    def ev(peak: float) -> float:
+        return evaluate_chandelier_trailing_stop(
+            direction="LONG", entry_price=3649.9, current_price=3655.0, highest_price=peak, lowest_price=3649.9,
+            current_stop=3637.93, take_profit=3677.99, atr_14=2.0, ticks_held=100, initial_risk=11.97,
+            round_trip_cost_pct=0.0002, lock_at_r=1.30, profit_lock_at_r=1.60,
+            early_lock_at_r=tr.BREAKEVEN_SHIELD_R).new_trailing_stop
+    assert ev(3649.9 + 0.6 * 11.97) == 3637.93           # +0.6R: stop untouched
+    assert ev(3659.98) > 3649.9                           # +0.84R: stop at/above net breakeven
