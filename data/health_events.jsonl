@@ -2181,3 +2181,6 @@
 {"time": "2026-11-30T04:55:14.624348+00:00", "kind": "recovered", "component": "feed:binance_quotes", "detail": "was: Binance quotes frozen for 740s", "severity": "info"}
 {"time": "2026-11-30T04:55:24.640541+00:00", "kind": "recovered", "component": "market_data", "detail": "was: 9/9 instruments failing on data (NO_PRICE)", "severity": "info"}
 {"time": "2026-11-30T09:37:07.564968+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 4294967295", "severity": "critical"}
+{"time": "2026-11-30T12:58:50.160382+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 4294967295", "severity": "critical"}
+{"time": "2026-11-30T13:00:09.938373+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 4294967295", "severity": "critical"}
+{"time": "2026-11-30T13:21:42.357856+00:00", "kind": "process_restart", "component": "process", "detail": "process exited with code 4294967295", "severity": "critical"}

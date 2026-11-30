@@ -777,3 +777,10 @@
 {"ts": "2026-11-29T22:00:01.623138+00:00", "event": "trade_recorded", "trade_id": "fcf8f1ce835f4ab09a316b631ac0fbfc", "key": "setup::ChartSignal_1h_BBReversionShort::MEAN_REVERSION_RANGE", "r": 0.0078, "net_pnl": 0.006568, "fees": 0.033432, "exit_reason": "MARKET_CATEGORY_DISABLED"}
 {"ts": "2026-11-29T22:00:01.807096+00:00", "event": "trade_recorded", "trade_id": "eb83ec26355342d881e2a04db154d56a", "key": "setup::ChartSignal_1h_BBReversionLong::MEAN_REVERSION_RANGE", "r": -0.0764, "net_pnl": -0.063402, "fees": 0.033402, "exit_reason": "MARKET_CATEGORY_DISABLED"}
 {"ts": "2026-11-29T23:19:34.987864+00:00", "event": "gate_released", "key": "instrument::XAU-USD", "new_status": "probation"}
+{"ts": "2026-11-30T11:19:56.995974+00:00", "event": "gate_released", "key": "instrument::XAU-USD", "new_status": "probation"}
+{"ts": "2026-11-30T11:19:57.009908+00:00", "event": "trade_recorded", "trade_id": "1e5ffb56a67b46759e00a3fcca808b8c", "key": "setup::ChartSignal_4h_EMACrossLong::BULLISH_TREND", "r": -0.2606, "net_pnl": -0.19671, "fees": 0.01471, "exit_reason": "BRACKET_MAX_HOLD (-0.23R after 720m)"}
+{"ts": "2026-11-30T11:40:38.214921+00:00", "event": "gate_released", "key": "setup_all::AI_Vision_5m_Trend", "new_status": "probation"}
+{"ts": "2026-11-30T12:08:04.254200+00:00", "event": "trade_recorded", "trade_id": "7b1733011b6e451db09f79bb9eb136d6", "key": "setup::ChartSignal_15m_EMACrossShort::BULLISH_TREND", "r": 0.9374, "net_pnl": 0.824884, "fees": 0.035116, "exit_reason": "STAGNANT_PROFIT_RECYCLE (+1.00R after 10290 ticks)"}
+{"ts": "2026-11-30T12:40:47.791274+00:00", "event": "setup_cooldown", "key": "setup::ChartSignal_4h_EMACrossLong::BULLISH_TREND", "reason": "loss_streak", "minutes": 30}
+{"ts": "2026-11-30T12:40:47.839368+00:00", "event": "setup_cooldown", "key": "setup_all::ChartSignal_4h_EMACrossLong", "reason": "loss_streak", "minutes": 30}
+{"ts": "2026-11-30T12:40:47.849665+00:00", "event": "trade_recorded", "trade_id": "8fb439a5d0034e1b96f1bd02e489f367", "key": "setup::ChartSignal_4h_EMACrossLong::BULLISH_TREND", "r": -0.0313, "net_pnl": -0.029582, "fees": 0.015582, "exit_reason": "BRACKET_MAX_HOLD (-0.01R after 720m)"}

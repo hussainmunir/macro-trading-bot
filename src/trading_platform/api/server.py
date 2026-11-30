@@ -39,7 +39,6 @@ from trading_platform.data.adapters.keyless_market_data import (
     fetch_equity_price,
     fetch_metal_price,
 )
-from trading_platform.data.adapters.cross_asset_correlation import cross_asset_adapter
 from trading_platform.data.adapters.basis_arbitrage import basis_radar
 from trading_platform.data.adapters.whale_intelligence import (
     whale_intelligence_adapter,
@@ -1856,7 +1855,8 @@ latest_backtest_results: dict[str, BacktestRunResult] = {}
 CONTINUOUS_BACKTEST_STATE_PATH = Path("data/continuous_backtest_state.json")
 continuous_backtest_config: dict[str, Any] = {
     "enabled": True,
-    "interval_seconds": 300,  # walk-forward reports only; never touches live memory
+    "interval_seconds": 21600,  # every 6h: 4000+ cycles at 5 min never found a promotable param set and the CPU
+    # (GIL-bound even in a thread) stalled the event loop. Walk-forward reports only; never touches live memory
     "last_run_timestamp": 0.0,
     "current_index": 0,
     "instruments": ["BTC-USDT", "ETH-USDT", "SOL-USDT", "XAU-USD"],
@@ -1877,7 +1877,7 @@ def _load_continuous_backtest_state() -> None:
             saved = json.loads(CONTINUOUS_BACKTEST_STATE_PATH.read_text(encoding="utf-8"))
             if isinstance(saved, dict):
                 for key in (
-                    "enabled", "interval_seconds", "last_run_timestamp", "current_index",
+                    "enabled", "last_run_timestamp", "current_index",  # interval comes from code, not stale state
                     "total_cycles_completed", "total_lessons_accumulated", "last_cycle_summary",
                     "reports", "promotion_candidates",
                 ):
@@ -4202,26 +4202,13 @@ def analyze_skills_for_market(instrument_id: str = "BTC-USDT") -> dict[str, Any]
         "veto_trade": shield_status.veto_trade,
     }
 
-    # 8f. Cross-Asset Lead-Lag Macro Alpha
-    try:
-        cached_cross = cross_asset_adapter._cache.get(instrument_id)
-        if cached_cross and (time.time() - cached_cross[0] < 25.0):
-            macro_cross_sig = cached_cross[1]
-        elif loop and loop.is_running():
-            asyncio.create_task(cross_asset_adapter.get_macro_signal(instrument_id, current_price))
-            macro_cross_sig = cached_cross[1] if cached_cross else None
-        elif allow_sync_fetch:
-            macro_cross_sig = asyncio.run(cross_asset_adapter.get_macro_signal(instrument_id, current_price))
-        else:
-            macro_cross_sig = cached_cross[1] if cached_cross else None
-    except Exception:
-        macro_cross_sig = None
-
+    # 8f. Cross-Asset Lead-Lag: REMOVED 2026-11-30. Its Yahoo quote source is blocked, so it fell back to
+    # hard-coded DXY/QQQ numbers and its conviction boost was constant 0 across 240 audited trades.
     lead_lag_dict = {
-        "alpha_signal": macro_cross_sig.alpha_signal if macro_cross_sig else "NEUTRAL",
-        "lead_lag_divergence_pct": macro_cross_sig.lead_lag_divergence_pct if macro_cross_sig else 0.0,
-        "conviction_boost": macro_cross_sig.conviction_boost if macro_cross_sig else 0.0,
-        "insight": macro_cross_sig.insight if macro_cross_sig else "Macro correlations neutral.",
+        "alpha_signal": "NEUTRAL",
+        "lead_lag_divergence_pct": 0.0,
+        "conviction_boost": 0.0,
+        "insight": "Lead-lag signal disabled (no reliable live macro feed).",
     }
 
     # 8g. Kalman Filter Zero-Lag Fair Price & Trend
@@ -5746,9 +5733,6 @@ async def _warm_market_intelligence_caches(instrument_id: str, current_price: fl
         tasks.append(cvd_adapter.get_cvd_analysis(instrument_id, current_price))
     if not getattr(economic_calendar_shield, "_latest_status", None):
         tasks.append(economic_calendar_shield.get_shield_status())
-    cached_cross = cross_asset_adapter._cache.get(instrument_id)
-    if not cached_cross or (now_t - cached_cross[0] >= 25.0):
-        tasks.append(cross_asset_adapter.get_macro_signal(instrument_id, current_price))
     cached_basis = basis_radar._cache.get(instrument_id)
     if not cached_basis or (now_t - cached_basis[0] >= 20.0):
         tasks.append(basis_radar.get_basis_report(instrument_id, current_price))

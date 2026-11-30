@@ -1,5 +1,573 @@
 [
   {
+    "trade_id": "8fb439a5d0034e1b96f1bd02e489f367",
+    "code_version": "v2-supervisor",
+    "time": "12:40:47",
+    "open_time": "2026-11-30T00:40:46.588143+00:00",
+    "close_time": "2026-11-30 12:40:47",
+    "instrument_id": "HG-COPPER",
+    "asset_class": "futures",
+    "setup": "ChartSignal_4h_EMACrossLong",
+    "regime": "BULLISH_TREND",
+    "action": "CLOSED_LONG",
+    "quantity": 7.0,
+    "entry_price": 5.566,
+    "exit_price": 5.564,
+    "gross_pnl": -0.014,
+    "fees_usd": 0.015582,
+    "realized_pnl": -0.029582,
+    "pnl_pct": -0.0759,
+    "initial_risk_usd": 0.944818,
+    "status": "LOSS",
+    "trigger": "BRACKET_MAX_HOLD (-0.01R after 720m)",
+    "price_source": "gold_api_cached",
+    "exit_expected_price": 5.564974,
+    "exit_slippage_pct": 0.0175,
+    "stop_loss": 5.431025999999999,
+    "take_profit": 5.871026,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 5.566,
+      "atr": 0.001964364733014788,
+      "structure": "RANGE",
+      "bias": "NEUTRAL",
+      "levels": [
+        {
+          "price": 5.5923333168029785,
+          "low": 5.583499908447266,
+          "high": 5.6020002365112305,
+          "touches": 3,
+          "recency": 0.18487394957983194,
+          "kind": "resistance",
+          "strength": 3.18,
+          "last_time": 1795801500
+        },
+        {
+          "price": 5.629821402685983,
+          "low": 5.619999885559082,
+          "high": 5.640500068664551,
+          "touches": 14,
+          "recency": 0.8907563025210085,
+          "kind": "resistance",
+          "strength": 14.89,
+          "last_time": 1795997880
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "resistance",
+          "touches": 4,
+          "x1": 1795996800,
+          "y1": 5.636499881744385,
+          "x2": 1795998637,
+          "y2": 5.628750032848782,
+          "slope_pct_per_bar": -0.0044352901784721855,
+          "anchors": [
+            1795996800,
+            1795997280,
+            1795997580,
+            1795997880
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "name": "DescendingTriangle",
+          "direction": "BEARISH",
+          "confidence_pct": 82.0,
+          "neckline": 5.61,
+          "target": 5.59,
+          "breakout_confirmed": true
+        }
+      ],
+      "fib": {
+        "direction": "UP",
+        "from_time": 1795801500,
+        "from_price": 5.583499908447266,
+        "to_time": 1795994700,
+        "to_price": 5.640500068664551,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 5.627048030853271
+          },
+          {
+            "ratio": 0.382,
+            "price": 5.6187260074615475
+          },
+          {
+            "ratio": 0.5,
+            "price": 5.611999988555908
+          },
+          {
+            "ratio": 0.618,
+            "price": 5.605273969650269
+          },
+          {
+            "ratio": 0.786,
+            "price": 5.595697942733764
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: range (9 swing highs, 8 swing lows).",
+        "Price is below its 50-bar average.",
+        "Resistance trendline with 4 touches is intact.",
+        "DescendingTriangle (bearish, 82% conf) - breakout confirmed.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-30T00:40:46.593113+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "LONG",
+      "setup": "ChartSignal_4h_EMACrossLong",
+      "regime": "BULLISH_TREND",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 1,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 60.86344185554392,
+        "macd_hist": -0.002593648841773051,
+        "vpin": 0.11,
+        "cvd_buy_ratio": 50.0,
+        "htf_aligned": 1.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 1.0,
+        "composite_score": 3.78,
+        "conviction_score": 5.0,
+        "top_pattern_conf": 90.0,
+        "patterns_confirmed": 1.0,
+        "kalman_trend": -1.0
+      }
+    },
+    "lane": "mtf_pattern",
+    "timeframe": "4h",
+    "domain_agent": "metals_commodity_scout",
+    "size_multiplier": 0.175,
+    "high_conviction": false,
+    "decision_context": {
+      "votes": {
+        "kronos": 1,
+        "mtf_bias": 1,
+        "htf_4h": 1,
+        "htf_1h": 1,
+        "whales": 0,
+        "cvd": 0,
+        "orderbook": 0,
+        "regime_bias": 1,
+        "news": 0,
+        "lead_lag": 0,
+        "kalman": -1,
+        "chart_pattern": -1,
+        "time_machine": 0
+      },
+      "agree": 5,
+      "disagree": 2,
+      "consensus": {
+        "bullish_votes": 4,
+        "bearish_votes": 2,
+        "conviction_score": 5.0,
+        "composite_score": 3.78
+      },
+      "kronos": {
+        "signal": "BULLISH",
+        "expected_move_pct": 0.739,
+        "confidence": 0.95
+      },
+      "regime": "BULLISH_TREND",
+      "turbulence": 0.22,
+      "time_machine_ev_r": null,
+      "hummingbot_pct": 83.3,
+      "risk_committee_mult": 1.08,
+      "ai_gate": {
+        "model": "ensemble(antling:Ling-3.2-flash+nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning+explabs:gpt-6-luna)",
+        "confidence_pct": 75.0,
+        "size_multiplier": 1.0,
+        "fallback": false
+      },
+      "debate": {
+        "verdict": "APPROVE",
+        "confidence": null
+      }
+    },
+    "peak_price": 5.566,
+    "peak_gross_pnl": 0.0,
+    "peak_kept_pct": null
+  },
+  {
+    "trade_id": "7b1733011b6e451db09f79bb9eb136d6",
+    "code_version": "v2-supervisor",
+    "time": "12:08:04",
+    "open_time": "2026-11-30T08:37:19.951822+00:00",
+    "close_time": "2026-11-30 12:08:04",
+    "instrument_id": "XAG-SILVER",
+    "asset_class": "futures",
+    "setup": "ChartSignal_15m_EMACrossShort",
+    "regime": "BULLISH_TREND",
+    "action": "CLOSED_SHORT",
+    "quantity": 2.0,
+    "entry_price": 44.11,
+    "exit_price": 43.68,
+    "gross_pnl": 0.86,
+    "fees_usd": 0.035116,
+    "realized_pnl": 0.824884,
+    "pnl_pct": 0.935,
+    "initial_risk_usd": 0.88,
+    "status": "PROFIT",
+    "trigger": "STAGNANT_PROFIT_RECYCLE (+1.00R after 10290 ticks)",
+    "price_source": "binance_fapi_cached",
+    "exit_expected_price": 43.67,
+    "exit_slippage_pct": 0.0229,
+    "stop_loss": 43.7615,
+    "take_profit": 43.23,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 44.11,
+      "atr": 0.030000686645507812,
+      "structure": "UPTREND",
+      "bias": "NEUTRAL",
+      "levels": [
+        {
+          "price": 44.43199996948242,
+          "low": 44.29499816894531,
+          "high": 44.54499816894531,
+          "touches": 15,
+          "recency": 0.8067226890756303,
+          "kind": "resistance",
+          "strength": 15.81,
+          "last_time": 1796025840
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "resistance",
+          "touches": 3,
+          "x1": 1796023020,
+          "y1": 44.53499984741211,
+          "x2": 1796027220,
+          "y2": 44.47542401577564,
+          "slope_pct_per_bar": -0.001911043700479267,
+          "anchors": [
+            1796023020,
+            1796023380,
+            1796025840
+          ]
+        }
+      ],
+      "patterns": [],
+      "fib": {
+        "direction": "DOWN",
+        "from_time": 1796021220,
+        "from_price": 44.54499816894531,
+        "to_time": 1796027100,
+        "to_price": 44.209999084472656,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 44.289058868408205
+          },
+          {
+            "ratio": 0.382,
+            "price": 44.33796873474121
+          },
+          {
+            "ratio": 0.5,
+            "price": 44.377498626708984
+          },
+          {
+            "ratio": 0.618,
+            "price": 44.41702851867676
+          },
+          {
+            "ratio": 0.786,
+            "price": 44.47330836486817
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: uptrend (9 swing highs, 6 swing lows).",
+        "Price is below its 50-bar average.",
+        "Resistance trendline with 3 touches is intact.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-30T08:37:19.954931+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "SHORT",
+      "setup": "ChartSignal_15m_EMACrossShort",
+      "regime": "BULLISH_TREND",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 2,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 48.103312512222345,
+        "macd_hist": 0.05146086126810179,
+        "vpin": 0.527,
+        "cvd_buy_ratio": 50.0,
+        "htf_aligned": 0.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 1.0,
+        "composite_score": 3.0,
+        "conviction_score": 4.95,
+        "top_pattern_conf": 85.0,
+        "patterns_confirmed": 1.0,
+        "kalman_trend": 1.0
+      }
+    },
+    "lane": "mtf_pattern",
+    "timeframe": "15m",
+    "domain_agent": "metals_commodity_scout",
+    "size_multiplier": 0.175,
+    "high_conviction": false,
+    "decision_context": {
+      "votes": {
+        "kronos": 0,
+        "mtf_bias": -1,
+        "htf_4h": -1,
+        "htf_1h": -1,
+        "whales": 0,
+        "cvd": 0,
+        "orderbook": 0,
+        "regime_bias": -1,
+        "news": 0,
+        "lead_lag": 0,
+        "kalman": 1,
+        "chart_pattern": 1,
+        "time_machine": 0
+      },
+      "agree": 2,
+      "disagree": 4,
+      "consensus": {
+        "bullish_votes": 2,
+        "bearish_votes": 2,
+        "conviction_score": 4.95,
+        "composite_score": -3.0
+      },
+      "kronos": {
+        "signal": "NEUTRAL",
+        "expected_move_pct": 0.035,
+        "confidence": 0.5
+      },
+      "regime": "BULLISH_TREND",
+      "turbulence": 0.33,
+      "time_machine_ev_r": null,
+      "hummingbot_pct": 83.3,
+      "risk_committee_mult": 0.82,
+      "ai_gate": {
+        "model": "ensemble(nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning+antling:Ling-3.2-flash+packet:minimax-m3.1-flash+packet:deepseek-v4.1-flash+explabs:gpt-6-luna+packet:nv-deepseek-v4.1-flash)",
+        "confidence_pct": 71.3,
+        "size_multiplier": 1.0,
+        "fallback": false
+      },
+      "debate": {
+        "verdict": "APPROVE",
+        "confidence": null
+      }
+    },
+    "peak_price": 43.67,
+    "peak_gross_pnl": 0.88,
+    "peak_kept_pct": 97.7
+  },
+  {
+    "trade_id": "1e5ffb56a67b46759e00a3fcca808b8c",
+    "code_version": "v2-supervisor",
+    "time": "11:19:56",
+    "open_time": "2026-11-29T23:19:56.395848+00:00",
+    "close_time": "2026-11-30 11:19:56",
+    "instrument_id": "XAU-USD",
+    "asset_class": "futures",
+    "setup": "ChartSignal_4h_EMACrossLong",
+    "regime": "BULLISH_TREND",
+    "action": "CLOSED_LONG",
+    "quantity": 0.01,
+    "entry_price": 3686.6,
+    "exit_price": 3668.4,
+    "gross_pnl": -0.182,
+    "fees_usd": 0.01471,
+    "realized_pnl": -0.19671,
+    "pnl_pct": -0.5336,
+    "initial_risk_usd": 0.7547,
+    "status": "LOSS",
+    "trigger": "BRACKET_MAX_HOLD (-0.23R after 720m)",
+    "price_source": "binance_fapi_cached",
+    "exit_expected_price": 3669.21,
+    "exit_slippage_pct": 0.0221,
+    "stop_loss": 3611.13,
+    "take_profit": 3837.54,
+    "entry_analysis": {
+      "ok": true,
+      "bars": 120,
+      "price": 3686.6,
+      "atr": 2.207118443080357,
+      "structure": "DOWNTREND",
+      "bias": "NEUTRAL",
+      "levels": [
+        {
+          "price": 3657.1399739583335,
+          "low": 3645.199951171875,
+          "high": 3667.699951171875,
+          "touches": 15,
+          "recency": 0.8739495798319328,
+          "kind": "support",
+          "strength": 15.87,
+          "last_time": 1795801620
+        }
+      ],
+      "trendlines": [
+        {
+          "kind": "support",
+          "touches": 3,
+          "x1": 1795797540,
+          "y1": 3651.89990234375,
+          "x2": 1795993808,
+          "y2": 3655.6838450712316,
+          "slope_pct_per_bar": 0.0012483822841415292,
+          "anchors": [
+            1795797540,
+            1795799880,
+            1795801620
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "name": "HeadAndShoulders",
+          "direction": "BEARISH",
+          "confidence_pct": 75.0,
+          "neckline": 3660.97,
+          "target": 3654.23,
+          "breakout_confirmed": false
+        }
+      ],
+      "fib": {
+        "direction": "UP",
+        "from_time": 1795796220,
+        "from_price": 3645.199951171875,
+        "to_time": 1795993800,
+        "to_price": 3694.10009765625,
+        "levels": [
+          {
+            "ratio": 0.236,
+            "price": 3682.5596630859377
+          },
+          {
+            "ratio": 0.382,
+            "price": 3675.420241699219
+          },
+          {
+            "ratio": 0.5,
+            "price": 3669.6500244140625
+          },
+          {
+            "ratio": 0.618,
+            "price": 3663.879807128906
+          },
+          {
+            "ratio": 0.786,
+            "price": 3655.6645825195315
+          }
+        ]
+      },
+      "reasons": [
+        "Market structure: downtrend (8 swing highs, 7 swing lows).",
+        "Price is above its 50-bar average.",
+        "Support trendline with 3 touches is intact.",
+        "HeadAndShoulders (bearish, 75% conf) - not yet confirmed.",
+        "No clean chart-derived trade idea (bias neutral or no bracketing levels)."
+      ],
+      "plan": null,
+      "captured_at": "2026-11-29T23:19:56.416250+00:00"
+    },
+    "prediction": {
+      "version": 1,
+      "direction": "LONG",
+      "setup": "ChartSignal_4h_EMACrossLong",
+      "regime": "BULLISH_TREND",
+      "win_probability_pct": 50.0,
+      "empirical": false,
+      "sample_size": 1,
+      "tier": "UNCALIBRATED",
+      "expected_value_r": 0.0,
+      "features": {
+        "rsi_14": 67.03753766625752,
+        "macd_hist": 0.2749356662476927,
+        "vpin": 0.444,
+        "cvd_buy_ratio": 32.3,
+        "htf_aligned": 1.0,
+        "lead_lag_boost": 0.0,
+        "obi_ratio": 1.0,
+        "composite_score": 6.8,
+        "conviction_score": 5.0,
+        "top_pattern_conf": 85.0,
+        "patterns_confirmed": 2.0,
+        "kalman_trend": 1.0
+      }
+    },
+    "lane": "mtf_pattern",
+    "timeframe": "4h",
+    "domain_agent": "metals_commodity_scout",
+    "size_multiplier": 0.175,
+    "high_conviction": false,
+    "decision_context": {
+      "votes": {
+        "kronos": 0,
+        "mtf_bias": 1,
+        "htf_4h": 1,
+        "htf_1h": 1,
+        "whales": 1,
+        "cvd": -1,
+        "orderbook": 0,
+        "regime_bias": 1,
+        "news": 0,
+        "lead_lag": 0,
+        "kalman": 1,
+        "chart_pattern": 1,
+        "time_machine": -1
+      },
+      "agree": 7,
+      "disagree": 2,
+      "consensus": {
+        "bullish_votes": 5,
+        "bearish_votes": 0,
+        "conviction_score": 5.0,
+        "composite_score": 6.8
+      },
+      "kronos": {
+        "signal": "NEUTRAL",
+        "expected_move_pct": 0.093,
+        "confidence": 0.5
+      },
+      "regime": "BULLISH_TREND",
+      "turbulence": 0.23,
+      "time_machine_ev_r": -0.15,
+      "hummingbot_pct": 83.3,
+      "risk_committee_mult": 0.82,
+      "ai_gate": {
+        "model": "ensemble(antling:Ling-3.2-flash+packet:nv-deepseek-v4.1-flash+nvidia:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning+packet:minimax-m3.1-flash+explabs:gpt-6-luna)",
+        "confidence_pct": 73.0,
+        "size_multiplier": 1.0,
+        "fallback": false
+      },
+      "debate": {
+        "verdict": "APPROVE",
+        "confidence": null
+      }
+    },
+    "peak_price": 3709.92,
+    "peak_gross_pnl": 0.2332,
+    "peak_kept_pct": -78.0
+  },
+  {
     "trade_id": "eb83ec26355342d881e2a04db154d56a",
     "code_version": "v2-supervisor",
     "time": "22:00:01",

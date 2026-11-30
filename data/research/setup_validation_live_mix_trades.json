@@ -1,8 +1,50 @@
 {
-"generated_at": "2026-11-30T06:07:07.195155+00:00",
-"total_trades": 2088,
-"shown_trades": 2088,
+"generated_at": "2026-11-30T12:10:14.299528+00:00",
+"total_trades": 2090,
+"shown_trades": 2090,
 "trades": [
+{
+"symbol": "BTCUSDT",
+"setup": "RangeBoundarySnapbackLong",
+"regime": "MEAN_REVERSION_RANGE",
+"direction": "LONG",
+"entry_time": "2026-11-30T07:44:59.999000+00:00",
+"exit_time": "2026-11-30T09:29:59.999000+00:00",
+"entry_price": 59983.049815,
+"exit_price": 59250.75036,
+"r_multiple": -1.0189,
+"pnl_usd": -5.09,
+"is_win": false,
+"exit_reason": "TIME_TIGHTENED_STOP_HIT"
+},
+{
+"symbol": "LINKUSDT",
+"setup": "TrendPullbackShort",
+"regime": "BEARISH_TREND",
+"direction": "SHORT",
+"entry_time": "2026-11-30T06:44:59.999000+00:00",
+"exit_time": "2026-11-30T10:29:59.999000+00:00",
+"entry_price": 9.10632,
+"exit_price": 9.08711,
+"r_multiple": 0.1756,
+"pnl_usd": 0.88,
+"is_win": true,
+"exit_reason": "STOP_LOSS_HIT"
+},
+{
+"symbol": "ADAUSDT",
+"setup": "LiquiditySweepReversalShort",
+"regime": "MEAN_REVERSION_RANGE",
+"direction": "SHORT",
+"entry_time": "2026-11-30T03:44:59.999000+00:00",
+"exit_time": "2026-11-30T07:29:59.999000+00:00",
+"entry_price": 0.144683,
+"exit_price": 0.145117,
+"r_multiple": -0.2498,
+"pnl_usd": -1.25,
+"is_win": false,
+"exit_reason": "TIME_STOP_NO_PROGRESS"
+},
 {
 "symbol": "NEARUSDT",
 "setup": "ICT_SweepMSS_FVGLong",
@@ -22642,20 +22684,6 @@
 "exit_reason": "TIME_STOP_NO_PROGRESS"
 },
 {
-"symbol": "SOLUSDT",
-"setup": "RangeBoundarySnapbackLong",
-"regime": "MEAN_REVERSION_RANGE",
-"direction": "LONG",
-"entry_time": "2026-10-11T21:44:59.999000+00:00",
-"exit_time": "2026-10-12T01:59:59.999000+00:00",
-"entry_price": 110.52554,
-"exit_price": 111.023215,
-"r_multiple": 0.377,
-"pnl_usd": 1.89,
-"is_win": true,
-"exit_reason": "STOP_LOSS_HIT"
-},
-{
 "symbol": "XRPUSDT",
 "setup": "RangeBoundarySnapbackLong",
 "regime": "MEAN_REVERSION_RANGE",
@@ -22682,6 +22710,20 @@
 "pnl_usd": -0.33,
 "is_win": false,
 "exit_reason": "TIME_STOP_NO_PROGRESS"
+},
+{
+"symbol": "SOLUSDT",
+"setup": "RangeBoundarySnapbackLong",
+"regime": "MEAN_REVERSION_RANGE",
+"direction": "LONG",
+"entry_time": "2026-10-11T21:29:59.999000+00:00",
+"exit_time": "2026-10-12T01:44:59.999000+00:00",
+"entry_price": 110.936155,
+"exit_price": 111.17299,
+"r_multiple": 0.1781,
+"pnl_usd": 0.89,
+"is_win": true,
+"exit_reason": "STOP_LOSS_HIT"
 },
 {
 "symbol": "ADAUSDT",
@@ -22721,20 +22763,6 @@
 "entry_price": 0.246729,
 "exit_price": 0.250445,
 "r_multiple": -1.2511,
-"pnl_usd": -6.26,
-"is_win": false,
-"exit_reason": "STOP_LOSS_HIT"
-},
-{
-"symbol": "LINKUSDT",
-"setup": "RangeBoundarySnapbackShort",
-"regime": "MEAN_REVERSION_RANGE",
-"direction": "SHORT",
-"entry_time": "2026-10-11T13:59:59.999000+00:00",
-"exit_time": "2026-10-11T15:29:59.999000+00:00",
-"entry_price": 12.970515,
-"exit_price": 13.165619,
-"r_multiple": -1.2515,
 "pnl_usd": -6.26,
 "is_win": false,
 "exit_reason": "STOP_LOSS_HIT"

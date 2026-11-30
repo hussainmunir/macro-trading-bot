@@ -1,6 +1,6 @@
 # Setup Validation Report
 
-Runtime: 2.9 min. Total trades: 2088. Eval step: every 1 closed 15m bar(s) when flat.
+Runtime: 1.7 min. Total trades: 2090. Eval step: every 1 closed 15m bar(s) when flat.
 
 ## Limitations
 - Orderbook OBI/CVD/whale walls, funding, and news inputs are unavailable offline and treated as neutral/absent.
@@ -12,15 +12,15 @@ Runtime: 2.9 min. Total trades: 2088. Eval step: every 1 closed 15m bar(s) when 
 
 | Setup | Trades | WinRate | AvgR | ExpR | ExpUSD | PF | MaxConsecLoss | MC p5 TotalR | MC p95 MaxDD | Jackpot ExpR | WF Folds+/N | Flag |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| TrendPullbackShort | 621 | 0.3269 | -0.4075 | -0.4075 | -2.04 | 0.153 | 26 | -275.646 | 275.724 | -0.4521 | 0/4 | DISABLE |
+| TrendPullbackShort | 622 | 0.328 | -0.4065 | -0.4065 | -2.03 | 0.154 | 26 | -275.685 | 275.045 | -0.4511 | 0/4 | DISABLE |
 | OrderBlockRetestShort | 561 | 0.3209 | -0.4064 | -0.4064 | -2.03 | 0.187 | 13 | -251.228 | 251.084 | -0.4624 | 0/4 | DISABLE |
 | ICT_OTE_DiscountLong | 318 | 0.3019 | -0.494 | -0.494 | -2.47 | 0.138 | 10 | -174.308 | 173.896 | -0.5445 | 0/4 | DISABLE |
 | ICT_OTE_PremiumShort | 202 | 0.401 | -0.341 | -0.341 | -1.71 | 0.271 | 7 | -85.159 | 85.395 | -0.386 | 0/4 | DISABLE |
-| RangeBoundarySnapbackLong | 144 | 0.3194 | -0.4189 | -0.4189 | -2.09 | 0.144 | 10 | -71.845 | 71.581 | -0.462 | 0/4 | DISABLE |
+| RangeBoundarySnapbackLong | 145 | 0.3172 | -0.4244 | -0.4244 | -2.12 | 0.139 | 10 | -72.113 | 71.929 | -0.4673 | 0/4 | DISABLE |
 | LiquiditySweepReversalLong | 63 | 0.3175 | -0.2812 | -0.2812 | -1.41 | 0.315 | 7 | -26.497 | 26.754 | -0.3413 | 0/4 | DISABLE |
+| LiquiditySweepReversalShort | 50 | 0.38 | -0.2927 | -0.2927 | -1.46 | 0.203 | 5 | -21.348 | 21.249 | -0.3418 | 0/4 | DISABLE |
 | ValueAreaLowRejection | 50 | 0.26 | -0.4466 | -0.4466 | -2.23 | 0.106 | 8 | -28.626 | 28.169 | -0.4923 | 0/4 | DISABLE |
-| LiquiditySweepReversalShort | 49 | 0.3878 | -0.2936 | -0.2936 | -1.47 | 0.205 | 5 | -20.97 | 21.039 | -0.3321 | 0/4 | DISABLE |
-| RangeBoundarySnapbackShort | 37 | 0.4865 | -0.1665 | -0.1665 | -0.83 | 0.45 | 4 | -11.721 | 12.064 | -0.2145 | 0/4 | DISABLE |
+| RangeBoundarySnapbackShort | 36 | 0.5 | -0.1363 | -0.1363 | -0.68 | 0.507 | 4 | -10.454 | 10.917 | -0.1848 | 1/4 | DISABLE |
 | ICT_SweepMSS_FVGLong | 30 | 0.2667 | -0.3646 | -0.3646 | -1.82 | 0.262 | 11 | -16.787 | 16.452 | -0.4303 | 1/4 | DISABLE |
 | ICT_SweepMSS_FVGShort | 10 | 0.6 | -0.059 | -0.059 | -0.29 | 0.729 | 3 | -3.514 | 3.501 | -0.166 | n/a | INSUFFICIENT |
 | ValueAreaHighRejection | 2 | 0.5 | -0.5591 | -0.5591 | -2.8 | 0.107 | 1 | None | None | None | n/a | INSUFFICIENT |
@@ -30,16 +30,16 @@ Runtime: 2.9 min. Total trades: 2088. Eval step: every 1 closed 15m bar(s) when 
 
 | Setup::Regime | Trades | WinRate | AvgR | ExpR | ExpUSD | PF | Flag |
 |---|---|---|---|---|---|---|---|
-| TrendPullbackShort::BEARISH_TREND | 584 | 0.3322 | -0.4124 | -0.4124 | -2.06 | 0.156 | DISABLE |
+| TrendPullbackShort::BEARISH_TREND | 585 | 0.3333 | -0.4114 | -0.4114 | -2.06 | 0.157 | DISABLE |
 | OrderBlockRetestShort::BEARISH_TREND | 542 | 0.3137 | -0.414 | -0.414 | -2.07 | 0.181 | DISABLE |
 | ICT_OTE_DiscountLong::BULLISH_TREND | 292 | 0.2945 | -0.4965 | -0.4965 | -2.48 | 0.141 | DISABLE |
 | ICT_OTE_PremiumShort::BEARISH_TREND | 186 | 0.4086 | -0.3166 | -0.3166 | -1.58 | 0.295 | DISABLE |
-| RangeBoundarySnapbackLong::MEAN_REVERSION_RANGE | 144 | 0.3194 | -0.4189 | -0.4189 | -2.09 | 0.144 | DISABLE |
+| RangeBoundarySnapbackLong::MEAN_REVERSION_RANGE | 145 | 0.3172 | -0.4244 | -0.4244 | -2.12 | 0.139 | DISABLE |
 | LiquiditySweepReversalLong::MEAN_REVERSION_RANGE | 63 | 0.3175 | -0.2812 | -0.2812 | -1.41 | 0.315 | DISABLE |
+| LiquiditySweepReversalShort::MEAN_REVERSION_RANGE | 50 | 0.38 | -0.2927 | -0.2927 | -1.46 | 0.203 | DISABLE |
 | ValueAreaLowRejection::MEAN_REVERSION_RANGE | 50 | 0.26 | -0.4466 | -0.4466 | -2.23 | 0.106 | DISABLE |
-| LiquiditySweepReversalShort::MEAN_REVERSION_RANGE | 49 | 0.3878 | -0.2936 | -0.2936 | -1.47 | 0.205 | DISABLE |
-| RangeBoundarySnapbackShort::MEAN_REVERSION_RANGE | 37 | 0.4865 | -0.1665 | -0.1665 | -0.83 | 0.45 | DISABLE |
 | TrendPullbackShort::DAY_TRADE_MOMENTUM | 37 | 0.2432 | -0.3288 | -0.3288 | -1.64 | 0.094 | DISABLE |
+| RangeBoundarySnapbackShort::MEAN_REVERSION_RANGE | 36 | 0.5 | -0.1363 | -0.1363 | -0.68 | 0.507 | DISABLE |
 | ICT_SweepMSS_FVGLong::MEAN_REVERSION_RANGE | 30 | 0.2667 | -0.3646 | -0.3646 | -1.82 | 0.262 | DISABLE |
 | ICT_OTE_DiscountLong::DAY_TRADE_MOMENTUM | 26 | 0.3846 | -0.4658 | -0.4658 | -2.33 | 0.098 | INSUFFICIENT |
 | OrderBlockRetestShort::DAY_TRADE_MOMENTUM | 19 | 0.5263 | -0.1879 | -0.1879 | -0.94 | 0.425 | INSUFFICIENT |
@@ -55,10 +55,10 @@ Runtime: 2.9 min. Total trades: 2088. Eval step: every 1 closed 15m bar(s) when 
 | DOGEUSDT | 299 | 0.2876 | -0.4135 | -0.4135 | -2.07 | 0.166 | DISABLE |
 | NEARUSDT | 292 | 0.3459 | -0.4192 | -0.4192 | -2.1 | 0.182 | DISABLE |
 | AVAXUSDT | 245 | 0.3265 | -0.441 | -0.441 | -2.2 | 0.155 | DISABLE |
-| ADAUSDT | 239 | 0.3808 | -0.3666 | -0.3666 | -1.83 | 0.265 | DISABLE |
-| LINKUSDT | 231 | 0.316 | -0.4382 | -0.4382 | -2.19 | 0.186 | DISABLE |
+| ADAUSDT | 240 | 0.3792 | -0.3661 | -0.3661 | -1.83 | 0.264 | DISABLE |
+| LINKUSDT | 231 | 0.3203 | -0.432 | -0.432 | -2.16 | 0.189 | DISABLE |
 | XRPUSDT | 194 | 0.4175 | -0.3673 | -0.3673 | -1.84 | 0.181 | DISABLE |
-| SOLUSDT | 174 | 0.3506 | -0.4155 | -0.4155 | -2.08 | 0.155 | DISABLE |
+| SOLUSDT | 174 | 0.3506 | -0.4167 | -0.4167 | -2.08 | 0.153 | DISABLE |
 | ETHUSDT | 152 | 0.2697 | -0.4132 | -0.4132 | -2.07 | 0.143 | DISABLE |
 | BNBUSDT | 147 | 0.3061 | -0.3407 | -0.3407 | -1.7 | 0.19 | DISABLE |
-| BTCUSDT | 115 | 0.2783 | -0.368 | -0.368 | -1.84 | 0.14 | DISABLE |
+| BTCUSDT | 116 | 0.2759 | -0.3736 | -0.3736 | -1.87 | 0.137 | DISABLE |

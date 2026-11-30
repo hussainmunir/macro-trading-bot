@@ -3,8 +3,8 @@
 The offline validator (scripts/validate_setups.py) replays live entry/exit logic on
 real historical bars and flags each setup KEEP / DISABLE / INSUFFICIENT. Setups marked
 DISABLE here are blocked at the regime gate regardless of what the live regime/bias
-would otherwise allow; INSUFFICIENT or unlisted setups are left alone (the live
-supervisor's exploration sizing handles cold-start risk for those).
+would otherwise allow. With "default": "DISABLE" in the policy, unlisted setups are blocked
+until a validator (validate_setups.py / validate_mtf_setups.py) grades them.
 """
 from __future__ import annotations
 
@@ -16,6 +16,8 @@ from typing import Any
 # src/trading_platform/agents/setup_policy.py -> parents[3] is the repo root.
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _POLICY_PATH = _REPO_ROOT / "data" / "setup_policy.json"
+
+UNVALIDATED_OK_PREFIXES = ("Hist5Y_", "MANUAL", "ManualOrExecution")
 
 _lock = threading.Lock()
 _cache: dict[str, Any] | None = None
@@ -47,6 +49,10 @@ def is_disabled(setup_name: str) -> tuple[bool, str]:
     policy = load_policy()
     entry = (policy.get("setups") or {}).get(setup_name)
     if not entry:
+        # Fail-closed (policy "default": "DISABLE"): a setup no validator has graded may not trade.
+        # Hist5Y_* carry their own 6-year walk-forward promotion; MANUAL positions are not entries.
+        if str(policy.get("default", "")).upper() == "DISABLE" and not str(setup_name).startswith(UNVALIDATED_OK_PREFIXES):
+            return True, "unvalidated: no replay evidence yet (policy default DISABLE)"
         return False, ""
     if str(entry.get("status", "")).upper() == "DISABLE":
         evidence = entry.get("evidence", "no evidence recorded")

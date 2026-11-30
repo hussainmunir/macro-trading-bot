@@ -121,3 +121,33 @@ def test_untracked_position_is_tagged_manual_and_kept_out_of_stats(env: dict[str
     env["client"].post("/positions/close", json={"instrument_id": INST, "exit_trigger": "TEST_EXIT"})
     assert srv.trade_pnl_history[0]["setup"] == tr.MANUAL_SETUP
     assert not any(k.startswith("setup::MANUAL") for k in env["supervisor"].snapshot()["stats"])
+
+
+def test_jarvis_reads_trades_in_close_order(tmp_path: Any) -> None:
+    """The ledger file is not chronological; Jarvis must judge the latest closes, not the file tail."""
+    import json as _json
+    from trading_platform.learning.jarvis_agent import JarvisAgent
+    rows = [{"close_time": "2026-11-30T10:00", "realized_pnl": 1.0, "setup": "A"},
+            {"close_time": "2026-11-29T10:00", "realized_pnl": -1.0, "setup": "A"},
+            {"close_time": "2026-11-30T11:00", "realized_pnl": -0.5, "setup": "MANUAL"}]
+    p = tmp_path / "ledger.json"
+    p.write_text(_json.dumps(rows), encoding="utf-8")
+    ag = JarvisAgent.__new__(JarvisAgent)
+    ag.ledger_path = p
+    got = ag._load_recent_trades(5)
+    assert [t["close_time"] for t in got] == ["2026-11-29T10:00", "2026-11-30T10:00"]
+
+
+def test_policy_fail_closed_blocks_unvalidated_setups(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    import json as _json
+    from trading_platform.agents import setup_policy as sp
+    p = tmp_path / "policy.json"
+    p.write_text(_json.dumps({"default": "DISABLE", "setups": {"Good": {"status": "ENABLE"}}}), encoding="utf-8")
+    monkeypatch.setattr(sp, "_POLICY_PATH", p)
+    sp.reset_cache()
+    try:
+        assert sp.is_disabled("Good") == (False, "")
+        assert sp.is_disabled("NeverGraded")[0]
+        assert not sp.is_disabled("Hist5Y_1d_Something")[0] and not sp.is_disabled("MANUAL")[0]
+    finally:
+        sp.reset_cache()

@@ -11,7 +11,7 @@
   "min_lot_size": 0.01,
   "max_lot_size": 50.0,
   "lot_step": 0.01,
-  "min_conviction_percent": 75.0,
+  "min_conviction_percent": 58.0,
   "trade_crypto": true,
   "trade_forex": false,
   "trade_commodities": true,

@@ -85,7 +85,12 @@ class JarvisAgent:
         try:
             doc = json.loads(self.ledger_path.read_text(encoding="utf-8"))
             trades = doc if isinstance(doc, list) else doc.get("trades", [])
-            return [t for t in trades[-limit:] if isinstance(t, dict)]
+            # The ledger file is NOT in close order (old trades sit at the end), so slicing the tail used to
+            # judge weeks-old trades as "recent": a phantom 10-loss streak kept raising min conviction.
+            rows = [t for t in trades if isinstance(t, dict)
+                    and str(t.get("setup") or "") not in ("MANUAL", "ManualOrExecution")]
+            rows.sort(key=lambda t: str(t.get("close_time") or t.get("closed_at") or t.get("time") or ""))
+            return rows[-limit:]
         except (json.JSONDecodeError, OSError):
             return []
 
@@ -238,7 +243,7 @@ class JarvisAgent:
                 self._record_observation("LOSS_STREAK", f"Detected {streak} consecutive losses (last10=${net_10:+.2f})")
                 self._nudge_min_conviction(+2.0, f"loss streak={streak}, net10=${net_10:+.2f}", cfg_obj=cfg_obj)
             elif open_count == 0 and autopilot_on:
-                last_exit = trades[-1].get("closed_at") or trades[-1].get("exit_time")
+                last_exit = trades[-1].get("close_time") or trades[-1].get("closed_at") or trades[-1].get("exit_time")
                 if last_exit:
                     try:
                         age_min = (now - datetime.fromisoformat(str(last_exit).replace("Z", "+00:00"))).total_seconds() / 60.0

@@ -89,9 +89,10 @@
       "source": "operator"
     },
     "LiquiditySweepReversalLong": {
-      "status": "ENABLE",
-      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19",
+      "status": "DISABLE",
+      "evidence": "Operator disabled 2026-11-30: validator replay expR -0.342 (36 trades); the Nov 19 manual enable overrode failing evidence.",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:17:56.871058+00:00",
       "source": "operator"
     },
     "FairValueGapFillShort": {
@@ -293,9 +294,10 @@
       "source": "live_ledger"
     },
     "TrendPullbackShort": {
-      "status": "ENABLE",
-      "evidence": "Enabled under Kronos 30m Confirmation Gate + Domain Agents + Groq AI Gate + 0.35% Metals stop floor (2026-11-19).",
-      "date": "2026-11-19",
+      "status": "DISABLE",
+      "evidence": "Operator disabled 2026-11-30: validator replay expR -0.415 (102 trades); the Nov 19 manual enable overrode failing evidence.",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:17:56.871058+00:00",
       "source": "operator"
     },
     "CVDAbsorptionLong": {
@@ -391,6 +393,49 @@
       "date": "2026-11-29",
       "last_changed_at": "2026-11-28T23:52:18.022069+00:00",
       "source": "operator"
+    },
+    "ChartSignal_15m_BBReversionShort": {
+      "status": "ENABLE",
+      "evidence": "trades=102 winrate=52.0% avgR=+0.187 PF=1.428 (offline Binance mtf replay, research service, 2026-11-30)",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:18:09.373975+00:00",
+      "source": "mtf_validator",
+      "note": "WATCH: positive replay expectancy, not yet the full KEEP bar"
+    },
+    "ChartSignal_15m_BBReversionLong": {
+      "status": "DISABLE",
+      "evidence": "trades=76 winrate=21.1% avgR=-0.508 PF=0.310 (offline Binance mtf replay, research service, 2026-11-30)",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:18:09.373975+00:00"
+    },
+    "ChartSignal_15m_EngulfingShort": {
+      "status": "DISABLE",
+      "evidence": "trades=51 winrate=41.2% avgR=-0.151 PF=0.731 (offline Binance mtf replay, research service, 2026-11-30)",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:18:09.373975+00:00"
+    },
+    "Pattern_InsideBarBreakdownShort4h": {
+      "status": "ENABLE",
+      "evidence": "trades=51 winrate=58.8% avgR=+0.453 PF=2.063 (offline Binance mtf replay, research service, 2026-11-30)",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:18:09.373975+00:00",
+      "source": "mtf_validator"
+    },
+    "ChartSignal_15m_EMACrossLong": {
+      "status": "DISABLE",
+      "evidence": "trades=32 winrate=34.4% avgR=-0.345 PF=0.364 (offline Binance mtf replay, research service, 2026-11-30)",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:18:09.373975+00:00"
+    },
+    "ChartSignal_1h_BBReversionLong": {
+      "status": "ENABLE",
+      "evidence": "trades=31 winrate=51.6% avgR=+0.072 PF=1.126 (offline Binance mtf replay, research service, 2026-11-30)",
+      "date": "2026-11-30",
+      "last_changed_at": "2026-11-30T13:18:09.373975+00:00",
+      "source": "mtf_validator",
+      "note": "WATCH: positive replay expectancy, not yet the full KEEP bar"
     }
-  }
+  },
+  "default": "DISABLE",
+  "default_note": "Fail-closed since 2026-11-30: a setup trades only after a validator grades it (Hist5Y_* use their own walk-forward)."
 }

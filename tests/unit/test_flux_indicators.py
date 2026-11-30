@@ -65,8 +65,12 @@ def test_flux_gate_blocks_adverse_and_ignores_missing():
     assert ok["is_authorized"] and ok["passed_strategies_count"] == 6
 
 
-def test_flux_signals_are_generated_and_regime_gated():
+def test_flux_signals_are_generated_and_regime_gated(monkeypatch):
+    from trading_platform.agents import setup_policy
     from trading_platform.agents.skills_adapter import evaluate_entry_timing
+
+    # detector test: isolate from the live fail-closed policy file (Flux setups are not validated yet)
+    monkeypatch.setattr(setup_policy, "is_disabled", lambda name: (False, ""))
 
     ind = {"rsi_14": 40.0, "kalman_bb_pos": 0.2, "liq_sweep_bull": 1.0, "sma_9": 100.0, "sma_21": 100.0, "atr_14": 1.0}
     sig = evaluate_entry_timing("BTC-USDT", 100.0, ind, regime="MEAN_REVERSION_RANGE")

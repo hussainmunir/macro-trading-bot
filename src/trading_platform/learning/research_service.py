@@ -44,6 +44,9 @@ DEFAULT_LIVE_MIX_JSON = _REPO_ROOT / "data" / "research" / "setup_validation_liv
 # and agreement across both halves of the sample, but this adds a floor against oscillation if
 # the service is ever run on a short interval.
 MIN_HOURS_BETWEEN_FLIPS = 12.0
+UNLISTED_WATCH_MIN_EXP_R = 0.05
+DEFAULT_MTF_SCRIPT = _REPO_ROOT / "scripts" / "validate_mtf_setups.py"
+DEFAULT_MTF_JSON = _REPO_ROOT / "data" / "research" / "setup_validation_mtf.json"
 LIVE_AUDIT_EVERY_SECONDS = 600.0  # re-check the real ledger this often between research runs
 
 
@@ -92,6 +95,8 @@ class ResearchService:
         # the as-live pass belongs to the real validator only (tests inject their own fake script)
         self.live_mix_script = live_mix_script or (DEFAULT_LIVE_MIX_SCRIPT if validator_script == DEFAULT_VALIDATOR_SCRIPT else None)
         self.live_mix_json = live_mix_json
+        self.mtf_script = DEFAULT_MTF_SCRIPT if validator_script == DEFAULT_VALIDATOR_SCRIPT else None
+        self.mtf_json = DEFAULT_MTF_JSON
         self.boot_delay_seconds = 300.0
         self._lock = asyncio.Lock()
         self._state: dict[str, Any] = self._load_state()
@@ -178,7 +183,7 @@ class ResearchService:
             f"(offline Binance {timeframe} replay, research service, {datetime.now(UTC).date().isoformat()})"
         )
 
-    def _apply_results(self, report: dict[str, Any]) -> list[dict[str, Any]]:
+    def _apply_results(self, report: dict[str, Any], grade_unlisted: bool = False) -> list[dict[str, Any]]:
         """Diff fresh by_setup results against the current policy and update it in place.
 
         KEEP/DISABLE is decided on the full evidence bar computed by the validator itself
@@ -194,7 +199,7 @@ class ResearchService:
         changes: list[dict[str, Any]] = []
         for name, g in report.get("by_setup", {}).items():
             flag = g.get("flag")
-            if flag not in ("KEEP", "DISABLE"):
+            if flag not in ("KEEP", "DISABLE") and not (grade_unlisted and flag == "WATCH"):
                 continue
             entry = setups.get(name)
             if entry and entry.get("source") in ("live_ledger", "operator"):
@@ -209,6 +214,18 @@ class ResearchService:
                 except ValueError:
                     pass
             evidence = self._evidence_str(g, timeframe=tf)
+            if grade_unlisted and entry is None and flag == "WATCH" and ((g.get("overall") or {}).get("expectancy_r") or 0.0) > UNLISTED_WATCH_MIN_EXP_R:
+                # fail-closed policy: an ungraded setup only trades once a replay shows positive expectancy
+                setups[name] = {"status": "ENABLE", "evidence": evidence, "date": now.date().isoformat(),
+                                "last_changed_at": now.isoformat(), "source": "mtf_validator",
+                                "note": "WATCH: positive replay expectancy, not yet the full KEEP bar"}
+                changes.append({"setup": name, "from": "UNLISTED", "to": "ENABLE", "evidence": evidence})
+                continue
+            if grade_unlisted and entry is None and flag == "KEEP":
+                setups[name] = {"status": "ENABLE", "evidence": evidence, "date": now.date().isoformat(),
+                                "last_changed_at": now.isoformat(), "source": "mtf_validator"}
+                changes.append({"setup": name, "from": "UNLISTED", "to": "ENABLE", "evidence": evidence})
+                continue
             if flag == "DISABLE" and not currently_disabled:
                 prev_status = entry.get("status", "ENABLE") if entry else "ENABLE"
                 setups[name] = {
@@ -256,6 +273,7 @@ class ResearchService:
                 report = json.loads(self.validation_json.read_text(encoding="utf-8"))
                 changes = self._apply_results(report)
                 changes += await self._run_live_mix_pass()
+                changes += await self._run_mtf_pass()
                 summary.status = "completed"
                 summary.total_trades = report.get("total_trades")
                 summary.runtime_seconds = report.get("runtime_seconds")
@@ -282,6 +300,28 @@ class ResearchService:
             self._state["next_run_at"] = (datetime.now(UTC) + timedelta(hours=self.interval_hours)).isoformat()
             self._save_state()
             return {"status": "ok", "run": asdict(summary)}
+
+    async def _run_mtf_pass(self) -> list[dict[str, Any]]:
+        """Grade the multi-timeframe lane (ChartSignal_*, Pattern_*, Hist5Y_*) with the live detector replay."""
+        if not self.mtf_script or not Path(self.mtf_script).exists():
+            return []
+        try:
+            proc = await asyncio.create_subprocess_exec(
+                str(self.python_exe), str(self.mtf_script), cwd=str(_REPO_ROOT),
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
+            )
+            stdout, _ = await proc.communicate()
+            if proc.returncode != 0:
+                tail = stdout.decode(errors="replace")[-1000:] if stdout else ""
+                raise RuntimeError(f"mtf validator exited {proc.returncode}: {tail}")
+            report = json.loads(Path(self.mtf_json).read_text(encoding="utf-8"))
+            changes = self._apply_results(report, grade_unlisted=True)
+            for c in changes:
+                c["pass"] = "mtf"
+            return changes
+        except Exception as exc:  # noqa: BLE001 -- best-effort like the as-live pass
+            logger.error(f"[ResearchService] mtf pass failed: {exc}")
+            return []
 
     async def _run_live_mix_pass(self) -> list[dict[str, Any]]:
         """Replay again with the policy applied and judge whatever still trades by the same KEEP/DISABLE bar.
