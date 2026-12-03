@@ -68,5 +68,33 @@
     "pnl_usd": -0.97,
     "facts": "GAVE_BACK_WINNER: was +0.72R before reversing to -1.11R; nothing banked below +1R",
     "lesson": "HG-COPPER (Pattern_InsideBarBreakdownShort4h): Never short inside bars against strong bullish trend without confirmed reversal signals."
+  },
+  {
+    "instrument_id": "HG-COPPER",
+    "setup": "Pattern_InsideBarBreakdownShort4h",
+    "pnl_usd": -0.95,
+    "facts": "NEVER_WORKED: best point only +0.03R: entry timing/direction was wrong from the start; REPEATED_LOSING_IDEA: re-entered HG-COPPER SHORT 624m after a losing SHORT on the same market",
+    "lesson": "HG-COPPER (Pattern_InsideBarBreakdownShort4h): Never re-enter same direction immediately after failed stop loss."
+  },
+  {
+    "instrument_id": "ADA-USDT",
+    "setup": "SniperScalp_OBICVD_Short",
+    "pnl_usd": -0.4,
+    "facts": "NEVER_WORKED: best point only +0.13R: entry timing/direction was wrong from the start",
+    "lesson": "ADA-USDT (SniperScalp_OBICVD_Short): Avoid shorting when EMA9 exceeds EMA21, indicating bullish momentum despite bearish trend."
+  },
+  {
+    "instrument_id": "DOGE-USDT",
+    "setup": "SniperScalp_OBICVD_Short",
+    "pnl_usd": -0.98,
+    "facts": "no mechanical mistake found",
+    "lesson": "DOGE-USDT (SniperScalp_OBICVD_Short): Avoid tight stops on high-volatility assets where normal noise triggers immediate liquidation."
+  },
+  {
+    "instrument_id": "BNB-USDT",
+    "setup": "SniperScalp_OBICVD_Short",
+    "pnl_usd": -0.94,
+    "facts": "NEVER_WORKED: best point only +0.00R: entry timing/direction was wrong from the start",
+    "lesson": "BNB-USDT (SniperScalp_OBICVD_Short): Never short against immediate order flow support during bearish trend exhaustion."
   }
 ]

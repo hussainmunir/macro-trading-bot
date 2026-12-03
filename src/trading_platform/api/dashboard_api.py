@@ -771,6 +771,10 @@ async def _open_vision_trade(S: Any, inst_id: str, result: Any, immediate: bool 
         )
         if not ok_gate:
             return False, f"Unified gate blocked: {gate_reason}"
+        stop_mult = float((_gate_meta.get("loss_fix") or {}).get("stop_mult") or 1.0)
+        if stop_mult > 1.0:  # loss-investigator: this setup's stops were proven too tight
+            stop_dist = max(stop_dist, min(stop_dist * stop_mult, target_dist / 1.5))
+            stop = px - stop_dist if is_long else px + stop_dist
 
     # Learned win model (walk-forward validated); vision trades used to record no snapshot, so it never learned from them.
     pred_snap = None

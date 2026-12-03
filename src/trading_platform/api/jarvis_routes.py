@@ -209,6 +209,9 @@ def build_tools() -> list[Tool]:
              '{"instruments": [str] optional}', t_scan),
         Tool("recent_trades", "The latest closed trades with P&L and exit reason.", '{"limit": int}', t_trades),
         Tool("mistake_review", "Post-mortem memory: which setups repeat which mistakes, recent losses.", "{}", t_mistakes),
+        Tool("loss_investigation", "Root cause of every losing trade (stop too tight, wrong side, chasing, costs...), "
+             "what argued against each entry, and the fixes the bot applies automatically.", "{}",
+             lambda a: __import__("trading_platform.learning.loss_investigator", fromlist=["x"]).loss_investigator.report()),
         Tool("bot_status", "Autonomous on/off, kill switch, health, enabled setups, daily trend per market.", "{}", t_status),
         Tool("market_news", "Latest market headlines and sentiment the bot sees.", "{}", t_news),
         Tool("open_trade", "Open a paper trade (tagged MANUAL).",

@@ -189,6 +189,10 @@ async def lifespan(app: FastAPI):
     # Ebook setups in shadow: logs would-be trades and scores them on real candles; never places orders.
     health_service.spawn("shadow_setups", lambda: shadow_logger.background_loop(lambda: health_service.beat("shadow_setups")),
                          stale_after=2400.0, critical=False)
+    # Loss investigator: root-causes every losing trade and derives evidence-backed fixes used by the entry path.
+    from trading_platform.learning.loss_investigator import loss_investigator as _li
+    health_service.spawn("loss_investigator", lambda: _li.background_loop(lambda: health_service.beat("loss_investigator")),
+                         stale_after=3600.0, critical=False)
     from trading_platform.learning.jarvis_agent import jarvis_agent
     import sys as _sys
     health_service.spawn("jarvis_agent", lambda: jarvis_agent.background_loop(_sys.modules[__name__]), stale_after=600.0, critical=False)
@@ -2139,6 +2143,13 @@ def get_research_service_status() -> dict[str, Any]:
     return research_service.status()
 
 
+@app.get("/api/v1/research/loss-investigations")
+def get_loss_investigations() -> dict[str, Any]:
+    """Root cause of every losing trade and the fixes the entry path applies."""
+    from trading_platform.learning.loss_investigator import loss_investigator
+    return loss_investigator.report()
+
+
 @app.get("/api/v1/research/shadow-setups")
 def get_shadow_setups() -> dict[str, Any]:
     """Ebook setups running in shadow (no orders): virtual trades, scores and promotion status."""
@@ -4052,6 +4063,7 @@ def analyze_skills_for_market(instrument_id: str = "BTC-USDT") -> dict[str, Any]
             or _setup_policy.is_disabled(mtf_match.setup_name)[0]
             or not domain_agent.allows_setup(mtf_match.setup_name)
             or _book_filter_rejects(mtf_match.setup_name, mtf_match.direction, mtf_candles_map.get("15m") or [])
+            or _unvalidated_market(mtf_match.setup_name, instrument_id)
         ):
             mtf_match = None
 
@@ -5314,7 +5326,10 @@ async def _evaluate_and_manage_positions_locked() -> None:
             early_lock_at_r=_trade_rules.BREAKEVEN_SHIELD_R,  # net-breakeven stop at +0.8R; dollar locks still wait for +1R
             lock_at_r=1.30,
             profit_lock_at_r=1.60,
-            pct_trail_activation=0.0060,
+            # Loss review Dec 4 2026: on 1h/4h/1d trades (stops ~3-4% wide) the 0.6% percentage trail locked
+            # +0.1..0.25R and cut 4h winners that went on to reach +1R / the target. Replay of 35 such trades:
+            # actual +2.35R vs +11.7R with R-based management only (breakeven at +0.8R, 60% banked at +1R).
+            pct_trail_activation=None if (is_mtf_pattern and mtf_tf in ("1h", "4h", "1d")) else 0.0060,
             pct_trail_gap=0.0010,
             pct_trail_min_lock=0.0050,
             giveback_activation_pct=None,
@@ -5755,6 +5770,7 @@ def fast_scout_instrument(instrument_id: str) -> dict[str, Any]:
             or _setup_policy.is_disabled(mtf_match.setup_name)[0]
             or not domain_agent.allows_setup(mtf_match.setup_name)
             or _book_filter_rejects(mtf_match.setup_name, mtf_match.direction, mtf_candles_map.get("15m") or [])
+            or _unvalidated_market(mtf_match.setup_name, instrument_id)
         ):
             mtf_match = None
 
@@ -6028,6 +6044,8 @@ async def _open_swing_position(inst_id: str, sig: dict[str, Any]) -> bool:
         stop_frac = max(1e-4, float(sw_pre.new_initial_risk) / live_p)
     except Exception:
         stop_frac = SWING_DISASTER_STOP_PCT
+    swing_stop_mult = float((_gate_meta.get("loss_fix") or {}).get("stop_mult") or 1.0)
+    stop_frac *= swing_stop_mult  # loss-investigator: proven too-tight stop -> wider stop, smaller size
     loss_cap = float(getattr(active_trading_config, "max_net_loss_usd", 0.85) or 0.85)
     notional = min(notional, loss_cap * 0.85 / stop_frac)
     qty = _floor_to_step(notional / live_p, inst.lot_size)
@@ -6061,6 +6079,9 @@ async def _open_swing_position(inst_id: str, sig: dict[str, Any]) -> bool:
     )
     risk = sw_init.new_initial_risk
     sl = sw_init.new_stop_loss
+    if swing_stop_mult > 1.0 and sl:
+        sl = fill - (fill - sl) * swing_stop_mult
+        risk = risk * swing_stop_mult
     tp = sw_init.new_take_profit
     active_position_targets[inst_id] = {
         "entry_price": fill, "direction": direction, "stop_loss": sl,
@@ -6159,6 +6180,21 @@ async def run_daily_trend_lane(force: bool = False) -> dict[str, Any]:
            "swing_positions": n_swing}
     logger.info(f"[daily_trend] {out}")
     return out
+
+
+# The 4h trend setups were validated only on these Binance crypto markets (scripts/validate_setups.py SYMBOLS).
+# Loss review Dec 4 2026: Pattern_InsideBarBreakdownShort4h on HG-COPPER lost twice (-1.11R, -1.04R) in a bullish
+# copper trend - a market the setup was never tested on.
+VALIDATED_4H_MARKETS = {"BTC-USDT", "ETH-USDT", "SOL-USDT", "BNB-USDT", "XRP-USDT", "ADA-USDT", "DOGE-USDT",
+                        "LINK-USDT", "NEAR-USDT", "AVAX-USDT"}
+
+
+def _unvalidated_market(setup_name: str, instrument_id: str) -> bool:
+    from trading_platform.agents.mtf_pattern_strategy import TREND_4H_SETUPS
+    if setup_name in TREND_4H_SETUPS and instrument_id not in VALIDATED_4H_MARKETS:
+        _note(instrument_id, "UNVALIDATED_MARKET", f"{setup_name} was never validated on {instrument_id}; skipped.")
+        return True
+    return False
 
 
 def _book_filter_rejects(setup_name: str, direction: str, raw_15m: list[Any]) -> bool:
@@ -6308,9 +6344,17 @@ def validate_unified_entry_confluence(
 
     mtf_size_mult = 0.5 if is_counter_mtf else 1.0
     session_mult = 0.75 if (asset_class != "CRYPTO" and utc_now().hour in (21, 22, 23, 0)) else 1.0
-    size_mult = round(sup_mult * loss_cd_mult * guard.size_multiplier * mtf_size_mult * session_mult, 4)
+    # Loss-investigator fixes for the AI-vision and swing lanes (the scanner lane applies them before its exit plan).
+    lf = {"action": None, "size_mult": 1.0, "stop_mult": 1.0, "reasons": []}
+    if lane in ("ai_vision", "swing"):
+        lf = _loss_fix_for(inst_id, setup_name, direction, str(regime or ""))
+        if lf["action"] == "SKIP":
+            return (False, f"Loss investigator skip: {'; '.join(lf['reasons'])[:220]}", 0.0, {"code": "LOSS_FIX", "loss_fix": lf})
+    size_mult = round(sup_mult * loss_cd_mult * guard.size_multiplier * mtf_size_mult * session_mult
+                      * float(lf["size_mult"]), 4)
     return True, "OK", size_mult, {
         "code": "OK",
+        "loss_fix": lf,
         "guard": guard,
         "decision": decision,
         "supervisor_advisory": None if decision.allowed else decision.reason,
@@ -6374,6 +6418,19 @@ async def run_analysis_refresh_daemon() -> None:
                 logger.debug(f"analysis refresh {inst}: {exc}")
         health_service.beat("analysis_refresh")
         await asyncio.sleep(900)
+
+
+def _loss_fix_for(inst_id: str, setup: str, direction: str, regime: str) -> dict[str, Any]:
+    from trading_platform.learning.loss_investigator import entry_conditions, loss_investigator
+    try:
+        cr = _chart_read_cached(inst_id)
+        feats = (cr or {}).get("features") if (cr or {}).get("available") else None
+        fhit = _fundamental_store.get(inst_id)
+        tilt = (((fhit[1] if fhit else {}) or {}).get("features") or {}).get("crowding_tilt")
+        conds = entry_conditions({"action": direction, "regime": regime}, feats, tilt)
+        return loss_investigator.fix_for_entry(setup, conds)
+    except Exception:  # noqa: BLE001 - never let the investigator break entries
+        return {"action": None, "size_mult": 1.0, "stop_mult": 1.0, "reasons": []}
 
 
 def _chart_read_cached(inst_id: str, max_age: float = 900.0) -> dict[str, Any] | None:
@@ -6777,6 +6834,13 @@ async def execute_autonomous_cycle() -> None:
             if not stop_ok:
                 _note(inst_id, "STOP_INSIDE_COSTS", f"{setup_name}: {stop_why}.")
                 continue
+            # Loss-investigator fixes: skip entries matching a proven losing condition, widen proven-too-tight stops.
+            loss_fix = _loss_fix_for(inst_id, setup_name, direction, str(regime or ""))
+            if loss_fix["action"] == "SKIP":
+                _note(inst_id, "LOSS_FIX", f"{setup_name}: skipped by loss investigator - {'; '.join(loss_fix['reasons'])[:220]}")
+                continue
+            if loss_fix["stop_mult"] > 1.0:
+                stop_dist = max(stop_dist, min(stop_dist * loss_fix["stop_mult"], tp_dist / 1.5))  # keep reward/risk >= 1.5
             sl = (cur_price - stop_dist) if is_long else (cur_price + stop_dist)
             rr = tp_dist / stop_dist
             if tp_dist < cur_price * 5.0 * ROUND_TRIP_COST_PCT:
@@ -6812,6 +6876,9 @@ async def execute_autonomous_cycle() -> None:
                 continue
 
             gate_mult *= float(consensus.get("kronos_size_mult") or 1.0)
+            gate_mult *= float(loss_fix.get("size_mult") or 1.0)
+            if loss_fix["action"] == "HALF_SIZE":
+                _note(inst_id, "ADVISORY", f"Loss investigator: half size - {'; '.join(loss_fix['reasons'])[:200]}")
             if gate_meta.get("supervisor_advisory"):
                 _note(inst_id, "ADVISORY", f"Supervisor bench is advisory: half size ({gate_meta['supervisor_advisory']}).")
             tuned = supervisor.tuned_parameters()

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-03T09:55:58.437481+00:00",
-  "runtime_seconds": 150.3,
+  "generated_at": "2026-12-03T21:42:55.998222+00:00",
+  "runtime_seconds": 85.33,
   "total_raw_bars_scanned": 1342980,
   "candidates_tested": 10344,
   "passing_before_dedup": 28,
@@ -124,8 +124,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 21.175,
-      "ai_rationale": "The 4\u2011hour squeeze reveals compressed volatility that, when broken out with a macro\u2011aligned EMA50/200 trend, captures sustained momentum in gold's COMEX/London flow.",
-      "promoted_at": "2026-12-03T09:55:23.260157+00:00",
+      "ai_rationale": "Walk-forward proven on XAU-USD [4h 6Y Gold 2020-26] squeeze_breakout (bull/natural, filter=macro_trend_ema50_200): Discover PF 1.314 (n=64) -> Validate PF 1.696 (n=24) -> Unseen PF 34.416 (n=12, WR 83.3%, R:R 1.67).",
+      "promoted_at": "2026-12-03T21:42:31.790619+00:00",
       "auto_promoted": true
     },
     {
@@ -169,8 +169,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 2.401,
-      "ai_rationale": "A 7\u2011bar range\u2011expansion signals a breakout from consolidation, reinforced by the macro EMA trend, driving a strong upward move in gold liquidity.",
-      "promoted_at": "2026-12-03T09:55:22.808416+00:00",
+      "ai_rationale": "Walk-forward proven on XAU-USD [4h 6Y Gold 2020-26] nr7_expansion (bull/natural, filter=macro_trend_ema50_200): Discover PF 1.928 (n=25) -> Validate PF 2.93 (n=13) -> Unseen PF 2.717 (n=16, WR 68.8%, R:R 2.00).",
+      "promoted_at": "2026-12-03T21:42:31.487322+00:00",
       "auto_promoted": true
     },
     {
@@ -214,8 +214,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 2.183,
-      "ai_rationale": "The daily engulfing candle shows a decisive price reversal within the prevailing EMA\u2011guided macro trend, prompting a robust long in gold.",
-      "promoted_at": "2026-12-03T09:55:22.217023+00:00",
+      "ai_rationale": "Walk-forward proven on XAU-USD [1d 15Y GC=F 2011-26] engulfing (bull/natural, filter=macro_trend_ema50_200): Discover PF 1.728 (n=19) -> Validate PF 1.845 (n=20) -> Unseen PF 2.486 (n=21, WR 61.9%, R:R 2.00).",
+      "promoted_at": "2026-12-03T21:42:31.085860+00:00",
       "auto_promoted": true
     },
     {
@@ -259,8 +259,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.945,
-      "ai_rationale": "A 15\u2011minute Donchian\u201120 sweep combined with stretched ATR indicates a rapid price sweep into a liquidity zone, triggering a contrarian short as gold exhausts momentum.",
-      "promoted_at": "2026-12-03T09:55:42.489443+00:00",
+      "ai_rationale": "Walk-forward proven on XAU-USD [15m COMEX GC=F 60d] donchian20_sweep (bull/contrarian, filter=atr_stretched): Discover PF 1.847 (n=12) -> Validate PF 2.713 (n=8) -> Unseen PF 2.01 (n=13, WR 61.5%, R:R 2.00).",
+      "promoted_at": "2026-12-03T21:42:45.037165+00:00",
       "auto_promoted": true
     },
     {
@@ -304,8 +304,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.892,
-      "ai_rationale": "The 4\u2011hour Donchian\u201110 breakout confirms price surpassing a short\u2011term high\u2011low range while the macro EMA trend remains bullish, yielding a reliable gold long.",
-      "promoted_at": "2026-12-03T09:55:22.894411+00:00",
+      "ai_rationale": "Walk-forward proven on XAU-USD [4h 6Y Gold 2020-26] donchian10_breakout (bull/natural, filter=macro_trend_ema50_200): Discover PF 1.402 (n=65) -> Validate PF 1.712 (n=46) -> Unseen PF 2.218 (n=27, WR 59.3%, R:R 2.00).",
+      "promoted_at": "2026-12-03T21:42:31.550137+00:00",
       "auto_promoted": true
     },
     {
@@ -349,8 +349,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.888,
-      "ai_rationale": "A 15\u2011minute inside bar break in London/NY sessions signals a sudden directional move after tight range\u2011compression, leading to a short on reduced gold liquidity.",
-      "promoted_at": "2026-12-03T09:55:42.378131+00:00",
+      "ai_rationale": "Walk-forward proven on XAU-USD [15m COMEX GC=F 60d] inside_bar_break (bear/natural, filter=london_ny_any): Discover PF 1.328 (n=15) -> Validate PF 2.055 (n=16) -> Unseen PF 2.261 (n=20, WR 65.0%, R:R 2.00).",
+      "promoted_at": "2026-12-03T21:42:44.997883+00:00",
       "auto_promoted": true
     },
     {
@@ -394,8 +394,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.808,
-      "ai_rationale": "When a 4\u2011hour squeeze bursts with price above the EMA50, the combined low\u2011volatility breakout and trend alignment capture a strong gold rally.",
-      "promoted_at": "2026-12-03T09:55:23.281337+00:00",
+      "ai_rationale": "Walk-forward proven on XAU-USD [4h 6Y Gold 2020-26] squeeze_breakout (bull/natural, filter=with_ema50): Discover PF 1.355 (n=97) -> Validate PF 2.246 (n=22) -> Unseen PF 2.11 (n=19, WR 57.9%, R:R 2.00).",
+      "promoted_at": "2026-12-03T21:42:31.802380+00:00",
       "auto_promoted": true
     },
     {
@@ -439,8 +439,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.806,
-      "ai_rationale": "A fair\u2011value gap (FVG) displacement in London/NY flow shows an abrupt price jump that aligns with the macro trend, providing a high\u2011probability gold long.",
-      "promoted_at": "2026-12-03T09:55:23.764782+00:00",
+      "ai_rationale": "Walk-forward proven on XAU-USD [4h COMEX GC=F 2024-26] fvg_displacement (bull/natural, filter=london_ny_any): Discover PF 2.308 (n=15) -> Validate PF 2.501 (n=19) -> Unseen PF 1.471 (n=10, WR 60.0%, R:R 2.00).",
+      "promoted_at": "2026-12-03T21:42:32.208804+00:00",
       "auto_promoted": true
     },
     {
@@ -484,8 +484,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.752,
-      "ai_rationale": "The 7\u2011bar range expansion on the 4\u2011hour chart, filtered by the EMA50 trend, indicates a breakout that sustains a gold upward move.",
-      "promoted_at": "2026-12-03T09:55:22.813351+00:00",
+      "ai_rationale": "Walk-forward proven on XAU-USD [4h 6Y Gold 2020-26] nr7_expansion (bull/natural, filter=with_ema50): Discover PF 1.297 (n=40) -> Validate PF 2.038 (n=12) -> Unseen PF 2.056 (n=17, WR 58.8%, R:R 2.00).",
+      "promoted_at": "2026-12-03T21:42:31.492273+00:00",
       "auto_promoted": true
     },
     {
@@ -529,8 +529,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.605,
-      "ai_rationale": "A daily Donchian\u201120 sweep into an RSI\u2011defined zone shows price breaking a recent high while momentum wanes, signaling a contrarian long in gold.",
-      "promoted_at": "2026-12-03T09:55:22.356235+00:00",
+      "ai_rationale": "Walk-forward proven on XAU-USD [1d 15Y GC=F 2011-26] donchian20_sweep (bear/contrarian, filter=rsi_zone): Discover PF 1.264 (n=25) -> Validate PF 2.367 (n=14) -> Unseen PF 1.832 (n=18, WR 55.6%, R:R 2.00).",
+      "promoted_at": "2026-12-03T21:42:31.168381+00:00",
       "auto_promoted": true
     },
     {
@@ -574,8 +574,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.497,
-      "ai_rationale": "The 1\u2011hour Donchian\u201120 sweep, aligned with the EMA50/200 macro trend, captures a short\u2011term gold breakout with strong trend support.",
-      "promoted_at": "2026-12-03T09:55:27.636969+00:00",
+      "ai_rationale": "Walk-forward proven on XAU-USD [1h COMEX GC=F 2024-26] donchian20_sweep (bull/natural, filter=macro_trend_ema50_200): Discover PF 1.262 (n=36) -> Validate PF 1.441 (n=24) -> Unseen PF 1.654 (n=14, WR 50.0%, R:R 2.00).",
+      "promoted_at": "2026-12-03T21:42:35.329597+00:00",
       "auto_promoted": true
     },
     {
@@ -619,8 +619,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.409,
-      "ai_rationale": "A 1\u2011hour inside bar break after an RSI\u2011zone peak indicates waning bullish pressure, prompting a contrarian short on fading gold momentum.",
-      "promoted_at": "2026-12-03T09:55:24.779494+00:00",
+      "ai_rationale": "Walk-forward proven on XAU-USD [1h 6Y Gold 2020-26] inside_bar_break (bull/contrarian, filter=rsi_zone): Discover PF 1.666 (n=38) -> Validate PF 1.344 (n=28) -> Unseen PF 1.452 (n=31, WR 45.2%, R:R 2.00).",
+      "promoted_at": "2026-12-03T21:42:32.999748+00:00",
       "auto_promoted": true
     },
     {
@@ -663,8 +663,8 @@
       "coins_traded": 10,
       "coins_profitable": 10,
       "score": 2.245,
-      "ai_rationale": "The exhaustion of volume at a climax signals a short-term reversal, and when the price is above the 50\u2011 and 200\u2011day EMAs the trend bias makes a long entry likely.",
-      "promoted_at": "2026-12-03T09:53:33.864430+00:00",
+      "ai_rationale": "A sudden surge in volume at a price climax exhausts the prevailing momentum, causing a reversal that aligns with the longer\u2011term EMA trend.",
+      "promoted_at": "2026-12-03T21:41:33.925189+00:00",
       "auto_promoted": true
     },
     {
@@ -707,8 +707,8 @@
       "coins_traded": 10,
       "coins_profitable": 10,
       "score": 1.814,
-      "ai_rationale": "An inside bar after a prolonged move compresses volatility, and a break below the prior range signals a contrarian short as momentum wanes.",
-      "promoted_at": "2026-12-03T09:53:33.591534+00:00",
+      "ai_rationale": "After a prolonged move compresses into an inside bar, the breakout often fails as the prior stretch has already absorbed most liquidity.",
+      "promoted_at": "2026-12-03T21:41:33.763525+00:00",
       "auto_promoted": true
     },
     {
@@ -751,8 +751,8 @@
       "coins_traded": 10,
       "coins_profitable": 6,
       "score": 1.689,
-      "ai_rationale": "A volatility squeeze followed by a breakout in the direction of the longer\u2011term EMA trend captures the pent\u2011up energy as price resumes its prevailing trend.",
-      "promoted_at": "2026-12-03T09:53:33.793153+00:00",
+      "ai_rationale": "A low\u2011volatility squeeze releases pent\u2011up order flow, and when price breaks out it tends to continue in the direction of the dominant EMA trend.",
+      "promoted_at": "2026-12-03T21:41:33.877915+00:00",
       "auto_promoted": true
     },
     {
@@ -795,8 +795,8 @@
       "coins_traded": 10,
       "coins_profitable": 7,
       "score": 1.645,
-      "ai_rationale": "A hammer or shooting star at a key price level with high volume shows a failed attempt to move higher, and fading that signal aligns with the prevailing trend bias.",
-      "promoted_at": "2026-12-03T09:53:33.700117+00:00",
+      "ai_rationale": "A hammer or shooting star at a key price level with high volume signals a short\u2011term exhaustion of buying or selling pressure, prompting a contrarian reversal.",
+      "promoted_at": "2026-12-03T21:41:33.826957+00:00",
       "auto_promoted": true
     },
     {
@@ -839,8 +839,8 @@
       "coins_traded": 10,
       "coins_profitable": 9,
       "score": 1.526,
-      "ai_rationale": "When volume spikes at a 20\u2011bar price level and then exhausts, the market often reverses, and being on the long side of the EMA trend adds confidence to the fade.",
-      "promoted_at": "2026-12-03T09:53:33.853723+00:00",
+      "ai_rationale": "When volume spikes at a 20\u2011bar price level, the climax is quickly absorbed, creating a reversal opportunity that aligns with the prevailing trend.",
+      "promoted_at": "2026-12-03T21:41:33.918321+00:00",
       "auto_promoted": true
     },
     {
@@ -883,8 +883,8 @@
       "coins_traded": 10,
       "coins_profitable": 10,
       "score": 1.444,
-      "ai_rationale": "Even in a counter\u2011trend move, a volume climax that exhausts at a local low suggests a short\u2011term bounce, which can be taken as a long if the EMA filter allows it.",
-      "promoted_at": "2026-12-03T09:53:33.846760+00:00",
+      "ai_rationale": "A volume climax occurring against the short\u2011term trend shows that the market\u2019s momentum is waning, allowing a contrarian long to capture the ensuing bounce.",
+      "promoted_at": "2026-12-03T21:41:33.911818+00:00",
       "auto_promoted": true
     },
     {
@@ -927,8 +927,8 @@
       "coins_traded": 10,
       "coins_profitable": 6,
       "score": 1.319,
-      "ai_rationale": "On the 4\u2011hour chart, a volume climax that fades while the price remains above the 50\u2011 and 200\u2011period EMAs indicates a natural continuation of the prevailing trend after a brief pause.",
-      "promoted_at": "2026-12-03T09:53:53.243948+00:00",
+      "ai_rationale": "In a 4\u2011hour chart, a volume climax that coincides with the EMA trend indicates a temporary over\u2011extension, leading to a natural continuation of the trend after the exhaustion.",
+      "promoted_at": "2026-12-03T21:41:42.852425+00:00",
       "auto_promoted": true
     }
   ]
