@@ -94,20 +94,32 @@ def _fmt_p(p: float) -> str:
 
 
 def _parse_vlm_json(content: str) -> dict[str, Any]:
+    import re
+
     raw = _clean_json_str(content)
+    raw = re.sub(r",\s*([}\]])", r"\1", raw)
+    obj: Any = None
     try:
         obj = json.loads(raw)
     except Exception:
-        import re
-
-        fixed = re.sub(r'("reason":\s*)([^"].*?)(\s*,\s*"|\s*})', r'\1"\2"\3', raw)
-        obj = json.loads(fixed)
+        dec = json.JSONDecoder()
+        for m in re.finditer(r"\{", raw):
+            try:
+                cand, _ = dec.raw_decode(raw, m.start())
+                if isinstance(cand, dict) and str(cand.get("signal", "")).upper() in ("BUY", "SELL", "HOLD"):
+                    obj = cand
+                    break
+            except Exception:
+                continue
+        if obj is None:
+            fixed = re.sub(r'("reason":\s*)([^"].*?)(\s*,\s*"|\s*})', r'\1"\2"\3', raw)
+            obj = json.loads(fixed)
     if not isinstance(obj, dict) or str(obj.get("signal", "")).upper() not in ("BUY", "SELL", "HOLD"):
         raise ValueError("reply has no BUY/SELL/HOLD signal")
     return obj
 
 
-def _nvidia_vision(model: str, prompt: str, image_b64: str, key: str, timeout: float, extra: dict[str, Any]) -> dict[str, Any]:
+def _openai_compat_vision(url: str, model: str, prompt: str, image_b64: str, key: str, timeout: float, extra: dict[str, Any] | None = None) -> dict[str, Any]:
     payload = {
         "model": model,
         "messages": [{"role": "user", "content": [
@@ -116,10 +128,10 @@ def _nvidia_vision(model: str, prompt: str, image_b64: str, key: str, timeout: f
         ]}],
         "max_tokens": 1024,
         "temperature": 0.1,
-        **extra,
+        **(extra or {}),
     }
     req = urllib.request.Request(
-        _NV_URL, data=json.dumps(payload).encode("utf-8"), method="POST",
+        url, data=json.dumps(payload).encode("utf-8"), method="POST",
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "MacroTradingBot-Vision/1.0"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -130,6 +142,10 @@ def _nvidia_vision(model: str, prompt: str, image_b64: str, key: str, timeout: f
         content = str(msg.get("reasoning_content") or "")
         content = content[content.rfind("{"):] if "{" in content else ""
     return _parse_vlm_json(content)
+
+
+def _nvidia_vision(model: str, prompt: str, image_b64: str, key: str, timeout: float, extra: dict[str, Any]) -> dict[str, Any]:
+    return _openai_compat_vision(_NV_URL, model, prompt, image_b64, key, timeout, extra)
 
 
 def _claude_vision(prompt: str, image_b64: str, model: str, key: str, base: str, timeout: float) -> dict[str, Any]:
@@ -205,6 +221,13 @@ def call_vlm_chart_analysis(
         nano = os.getenv("NVIDIA_NEMOTRON_MODEL", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning")
         attempts.append((big, lambda: _nvidia_vision(big, prompt, image_b64, nvidia_key, 45.0, {"chat_template_kwargs": {"enable_thinking": False}})))
         attempts.append((nano, lambda: _nvidia_vision(nano, prompt, image_b64, nvidia_key, 25.0, {})))
+    xk_key = os.getenv("XKIRO_API_KEY", "").strip()
+    xk_base = os.getenv("XKIRO_BASE_URL", "https://api.xkiro.com").strip().rstrip("/")
+    xk_vis = os.getenv("XKIRO_VISION_MODEL", "qwen/qwen3-vl-plus:free").strip()
+    if xk_key and xk_vis:
+        xk_url = f"{xk_base}/v1/chat/completions"
+        attempts.append((f"xkiro:{xk_vis}", lambda: _openai_compat_vision(xk_url, xk_vis, prompt, image_b64, xk_key, 30.0)))
+        attempts.append(("xkiro:cohere/command-a-vision", lambda: _openai_compat_vision(xk_url, "cohere/command-a-vision", prompt, image_b64, xk_key, 20.0)))
     for name, fn in attempts:
         for attempt in range(2):
             try:

@@ -1,0 +1,157 @@
+"""Fundamental read, keyless public data (Dec 2026).
+
+Gold (gold framework ebook, p.17-25, 42: gold is priced against real yields and the dollar):
+  real_yield_chg_20d   change of the 10y TIPS real yield (FRED DFII10) over 20 business days; falling = bullish
+  dollar_chg_20d       % change of the broad trade-weighted dollar (FRED DTWEXBGS); falling = bullish
+  breakeven_chg_20d    change of 10y breakeven inflation (FRED T10YIE); rising = bullish
+FRED values are lagged (1 day for yields, 7 days for the dollar index) so nothing is used before it was published.
+
+Crypto positioning (Binance USD-M futures, public endpoints):
+  funding_7d           mean funding rate over the last 21 funding intervals (crowded longs pay)
+  funding_z            latest 7d funding vs its 90-day mean / std
+  long_short_ratio     global account long/short ratio (display only: only 30 days of history exist)
+  oi_change_24h_pct    open-interest change over 24h (display only)
+
+Every signed score is "+ = bullish for the asset".
+"""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import ssl
+import statistics
+import time
+import urllib.request
+from datetime import date, datetime, timedelta, UTC
+from typing import Any
+
+_CTX = ssl.create_default_context()
+_cache: dict[str, tuple[float, Any]] = {}
+FRED_LAG_DAYS = {"DFII10": 1, "T10YIE": 1, "DTWEXBGS": 7}
+
+
+def _get(url: str, ttl: float = 3600.0) -> Any:
+    hit = _cache.get(url)
+    if hit and time.time() - hit[0] < ttl:
+        return hit[1]
+    req = urllib.request.Request(url, headers={"User-Agent": "trading-research/1.0"})
+    with urllib.request.urlopen(req, timeout=20, context=_CTX) as r:
+        raw = r.read().decode("utf-8")
+    val = json.loads(raw) if raw[:1] in "[{" else raw
+    _cache[url] = (time.time(), val)
+    return val
+
+
+# ----------------------------------------------------------------------------- FRED
+def fred_series(series_id: str) -> list[tuple[date, float]]:
+    """(available_date, value): the date the value could first be known (observation date + publication lag)."""
+    text = _get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}", ttl=6 * 3600)
+    out = []
+    lag = timedelta(days=FRED_LAG_DAYS.get(series_id, 1))
+    for row in list(csv.reader(io.StringIO(text)))[1:]:
+        try:
+            out.append((date.fromisoformat(row[0]) + lag, float(row[1])))
+        except (ValueError, IndexError):
+            continue
+    return out
+
+
+def value_asof(series: list[tuple[date, float]], d: date, back: int = 0) -> float | None:
+    """Value known on day d, `back` observations earlier."""
+    lo, hi = 0, len(series)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if series[mid][0] <= d:
+            lo = mid + 1
+        else:
+            hi = mid
+    k = lo - 1 - back
+    return series[k][1] if k >= 0 else None
+
+
+def gold_features(d: date, ry: list, usd: list, be: list) -> dict[str, float] | None:
+    vals = [value_asof(ry, d), value_asof(ry, d, 20), value_asof(usd, d), value_asof(usd, d, 20),
+            value_asof(be, d), value_asof(be, d, 20)]
+    if any(v is None for v in vals):
+        return None
+    r0, r20, u0, u20, b0, b20 = vals
+    return {"real_yield_chg_20d": r0 - r20, "dollar_chg_20d": (u0 / u20 - 1) * 100, "breakeven_chg_20d": b0 - b20,
+            "real_yield_level": r0}
+
+
+def gold_read() -> dict[str, Any]:
+    try:
+        ry, usd, be = fred_series("DFII10"), fred_series("DTWEXBGS"), fred_series("T10YIE")
+    except Exception as exc:  # noqa: BLE001
+        return {"available": False, "reason": f"FRED unavailable: {exc}"}
+    f = gold_features(datetime.now(UTC).date(), ry, usd, be)
+    if not f:
+        return {"available": False, "reason": "not enough FRED history"}
+    score = -f["real_yield_chg_20d"] * 2 - f["dollar_chg_20d"] + f["breakeven_chg_20d"] * 2
+    lines = [
+        f"10y real yield {f['real_yield_level']:.2f}% ({f['real_yield_chg_20d']:+.2f} over 20d): "
+        + ("falling - supportive for gold" if f["real_yield_chg_20d"] < 0 else "rising - headwind for gold"),
+        f"Broad dollar {f['dollar_chg_20d']:+.2f}% over 20d: " + ("weaker - supportive" if f["dollar_chg_20d"] < 0 else "stronger - headwind"),
+        f"Breakeven inflation {f['breakeven_chg_20d']:+.2f} over 20d",
+    ]
+    return {"available": True, "features": {k: round(v, 4) for k, v in f.items()}, "macro_score": round(score, 3),
+            "bias": "BULLISH" if score > 0.25 else "BEARISH" if score < -0.25 else "NEUTRAL", "summary": lines,
+            "source": "FRED DFII10 / DTWEXBGS / T10YIE (lagged to publication)"}
+
+
+# ----------------------------------------------------------------------------- crypto positioning
+def funding_history(symbol: str, days: int) -> list[tuple[int, float]]:
+    end = int(time.time() * 1000)
+    start = end - days * 86_400_000
+    out: list[tuple[int, float]] = []
+    while start < end:
+        rows = _get(f"https://fapi.binance.com/fapi/v1/fundingRate?symbol={symbol}&startTime={start}&limit=1000",
+                    ttl=3600)
+        if not rows:
+            break
+        out += [(int(r["fundingTime"]), float(r["fundingRate"])) for r in rows]
+        start = int(rows[-1]["fundingTime"]) + 1
+        if len(rows) < 1000:
+            break
+    return out
+
+
+def funding_features(hist: list[tuple[int, float]], k: int) -> dict[str, float] | None:
+    """Features at funding index k (inclusive). Needs 90 days (270 intervals) of history."""
+    if k < 270:
+        return None
+    last7 = [r for _, r in hist[k - 20:k + 1]]
+    f7 = sum(last7) / len(last7)
+    roll = [sum(r for _, r in hist[j - 20:j + 1]) / 21 for j in range(k - 249, k + 1, 3)]
+    mu, sd = statistics.fmean(roll), statistics.pstdev(roll) or 1e-9
+    return {"funding_7d": f7 * 10_000, "funding_z": (f7 - mu) / sd}
+
+
+def crypto_positioning_read(symbol: str) -> dict[str, Any]:
+    try:
+        hist = funding_history(symbol, 100)
+        f = funding_features(hist, len(hist) - 1) or {}
+        ls = _get(f"https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol={symbol}&period=1h&limit=1",
+                  ttl=900)
+        oi = _get(f"https://fapi.binance.com/futures/data/openInterestHist?symbol={symbol}&period=1h&limit=25", ttl=900)
+    except Exception as exc:  # noqa: BLE001
+        return {"available": False, "reason": f"Binance futures unavailable: {exc}"}
+    if ls:
+        f["long_short_ratio"] = float(ls[-1]["longShortRatio"])
+    if oi and len(oi) >= 25:
+        f["oi_change_24h_pct"] = (float(oi[-1]["sumOpenInterest"]) / float(oi[0]["sumOpenInterest"]) - 1) * 100
+    # Research (scripts/research_fundamentals.py, 730d): high 7d funding preceded WEAKER returns over the next
+    # 1-3 days on BTC/ETH/XRP/SOL in both halves (BTC 3d IC -0.13 / -0.13); BNB disagreed. Contrarian tilt only.
+    if "funding_7d" in f:
+        f["crowding_tilt"] = -max(-1.0, min(1.0, f["funding_z"] / 2.0))
+    lines = []
+    if "funding_7d" in f:
+        lines.append(f"Funding 7d avg {f['funding_7d']:+.2f} bp/8h (z {f['funding_z']:+.1f} vs 90d): "
+                     + ("longs crowded" if f["funding_z"] > 1 else "shorts crowded" if f["funding_z"] < -1 else "normal"))
+    if "long_short_ratio" in f:
+        lines.append(f"Accounts long/short {f['long_short_ratio']:.2f}")
+    if "oi_change_24h_pct" in f:
+        lines.append(f"Open interest {f['oi_change_24h_pct']:+.1f}% over 24h")
+    return {"available": bool(f), "features": {k: round(v, 4) for k, v in f.items()}, "summary": lines,
+            "source": "Binance USD-M futures public data"}

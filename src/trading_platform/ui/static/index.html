@@ -1130,7 +1130,17 @@
             <span class="metric-sub" id="pnl-unrealized-sub">Active Positions P&amp;L</span>
           </div>
           <div class="metric-card">
-            <span class="metric-title">Realized P&amp;L</span>
+            <span class="metric-title">Realized P&amp;L
+              <select id="pnl-window" title="P&amp;L time window"
+                style="float:right;font-size:11px;background:transparent;color:inherit;border:1px solid #262a2f;border-radius:4px;padding:1px 4px;">
+                <option value="1d">1 day</option>
+                <option value="3d">3 days</option>
+                <option value="1w">1 week</option>
+                <option value="2w">2 weeks</option>
+                <option value="1m">1 month</option>
+                <option value="all" selected>All time</option>
+              </select>
+            </span>
             <span class="metric-value" id="pnl-total-val" style="color: var(--accent-emerald);">$0.00</span>
             <span class="metric-sub" id="pnl-total-sub">Net Profit / Loss</span>
           </div>
@@ -2164,6 +2174,7 @@
   <script src="/static/pattern_lab_5y.js?v=20261125_xau1"></script>
   <script src="/static/desk_extras.js?v=20261117_01"></script>
   <script src="/static/swarm.js?v=20261121_02"></script>
+  <script src="/static/jarvis_chat.js?v=20261201_01"></script>
 </body>
 
 </html>

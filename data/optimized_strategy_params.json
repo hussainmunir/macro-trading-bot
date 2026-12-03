@@ -9,7 +9,7 @@
       "trailing_stop_activation": 1.5,
       "conviction_hurdle": 2.5
     },
-    "updated_at": "2026-11-30T04:46:41.447995+00:00",
+    "updated_at": "2026-12-02T09:45:33.200183+00:00",
     "source": "continuous_walk_forward",
     "oos_metrics": {
       "trades": 33,

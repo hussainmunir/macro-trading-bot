@@ -139,6 +139,14 @@ class SafetyMonitor:
             except Exception:
                 pass
 
+    def _warn(self, reason: str, detail: str = "") -> None:
+        """Alert only. Automatic trips never pause trading (user, Dec 3 2026); only the manual KILL file does."""
+        if self.alert_fn:
+            try:
+                self.alert_fn("safety", "warning", f"Safety warning (trading continues): {reason}", detail)
+            except Exception:
+                pass
+
     def check_kill_file(self) -> bool:
         if self.kill_file.exists():
             self._trip("KILL file present", f"Delete {self.kill_file} and release the kill switch to resume.")
@@ -153,7 +161,7 @@ class SafetyMonitor:
                                 "monthly_loss_limit_pct": limit, "monthly_limit_source": src})
         self.last_check["monthly_loss_ack_until"] = self.loss_ack_until or None
         if loss_pct > limit and time.time() >= self.loss_ack_until:
-            self._trip(f"30-day loss {loss_pct:.1f}% > limit {limit:.1f}%",
+            self._warn(f"30-day loss {loss_pct:.1f}% > limit {limit:.1f}%",
                        f"Realised P&L last 30 days {pnl:+.2f} USD (limit source: {src}).")
             return True
         return False
@@ -162,7 +170,7 @@ class SafetyMonitor:
         slip = adverse_slippage_pct(side, expected, fill)
         limit = max_slippage_pct()
         if slip > limit:
-            self._trip(f"Fill slippage {slip:.2f}% > {limit:.2f}% on {instrument_id}",
+            self._warn(f"Fill slippage {slip:.2f}% > {limit:.2f}% on {instrument_id}",
                        f"{side.upper()} expected {expected:g}, filled {fill:g}.")
         return slip
 

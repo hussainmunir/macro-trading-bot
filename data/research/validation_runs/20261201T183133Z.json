@@ -1,0 +1,28 @@
+{
+ "summary": {
+  "run_id": "20261201T183133Z",
+  "started_at": "2026-12-01T18:31:33.192248+00:00",
+  "finished_at": "2026-12-01T18:38:40.637520+00:00",
+  "status": "completed",
+  "total_trades": 4217,
+  "runtime_seconds": 158.1,
+  "changes": [
+   {
+    "setup": "ChartSignal_15m_EMACrossShort",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=75 winrate=45.3% avgR=-0.011 PF=0.975 (offline Binance mtf replay, research service, 2026-12-01)",
+    "pass": "mtf"
+   },
+   {
+    "setup": "ChartSignal_1h_EMACrossShort",
+    "from": "ENABLE",
+    "to": "DISABLE",
+    "evidence": "trades=32 winrate=40.6% avgR=-0.025 PF=0.960 (offline Binance mtf replay, research service, 2026-12-01)",
+    "pass": "mtf"
+   }
+  ],
+  "error": null
+ },
+ "trigger": "scheduled"
+}

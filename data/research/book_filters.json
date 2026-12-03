@@ -1,0 +1,5247 @@
+{
+  "generated_at": "2026-12-02T22:07:47.062115+00:00",
+  "min_kept": 20,
+  "rule": "adopt only if kept expectancy > baseline and > 0 in both halves",
+  "adopted": {
+    "Pattern_InsideBarBreakdownShort4h": [
+      "structure_aligned"
+    ]
+  },
+  "setups": {
+    "SniperScalp_OBICVD_Long": {
+      "enabled": true,
+      "baseline": {
+        "n": 521,
+        "exp_r": -0.497,
+        "win_rate": 0.261
+      },
+      "baseline_halves": [
+        {
+          "n": 259,
+          "exp_r": -0.5035,
+          "win_rate": 0.266
+        },
+        {
+          "n": 262,
+          "exp_r": -0.4906,
+          "win_rate": 0.256
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 17,
+            "exp_r": -0.5242,
+            "win_rate": 0.235
+          },
+          "halves": [
+            {
+              "n": 8,
+              "exp_r": -0.7713,
+              "win_rate": 0.0
+            },
+            {
+              "n": 9,
+              "exp_r": -0.3046,
+              "win_rate": 0.444
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 481,
+            "exp_r": -0.4896,
+            "win_rate": 0.256
+          },
+          "halves": [
+            {
+              "n": 241,
+              "exp_r": -0.5122,
+              "win_rate": 0.257
+            },
+            {
+              "n": 240,
+              "exp_r": -0.4669,
+              "win_rate": 0.254
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 139,
+            "exp_r": -0.5922,
+            "win_rate": 0.237
+          },
+          "halves": [
+            {
+              "n": 66,
+              "exp_r": -0.5816,
+              "win_rate": 0.273
+            },
+            {
+              "n": 73,
+              "exp_r": -0.6019,
+              "win_rate": 0.205
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 52,
+            "exp_r": -0.5398,
+            "win_rate": 0.288
+          },
+          "halves": [
+            {
+              "n": 16,
+              "exp_r": -0.6208,
+              "win_rate": 0.125
+            },
+            {
+              "n": 36,
+              "exp_r": -0.5038,
+              "win_rate": 0.361
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 61,
+            "exp_r": -0.4579,
+            "win_rate": 0.344
+          },
+          "halves": [
+            {
+              "n": 31,
+              "exp_r": -0.5624,
+              "win_rate": 0.161
+            },
+            {
+              "n": 30,
+              "exp_r": -0.35,
+              "win_rate": 0.533
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 298,
+            "exp_r": -0.5266,
+            "win_rate": 0.252
+          },
+          "halves": [
+            {
+              "n": 156,
+              "exp_r": -0.5481,
+              "win_rate": 0.269
+            },
+            {
+              "n": 142,
+              "exp_r": -0.5031,
+              "win_rate": 0.232
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "SniperScalp_OBICVD_Short": {
+      "enabled": true,
+      "baseline": {
+        "n": 479,
+        "exp_r": -0.3638,
+        "win_rate": 0.342
+      },
+      "baseline_halves": [
+        {
+          "n": 239,
+          "exp_r": -0.3471,
+          "win_rate": 0.343
+        },
+        {
+          "n": 240,
+          "exp_r": -0.3804,
+          "win_rate": 0.342
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 39,
+            "exp_r": -0.402,
+            "win_rate": 0.308
+          },
+          "halves": [
+            {
+              "n": 30,
+              "exp_r": -0.4275,
+              "win_rate": 0.267
+            },
+            {
+              "n": 9,
+              "exp_r": -0.3168,
+              "win_rate": 0.444
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 469,
+            "exp_r": -0.3683,
+            "win_rate": 0.335
+          },
+          "halves": [
+            {
+              "n": 234,
+              "exp_r": -0.3489,
+              "win_rate": 0.338
+            },
+            {
+              "n": 235,
+              "exp_r": -0.3875,
+              "win_rate": 0.332
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 150,
+            "exp_r": -0.4011,
+            "win_rate": 0.347
+          },
+          "halves": [
+            {
+              "n": 87,
+              "exp_r": -0.401,
+              "win_rate": 0.345
+            },
+            {
+              "n": 63,
+              "exp_r": -0.4011,
+              "win_rate": 0.349
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 24,
+            "exp_r": -0.5099,
+            "win_rate": 0.292
+          },
+          "halves": [
+            {
+              "n": 15,
+              "exp_r": -0.4129,
+              "win_rate": 0.4
+            },
+            {
+              "n": 9,
+              "exp_r": -0.6716,
+              "win_rate": 0.111
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 48,
+            "exp_r": -0.4151,
+            "win_rate": 0.354
+          },
+          "halves": [
+            {
+              "n": 23,
+              "exp_r": -0.225,
+              "win_rate": 0.522
+            },
+            {
+              "n": 25,
+              "exp_r": -0.5899,
+              "win_rate": 0.2
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 321,
+            "exp_r": -0.3713,
+            "win_rate": 0.343
+          },
+          "halves": [
+            {
+              "n": 144,
+              "exp_r": -0.3789,
+              "win_rate": 0.347
+            },
+            {
+              "n": 177,
+              "exp_r": -0.3651,
+              "win_rate": 0.339
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "TSMomentumVolScaledLong": {
+      "enabled": false,
+      "baseline": {
+        "n": 316,
+        "exp_r": -0.4372,
+        "win_rate": 0.241
+      },
+      "baseline_halves": [
+        {
+          "n": 158,
+          "exp_r": -0.3998,
+          "win_rate": 0.253
+        },
+        {
+          "n": 158,
+          "exp_r": -0.4746,
+          "win_rate": 0.228
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 6,
+            "exp_r": -0.5785,
+            "win_rate": 0.0
+          },
+          "halves": [
+            {
+              "n": 4,
+              "exp_r": -0.5069,
+              "win_rate": 0.0
+            },
+            {
+              "n": 2,
+              "exp_r": -0.7218,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 283,
+            "exp_r": -0.4355,
+            "win_rate": 0.247
+          },
+          "halves": [
+            {
+              "n": 144,
+              "exp_r": -0.414,
+              "win_rate": 0.243
+            },
+            {
+              "n": 139,
+              "exp_r": -0.4577,
+              "win_rate": 0.252
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 74,
+            "exp_r": -0.4963,
+            "win_rate": 0.203
+          },
+          "halves": [
+            {
+              "n": 29,
+              "exp_r": -0.5717,
+              "win_rate": 0.172
+            },
+            {
+              "n": 45,
+              "exp_r": -0.4477,
+              "win_rate": 0.222
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 11,
+            "exp_r": -0.5508,
+            "win_rate": 0.182
+          },
+          "halves": [
+            {
+              "n": 4,
+              "exp_r": -0.2753,
+              "win_rate": 0.5
+            },
+            {
+              "n": 7,
+              "exp_r": -0.7083,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 8,
+            "exp_r": -0.6286,
+            "win_rate": 0.125
+          },
+          "halves": [
+            {
+              "n": 7,
+              "exp_r": -0.6976,
+              "win_rate": 0.143
+            },
+            {
+              "n": 1,
+              "exp_r": -0.1452,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 184,
+            "exp_r": -0.4321,
+            "win_rate": 0.212
+          },
+          "halves": [
+            {
+              "n": 96,
+              "exp_r": -0.3948,
+              "win_rate": 0.208
+            },
+            {
+              "n": 88,
+              "exp_r": -0.4728,
+              "win_rate": 0.216
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "ChartPattern_DoubleTop": {
+      "enabled": false,
+      "baseline": {
+        "n": 304,
+        "exp_r": -0.4507,
+        "win_rate": 0.273
+      },
+      "baseline_halves": [
+        {
+          "n": 152,
+          "exp_r": -0.4499,
+          "win_rate": 0.237
+        },
+        {
+          "n": 152,
+          "exp_r": -0.4515,
+          "win_rate": 0.309
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 33,
+            "exp_r": -0.4416,
+            "win_rate": 0.303
+          },
+          "halves": [
+            {
+              "n": 20,
+              "exp_r": -0.2501,
+              "win_rate": 0.35
+            },
+            {
+              "n": 13,
+              "exp_r": -0.7363,
+              "win_rate": 0.231
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 293,
+            "exp_r": -0.4599,
+            "win_rate": 0.273
+          },
+          "halves": [
+            {
+              "n": 143,
+              "exp_r": -0.46,
+              "win_rate": 0.245
+            },
+            {
+              "n": 150,
+              "exp_r": -0.4598,
+              "win_rate": 0.3
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 97,
+            "exp_r": -0.4063,
+            "win_rate": 0.33
+          },
+          "halves": [
+            {
+              "n": 38,
+              "exp_r": -0.2838,
+              "win_rate": 0.395
+            },
+            {
+              "n": 59,
+              "exp_r": -0.4852,
+              "win_rate": 0.288
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 19,
+            "exp_r": -0.3838,
+            "win_rate": 0.421
+          },
+          "halves": [
+            {
+              "n": 10,
+              "exp_r": -0.3393,
+              "win_rate": 0.4
+            },
+            {
+              "n": 9,
+              "exp_r": -0.4332,
+              "win_rate": 0.444
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 50,
+            "exp_r": -0.481,
+            "win_rate": 0.3
+          },
+          "halves": [
+            {
+              "n": 18,
+              "exp_r": -0.6482,
+              "win_rate": 0.222
+            },
+            {
+              "n": 32,
+              "exp_r": -0.3869,
+              "win_rate": 0.344
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 269,
+            "exp_r": -0.4539,
+            "win_rate": 0.271
+          },
+          "halves": [
+            {
+              "n": 131,
+              "exp_r": -0.4736,
+              "win_rate": 0.229
+            },
+            {
+              "n": 138,
+              "exp_r": -0.4351,
+              "win_rate": 0.312
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "OrderBlockRetestShort": {
+      "enabled": false,
+      "baseline": {
+        "n": 301,
+        "exp_r": -0.4125,
+        "win_rate": 0.326
+      },
+      "baseline_halves": [
+        {
+          "n": 150,
+          "exp_r": -0.4238,
+          "win_rate": 0.287
+        },
+        {
+          "n": 151,
+          "exp_r": -0.4014,
+          "win_rate": 0.364
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 34,
+            "exp_r": -0.4207,
+            "win_rate": 0.265
+          },
+          "halves": [
+            {
+              "n": 20,
+              "exp_r": -0.2986,
+              "win_rate": 0.3
+            },
+            {
+              "n": 14,
+              "exp_r": -0.5952,
+              "win_rate": 0.214
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 287,
+            "exp_r": -0.424,
+            "win_rate": 0.321
+          },
+          "halves": [
+            {
+              "n": 140,
+              "exp_r": -0.4453,
+              "win_rate": 0.279
+            },
+            {
+              "n": 147,
+              "exp_r": -0.4038,
+              "win_rate": 0.361
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 75,
+            "exp_r": -0.3532,
+            "win_rate": 0.253
+          },
+          "halves": [
+            {
+              "n": 38,
+              "exp_r": -0.3253,
+              "win_rate": 0.237
+            },
+            {
+              "n": 37,
+              "exp_r": -0.3818,
+              "win_rate": 0.27
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 15,
+            "exp_r": -0.3694,
+            "win_rate": 0.333
+          },
+          "halves": [
+            {
+              "n": 9,
+              "exp_r": -0.222,
+              "win_rate": 0.333
+            },
+            {
+              "n": 6,
+              "exp_r": -0.5905,
+              "win_rate": 0.333
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 47,
+            "exp_r": -0.482,
+            "win_rate": 0.213
+          },
+          "halves": [
+            {
+              "n": 21,
+              "exp_r": -0.5343,
+              "win_rate": 0.19
+            },
+            {
+              "n": 26,
+              "exp_r": -0.4398,
+              "win_rate": 0.231
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 228,
+            "exp_r": -0.4456,
+            "win_rate": 0.311
+          },
+          "halves": [
+            {
+              "n": 103,
+              "exp_r": -0.4599,
+              "win_rate": 0.282
+            },
+            {
+              "n": 125,
+              "exp_r": -0.4337,
+              "win_rate": 0.336
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "TSMomentumVolScaledShort": {
+      "enabled": false,
+      "baseline": {
+        "n": 252,
+        "exp_r": -0.2577,
+        "win_rate": 0.437
+      },
+      "baseline_halves": [
+        {
+          "n": 126,
+          "exp_r": -0.3102,
+          "win_rate": 0.397
+        },
+        {
+          "n": 126,
+          "exp_r": -0.2052,
+          "win_rate": 0.476
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 9,
+            "exp_r": -0.6007,
+            "win_rate": 0.111
+          },
+          "halves": [
+            {
+              "n": 7,
+              "exp_r": -0.6192,
+              "win_rate": 0.0
+            },
+            {
+              "n": 2,
+              "exp_r": -0.536,
+              "win_rate": 0.5
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 245,
+            "exp_r": -0.2502,
+            "win_rate": 0.441
+          },
+          "halves": [
+            {
+              "n": 121,
+              "exp_r": -0.3083,
+              "win_rate": 0.397
+            },
+            {
+              "n": 124,
+              "exp_r": -0.1935,
+              "win_rate": 0.484
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 62,
+            "exp_r": -0.3342,
+            "win_rate": 0.339
+          },
+          "halves": [
+            {
+              "n": 32,
+              "exp_r": -0.3506,
+              "win_rate": 0.375
+            },
+            {
+              "n": 30,
+              "exp_r": -0.3167,
+              "win_rate": 0.3
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 11,
+            "exp_r": -0.3179,
+            "win_rate": 0.455
+          },
+          "halves": [
+            {
+              "n": 6,
+              "exp_r": -0.6229,
+              "win_rate": 0.333
+            },
+            {
+              "n": 5,
+              "exp_r": 0.048,
+              "win_rate": 0.6
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 8,
+            "exp_r": -0.3861,
+            "win_rate": 0.375
+          },
+          "halves": [
+            {
+              "n": 4,
+              "exp_r": -0.4807,
+              "win_rate": 0.25
+            },
+            {
+              "n": 4,
+              "exp_r": -0.2914,
+              "win_rate": 0.5
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 154,
+            "exp_r": -0.2056,
+            "win_rate": 0.455
+          },
+          "halves": [
+            {
+              "n": 73,
+              "exp_r": -0.292,
+              "win_rate": 0.37
+            },
+            {
+              "n": 81,
+              "exp_r": -0.1278,
+              "win_rate": 0.531
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "OrderBlockRetestLong": {
+      "enabled": false,
+      "baseline": {
+        "n": 247,
+        "exp_r": -0.4839,
+        "win_rate": 0.259
+      },
+      "baseline_halves": [
+        {
+          "n": 123,
+          "exp_r": -0.4819,
+          "win_rate": 0.309
+        },
+        {
+          "n": 124,
+          "exp_r": -0.4859,
+          "win_rate": 0.21
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 28,
+            "exp_r": -0.2944,
+            "win_rate": 0.393
+          },
+          "halves": [
+            {
+              "n": 10,
+              "exp_r": -0.0487,
+              "win_rate": 0.6
+            },
+            {
+              "n": 18,
+              "exp_r": -0.4309,
+              "win_rate": 0.278
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 220,
+            "exp_r": -0.4736,
+            "win_rate": 0.264
+          },
+          "halves": [
+            {
+              "n": 114,
+              "exp_r": -0.4832,
+              "win_rate": 0.298
+            },
+            {
+              "n": 106,
+              "exp_r": -0.4633,
+              "win_rate": 0.226
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 54,
+            "exp_r": -0.6819,
+            "win_rate": 0.185
+          },
+          "halves": [
+            {
+              "n": 29,
+              "exp_r": -0.6874,
+              "win_rate": 0.241
+            },
+            {
+              "n": 25,
+              "exp_r": -0.6756,
+              "win_rate": 0.12
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 27,
+            "exp_r": -0.3366,
+            "win_rate": 0.259
+          },
+          "halves": [
+            {
+              "n": 7,
+              "exp_r": -0.5956,
+              "win_rate": 0.143
+            },
+            {
+              "n": 20,
+              "exp_r": -0.246,
+              "win_rate": 0.3
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 38,
+            "exp_r": -0.5275,
+            "win_rate": 0.263
+          },
+          "halves": [
+            {
+              "n": 22,
+              "exp_r": -0.5304,
+              "win_rate": 0.273
+            },
+            {
+              "n": 16,
+              "exp_r": -0.5236,
+              "win_rate": 0.25
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 164,
+            "exp_r": -0.5318,
+            "win_rate": 0.244
+          },
+          "halves": [
+            {
+              "n": 86,
+              "exp_r": -0.4779,
+              "win_rate": 0.326
+            },
+            {
+              "n": 78,
+              "exp_r": -0.5912,
+              "win_rate": 0.154
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "BreakOfStructureShort": {
+      "enabled": false,
+      "baseline": {
+        "n": 246,
+        "exp_r": -0.4964,
+        "win_rate": 0.252
+      },
+      "baseline_halves": [
+        {
+          "n": 123,
+          "exp_r": -0.4341,
+          "win_rate": 0.285
+        },
+        {
+          "n": 123,
+          "exp_r": -0.5588,
+          "win_rate": 0.22
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 0,
+            "exp_r": null
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 244,
+            "exp_r": -0.5092,
+            "win_rate": 0.246
+          },
+          "halves": [
+            {
+              "n": 121,
+              "exp_r": -0.4588,
+              "win_rate": 0.273
+            },
+            {
+              "n": 123,
+              "exp_r": -0.5588,
+              "win_rate": 0.22
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 55,
+            "exp_r": -0.4658,
+            "win_rate": 0.255
+          },
+          "halves": [
+            {
+              "n": 25,
+              "exp_r": -0.409,
+              "win_rate": 0.24
+            },
+            {
+              "n": 30,
+              "exp_r": -0.5132,
+              "win_rate": 0.267
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 0,
+            "exp_r": null
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 72,
+            "exp_r": -0.5257,
+            "win_rate": 0.208
+          },
+          "halves": [
+            {
+              "n": 33,
+              "exp_r": -0.6609,
+              "win_rate": 0.152
+            },
+            {
+              "n": 39,
+              "exp_r": -0.4112,
+              "win_rate": 0.256
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 246,
+            "exp_r": -0.4964,
+            "win_rate": 0.252
+          },
+          "halves": [
+            {
+              "n": 123,
+              "exp_r": -0.4341,
+              "win_rate": 0.285
+            },
+            {
+              "n": 123,
+              "exp_r": -0.5588,
+              "win_rate": 0.22
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "ChartPattern_DoubleBottom": {
+      "enabled": false,
+      "baseline": {
+        "n": 213,
+        "exp_r": -0.4755,
+        "win_rate": 0.211
+      },
+      "baseline_halves": [
+        {
+          "n": 106,
+          "exp_r": -0.4158,
+          "win_rate": 0.208
+        },
+        {
+          "n": 107,
+          "exp_r": -0.5348,
+          "win_rate": 0.215
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 5,
+            "exp_r": -0.5362,
+            "win_rate": 0.2
+          },
+          "halves": [
+            {
+              "n": 2,
+              "exp_r": -0.0338,
+              "win_rate": 0.5
+            },
+            {
+              "n": 3,
+              "exp_r": -0.8711,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 204,
+            "exp_r": -0.4675,
+            "win_rate": 0.211
+          },
+          "halves": [
+            {
+              "n": 101,
+              "exp_r": -0.4144,
+              "win_rate": 0.208
+            },
+            {
+              "n": 103,
+              "exp_r": -0.5195,
+              "win_rate": 0.214
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 58,
+            "exp_r": -0.4146,
+            "win_rate": 0.276
+          },
+          "halves": [
+            {
+              "n": 25,
+              "exp_r": -0.5019,
+              "win_rate": 0.16
+            },
+            {
+              "n": 33,
+              "exp_r": -0.3485,
+              "win_rate": 0.364
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 14,
+            "exp_r": -0.0588,
+            "win_rate": 0.429
+          },
+          "halves": [
+            {
+              "n": 9,
+              "exp_r": 0.1406,
+              "win_rate": 0.556
+            },
+            {
+              "n": 5,
+              "exp_r": -0.4176,
+              "win_rate": 0.2
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 48,
+            "exp_r": -0.4292,
+            "win_rate": 0.188
+          },
+          "halves": [
+            {
+              "n": 28,
+              "exp_r": -0.3667,
+              "win_rate": 0.214
+            },
+            {
+              "n": 20,
+              "exp_r": -0.5167,
+              "win_rate": 0.15
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 197,
+            "exp_r": -0.4671,
+            "win_rate": 0.213
+          },
+          "halves": [
+            {
+              "n": 99,
+              "exp_r": -0.3807,
+              "win_rate": 0.222
+            },
+            {
+              "n": 98,
+              "exp_r": -0.5545,
+              "win_rate": 0.204
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "MACDMomentumAccelerationShort": {
+      "enabled": false,
+      "baseline": {
+        "n": 201,
+        "exp_r": -0.446,
+        "win_rate": 0.274
+      },
+      "baseline_halves": [
+        {
+          "n": 100,
+          "exp_r": -0.462,
+          "win_rate": 0.32
+        },
+        {
+          "n": 101,
+          "exp_r": -0.4302,
+          "win_rate": 0.228
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 21,
+            "exp_r": -0.6737,
+            "win_rate": 0.143
+          },
+          "halves": [
+            {
+              "n": 10,
+              "exp_r": -0.3819,
+              "win_rate": 0.2
+            },
+            {
+              "n": 11,
+              "exp_r": -0.939,
+              "win_rate": 0.091
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 199,
+            "exp_r": -0.4443,
+            "win_rate": 0.276
+          },
+          "halves": [
+            {
+              "n": 100,
+              "exp_r": -0.462,
+              "win_rate": 0.32
+            },
+            {
+              "n": 99,
+              "exp_r": -0.4265,
+              "win_rate": 0.232
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 61,
+            "exp_r": -0.3069,
+            "win_rate": 0.311
+          },
+          "halves": [
+            {
+              "n": 36,
+              "exp_r": -0.3582,
+              "win_rate": 0.278
+            },
+            {
+              "n": 25,
+              "exp_r": -0.233,
+              "win_rate": 0.36
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 3,
+            "exp_r": -0.0314,
+            "win_rate": 0.667
+          },
+          "halves": [
+            {
+              "n": 3,
+              "exp_r": -0.0314,
+              "win_rate": 0.667
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 23,
+            "exp_r": -0.2688,
+            "win_rate": 0.217
+          },
+          "halves": [
+            {
+              "n": 9,
+              "exp_r": -0.5632,
+              "win_rate": 0.222
+            },
+            {
+              "n": 14,
+              "exp_r": -0.0795,
+              "win_rate": 0.214
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 174,
+            "exp_r": -0.4157,
+            "win_rate": 0.287
+          },
+          "halves": [
+            {
+              "n": 84,
+              "exp_r": -0.4254,
+              "win_rate": 0.345
+            },
+            {
+              "n": 90,
+              "exp_r": -0.4067,
+              "win_rate": 0.233
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "PA_NR7_InsideBreakoutShort": {
+      "enabled": true,
+      "baseline": {
+        "n": 201,
+        "exp_r": -0.3998,
+        "win_rate": 0.274
+      },
+      "baseline_halves": [
+        {
+          "n": 100,
+          "exp_r": -0.3558,
+          "win_rate": 0.28
+        },
+        {
+          "n": 101,
+          "exp_r": -0.4435,
+          "win_rate": 0.267
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 9,
+            "exp_r": -0.5851,
+            "win_rate": 0.111
+          },
+          "halves": [
+            {
+              "n": 5,
+              "exp_r": -0.2961,
+              "win_rate": 0.2
+            },
+            {
+              "n": 4,
+              "exp_r": -0.9465,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 199,
+            "exp_r": -0.405,
+            "win_rate": 0.266
+          },
+          "halves": [
+            {
+              "n": 99,
+              "exp_r": -0.3605,
+              "win_rate": 0.273
+            },
+            {
+              "n": 100,
+              "exp_r": -0.449,
+              "win_rate": 0.26
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 43,
+            "exp_r": -0.1852,
+            "win_rate": 0.349
+          },
+          "halves": [
+            {
+              "n": 19,
+              "exp_r": -0.1276,
+              "win_rate": 0.368
+            },
+            {
+              "n": 24,
+              "exp_r": -0.2309,
+              "win_rate": 0.333
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 4,
+            "exp_r": -0.1491,
+            "win_rate": 0.5
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": -0.1483,
+              "win_rate": 0.0
+            },
+            {
+              "n": 3,
+              "exp_r": -0.1493,
+              "win_rate": 0.667
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 24,
+            "exp_r": -0.4439,
+            "win_rate": 0.25
+          },
+          "halves": [
+            {
+              "n": 11,
+              "exp_r": -0.3543,
+              "win_rate": 0.182
+            },
+            {
+              "n": 13,
+              "exp_r": -0.5198,
+              "win_rate": 0.308
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 181,
+            "exp_r": -0.4104,
+            "win_rate": 0.265
+          },
+          "halves": [
+            {
+              "n": 93,
+              "exp_r": -0.3622,
+              "win_rate": 0.28
+            },
+            {
+              "n": 88,
+              "exp_r": -0.4614,
+              "win_rate": 0.25
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "SniperScalp_SmallRange_Short": {
+      "enabled": true,
+      "baseline": {
+        "n": 194,
+        "exp_r": -0.3152,
+        "win_rate": 0.366
+      },
+      "baseline_halves": [
+        {
+          "n": 97,
+          "exp_r": -0.3502,
+          "win_rate": 0.309
+        },
+        {
+          "n": 97,
+          "exp_r": -0.2803,
+          "win_rate": 0.423
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 129,
+            "exp_r": -0.3473,
+            "win_rate": 0.349
+          },
+          "halves": [
+            {
+              "n": 61,
+              "exp_r": -0.3345,
+              "win_rate": 0.344
+            },
+            {
+              "n": 68,
+              "exp_r": -0.3587,
+              "win_rate": 0.353
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 112,
+            "exp_r": -0.231,
+            "win_rate": 0.366
+          },
+          "halves": [
+            {
+              "n": 59,
+              "exp_r": -0.2403,
+              "win_rate": 0.356
+            },
+            {
+              "n": 53,
+              "exp_r": -0.2208,
+              "win_rate": 0.377
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 34,
+            "exp_r": -0.4426,
+            "win_rate": 0.382
+          },
+          "halves": [
+            {
+              "n": 21,
+              "exp_r": -0.4977,
+              "win_rate": 0.286
+            },
+            {
+              "n": 13,
+              "exp_r": -0.3537,
+              "win_rate": 0.538
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 46,
+            "exp_r": -0.3591,
+            "win_rate": 0.348
+          },
+          "halves": [
+            {
+              "n": 23,
+              "exp_r": -0.4574,
+              "win_rate": 0.304
+            },
+            {
+              "n": 23,
+              "exp_r": -0.2608,
+              "win_rate": 0.391
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 1,
+            "exp_r": -0.3672,
+            "win_rate": 0.0
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": -0.3672,
+              "win_rate": 0.0
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 41,
+            "exp_r": -0.2641,
+            "win_rate": 0.317
+          },
+          "halves": [
+            {
+              "n": 21,
+              "exp_r": -0.3433,
+              "win_rate": 0.19
+            },
+            {
+              "n": 20,
+              "exp_r": -0.1809,
+              "win_rate": 0.45
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "PA_NR7_InsideBreakoutLong": {
+      "enabled": true,
+      "baseline": {
+        "n": 185,
+        "exp_r": -0.5421,
+        "win_rate": 0.184
+      },
+      "baseline_halves": [
+        {
+          "n": 92,
+          "exp_r": -0.4819,
+          "win_rate": 0.228
+        },
+        {
+          "n": 93,
+          "exp_r": -0.6016,
+          "win_rate": 0.14
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 6,
+            "exp_r": -0.7464,
+            "win_rate": 0.333
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": 0.3606,
+              "win_rate": 1.0
+            },
+            {
+              "n": 5,
+              "exp_r": -0.9678,
+              "win_rate": 0.2
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 175,
+            "exp_r": -0.546,
+            "win_rate": 0.189
+          },
+          "halves": [
+            {
+              "n": 86,
+              "exp_r": -0.4874,
+              "win_rate": 0.233
+            },
+            {
+              "n": 89,
+              "exp_r": -0.6026,
+              "win_rate": 0.146
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 37,
+            "exp_r": -0.5657,
+            "win_rate": 0.216
+          },
+          "halves": [
+            {
+              "n": 15,
+              "exp_r": -0.3727,
+              "win_rate": 0.333
+            },
+            {
+              "n": 22,
+              "exp_r": -0.6973,
+              "win_rate": 0.136
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 10,
+            "exp_r": -0.6693,
+            "win_rate": 0.2
+          },
+          "halves": [
+            {
+              "n": 9,
+              "exp_r": -0.7464,
+              "win_rate": 0.111
+            },
+            {
+              "n": 1,
+              "exp_r": 0.025,
+              "win_rate": 1.0
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 13,
+            "exp_r": -0.5931,
+            "win_rate": 0.154
+          },
+          "halves": [
+            {
+              "n": 7,
+              "exp_r": -0.4493,
+              "win_rate": 0.286
+            },
+            {
+              "n": 6,
+              "exp_r": -0.7607,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 147,
+            "exp_r": -0.5348,
+            "win_rate": 0.19
+          },
+          "halves": [
+            {
+              "n": 79,
+              "exp_r": -0.4631,
+              "win_rate": 0.241
+            },
+            {
+              "n": 68,
+              "exp_r": -0.6182,
+              "win_rate": 0.132
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "SniperScalp_SmallRange_Long": {
+      "enabled": true,
+      "baseline": {
+        "n": 185,
+        "exp_r": -0.3401,
+        "win_rate": 0.308
+      },
+      "baseline_halves": [
+        {
+          "n": 92,
+          "exp_r": -0.3574,
+          "win_rate": 0.283
+        },
+        {
+          "n": 93,
+          "exp_r": -0.323,
+          "win_rate": 0.333
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 102,
+            "exp_r": -0.3944,
+            "win_rate": 0.304
+          },
+          "halves": [
+            {
+              "n": 54,
+              "exp_r": -0.3942,
+              "win_rate": 0.241
+            },
+            {
+              "n": 48,
+              "exp_r": -0.3945,
+              "win_rate": 0.375
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 88,
+            "exp_r": -0.298,
+            "win_rate": 0.307
+          },
+          "halves": [
+            {
+              "n": 40,
+              "exp_r": -0.3228,
+              "win_rate": 0.275
+            },
+            {
+              "n": 48,
+              "exp_r": -0.2774,
+              "win_rate": 0.333
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 39,
+            "exp_r": -0.1926,
+            "win_rate": 0.385
+          },
+          "halves": [
+            {
+              "n": 16,
+              "exp_r": -0.4361,
+              "win_rate": 0.312
+            },
+            {
+              "n": 23,
+              "exp_r": -0.0231,
+              "win_rate": 0.435
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 35,
+            "exp_r": -0.3779,
+            "win_rate": 0.229
+          },
+          "halves": [
+            {
+              "n": 21,
+              "exp_r": -0.3249,
+              "win_rate": 0.238
+            },
+            {
+              "n": 14,
+              "exp_r": -0.4573,
+              "win_rate": 0.214
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 0,
+            "exp_r": null
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 46,
+            "exp_r": -0.3744,
+            "win_rate": 0.304
+          },
+          "halves": [
+            {
+              "n": 22,
+              "exp_r": -0.3959,
+              "win_rate": 0.227
+            },
+            {
+              "n": 24,
+              "exp_r": -0.3547,
+              "win_rate": 0.375
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "TTMSqueezeShort": {
+      "enabled": false,
+      "baseline": {
+        "n": 169,
+        "exp_r": -0.4534,
+        "win_rate": 0.32
+      },
+      "baseline_halves": [
+        {
+          "n": 84,
+          "exp_r": -0.4134,
+          "win_rate": 0.333
+        },
+        {
+          "n": 85,
+          "exp_r": -0.4931,
+          "win_rate": 0.306
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 8,
+            "exp_r": -0.2002,
+            "win_rate": 0.375
+          },
+          "halves": [
+            {
+              "n": 8,
+              "exp_r": -0.2002,
+              "win_rate": 0.375
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 168,
+            "exp_r": -0.4547,
+            "win_rate": 0.321
+          },
+          "halves": [
+            {
+              "n": 84,
+              "exp_r": -0.4134,
+              "win_rate": 0.333
+            },
+            {
+              "n": 84,
+              "exp_r": -0.496,
+              "win_rate": 0.31
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 35,
+            "exp_r": -0.4547,
+            "win_rate": 0.343
+          },
+          "halves": [
+            {
+              "n": 16,
+              "exp_r": -0.5131,
+              "win_rate": 0.188
+            },
+            {
+              "n": 19,
+              "exp_r": -0.4056,
+              "win_rate": 0.474
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 7,
+            "exp_r": -0.1836,
+            "win_rate": 0.429
+          },
+          "halves": [
+            {
+              "n": 3,
+              "exp_r": -0.3214,
+              "win_rate": 0.333
+            },
+            {
+              "n": 4,
+              "exp_r": -0.0802,
+              "win_rate": 0.5
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 25,
+            "exp_r": -0.3234,
+            "win_rate": 0.4
+          },
+          "halves": [
+            {
+              "n": 9,
+              "exp_r": -0.3779,
+              "win_rate": 0.444
+            },
+            {
+              "n": 16,
+              "exp_r": -0.2928,
+              "win_rate": 0.375
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 134,
+            "exp_r": -0.4283,
+            "win_rate": 0.351
+          },
+          "halves": [
+            {
+              "n": 67,
+              "exp_r": -0.3987,
+              "win_rate": 0.343
+            },
+            {
+              "n": 67,
+              "exp_r": -0.4578,
+              "win_rate": 0.358
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "ICT_OTE_DiscountLong": {
+      "enabled": false,
+      "baseline": {
+        "n": 166,
+        "exp_r": -0.4877,
+        "win_rate": 0.283
+      },
+      "baseline_halves": [
+        {
+          "n": 83,
+          "exp_r": -0.4244,
+          "win_rate": 0.337
+        },
+        {
+          "n": 83,
+          "exp_r": -0.551,
+          "win_rate": 0.229
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 86,
+            "exp_r": -0.5413,
+            "win_rate": 0.267
+          },
+          "halves": [
+            {
+              "n": 42,
+              "exp_r": -0.521,
+              "win_rate": 0.31
+            },
+            {
+              "n": 44,
+              "exp_r": -0.5607,
+              "win_rate": 0.227
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 104,
+            "exp_r": -0.5024,
+            "win_rate": 0.269
+          },
+          "halves": [
+            {
+              "n": 54,
+              "exp_r": -0.4142,
+              "win_rate": 0.352
+            },
+            {
+              "n": 50,
+              "exp_r": -0.5976,
+              "win_rate": 0.18
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 33,
+            "exp_r": -0.6797,
+            "win_rate": 0.212
+          },
+          "halves": [
+            {
+              "n": 19,
+              "exp_r": -0.5842,
+              "win_rate": 0.316
+            },
+            {
+              "n": 14,
+              "exp_r": -0.8093,
+              "win_rate": 0.071
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 60,
+            "exp_r": -0.4721,
+            "win_rate": 0.333
+          },
+          "halves": [
+            {
+              "n": 36,
+              "exp_r": -0.4218,
+              "win_rate": 0.389
+            },
+            {
+              "n": 24,
+              "exp_r": -0.5476,
+              "win_rate": 0.25
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 3,
+            "exp_r": -0.5312,
+            "win_rate": 0.333
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": 0.175,
+              "win_rate": 1.0
+            },
+            {
+              "n": 2,
+              "exp_r": -0.8842,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 14,
+            "exp_r": -0.3306,
+            "win_rate": 0.429
+          },
+          "halves": [
+            {
+              "n": 4,
+              "exp_r": -0.179,
+              "win_rate": 0.75
+            },
+            {
+              "n": 10,
+              "exp_r": -0.3912,
+              "win_rate": 0.3
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "ICT_OTE_PremiumShort": {
+      "enabled": false,
+      "baseline": {
+        "n": 165,
+        "exp_r": -0.3804,
+        "win_rate": 0.358
+      },
+      "baseline_halves": [
+        {
+          "n": 82,
+          "exp_r": -0.3169,
+          "win_rate": 0.378
+        },
+        {
+          "n": 83,
+          "exp_r": -0.4432,
+          "win_rate": 0.337
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 90,
+            "exp_r": -0.4059,
+            "win_rate": 0.356
+          },
+          "halves": [
+            {
+              "n": 48,
+              "exp_r": -0.2614,
+              "win_rate": 0.417
+            },
+            {
+              "n": 42,
+              "exp_r": -0.5709,
+              "win_rate": 0.286
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 143,
+            "exp_r": -0.4033,
+            "win_rate": 0.329
+          },
+          "halves": [
+            {
+              "n": 66,
+              "exp_r": -0.3918,
+              "win_rate": 0.303
+            },
+            {
+              "n": 77,
+              "exp_r": -0.4131,
+              "win_rate": 0.351
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 54,
+            "exp_r": -0.398,
+            "win_rate": 0.296
+          },
+          "halves": [
+            {
+              "n": 25,
+              "exp_r": -0.2275,
+              "win_rate": 0.32
+            },
+            {
+              "n": 29,
+              "exp_r": -0.5449,
+              "win_rate": 0.276
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 46,
+            "exp_r": -0.366,
+            "win_rate": 0.348
+          },
+          "halves": [
+            {
+              "n": 23,
+              "exp_r": -0.1618,
+              "win_rate": 0.391
+            },
+            {
+              "n": 23,
+              "exp_r": -0.5702,
+              "win_rate": 0.304
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 2,
+            "exp_r": -0.5519,
+            "win_rate": 0.5
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": 0.148,
+              "win_rate": 1.0
+            },
+            {
+              "n": 1,
+              "exp_r": -1.2517,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 32,
+            "exp_r": -0.442,
+            "win_rate": 0.312
+          },
+          "halves": [
+            {
+              "n": 17,
+              "exp_r": -0.3942,
+              "win_rate": 0.235
+            },
+            {
+              "n": 15,
+              "exp_r": -0.4961,
+              "win_rate": 0.4
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "DonchianATRBreakoutShort": {
+      "enabled": false,
+      "baseline": {
+        "n": 165,
+        "exp_r": -0.5247,
+        "win_rate": 0.23
+      },
+      "baseline_halves": [
+        {
+          "n": 81,
+          "exp_r": -0.4635,
+          "win_rate": 0.198
+        },
+        {
+          "n": 84,
+          "exp_r": -0.5838,
+          "win_rate": 0.262
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 0,
+            "exp_r": null
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 165,
+            "exp_r": -0.5247,
+            "win_rate": 0.23
+          },
+          "halves": [
+            {
+              "n": 81,
+              "exp_r": -0.4635,
+              "win_rate": 0.198
+            },
+            {
+              "n": 84,
+              "exp_r": -0.5838,
+              "win_rate": 0.262
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 27,
+            "exp_r": -0.518,
+            "win_rate": 0.185
+          },
+          "halves": [
+            {
+              "n": 15,
+              "exp_r": -0.5516,
+              "win_rate": 0.133
+            },
+            {
+              "n": 12,
+              "exp_r": -0.4759,
+              "win_rate": 0.25
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 1,
+            "exp_r": -0.6257,
+            "win_rate": 0.0
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": -0.6257,
+              "win_rate": 0.0
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 84,
+            "exp_r": -0.531,
+            "win_rate": 0.179
+          },
+          "halves": [
+            {
+              "n": 43,
+              "exp_r": -0.5093,
+              "win_rate": 0.163
+            },
+            {
+              "n": 41,
+              "exp_r": -0.5537,
+              "win_rate": 0.195
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 164,
+            "exp_r": -0.5374,
+            "win_rate": 0.226
+          },
+          "halves": [
+            {
+              "n": 80,
+              "exp_r": -0.4888,
+              "win_rate": 0.188
+            },
+            {
+              "n": 84,
+              "exp_r": -0.5838,
+              "win_rate": 0.262
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "MACDMomentumAccelerationLong": {
+      "enabled": false,
+      "baseline": {
+        "n": 160,
+        "exp_r": -0.4281,
+        "win_rate": 0.25
+      },
+      "baseline_halves": [
+        {
+          "n": 80,
+          "exp_r": -0.3121,
+          "win_rate": 0.3
+        },
+        {
+          "n": 80,
+          "exp_r": -0.5442,
+          "win_rate": 0.2
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 3,
+            "exp_r": -0.7949,
+            "win_rate": 0.0
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 3,
+              "exp_r": -0.7949,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 145,
+            "exp_r": -0.4684,
+            "win_rate": 0.228
+          },
+          "halves": [
+            {
+              "n": 71,
+              "exp_r": -0.3299,
+              "win_rate": 0.296
+            },
+            {
+              "n": 74,
+              "exp_r": -0.6013,
+              "win_rate": 0.162
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 42,
+            "exp_r": -0.4832,
+            "win_rate": 0.214
+          },
+          "halves": [
+            {
+              "n": 18,
+              "exp_r": -0.1531,
+              "win_rate": 0.333
+            },
+            {
+              "n": 24,
+              "exp_r": -0.7309,
+              "win_rate": 0.125
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 4,
+            "exp_r": 0.3044,
+            "win_rate": 0.5
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": -0.2492,
+              "win_rate": 0.0
+            },
+            {
+              "n": 3,
+              "exp_r": 0.4889,
+              "win_rate": 0.667
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 20,
+            "exp_r": -0.4031,
+            "win_rate": 0.35
+          },
+          "halves": [
+            {
+              "n": 10,
+              "exp_r": -0.2424,
+              "win_rate": 0.3
+            },
+            {
+              "n": 10,
+              "exp_r": -0.5637,
+              "win_rate": 0.4
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 141,
+            "exp_r": -0.4335,
+            "win_rate": 0.248
+          },
+          "halves": [
+            {
+              "n": 72,
+              "exp_r": -0.2994,
+              "win_rate": 0.319
+            },
+            {
+              "n": 69,
+              "exp_r": -0.5735,
+              "win_rate": 0.174
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "ChartPattern_InverseHeadAndShoulders": {
+      "enabled": false,
+      "baseline": {
+        "n": 145,
+        "exp_r": -0.4309,
+        "win_rate": 0.241
+      },
+      "baseline_halves": [
+        {
+          "n": 72,
+          "exp_r": -0.367,
+          "win_rate": 0.278
+        },
+        {
+          "n": 73,
+          "exp_r": -0.4938,
+          "win_rate": 0.205
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 17,
+            "exp_r": -0.4618,
+            "win_rate": 0.235
+          },
+          "halves": [
+            {
+              "n": 15,
+              "exp_r": -0.3853,
+              "win_rate": 0.267
+            },
+            {
+              "n": 2,
+              "exp_r": -1.0354,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 124,
+            "exp_r": -0.4164,
+            "win_rate": 0.242
+          },
+          "halves": [
+            {
+              "n": 59,
+              "exp_r": -0.3542,
+              "win_rate": 0.288
+            },
+            {
+              "n": 65,
+              "exp_r": -0.4729,
+              "win_rate": 0.2
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 37,
+            "exp_r": -0.4865,
+            "win_rate": 0.243
+          },
+          "halves": [
+            {
+              "n": 17,
+              "exp_r": -0.4388,
+              "win_rate": 0.294
+            },
+            {
+              "n": 20,
+              "exp_r": -0.5271,
+              "win_rate": 0.2
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 2,
+            "exp_r": 0.1442,
+            "win_rate": 1.0
+          },
+          "halves": [
+            {
+              "n": 2,
+              "exp_r": 0.1442,
+              "win_rate": 1.0
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 32,
+            "exp_r": -0.6256,
+            "win_rate": 0.125
+          },
+          "halves": [
+            {
+              "n": 15,
+              "exp_r": -0.6058,
+              "win_rate": 0.133
+            },
+            {
+              "n": 17,
+              "exp_r": -0.6431,
+              "win_rate": 0.118
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 134,
+            "exp_r": -0.4328,
+            "win_rate": 0.246
+          },
+          "halves": [
+            {
+              "n": 70,
+              "exp_r": -0.3594,
+              "win_rate": 0.286
+            },
+            {
+              "n": 64,
+              "exp_r": -0.513,
+              "win_rate": 0.203
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "BreakOfStructureLong": {
+      "enabled": false,
+      "baseline": {
+        "n": 143,
+        "exp_r": -0.5451,
+        "win_rate": 0.224
+      },
+      "baseline_halves": [
+        {
+          "n": 71,
+          "exp_r": -0.515,
+          "win_rate": 0.225
+        },
+        {
+          "n": 72,
+          "exp_r": -0.5748,
+          "win_rate": 0.222
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 1,
+            "exp_r": -1.2425,
+            "win_rate": 0.0
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": -1.2425,
+              "win_rate": 0.0
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 139,
+            "exp_r": -0.5345,
+            "win_rate": 0.23
+          },
+          "halves": [
+            {
+              "n": 70,
+              "exp_r": -0.5134,
+              "win_rate": 0.229
+            },
+            {
+              "n": 69,
+              "exp_r": -0.5559,
+              "win_rate": 0.232
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 42,
+            "exp_r": -0.5031,
+            "win_rate": 0.214
+          },
+          "halves": [
+            {
+              "n": 28,
+              "exp_r": -0.4747,
+              "win_rate": 0.25
+            },
+            {
+              "n": 14,
+              "exp_r": -0.56,
+              "win_rate": 0.143
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 0,
+            "exp_r": null
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 48,
+            "exp_r": -0.6495,
+            "win_rate": 0.167
+          },
+          "halves": [
+            {
+              "n": 19,
+              "exp_r": -0.6026,
+              "win_rate": 0.105
+            },
+            {
+              "n": 29,
+              "exp_r": -0.6802,
+              "win_rate": 0.207
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 142,
+            "exp_r": -0.5456,
+            "win_rate": 0.225
+          },
+          "halves": [
+            {
+              "n": 71,
+              "exp_r": -0.515,
+              "win_rate": 0.225
+            },
+            {
+              "n": 71,
+              "exp_r": -0.5763,
+              "win_rate": 0.225
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "ChartPattern_HeadAndShoulders": {
+      "enabled": false,
+      "baseline": {
+        "n": 137,
+        "exp_r": -0.4972,
+        "win_rate": 0.241
+      },
+      "baseline_halves": [
+        {
+          "n": 68,
+          "exp_r": -0.465,
+          "win_rate": 0.235
+        },
+        {
+          "n": 69,
+          "exp_r": -0.5289,
+          "win_rate": 0.246
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 11,
+            "exp_r": -0.3548,
+            "win_rate": 0.273
+          },
+          "halves": [
+            {
+              "n": 7,
+              "exp_r": -0.4911,
+              "win_rate": 0.143
+            },
+            {
+              "n": 4,
+              "exp_r": -0.1164,
+              "win_rate": 0.5
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 131,
+            "exp_r": -0.5157,
+            "win_rate": 0.237
+          },
+          "halves": [
+            {
+              "n": 62,
+              "exp_r": -0.5009,
+              "win_rate": 0.226
+            },
+            {
+              "n": 69,
+              "exp_r": -0.5289,
+              "win_rate": 0.246
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 35,
+            "exp_r": -0.4111,
+            "win_rate": 0.286
+          },
+          "halves": [
+            {
+              "n": 11,
+              "exp_r": -0.0781,
+              "win_rate": 0.364
+            },
+            {
+              "n": 24,
+              "exp_r": -0.5637,
+              "win_rate": 0.25
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 0,
+            "exp_r": null
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 22,
+            "exp_r": -0.5492,
+            "win_rate": 0.227
+          },
+          "halves": [
+            {
+              "n": 11,
+              "exp_r": -0.3746,
+              "win_rate": 0.364
+            },
+            {
+              "n": 11,
+              "exp_r": -0.7238,
+              "win_rate": 0.091
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 127,
+            "exp_r": -0.4856,
+            "win_rate": 0.244
+          },
+          "halves": [
+            {
+              "n": 64,
+              "exp_r": -0.4411,
+              "win_rate": 0.25
+            },
+            {
+              "n": 63,
+              "exp_r": -0.5308,
+              "win_rate": 0.238
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "TrendPullbackLong": {
+      "enabled": false,
+      "baseline": {
+        "n": 115,
+        "exp_r": -0.5063,
+        "win_rate": 0.296
+      },
+      "baseline_halves": [
+        {
+          "n": 57,
+          "exp_r": -0.4491,
+          "win_rate": 0.333
+        },
+        {
+          "n": 58,
+          "exp_r": -0.5625,
+          "win_rate": 0.259
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 9,
+            "exp_r": -0.7415,
+            "win_rate": 0.111
+          },
+          "halves": [
+            {
+              "n": 3,
+              "exp_r": -0.8172,
+              "win_rate": 0.333
+            },
+            {
+              "n": 6,
+              "exp_r": -0.7036,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 97,
+            "exp_r": -0.5231,
+            "win_rate": 0.278
+          },
+          "halves": [
+            {
+              "n": 50,
+              "exp_r": -0.4581,
+              "win_rate": 0.32
+            },
+            {
+              "n": 47,
+              "exp_r": -0.5923,
+              "win_rate": 0.234
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 29,
+            "exp_r": -0.4467,
+            "win_rate": 0.379
+          },
+          "halves": [
+            {
+              "n": 16,
+              "exp_r": -0.3466,
+              "win_rate": 0.438
+            },
+            {
+              "n": 13,
+              "exp_r": -0.5699,
+              "win_rate": 0.308
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 3,
+            "exp_r": -0.3553,
+            "win_rate": 0.333
+          },
+          "halves": [
+            {
+              "n": 2,
+              "exp_r": -0.5304,
+              "win_rate": 0.5
+            },
+            {
+              "n": 1,
+              "exp_r": -0.005,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 4,
+            "exp_r": -0.3911,
+            "win_rate": 0.5
+          },
+          "halves": [
+            {
+              "n": 4,
+              "exp_r": -0.3911,
+              "win_rate": 0.5
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 80,
+            "exp_r": -0.5358,
+            "win_rate": 0.3
+          },
+          "halves": [
+            {
+              "n": 42,
+              "exp_r": -0.5005,
+              "win_rate": 0.286
+            },
+            {
+              "n": 38,
+              "exp_r": -0.5748,
+              "win_rate": 0.316
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "ChartSignal_15m_BBReversionShort": {
+      "enabled": true,
+      "baseline": {
+        "n": 107,
+        "exp_r": 0.1893,
+        "win_rate": 0.533
+      },
+      "baseline_halves": [
+        {
+          "n": 51,
+          "exp_r": -0.0835,
+          "win_rate": 0.392
+        },
+        {
+          "n": 56,
+          "exp_r": 0.4378,
+          "win_rate": 0.661
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 105,
+            "exp_r": 0.1884,
+            "win_rate": 0.533
+          },
+          "halves": [
+            {
+              "n": 51,
+              "exp_r": -0.0835,
+              "win_rate": 0.392
+            },
+            {
+              "n": 54,
+              "exp_r": 0.4452,
+              "win_rate": 0.667
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 22,
+            "exp_r": 0.0112,
+            "win_rate": 0.5
+          },
+          "halves": [
+            {
+              "n": 8,
+              "exp_r": 0.4688,
+              "win_rate": 0.75
+            },
+            {
+              "n": 14,
+              "exp_r": -0.2503,
+              "win_rate": 0.357
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 19,
+            "exp_r": 0.1136,
+            "win_rate": 0.421
+          },
+          "halves": [
+            {
+              "n": 7,
+              "exp_r": 0.4112,
+              "win_rate": 0.429
+            },
+            {
+              "n": 12,
+              "exp_r": -0.0599,
+              "win_rate": 0.417
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 68,
+            "exp_r": 0.0437,
+            "win_rate": 0.456
+          },
+          "halves": [
+            {
+              "n": 35,
+              "exp_r": -0.2261,
+              "win_rate": 0.314
+            },
+            {
+              "n": 33,
+              "exp_r": 0.3299,
+              "win_rate": 0.606
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 3,
+            "exp_r": 1.7362,
+            "win_rate": 1.0
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 3,
+              "exp_r": 1.7362,
+              "win_rate": 1.0
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 0,
+            "exp_r": null
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "DonchianATRBreakoutLong": {
+      "enabled": false,
+      "baseline": {
+        "n": 103,
+        "exp_r": -0.5856,
+        "win_rate": 0.184
+      },
+      "baseline_halves": [
+        {
+          "n": 51,
+          "exp_r": -0.6479,
+          "win_rate": 0.196
+        },
+        {
+          "n": 52,
+          "exp_r": -0.5244,
+          "win_rate": 0.173
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 0,
+            "exp_r": null
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 103,
+            "exp_r": -0.5856,
+            "win_rate": 0.184
+          },
+          "halves": [
+            {
+              "n": 51,
+              "exp_r": -0.6479,
+              "win_rate": 0.196
+            },
+            {
+              "n": 52,
+              "exp_r": -0.5244,
+              "win_rate": 0.173
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 26,
+            "exp_r": -0.5672,
+            "win_rate": 0.231
+          },
+          "halves": [
+            {
+              "n": 15,
+              "exp_r": -0.6984,
+              "win_rate": 0.267
+            },
+            {
+              "n": 11,
+              "exp_r": -0.3884,
+              "win_rate": 0.182
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 1,
+            "exp_r": -0.6244,
+            "win_rate": 0.0
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 1,
+              "exp_r": -0.6244,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 64,
+            "exp_r": -0.529,
+            "win_rate": 0.188
+          },
+          "halves": [
+            {
+              "n": 32,
+              "exp_r": -0.7303,
+              "win_rate": 0.156
+            },
+            {
+              "n": 32,
+              "exp_r": -0.3277,
+              "win_rate": 0.219
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 103,
+            "exp_r": -0.5856,
+            "win_rate": 0.184
+          },
+          "halves": [
+            {
+              "n": 51,
+              "exp_r": -0.6479,
+              "win_rate": 0.196
+            },
+            {
+              "n": 52,
+              "exp_r": -0.5244,
+              "win_rate": 0.173
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "TrendPullbackShort": {
+      "enabled": false,
+      "baseline": {
+        "n": 101,
+        "exp_r": -0.4268,
+        "win_rate": 0.347
+      },
+      "baseline_halves": [
+        {
+          "n": 50,
+          "exp_r": -0.4131,
+          "win_rate": 0.34
+        },
+        {
+          "n": 51,
+          "exp_r": -0.4402,
+          "win_rate": 0.353
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 19,
+            "exp_r": -0.4068,
+            "win_rate": 0.368
+          },
+          "halves": [
+            {
+              "n": 10,
+              "exp_r": -0.1791,
+              "win_rate": 0.5
+            },
+            {
+              "n": 9,
+              "exp_r": -0.6597,
+              "win_rate": 0.222
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 99,
+            "exp_r": -0.4315,
+            "win_rate": 0.354
+          },
+          "halves": [
+            {
+              "n": 49,
+              "exp_r": -0.421,
+              "win_rate": 0.347
+            },
+            {
+              "n": 50,
+              "exp_r": -0.4417,
+              "win_rate": 0.36
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 26,
+            "exp_r": -0.3308,
+            "win_rate": 0.346
+          },
+          "halves": [
+            {
+              "n": 15,
+              "exp_r": -0.3352,
+              "win_rate": 0.333
+            },
+            {
+              "n": 11,
+              "exp_r": -0.3248,
+              "win_rate": 0.364
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 5,
+            "exp_r": -0.2741,
+            "win_rate": 0.4
+          },
+          "halves": [
+            {
+              "n": 4,
+              "exp_r": -0.1914,
+              "win_rate": 0.5
+            },
+            {
+              "n": 1,
+              "exp_r": -0.605,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 2,
+            "exp_r": -0.5874,
+            "win_rate": 0.5
+          },
+          "halves": [
+            {
+              "n": 2,
+              "exp_r": -0.5874,
+              "win_rate": 0.5
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 71,
+            "exp_r": -0.4596,
+            "win_rate": 0.338
+          },
+          "halves": [
+            {
+              "n": 34,
+              "exp_r": -0.4252,
+              "win_rate": 0.353
+            },
+            {
+              "n": 37,
+              "exp_r": -0.4913,
+              "win_rate": 0.324
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "RangeBoundarySnapbackLong": {
+      "enabled": false,
+      "baseline": {
+        "n": 90,
+        "exp_r": -0.3788,
+        "win_rate": 0.356
+      },
+      "baseline_halves": [
+        {
+          "n": 45,
+          "exp_r": -0.3692,
+          "win_rate": 0.356
+        },
+        {
+          "n": 45,
+          "exp_r": -0.3884,
+          "win_rate": 0.356
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 66,
+            "exp_r": -0.3923,
+            "win_rate": 0.348
+          },
+          "halves": [
+            {
+              "n": 33,
+              "exp_r": -0.4884,
+              "win_rate": 0.242
+            },
+            {
+              "n": 33,
+              "exp_r": -0.2963,
+              "win_rate": 0.455
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 32,
+            "exp_r": -0.2901,
+            "win_rate": 0.406
+          },
+          "halves": [
+            {
+              "n": 18,
+              "exp_r": -0.2561,
+              "win_rate": 0.444
+            },
+            {
+              "n": 14,
+              "exp_r": -0.3338,
+              "win_rate": 0.357
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 19,
+            "exp_r": -0.6244,
+            "win_rate": 0.211
+          },
+          "halves": [
+            {
+              "n": 9,
+              "exp_r": -0.4581,
+              "win_rate": 0.333
+            },
+            {
+              "n": 10,
+              "exp_r": -0.7741,
+              "win_rate": 0.1
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 30,
+            "exp_r": -0.3803,
+            "win_rate": 0.233
+          },
+          "halves": [
+            {
+              "n": 13,
+              "exp_r": -0.4566,
+              "win_rate": 0.231
+            },
+            {
+              "n": 17,
+              "exp_r": -0.3219,
+              "win_rate": 0.235
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 0,
+            "exp_r": null
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 5,
+            "exp_r": -0.1251,
+            "win_rate": 0.6
+          },
+          "halves": [
+            {
+              "n": 4,
+              "exp_r": -0.1861,
+              "win_rate": 0.5
+            },
+            {
+              "n": 1,
+              "exp_r": 0.1191,
+              "win_rate": 1.0
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "ChartSignal_15m_EMACrossShort": {
+      "enabled": false,
+      "baseline": {
+        "n": 77,
+        "exp_r": -0.0143,
+        "win_rate": 0.455
+      },
+      "baseline_halves": [
+        {
+          "n": 38,
+          "exp_r": 0.0218,
+          "win_rate": 0.474
+        },
+        {
+          "n": 39,
+          "exp_r": -0.0494,
+          "win_rate": 0.436
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 32,
+            "exp_r": 0.0028,
+            "win_rate": 0.5
+          },
+          "halves": [
+            {
+              "n": 12,
+              "exp_r": 0.3726,
+              "win_rate": 0.75
+            },
+            {
+              "n": 20,
+              "exp_r": -0.2191,
+              "win_rate": 0.35
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 58,
+            "exp_r": -0.0455,
+            "win_rate": 0.431
+          },
+          "halves": [
+            {
+              "n": 28,
+              "exp_r": -0.1229,
+              "win_rate": 0.393
+            },
+            {
+              "n": 30,
+              "exp_r": 0.0267,
+              "win_rate": 0.467
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 18,
+            "exp_r": -0.1615,
+            "win_rate": 0.333
+          },
+          "halves": [
+            {
+              "n": 10,
+              "exp_r": 0.0271,
+              "win_rate": 0.4
+            },
+            {
+              "n": 8,
+              "exp_r": -0.3972,
+              "win_rate": 0.25
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 10,
+            "exp_r": -0.4723,
+            "win_rate": 0.4
+          },
+          "halves": [
+            {
+              "n": 5,
+              "exp_r": -0.2821,
+              "win_rate": 0.6
+            },
+            {
+              "n": 5,
+              "exp_r": -0.6624,
+              "win_rate": 0.2
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 9,
+            "exp_r": 0.2425,
+            "win_rate": 0.667
+          },
+          "halves": [
+            {
+              "n": 4,
+              "exp_r": 0.6297,
+              "win_rate": 1.0
+            },
+            {
+              "n": 5,
+              "exp_r": -0.0673,
+              "win_rate": 0.4
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 51,
+            "exp_r": -0.0868,
+            "win_rate": 0.451
+          },
+          "halves": [
+            {
+              "n": 22,
+              "exp_r": -0.0757,
+              "win_rate": 0.5
+            },
+            {
+              "n": 29,
+              "exp_r": -0.0952,
+              "win_rate": 0.414
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "ChartSignal_15m_BBReversionLong": {
+      "enabled": false,
+      "baseline": {
+        "n": 76,
+        "exp_r": -0.5081,
+        "win_rate": 0.211
+      },
+      "baseline_halves": [
+        {
+          "n": 38,
+          "exp_r": -0.667,
+          "win_rate": 0.158
+        },
+        {
+          "n": 38,
+          "exp_r": -0.3492,
+          "win_rate": 0.263
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 72,
+            "exp_r": -0.4825,
+            "win_rate": 0.222
+          },
+          "halves": [
+            {
+              "n": 38,
+              "exp_r": -0.667,
+              "win_rate": 0.158
+            },
+            {
+              "n": 34,
+              "exp_r": -0.2764,
+              "win_rate": 0.294
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 0,
+            "exp_r": null
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 23,
+            "exp_r": -0.8105,
+            "win_rate": 0.13
+          },
+          "halves": [
+            {
+              "n": 15,
+              "exp_r": -1.0417,
+              "win_rate": 0.067
+            },
+            {
+              "n": 8,
+              "exp_r": -0.377,
+              "win_rate": 0.25
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 47,
+            "exp_r": -0.3675,
+            "win_rate": 0.255
+          },
+          "halves": [
+            {
+              "n": 25,
+              "exp_r": -0.6823,
+              "win_rate": 0.16
+            },
+            {
+              "n": 22,
+              "exp_r": -0.0097,
+              "win_rate": 0.364
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 2,
+            "exp_r": -1.1642,
+            "win_rate": 0.0
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 2,
+              "exp_r": -1.1642,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 1,
+            "exp_r": 1.0756,
+            "win_rate": 1.0
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 1,
+              "exp_r": 1.0756,
+              "win_rate": 1.0
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "Pattern_StochRSICrossDownShort4h": {
+      "enabled": false,
+      "baseline": {
+        "n": 61,
+        "exp_r": 0.0751,
+        "win_rate": 0.443
+      },
+      "baseline_halves": [
+        {
+          "n": 30,
+          "exp_r": -0.1117,
+          "win_rate": 0.367
+        },
+        {
+          "n": 31,
+          "exp_r": 0.2558,
+          "win_rate": 0.516
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 28,
+            "exp_r": 0.0569,
+            "win_rate": 0.464
+          },
+          "halves": [
+            {
+              "n": 19,
+              "exp_r": 0.0053,
+              "win_rate": 0.421
+            },
+            {
+              "n": 9,
+              "exp_r": 0.1657,
+              "win_rate": 0.556
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 28,
+            "exp_r": -0.0132,
+            "win_rate": 0.393
+          },
+          "halves": [
+            {
+              "n": 11,
+              "exp_r": -0.5611,
+              "win_rate": 0.182
+            },
+            {
+              "n": 17,
+              "exp_r": 0.3413,
+              "win_rate": 0.529
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 6,
+            "exp_r": -0.6425,
+            "win_rate": 0.167
+          },
+          "halves": [
+            {
+              "n": 4,
+              "exp_r": -1.1034,
+              "win_rate": 0.0
+            },
+            {
+              "n": 2,
+              "exp_r": 0.2794,
+              "win_rate": 0.5
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 5,
+            "exp_r": -0.5493,
+            "win_rate": 0.2
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": -1.1209,
+              "win_rate": 0.0
+            },
+            {
+              "n": 4,
+              "exp_r": -0.4064,
+              "win_rate": 0.25
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 10,
+            "exp_r": 0.5325,
+            "win_rate": 0.6
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 10,
+              "exp_r": 0.5325,
+              "win_rate": 0.6
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 40,
+            "exp_r": 0.092,
+            "win_rate": 0.45
+          },
+          "halves": [
+            {
+              "n": 16,
+              "exp_r": -0.0699,
+              "win_rate": 0.375
+            },
+            {
+              "n": 24,
+              "exp_r": 0.2,
+              "win_rate": 0.5
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "PA_SFP_RSIDivLong": {
+      "enabled": true,
+      "baseline": {
+        "n": 60,
+        "exp_r": -0.4215,
+        "win_rate": 0.267
+      },
+      "baseline_halves": [
+        {
+          "n": 30,
+          "exp_r": -0.4627,
+          "win_rate": 0.167
+        },
+        {
+          "n": 30,
+          "exp_r": -0.3804,
+          "win_rate": 0.367
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 33,
+            "exp_r": -0.5203,
+            "win_rate": 0.242
+          },
+          "halves": [
+            {
+              "n": 17,
+              "exp_r": -0.5211,
+              "win_rate": 0.235
+            },
+            {
+              "n": 16,
+              "exp_r": -0.5195,
+              "win_rate": 0.25
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 30,
+            "exp_r": -0.3391,
+            "win_rate": 0.3
+          },
+          "halves": [
+            {
+              "n": 12,
+              "exp_r": -0.2546,
+              "win_rate": 0.167
+            },
+            {
+              "n": 18,
+              "exp_r": -0.3954,
+              "win_rate": 0.389
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 21,
+            "exp_r": -0.4636,
+            "win_rate": 0.19
+          },
+          "halves": [
+            {
+              "n": 10,
+              "exp_r": -0.5087,
+              "win_rate": 0.1
+            },
+            {
+              "n": 11,
+              "exp_r": -0.4225,
+              "win_rate": 0.273
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 26,
+            "exp_r": -0.5727,
+            "win_rate": 0.115
+          },
+          "halves": [
+            {
+              "n": 17,
+              "exp_r": -0.5607,
+              "win_rate": 0.059
+            },
+            {
+              "n": 9,
+              "exp_r": -0.5955,
+              "win_rate": 0.222
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 2,
+            "exp_r": -0.223,
+            "win_rate": 0.5
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": 0.1777,
+              "win_rate": 1.0
+            },
+            {
+              "n": 1,
+              "exp_r": -0.6237,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 12,
+            "exp_r": -0.2696,
+            "win_rate": 0.25
+          },
+          "halves": [
+            {
+              "n": 4,
+              "exp_r": -0.7275,
+              "win_rate": 0.0
+            },
+            {
+              "n": 8,
+              "exp_r": -0.0407,
+              "win_rate": 0.375
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "BollingerMeanReversionShort": {
+      "enabled": false,
+      "baseline": {
+        "n": 59,
+        "exp_r": -0.3007,
+        "win_rate": 0.356
+      },
+      "baseline_halves": [
+        {
+          "n": 29,
+          "exp_r": -0.3552,
+          "win_rate": 0.31
+        },
+        {
+          "n": 30,
+          "exp_r": -0.2481,
+          "win_rate": 0.4
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 57,
+            "exp_r": -0.299,
+            "win_rate": 0.351
+          },
+          "halves": [
+            {
+              "n": 29,
+              "exp_r": -0.3552,
+              "win_rate": 0.31
+            },
+            {
+              "n": 28,
+              "exp_r": -0.2409,
+              "win_rate": 0.393
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 17,
+            "exp_r": -0.2705,
+            "win_rate": 0.412
+          },
+          "halves": [
+            {
+              "n": 10,
+              "exp_r": -0.1824,
+              "win_rate": 0.5
+            },
+            {
+              "n": 7,
+              "exp_r": -0.3963,
+              "win_rate": 0.286
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 19,
+            "exp_r": -0.0728,
+            "win_rate": 0.526
+          },
+          "halves": [
+            {
+              "n": 12,
+              "exp_r": -0.3413,
+              "win_rate": 0.25
+            },
+            {
+              "n": 7,
+              "exp_r": 0.3874,
+              "win_rate": 1.0
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 16,
+            "exp_r": -0.4932,
+            "win_rate": 0.188
+          },
+          "halves": [
+            {
+              "n": 7,
+              "exp_r": -0.3999,
+              "win_rate": 0.143
+            },
+            {
+              "n": 9,
+              "exp_r": -0.5659,
+              "win_rate": 0.222
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 0,
+            "exp_r": null
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 1,
+            "exp_r": 1.5619,
+            "win_rate": 1.0
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": 1.5619,
+              "win_rate": 1.0
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "ChartSignal_15m_EngulfingShort": {
+      "enabled": false,
+      "baseline": {
+        "n": 53,
+        "exp_r": -0.1115,
+        "win_rate": 0.434
+      },
+      "baseline_halves": [
+        {
+          "n": 26,
+          "exp_r": -0.1415,
+          "win_rate": 0.423
+        },
+        {
+          "n": 27,
+          "exp_r": -0.0827,
+          "win_rate": 0.444
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 42,
+            "exp_r": -0.0104,
+            "win_rate": 0.5
+          },
+          "halves": [
+            {
+              "n": 20,
+              "exp_r": -0.0105,
+              "win_rate": 0.5
+            },
+            {
+              "n": 22,
+              "exp_r": -0.0104,
+              "win_rate": 0.5
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 30,
+            "exp_r": -0.2731,
+            "win_rate": 0.367
+          },
+          "halves": [
+            {
+              "n": 13,
+              "exp_r": -0.2589,
+              "win_rate": 0.385
+            },
+            {
+              "n": 17,
+              "exp_r": -0.284,
+              "win_rate": 0.353
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 15,
+            "exp_r": -0.2624,
+            "win_rate": 0.467
+          },
+          "halves": [
+            {
+              "n": 6,
+              "exp_r": -0.4929,
+              "win_rate": 0.333
+            },
+            {
+              "n": 9,
+              "exp_r": -0.1087,
+              "win_rate": 0.556
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 21,
+            "exp_r": -0.1375,
+            "win_rate": 0.381
+          },
+          "halves": [
+            {
+              "n": 11,
+              "exp_r": -0.0179,
+              "win_rate": 0.455
+            },
+            {
+              "n": 10,
+              "exp_r": -0.2691,
+              "win_rate": 0.3
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 1,
+            "exp_r": 1.6705,
+            "win_rate": 1.0
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": 1.6705,
+              "win_rate": 1.0
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 4,
+            "exp_r": 0.6689,
+            "win_rate": 0.75
+          },
+          "halves": [
+            {
+              "n": 2,
+              "exp_r": 0.3145,
+              "win_rate": 0.5
+            },
+            {
+              "n": 2,
+              "exp_r": 1.0232,
+              "win_rate": 1.0
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "Pattern_InsideBarBreakdownShort4h": {
+      "enabled": true,
+      "baseline": {
+        "n": 52,
+        "exp_r": 0.4228,
+        "win_rate": 0.577
+      },
+      "baseline_halves": [
+        {
+          "n": 26,
+          "exp_r": 0.4881,
+          "win_rate": 0.615
+        },
+        {
+          "n": 26,
+          "exp_r": 0.3575,
+          "win_rate": 0.538
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 9,
+            "exp_r": 0.3808,
+            "win_rate": 0.556
+          },
+          "halves": [
+            {
+              "n": 6,
+              "exp_r": 1.1197,
+              "win_rate": 0.833
+            },
+            {
+              "n": 3,
+              "exp_r": -1.0971,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 47,
+            "exp_r": 0.4703,
+            "win_rate": 0.596
+          },
+          "halves": [
+            {
+              "n": 23,
+              "exp_r": 0.4598,
+              "win_rate": 0.609
+            },
+            {
+              "n": 24,
+              "exp_r": 0.4804,
+              "win_rate": 0.583
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 15,
+            "exp_r": 0.4999,
+            "win_rate": 0.6
+          },
+          "halves": [
+            {
+              "n": 12,
+              "exp_r": 0.669,
+              "win_rate": 0.667
+            },
+            {
+              "n": 3,
+              "exp_r": -0.1765,
+              "win_rate": 0.333
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 1,
+            "exp_r": 1.522,
+            "win_rate": 1.0
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": 1.522,
+              "win_rate": 1.0
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 12,
+            "exp_r": -0.3068,
+            "win_rate": 0.333
+          },
+          "halves": [
+            {
+              "n": 4,
+              "exp_r": -0.1304,
+              "win_rate": 0.5
+            },
+            {
+              "n": 8,
+              "exp_r": -0.395,
+              "win_rate": 0.25
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 49,
+            "exp_r": 0.4624,
+            "win_rate": 0.592
+          },
+          "halves": [
+            {
+              "n": 24,
+              "exp_r": 0.5094,
+              "win_rate": 0.625
+            },
+            {
+              "n": 25,
+              "exp_r": 0.4172,
+              "win_rate": 0.56
+            }
+          ],
+          "passes": true
+        }
+      },
+      "recommended": [
+        "structure_aligned"
+      ]
+    },
+    "TTMSqueezeLong": {
+      "enabled": false,
+      "baseline": {
+        "n": 45,
+        "exp_r": -0.5319,
+        "win_rate": 0.267
+      },
+      "baseline_halves": [
+        {
+          "n": 22,
+          "exp_r": -0.5164,
+          "win_rate": 0.273
+        },
+        {
+          "n": 23,
+          "exp_r": -0.5467,
+          "win_rate": 0.261
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 4,
+            "exp_r": -0.8191,
+            "win_rate": 0.0
+          },
+          "halves": [
+            {
+              "n": 3,
+              "exp_r": -0.6701,
+              "win_rate": 0.0
+            },
+            {
+              "n": 1,
+              "exp_r": -1.2664,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 44,
+            "exp_r": -0.5408,
+            "win_rate": 0.273
+          },
+          "halves": [
+            {
+              "n": 21,
+              "exp_r": -0.5344,
+              "win_rate": 0.286
+            },
+            {
+              "n": 23,
+              "exp_r": -0.5467,
+              "win_rate": 0.261
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 13,
+            "exp_r": -0.5338,
+            "win_rate": 0.385
+          },
+          "halves": [
+            {
+              "n": 9,
+              "exp_r": -0.6172,
+              "win_rate": 0.333
+            },
+            {
+              "n": 4,
+              "exp_r": -0.346,
+              "win_rate": 0.5
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 6,
+            "exp_r": -0.5622,
+            "win_rate": 0.333
+          },
+          "halves": [
+            {
+              "n": 2,
+              "exp_r": 0.0086,
+              "win_rate": 0.5
+            },
+            {
+              "n": 4,
+              "exp_r": -0.8476,
+              "win_rate": 0.25
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 9,
+            "exp_r": -0.7836,
+            "win_rate": 0.333
+          },
+          "halves": [
+            {
+              "n": 4,
+              "exp_r": -0.8949,
+              "win_rate": 0.25
+            },
+            {
+              "n": 5,
+              "exp_r": -0.6946,
+              "win_rate": 0.4
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 34,
+            "exp_r": -0.5047,
+            "win_rate": 0.324
+          },
+          "halves": [
+            {
+              "n": 16,
+              "exp_r": -0.561,
+              "win_rate": 0.312
+            },
+            {
+              "n": 18,
+              "exp_r": -0.4546,
+              "win_rate": 0.333
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "ChartPattern_DescendingTriangle": {
+      "enabled": false,
+      "baseline": {
+        "n": 44,
+        "exp_r": -0.3657,
+        "win_rate": 0.341
+      },
+      "baseline_halves": [
+        {
+          "n": 22,
+          "exp_r": -0.4562,
+          "win_rate": 0.318
+        },
+        {
+          "n": 22,
+          "exp_r": -0.2752,
+          "win_rate": 0.364
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 0,
+            "exp_r": null
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 44,
+            "exp_r": -0.3657,
+            "win_rate": 0.341
+          },
+          "halves": [
+            {
+              "n": 22,
+              "exp_r": -0.4562,
+              "win_rate": 0.318
+            },
+            {
+              "n": 22,
+              "exp_r": -0.2752,
+              "win_rate": 0.364
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 12,
+            "exp_r": -0.1771,
+            "win_rate": 0.417
+          },
+          "halves": [
+            {
+              "n": 7,
+              "exp_r": -0.3005,
+              "win_rate": 0.429
+            },
+            {
+              "n": 5,
+              "exp_r": -0.0043,
+              "win_rate": 0.4
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 0,
+            "exp_r": null
+          },
+          "halves": [
+            {
+              "n": 0,
+              "exp_r": null
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 12,
+            "exp_r": -0.31,
+            "win_rate": 0.333
+          },
+          "halves": [
+            {
+              "n": 9,
+              "exp_r": -0.5894,
+              "win_rate": 0.222
+            },
+            {
+              "n": 3,
+              "exp_r": 0.5284,
+              "win_rate": 0.667
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 44,
+            "exp_r": -0.3657,
+            "win_rate": 0.341
+          },
+          "halves": [
+            {
+              "n": 22,
+              "exp_r": -0.4562,
+              "win_rate": 0.318
+            },
+            {
+              "n": 22,
+              "exp_r": -0.2752,
+              "win_rate": 0.364
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    },
+    "ChartPattern_AscendingTriangle": {
+      "enabled": false,
+      "baseline": {
+        "n": 41,
+        "exp_r": -0.4391,
+        "win_rate": 0.293
+      },
+      "baseline_halves": [
+        {
+          "n": 20,
+          "exp_r": -0.4911,
+          "win_rate": 0.25
+        },
+        {
+          "n": 21,
+          "exp_r": -0.3897,
+          "win_rate": 0.333
+        }
+      ],
+      "filters": {
+        "discount_premium": {
+          "kept": {
+            "n": 3,
+            "exp_r": -0.1629,
+            "win_rate": 0.333
+          },
+          "halves": [
+            {
+              "n": 3,
+              "exp_r": -0.1629,
+              "win_rate": 0.333
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "htf_bias": {
+          "kept": {
+            "n": 38,
+            "exp_r": -0.4413,
+            "win_rate": 0.289
+          },
+          "halves": [
+            {
+              "n": 17,
+              "exp_r": -0.5051,
+              "win_rate": 0.235
+            },
+            {
+              "n": 21,
+              "exp_r": -0.3897,
+              "win_rate": 0.333
+            }
+          ],
+          "passes": false
+        },
+        "killzone": {
+          "kept": {
+            "n": 12,
+            "exp_r": -0.7321,
+            "win_rate": 0.25
+          },
+          "halves": [
+            {
+              "n": 6,
+              "exp_r": -0.8034,
+              "win_rate": 0.167
+            },
+            {
+              "n": 6,
+              "exp_r": -0.6609,
+              "win_rate": 0.333
+            }
+          ],
+          "passes": false
+        },
+        "liquidity_taken": {
+          "kept": {
+            "n": 1,
+            "exp_r": -1.2152,
+            "win_rate": 0.0
+          },
+          "halves": [
+            {
+              "n": 1,
+              "exp_r": -1.2152,
+              "win_rate": 0.0
+            },
+            {
+              "n": 0,
+              "exp_r": null
+            }
+          ],
+          "passes": false
+        },
+        "displacement": {
+          "kept": {
+            "n": 11,
+            "exp_r": -0.6814,
+            "win_rate": 0.182
+          },
+          "halves": [
+            {
+              "n": 9,
+              "exp_r": -0.6082,
+              "win_rate": 0.222
+            },
+            {
+              "n": 2,
+              "exp_r": -1.0108,
+              "win_rate": 0.0
+            }
+          ],
+          "passes": false
+        },
+        "structure_aligned": {
+          "kept": {
+            "n": 41,
+            "exp_r": -0.4391,
+            "win_rate": 0.293
+          },
+          "halves": [
+            {
+              "n": 20,
+              "exp_r": -0.4911,
+              "win_rate": 0.25
+            },
+            {
+              "n": 21,
+              "exp_r": -0.3897,
+              "win_rate": 0.333
+            }
+          ],
+          "passes": false
+        }
+      },
+      "recommended": []
+    }
+  }
+}

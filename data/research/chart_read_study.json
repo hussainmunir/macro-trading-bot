@@ -1,0 +1,354 @@
+{
+  "generated_at": "2026-12-02T22:49:00.530792+00:00",
+  "samples": 25944,
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "BNBUSDT",
+    "XRPUSDT",
+    "PAXGUSDT"
+  ],
+  "features": {
+    "struct_1h": {
+      "12h": {
+        "ic_halves": [
+          0.0214,
+          0.0234
+        ],
+        "coins_positive": 5,
+        "coins_negative": 1
+      },
+      "24h": {
+        "ic_halves": [
+          0.0333,
+          0.0182
+        ],
+        "coins_positive": 6,
+        "coins_negative": 0
+      }
+    },
+    "struct_4h": {
+      "12h": {
+        "ic_halves": [
+          0.0067,
+          0.021
+        ],
+        "coins_positive": 5,
+        "coins_negative": 1
+      },
+      "24h": {
+        "ic_halves": [
+          0.0165,
+          0.0148
+        ],
+        "coins_positive": 6,
+        "coins_negative": 0
+      }
+    },
+    "struct_1d": {
+      "12h": {
+        "ic_halves": [
+          -0.0237,
+          0.0274
+        ],
+        "coins_positive": 4,
+        "coins_negative": 2
+      },
+      "24h": {
+        "ic_halves": [
+          -0.0338,
+          0.0358
+        ],
+        "coins_positive": 4,
+        "coins_negative": 2
+      }
+    },
+    "mtf_align": {
+      "12h": {
+        "ic_halves": [
+          0.0024,
+          0.0348
+        ],
+        "coins_positive": 6,
+        "coins_negative": 0
+      },
+      "24h": {
+        "ic_halves": [
+          0.0083,
+          0.0332
+        ],
+        "coins_positive": 6,
+        "coins_negative": 0
+      }
+    },
+    "fresh_choch": {
+      "12h": {
+        "ic_halves": [
+          0.0069,
+          0.0123
+        ],
+        "coins_positive": 4,
+        "coins_negative": 2
+      },
+      "24h": {
+        "ic_halves": [
+          0.0199,
+          0.01
+        ],
+        "coins_positive": 5,
+        "coins_negative": 1
+      }
+    },
+    "premium_discount_1h": {
+      "12h": {
+        "ic_halves": [
+          -0.0119,
+          -0.0258
+        ],
+        "coins_positive": 0,
+        "coins_negative": 6
+      },
+      "24h": {
+        "ic_halves": [
+          -0.0133,
+          0.0004
+        ],
+        "coins_positive": 3,
+        "coins_negative": 3
+      }
+    },
+    "premium_discount_1d": {
+      "12h": {
+        "ic_halves": [
+          0.0074,
+          -0.0472
+        ],
+        "coins_positive": 1,
+        "coins_negative": 5
+      },
+      "24h": {
+        "ic_halves": [
+          0.0088,
+          -0.0591
+        ],
+        "coins_positive": 1,
+        "coins_negative": 5
+      }
+    },
+    "liquidity_sweep": {
+      "12h": {
+        "ic_halves": [
+          0.003,
+          -0.0137
+        ],
+        "coins_positive": 3,
+        "coins_negative": 3
+      },
+      "24h": {
+        "ic_halves": [
+          -0.0046,
+          0.0076
+        ],
+        "coins_positive": 3,
+        "coins_negative": 3
+      }
+    },
+    "prior_day_break": {
+      "12h": {
+        "ic_halves": [
+          0.0014,
+          0.0218
+        ],
+        "coins_positive": 5,
+        "coins_negative": 1
+      },
+      "24h": {
+        "ic_halves": [
+          0.0036,
+          0.0239
+        ],
+        "coins_positive": 6,
+        "coins_negative": 0
+      }
+    },
+    "asia_range_break": {
+      "12h": {
+        "ic_halves": [
+          0.0099,
+          0.0092
+        ],
+        "coins_positive": 5,
+        "coins_negative": 1
+      },
+      "24h": {
+        "ic_halves": [
+          0.0054,
+          0.0057
+        ],
+        "coins_positive": 4,
+        "coins_negative": 2
+      }
+    },
+    "fvg_balance": {
+      "12h": {
+        "ic_halves": [
+          0.0304,
+          0.0287
+        ],
+        "coins_positive": 6,
+        "coins_negative": 0
+      },
+      "24h": {
+        "ic_halves": [
+          0.0316,
+          0.0215
+        ],
+        "coins_positive": 6,
+        "coins_negative": 0
+      }
+    },
+    "ema_stack": {
+      "12h": {
+        "ic_halves": [
+          -0.0039,
+          0.0113
+        ],
+        "coins_positive": 4,
+        "coins_negative": 2
+      },
+      "24h": {
+        "ic_halves": [
+          0.0022,
+          0.0102
+        ],
+        "coins_positive": 4,
+        "coins_negative": 2
+      }
+    },
+    "extension": {
+      "12h": {
+        "ic_halves": [
+          -0.0048,
+          0.0359
+        ],
+        "coins_positive": 5,
+        "coins_negative": 1
+      },
+      "24h": {
+        "ic_halves": [
+          -0.0144,
+          0.0378
+        ],
+        "coins_positive": 5,
+        "coins_negative": 1
+      }
+    },
+    "ret_24h": {
+      "12h": {
+        "ic_halves": [
+          -0.0455,
+          0.0049
+        ],
+        "coins_positive": 1,
+        "coins_negative": 5
+      },
+      "24h": {
+        "ic_halves": [
+          -0.052,
+          0.0097
+        ],
+        "coins_positive": 2,
+        "coins_negative": 4
+      }
+    },
+    "ret_7d": {
+      "12h": {
+        "ic_halves": [
+          -0.0319,
+          0.0481
+        ],
+        "coins_positive": 4,
+        "coins_negative": 2
+      },
+      "24h": {
+        "ic_halves": [
+          -0.0432,
+          0.0669
+        ],
+        "coins_positive": 5,
+        "coins_negative": 1
+      }
+    }
+  },
+  "models": {
+    "12h": {
+      "folds": [
+        {
+          "auc": 0.5256,
+          "baseline_auc": 0.5041,
+          "n_test": 6486,
+          "up_rate": 0.488
+        },
+        {
+          "auc": 0.5113,
+          "baseline_auc": 0.5206,
+          "n_test": 6486,
+          "up_rate": 0.496
+        }
+      ],
+      "active": false,
+      "weights": {
+        "struct_1h": 0.0852,
+        "struct_4h": -0.0177,
+        "struct_1d": -0.0453,
+        "mtf_align": 0.0111,
+        "fresh_choch": -0.0715,
+        "premium_discount_1h": 0.0509,
+        "premium_discount_1d": -0.0864,
+        "liquidity_sweep": 0.0243,
+        "prior_day_break": 0.0185,
+        "asia_range_break": -0.0556,
+        "fvg_balance": 0.0417,
+        "ema_stack": -0.0903,
+        "extension": 0.0806,
+        "ret_24h": -0.0892,
+        "ret_7d": -0.0366
+      }
+    },
+    "24h": {
+      "folds": [
+        {
+          "auc": 0.5102,
+          "baseline_auc": 0.5,
+          "n_test": 6486,
+          "up_rate": 0.485
+        },
+        {
+          "auc": 0.5035,
+          "baseline_auc": 0.525,
+          "n_test": 6486,
+          "up_rate": 0.493
+        }
+      ],
+      "active": false,
+      "weights": {
+        "struct_1h": 0.0507,
+        "struct_4h": 0.0057,
+        "struct_1d": -0.0649,
+        "mtf_align": -0.0039,
+        "fresh_choch": -0.0084,
+        "premium_discount_1h": 0.1504,
+        "premium_discount_1d": -0.0909,
+        "liquidity_sweep": 0.0145,
+        "prior_day_break": 0.0679,
+        "asia_range_break": -0.0466,
+        "fvg_balance": 0.0561,
+        "ema_stack": -0.0712,
+        "extension": 0.0717,
+        "ret_24h": -0.0649,
+        "ret_7d": -0.052
+      }
+    }
+  }
+}

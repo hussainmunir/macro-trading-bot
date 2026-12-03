@@ -346,11 +346,71 @@
       "note": "WATCH: positive replay expectancy, not yet the full KEEP bar"
     },
     "AI_Vision_5m_Trend": {
+      "status": "DISABLE",
+      "evidence": "live paper ledger: trades=31 winrate=58.1% PF=0.54 net=$-2.85 fees=$1.79 (last 30d, 2026-12-03)",
+      "date": "2026-12-03",
+      "last_changed_at": "2026-12-03T09:32:59.240022+00:00",
+      "source": "live_ledger"
+    },
+    "PA_NR7_InsideBreakoutLong": {
       "status": "ENABLE",
-      "source": "operator",
-      "date": "2026-11-30",
-      "last_changed_at": "2026-11-30T13:35:22.488597+00:00",
-      "evidence": "User-approved 2026-11-30: keep on; LLM chart vision cannot be replayed offline, judged on live ledger (20 trades, 60% win, -0.12R)."
+      "evidence": "Operator enabled Price Action Engine (NR7+Inside Bar RVOL Breakout, SFP+RSI Divergence).",
+      "date": "2026-12-02",
+      "source": "operator"
+    },
+    "PA_NR7_InsideBreakoutShort": {
+      "status": "ENABLE",
+      "evidence": "Operator enabled Price Action Engine (NR7+Inside Bar RVOL Breakout, SFP+RSI Divergence).",
+      "date": "2026-12-02",
+      "source": "operator"
+    },
+    "PA_SFP_RSIDivLong": {
+      "status": "ENABLE",
+      "evidence": "Operator enabled Price Action Engine (NR7+Inside Bar RVOL Breakout, SFP+RSI Divergence).",
+      "date": "2026-12-02",
+      "source": "operator"
+    },
+    "PA_SFP_RSIDivShort": {
+      "status": "ENABLE",
+      "evidence": "Operator enabled Price Action Engine (NR7+Inside Bar RVOL Breakout, SFP+RSI Divergence).",
+      "date": "2026-12-02",
+      "source": "operator"
+    },
+    "SniperScalp_OBICVD_Long": {
+      "status": "ENABLE",
+      "evidence": "Operator enabled Fee-Aware Sniper Scalping Engine (OBI+CVD Burst & Micro-VWAP 2-Sigma Snapback).",
+      "date": "2026-12-02",
+      "source": "operator"
+    },
+    "SniperScalp_OBICVD_Short": {
+      "status": "ENABLE",
+      "evidence": "Operator enabled Fee-Aware Sniper Scalping Engine (OBI+CVD Burst & Micro-VWAP 2-Sigma Snapback).",
+      "date": "2026-12-02",
+      "source": "operator"
+    },
+    "SniperScalp_MicroVWAP_SnapLong": {
+      "status": "ENABLE",
+      "evidence": "Operator enabled Fee-Aware Sniper Scalping Engine (OBI+CVD Burst & Micro-VWAP 2-Sigma Snapback).",
+      "date": "2026-12-02",
+      "source": "operator"
+    },
+    "SniperScalp_MicroVWAP_SnapShort": {
+      "status": "ENABLE",
+      "evidence": "Operator enabled Fee-Aware Sniper Scalping Engine (OBI+CVD Burst & Micro-VWAP 2-Sigma Snapback).",
+      "date": "2026-12-02",
+      "source": "operator"
+    },
+    "SniperScalp_SmallRange_Long": {
+      "status": "ENABLE",
+      "evidence": "Operator enabled Small-Range Micro-Move Scalper for quick few-pips range bounces/rejections.",
+      "date": "2026-12-02",
+      "source": "operator"
+    },
+    "SniperScalp_SmallRange_Short": {
+      "status": "ENABLE",
+      "evidence": "Operator enabled Small-Range Micro-Move Scalper for quick few-pips range bounces/rejections.",
+      "date": "2026-12-02",
+      "source": "operator"
     }
   },
   "default": "DISABLE",

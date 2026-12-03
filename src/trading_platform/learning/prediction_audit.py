@@ -45,6 +45,14 @@ def snapshot_from_analysis(analysis: dict[str, Any], direction: str, setup: str,
         "patterns_confirmed": float(sum(1 for p in pats if isinstance(p, dict) and p.get("breakout_confirmed"))),
         "kalman_trend": 1.0 if "UP" in kal or "BULL" in kal else (-1.0 if "DOWN" in kal or "BEAR" in kal else 0.0),
     }
+    cr = (g("chart_read").get("features") or {}) if isinstance(g("chart_read"), dict) else {}
+    sign = -1.0 if direction == "SHORT" else 1.0
+    for k, v in cr.items():   # book-style chart read (features/chart_read.py), stored "in favour of the trade"
+        feats[f"cr_{k}"] = sign * _f(v, 0.0)
+    fund = g("fundamental_read").get("features") if isinstance(g("fundamental_read"), dict) else None
+    if fund and "crowding_tilt" in fund:
+        feats["fr_crowding_tilt"] = sign * _f(fund.get("crowding_tilt"), 0.0)
+        feats["fr_funding_7d"] = _f(fund.get("funding_7d"), 0.0)
     if direction == "SHORT":  # make directional features "in favour of the trade" so wins/losses are comparable
         feats["cvd_buy_ratio"] = 100.0 - feats["cvd_buy_ratio"]
         feats["macd_hist"], feats["kalman_trend"] = -feats["macd_hist"], -feats["kalman_trend"]

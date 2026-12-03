@@ -114,12 +114,8 @@ def parse_decision(raw: str) -> Decision:
     return Decision(action, ns, conf, str(obj.get("reason") or "")[:300])
 
 
-def ask_model(prompt: str, timeout: float = 12.0) -> Decision:
-    """Multi-provider call: NVIDIA Nemotron + healthy OpenAI-compat -> Claude -> Groq."""
-    t0 = time.perf_counter()
-    errors: list[str] = []
-
-    # 1. Primary: Enabled OpenAI-compatible providers (NVIDIA Nemotron first, then Experiential, Ant-Ling, HMS, Freemodel)
+def openai_compat_endpoints() -> list[tuple[str, str, str, str]]:
+    """Configured free OpenAI-compatible endpoints as (label, model, key, base_url), preferred first."""
     endpoints: list[tuple[str, str, str, str]] = []
     nv_key = (os.getenv("NVIDIA_NEMOTRON_API_KEY", "") or os.getenv("NVIDIA_API_KEY", "")).strip()
     nv_base = os.getenv("NVIDIA_BASE_URL", "https://integrate.api.nvidia.com").strip()
@@ -150,6 +146,12 @@ def ask_model(prompt: str, timeout: float = 12.0) -> Decision:
         if pk and pm:
             endpoints.append((lbl_p, pm, pk, pkt_base))
 
+    xk_key = os.getenv("XKIRO_API_KEY", "").strip()
+    xk_base = os.getenv("XKIRO_BASE_URL", "https://api.xkiro.com").strip()
+    if xk_key:
+        for xm in [x.strip() for x in os.getenv("XKIRO_TRADE_MODELS", "qwen/qwen3.8-max:free,cohere/command-a").split(",") if x.strip()]:
+            endpoints.append((f"xkiro:{xm}", xm, xk_key, xk_base))
+
     hms_key = os.getenv("HMS_API_KEY", "").strip()
     hms_base = os.getenv("HMS_BASE_URL", "https://100milionseek.top").strip()
     if hms_key:
@@ -161,6 +163,17 @@ def ask_model(prompt: str, timeout: float = 12.0) -> Decision:
     if fm_key:
         for m in ("deepseek-v4-pro-max", "gpt-5.6-terra", "grok-4.6"):
             endpoints.append((m, m, fm_key, fm_base))
+
+    return endpoints
+
+
+def ask_model(prompt: str, timeout: float = 12.0) -> Decision:
+    """Multi-provider call: NVIDIA Nemotron + healthy OpenAI-compat -> Claude -> Groq."""
+    t0 = time.perf_counter()
+    errors: list[str] = []
+
+    # 1. Primary: Enabled OpenAI-compatible providers (NVIDIA Nemotron first, then Experiential, Ant-Ling, HMS, Freemodel)
+    endpoints = openai_compat_endpoints()
 
     for lbl, m, k, base in endpoints:
         host = urlparse(base).netloc or "openai-compat"

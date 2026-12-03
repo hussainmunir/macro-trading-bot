@@ -158,6 +158,17 @@ def get_all_catalog_models() -> list[tuple[str, str, str, str]]:
         if pk and pm:
             items.append((f"{pkt_host}:{pm}", pkt_host, pm, pkt_host))
 
+    # XKiro
+    xk_k = os.getenv("XKIRO_API_KEY", "").strip()
+    xk_b = os.getenv("XKIRO_BASE_URL", "https://api.xkiro.com").strip()
+    xk_host = urlparse(xk_b).netloc or "api.xkiro.com"
+    if xk_k:
+        for m in [x.strip() for x in os.getenv("XKIRO_TRADE_MODELS", "qwen/qwen3.8-max:free,cohere/command-a").split(",") if x.strip()]:
+            items.append((f"{xk_host}:{m}", xk_host, m, xk_host))
+        xk_v = os.getenv("XKIRO_VISION_MODEL", "qwen/qwen3-vl-plus:free").strip()
+        if xk_v:
+            items.append((f"{xk_host}:{xk_v}", xk_host, xk_v, xk_host))
+
     # NVIDIA NIM
     nv_k = os.getenv("NVIDIA_API_KEY", "").strip()
     nv_b = os.getenv("NVIDIA_BASE_URL", "https://integrate.api.nvidia.com").strip()
@@ -200,7 +211,8 @@ def get_all_catalog_models() -> list[tuple[str, str, str, str]]:
                 items.append((f"groq:{m}", "groq", m, "api.groq.com"))
 
     # Kronos
-    items.append(("kronos:Kronos-small", "kronos", "Kronos-small", "local"))
+    from trading_platform.learning.kronos_service import kronos_label
+    items.append((f"kronos:{kronos_label()}", "kronos", kronos_label(), "local"))
 
     return items
 
@@ -306,6 +318,18 @@ def probe_all(timeout: float = 12.0, include_claude: bool = False) -> list[dict[
         pm = os.getenv(m_env, m_def).strip()
         if pk and pm and ai_model_policy.is_model_enabled(f"{pkt_host}:{pm}"):
             jobs.append(lambda pm=pm, pk=pk: atg._call_openai_compat("Reply with pong", pm, pk, pkt_b, timeout))
+
+    # XKiro
+    xk_k = os.getenv("XKIRO_API_KEY", "").strip()
+    xk_b = os.getenv("XKIRO_BASE_URL", "https://api.xkiro.com").strip()
+    xk_host = urlparse(xk_b).netloc or "api.xkiro.com"
+    if xk_k:
+        for m in [x.strip() for x in os.getenv("XKIRO_TRADE_MODELS", "qwen/qwen3.8-max:free,cohere/command-a").split(",") if x.strip()]:
+            if ai_model_policy.is_model_enabled(f"{xk_host}:{m}"):
+                jobs.append(lambda m=m: atg._call_openai_compat("Reply with pong", m, xk_k, xk_b, timeout))
+        xk_v = os.getenv("XKIRO_VISION_MODEL", "qwen/qwen3-vl-plus:free").strip()
+        if xk_v and ai_model_policy.is_model_enabled(f"{xk_host}:{xk_v}"):
+            jobs.append(lambda: atg._call_openai_compat("Reply with pong", xk_v, xk_k, xk_b, timeout))
 
     # NVIDIA NIM
     nv_k = os.getenv("NVIDIA_API_KEY", "").strip()

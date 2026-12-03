@@ -125,6 +125,44 @@
      "output_tokens": 59
     }
    }
+  },
+  "2026-12-01": {
+   "calls": 0,
+   "denied": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "by_purpose": {}
+  },
+  "2026-12-02": {
+   "calls": 12,
+   "denied": 0,
+   "input_tokens": 7118,
+   "output_tokens": 621,
+   "by_purpose": {
+    "gate_escalation": {
+     "calls": 4,
+     "input_tokens": 3805,
+     "output_tokens": 255
+    },
+    "ask_model": {
+     "calls": 8,
+     "input_tokens": 3313,
+     "output_tokens": 366
+    }
+   }
+  },
+  "2026-12-03": {
+   "calls": 23,
+   "denied": 0,
+   "input_tokens": 29488,
+   "output_tokens": 1601,
+   "by_purpose": {
+    "gate_escalation": {
+     "calls": 23,
+     "input_tokens": 29488,
+     "output_tokens": 1601
+    }
+   }
   }
  }
 }

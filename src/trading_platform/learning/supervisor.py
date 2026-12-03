@@ -394,12 +394,13 @@ class LiveLearningSupervisor:
             peak = max(float(pf["equity_peak"] or equity), equity)
             pf["equity_peak"] = peak
             pf["drawdown_pct"] = (peak - equity) / peak if peak > 0 else 0.0
+            # Never pause (user, Dec 3 2026): daily loss, drawdown and loss streaks cut size to 0.5x, never block.
             if day_start_equity - equity >= max_daily_loss_usd:
-                return EntryDecision(False, 0.0, "daily_loss_limit")
+                return EntryDecision(True, 0.5, "daily_loss_limit (advisory: half size)")
             if max_drawdown_percent is not None and pf["drawdown_pct"] >= max_drawdown_percent / 100.0:
-                return EntryDecision(False, 0.0, f"max_drawdown_breached {pf['drawdown_pct']:.2%}")
+                return EntryDecision(True, 0.5, f"max_drawdown_breached {pf['drawdown_pct']:.2%} (advisory: half size)")
             if pf["pause_until"] and self.now_fn() < datetime.fromisoformat(pf["pause_until"]):
-                return EntryDecision(False, 0.0, f"loss_streak_pause until {pf['pause_until']}")
+                return EntryDecision(True, 0.5, f"loss_streak (advisory: half size) until {pf['pause_until']}")
             if direction and not unlimited_slots:
                 d = direction.upper()
                 same = [p for p in open_positions if str(p.get("direction", "")).upper() == d]

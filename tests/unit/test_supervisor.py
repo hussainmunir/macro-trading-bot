@@ -99,7 +99,8 @@ def test_strong_setup_boost_capped(tmp_path: Path) -> None:
 
 def test_portfolio_guard(tmp_path: Path) -> None:
     sup, clock = make(tmp_path)
-    assert not sup.portfolio_guard(9_500, 10_000, [], 500).allowed
+    d = sup.portfolio_guard(9_500, 10_000, [], 500)
+    assert d.allowed and d.size_multiplier == 0.5 and "daily_loss_limit" in d.reason  # advisory, never pauses
     longs = [{"instrument_id": f"I{i}", "direction": "LONG", "asset_class": "crypto"} for i in range(3)]
     d = sup.portfolio_guard(10_000, 10_000, longs, 500, direction="LONG", asset_class="crypto")
     assert d.reason == "max_same_class_direction"
@@ -111,12 +112,13 @@ def test_portfolio_guard(tmp_path: Path) -> None:
     assert d.allowed and d.size_multiplier == 0.5
     for i in range(5):
         sup.record_trade(trade(-0.5, setup=f"P{i}", inst=f"J{i}"))
-    assert "pause" in sup.portfolio_guard(10_000, 10_000, [], 500).reason
+    d = sup.portfolio_guard(10_000, 10_000, [], 500)
+    assert d.allowed and d.size_multiplier == 0.5 and "loss_streak" in d.reason
     clock.t += timedelta(minutes=46)
     assert sup.portfolio_guard(10_000, 10_000, [], 500).allowed
 
 
-def test_portfolio_guard_hard_stops_at_max_drawdown(tmp_path: Path) -> None:
+def test_portfolio_guard_max_drawdown_is_advisory(tmp_path: Path) -> None:
     sup, _ = make(tmp_path)
     sup.portfolio_guard(10_000, 10_000, [], 1e9)  # establish peak at 10_000
     # 8% drawdown: below a 10% cap, still allowed (soft size-cut only)
@@ -124,7 +126,7 @@ def test_portfolio_guard_hard_stops_at_max_drawdown(tmp_path: Path) -> None:
     assert d.allowed
     # 11% drawdown: breaches a 10% cap -> hard block, independent of daily-loss/pause gates
     d = sup.portfolio_guard(8_900, 8_900, [], 1e9, max_drawdown_percent=10.0)
-    assert not d.allowed and "max_drawdown_breached" in d.reason
+    assert d.allowed and d.size_multiplier == 0.5 and "max_drawdown_breached" in d.reason
     # no cap configured (None) -> never blocks on drawdown alone
     assert sup.portfolio_guard(5_000, 5_000, [], 1e9).allowed
 

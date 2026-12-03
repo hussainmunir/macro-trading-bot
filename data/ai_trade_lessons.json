@@ -1,0 +1,72 @@
+[
+  {
+    "instrument_id": "ETH-USDT",
+    "setup": "AI_Vision_5m_Trend",
+    "pnl_usd": -0.49,
+    "facts": "NEVER_WORKED: best point only +0.06R: entry timing/direction was wrong from the start",
+    "lesson": "ETH-USDT (AI_Vision_5m_Trend): Never short against active EMA9>EMA21 bullish momentum without immediate price confirmation."
+  },
+  {
+    "instrument_id": "BTC-USDT",
+    "setup": "AI_Vision_5m_Trend",
+    "pnl_usd": -0.42,
+    "facts": "NEVER_WORKED: best point only +0.12R: entry timing/direction was wrong from the start",
+    "lesson": "BTC-USDT (AI_Vision_5m_Trend): Never short against active EMA9>EMA21 bullish momentum without immediate price confirmation."
+  },
+  {
+    "instrument_id": "AVAX-USDT",
+    "setup": "DailyTrend_MA10x50",
+    "pnl_usd": -2.51,
+    "facts": "NEVER_WORKED: best point only +0.05R: entry timing/direction was wrong from the start",
+    "lesson": "AVAX-USDT (DailyTrend_MA10x50): Avoid daily trend shorts when price immediately rallies, indicating wrong direction."
+  },
+  {
+    "instrument_id": "BNB-USDT",
+    "setup": "DailyTrend_MA10x50",
+    "pnl_usd": -1.49,
+    "facts": "NEVER_WORKED: best point only +0.00R: entry timing/direction was wrong from the start",
+    "lesson": "BNB-USDT (DailyTrend_MA10x50): Avoid shorting against strong daily uptrend without immediate momentum confirmation."
+  },
+  {
+    "instrument_id": "ETH-USDT",
+    "setup": "AI_Vision_5m_Reversal",
+    "pnl_usd": -0.95,
+    "facts": "no mechanical mistake found",
+    "lesson": "ETH-USDT (AI_Vision_5m_Reversal): Avoid shorting into strong support without confirmed bearish momentum reversal."
+  },
+  {
+    "instrument_id": "XRP-USDT",
+    "setup": "AI_Vision_5m_Trend",
+    "pnl_usd": -0.42,
+    "facts": "NEVER_WORKED: best point only +0.00R: entry timing/direction was wrong from the start",
+    "lesson": "XRP-USDT (AI_Vision_5m_Trend): Avoid shorting during bullish momentum without immediate price confirmation."
+  },
+  {
+    "instrument_id": "LINK-USDT",
+    "setup": "SniperScalp_OBICVD_Short",
+    "pnl_usd": -0.68,
+    "facts": "NEVER_WORKED: best point only +0.13R: entry timing/direction was wrong from the start",
+    "lesson": "LINK-USDT (SniperScalp_OBICVD_Short): Never short against bullish momentum when Kronos and CVD confirm upward reversal."
+  },
+  {
+    "instrument_id": "DOGE-USDT",
+    "setup": "AI_Vision_5m_Reversal",
+    "pnl_usd": -0.44,
+    "facts": "NEVER_WORKED: best point only +0.05R: entry timing/direction was wrong from the start",
+    "lesson": "DOGE-USDT (AI_Vision_5m_Reversal): Avoid shorting against bullish momentum in unknown regimes without immediate price confirmation."
+  },
+  {
+    "instrument_id": "LINK-USDT",
+    "setup": "SniperScalp_OBICVD_Short",
+    "pnl_usd": -0.45,
+    "facts": "NEVER_WORKED: best point only +0.04R: entry timing/direction was wrong from the start; REPEATED_LOSING_IDEA: re-entered LINK-USDT SHORT 218m after a losing SHORT on the same market",
+    "lesson": "LINK-USDT (SniperScalp_OBICVD_Short): Never re-enter same direction immediately after failed trade without fresh confluence."
+  },
+  {
+    "instrument_id": "HG-COPPER",
+    "setup": "Pattern_InsideBarBreakdownShort4h",
+    "pnl_usd": -0.97,
+    "facts": "GAVE_BACK_WINNER: was +0.72R before reversing to -1.11R; nothing banked below +1R",
+    "lesson": "HG-COPPER (Pattern_InsideBarBreakdownShort4h): Never short inside bars against strong bullish trend without confirmed reversal signals."
+  }
+]

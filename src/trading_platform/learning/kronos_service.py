@@ -1,4 +1,4 @@
-"""Throttled, CPU-safe wrapper for the Kronos-small financial foundation model.
+"""Throttled, CPU-safe wrapper for the Kronos (small or base, see KRONOS_MODEL) financial foundation model.
 
 Safety & Performance Controls:
 1. Thread-capping: Restricts PyTorch to max 2 CPU threads so it never starves Windows or the bot's WebSocket event loop.
@@ -28,11 +28,28 @@ _infer_lock = threading.Lock()
 _predictor_instance: Any = None
 _failure_traced = False
 
+# Which Kronos checkpoint to run. KRONOS_MODEL=small|base (env) overrides the default.
+#   small: 24.7M params, ~0.5s per forecast on 2 CPU threads
+#   base: 102.3M params, ~2.8s per forecast on 2 CPU threads (benchmarked 2026-12-01, i7-1185G7)
+# Kronos-large (499M) is not publicly released.
+KRONOS_CHECKPOINTS = {"small": "NeoQuasar/Kronos-small", "base": "NeoQuasar/Kronos-base"}
+DEFAULT_KRONOS_SIZE = "base"  # 2026-12-01 test, 160 real 5m samples: base 55% dir / corr +0.31, small 49% / -0.04
+
+
+def kronos_size() -> str:
+    import os
+    size = os.getenv("KRONOS_MODEL", DEFAULT_KRONOS_SIZE).strip().lower().removeprefix("kronos-")
+    return size if size in KRONOS_CHECKPOINTS else DEFAULT_KRONOS_SIZE
+
+
+def kronos_label() -> str:
+    return f"Kronos-{kronos_size()}"
+
 
 def _record_kronos(ok: bool, ms: float, err: str | None = None) -> None:
     try:
         from trading_platform.agents import ai_status
-        ai_status.record('kronos', 'Kronos-small', ok, ms, err)
+        ai_status.record('kronos', kronos_label(), ok, ms, err)
     except Exception:
         pass
 
@@ -55,14 +72,14 @@ def _get_predictor():
 
         from model import Kronos, KronosPredictor, KronosTokenizer
 
-        logger.info("[Kronos] Initializing Kronos-small model and base tokenizer...")
+        logger.info(f"[Kronos] Initializing {kronos_label()} model and base tokenizer...")
         tokenizer = KronosTokenizer.from_pretrained("NeoQuasar/Kronos-Tokenizer-base")
-        model = Kronos.from_pretrained("NeoQuasar/Kronos-small")
+        model = Kronos.from_pretrained(KRONOS_CHECKPOINTS[kronos_size()])
         model.eval()
 
         # max_context 120 bars is ideal for 5m scalps and fits safely into memory
         _predictor_instance = KronosPredictor(model, tokenizer, max_context=120)
-        logger.info("[Kronos] Kronos-small initialized successfully.")
+        logger.info(f"[Kronos] {kronos_label()} initialized successfully.")
         return _predictor_instance
 
 
@@ -170,7 +187,7 @@ def predict_candles_forecast(
 # Kronos Signal Aggregator & TTL Cache for Autonomous Trading
 # -----------------------------------------------------------------------------
 _kronos_signal_cache: dict[str, tuple[float, dict[str, Any]]] = {}
-_KRONOS_CACHE_TTL = 90.0  # Cache forecast for 90 seconds per instrument to protect CPU
+_KRONOS_CACHE_TTL = 180.0  # base model is ~5x slower than small: forecast each market at most every 3 min
 
 
 def evaluate_kronos_market_signal(
@@ -268,3 +285,44 @@ def evaluate_kronos_market_signal(
             "insight": f"Kronos signal parse failed: {e}",
         }
 
+
+
+# -----------------------------------------------------------------------------
+# Non-blocking access for latency-critical loops (position management, stops).
+# Kronos-base takes seconds per forecast; those loops must never wait for it. They read the last forecast
+# (if younger than _KRONOS_STALE_OK_S) and a single background worker refreshes it.
+# -----------------------------------------------------------------------------
+_KRONOS_STALE_OK_S = 600.0
+_bg_pending: set[str] = set()
+_bg_lock = threading.Lock()
+_bg_executor: Any = None
+
+
+def kronos_signal_nonblocking(instrument_id: str, candles: list[dict[str, Any]], current_price: float,
+                              pred_len: int = 6) -> dict[str, Any]:
+    """Last cached forecast (<= 10 min old) or {} right away; schedules a refresh when it is past the TTL."""
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    global _bg_executor
+    cached = _kronos_signal_cache.get(instrument_id)
+    age = time.time() - cached[0] if cached else None
+    if age is None or age >= _KRONOS_CACHE_TTL:
+        with _bg_lock:
+            if instrument_id not in _bg_pending:
+                _bg_pending.add(instrument_id)
+                if _bg_executor is None:
+                    _bg_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="kronos-bg")
+                snap = list(candles)
+
+                def _job() -> None:
+                    try:
+                        evaluate_kronos_market_signal(instrument_id, snap, current_price, pred_len)
+                    finally:
+                        with _bg_lock:
+                            _bg_pending.discard(instrument_id)
+
+                _bg_executor.submit(_job)
+    if cached and age is not None and age < _KRONOS_STALE_OK_S:
+        return cached[1]
+    return {}

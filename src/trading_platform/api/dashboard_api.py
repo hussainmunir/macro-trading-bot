@@ -548,6 +548,41 @@ VISION_TICKERS = "BTC-USDT,ETH-USDT,SOL-USDT,BNB-USDT,XRP-USDT,DOGE-USDT,XAU-USD
 _VISION_TF = ("5m", "15m")
 
 
+def _ema(values: list[float], period: int) -> float:
+    k = 2.0 / (period + 1.0)
+    e = values[0]
+    for v in values[1:]:
+        e = v * k + e * (1.0 - k)
+    return e
+
+
+def vision_entry_confirmation(candles: list[dict[str, Any]], is_long: bool, live_px: float) -> str | None:
+    """Return a block reason when the entry-timeframe candles contradict the trade, else None.
+
+    A short needs price below EMA9 and EMA21 and the last closed candle not a strong bullish bar
+    (body > 0.6 of its range and > 0.5x the average body); a long is the mirror image."""
+    closes = [float(c.get("close", 0.0) or 0.0) for c in candles if c.get("close")]
+    if len(closes) < 25:
+        return None  # not enough data to judge: other gates decide
+    px = live_px if live_px > 0 else closes[-1]
+    e9, e21 = _ema(closes[-60:], 9), _ema(closes[-60:], 21)
+    if is_long and not (px > e9 and px > e21):
+        return f"price {px:g} not above EMA9 {e9:g} / EMA21 {e21:g}"
+    if not is_long and not (px < e9 and px < e21):
+        return f"price {px:g} not below EMA9 {e9:g} / EMA21 {e21:g}"
+    last = candles[-2] if len(candles) >= 2 else candles[-1]  # last fully closed bar
+    o, h, l, c = (float(last.get(k, 0.0) or 0.0) for k in ("open", "high", "low", "close"))
+    rng = h - l
+    bodies = [abs(float(x.get("close", 0) or 0) - float(x.get("open", 0) or 0)) for x in candles[-22:-2]]
+    avg_body = sum(bodies) / len(bodies) if bodies else 0.0
+    if rng > 0 and avg_body > 0 and abs(c - o) > 0.6 * rng and abs(c - o) > 0.5 * avg_body:
+        if not is_long and c > o:
+            return "last closed candle is a strong bullish breakout"
+        if is_long and c < o:
+            return "last closed candle is a strong bearish breakdown"
+    return None
+
+
 async def _vision_candles(S: Any, inst_id: str, timeframe: str) -> list[dict[str, Any]]:
     """Real candles of the requested timeframe only (never 1m candles labelled as 5m/15m).
     Instruments the scanner does not cover are fetched through the normal candle endpoint."""
@@ -669,6 +704,16 @@ async def _open_vision_trade(S: Any, inst_id: str, result: Any, immediate: bool 
     atr = float(res_extra.get("atr") or 0.0)
     if atr > 0 and abs(px - analysed_px) > 0.8 * atr:
         return False, f"Price moved {abs(px - analysed_px) / atr:.2f} ATR since analysis; re-analyse"
+    # Entry-timeframe confirmation: the live candle structure must already agree with the trade.
+    # (2026-11-30 ETH/BTC: vision called a "rejection" short while the 5m candle was breaking UP through EMA9/21.)
+    conf_tf = str(getattr(result, "timeframe", "") or "5m")
+    try:
+        conf_candles = await _vision_candles(S, inst_id, conf_tf if conf_tf in ("1m", "5m", "15m", "1h", "4h") else "5m")
+    except Exception:
+        conf_candles = list[dict[str, Any]]()
+    confirm_block = vision_entry_confirmation(conf_candles, is_long, px)
+    if confirm_block:
+        return False, f"{conf_tf} not confirming {direction}: {confirm_block}"
     stop = float(result.key_levels["stop"])
     target = float(result.key_levels["target"])
     stop_dist = abs(px - stop)
@@ -689,9 +734,11 @@ async def _open_vision_trade(S: Any, inst_id: str, result: Any, immediate: bool 
     setup_name = f"AI_Vision_{result.timeframe}_{setup_type}" if setup_type else f"AI_Vision_{result.timeframe}"
 
     # Pass Vision signal through the main bot's full multi-agent swarm & require high consensus voting
+    vision_analysis: dict[str, Any] | None = None
     if hasattr(S, "analyze_skills_for_market"):
         try:
             analysis = await asyncio.to_thread(S.analyze_skills_for_market, inst_id)
+            vision_analysis = analysis
             consensus = analysis.get("multi_agent_consensus") or {}
             if consensus.get("veto_applied"):
                 return False, f"Swarm vetoed {direction}: {consensus.get('consensus_action', 'VETO')}"
@@ -724,6 +771,17 @@ async def _open_vision_trade(S: Any, inst_id: str, result: Any, immediate: bool 
         )
         if not ok_gate:
             return False, f"Unified gate blocked: {gate_reason}"
+
+    # Learned win model (walk-forward validated); vision trades used to record no snapshot, so it never learned from them.
+    pred_snap = None
+    if hasattr(S, "_prediction_snapshot"):
+        pred_snap = S._prediction_snapshot(inst_id, vision_analysis, direction, setup_name,
+                                           f"VISION_{setup_type.upper()}" if setup_type else "NEUTRAL")
+        wm_ok, wm_p, wm_reason = S._win_model.evaluate(pred_snap)
+        if not wm_ok:
+            return False, f"Win model blocked: {wm_reason}"
+        if pred_snap is not None and wm_p is not None:
+            pred_snap["learned_win_pct"] = round(wm_p * 100.0, 1)
 
     dd_scale = 1.0
     if hasattr(S, "supervisor"):
@@ -839,6 +897,8 @@ async def _open_vision_trade(S: Any, inst_id: str, result: Any, immediate: bool 
                              "confidence_pct": result.confidence_pct, "rr": res_extra.get("rr"),
                              "reason": str(result.reason)[:400], "gate_mult": gate_mult},
     }
+    if pred_snap:
+        S.active_position_targets[inst_id]["prediction"] = pred_snap
     S._log_engine({"event": "AI_VISION_TRADE", "instrument_id": inst_id,
                    "detail": f"{result.signal} {fqty:g} @ {fill:g} SL {sl:g} TP {tp:g} R:R {res_extra.get('rr')} "
                              f"[{result.model_used} {result.confidence_pct:.0f}%] {result.reason}"[:240]})
@@ -918,7 +978,7 @@ async def _vision_auto_scan(tf: str) -> None:
     tickers = [t.strip() for t in str(_vision_auto["tickers"]).split(",") if t.strip()]
     cfg = S.active_trading_config
     cap = int(getattr(cfg, "max_concurrent_positions", 6) or 0)
-    sem = asyncio.Semaphore(3)  # the vision model takes ~20-30s per chart
+    sem = asyncio.Semaphore(1)  # serialize vision calls to prevent NVIDIA HTTP 429 rate-limits
 
     async def one(inst_id: str) -> None:
         inst = S.AVAILABLE_INSTRUMENTS.get(inst_id)

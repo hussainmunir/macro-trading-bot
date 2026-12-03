@@ -1,4 +1,4 @@
-"""Rules from the 2026-11-30 loss review: cost-aware stops, daily-trend filter, correlated cap,
+﻿"""Rules from the 2026-11-30 loss review: cost-aware stops, daily-trend filter, correlated cap,
 no profit lock before +1R, wide swing locks, fast stop exits + overshoot flag, MANUAL positions."""
 from __future__ import annotations
 
@@ -74,7 +74,7 @@ def test_gate_blocks_counter_daily_trend_but_not_swing(env: dict[str, Any], monk
     assert meta2.get("code") != "DAILY_TREND_COUNTER"
 
 
-def test_gate_caps_same_direction_crypto_at_two(env: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
+def test_gate_has_no_same_direction_crypto_cap(env: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(srv, "_daily_trend_state", {"signals": {}})
     monkeypatch.setattr(srv, "_open_positions_summary", lambda: [
         {"instrument_id": "ETH-USDT", "direction": "SHORT", "asset_class": "CRYPTO"},
@@ -82,7 +82,7 @@ def test_gate_caps_same_direction_crypto_at_two(env: dict[str, Any], monkeypatch
     monkeypatch.setattr(srv, "asset_class_of", lambda i: "CRYPTO")
     monkeypatch.setattr(srv.active_trading_config, "max_concurrent_positions", 0)  # unlimited slots: isolate the cap
     ok, why, _m, meta = _gate("SHORT")
-    assert not ok and meta["code"] == "CORRELATED_CRYPTO_CAP", why
+    assert meta.get("code") != "CORRELATED_CRYPTO_CAP", why
 
 
 def _open(env: dict[str, Any], side: str = "buy") -> None:
@@ -188,3 +188,69 @@ def test_breakeven_shield_at_point_eight_r() -> None:
             early_lock_at_r=tr.BREAKEVEN_SHIELD_R).new_trailing_stop
     assert ev(3649.9 + 0.6 * 11.97) == 3637.93           # +0.6R: stop untouched
     assert ev(3659.98) > 3649.9                           # +0.84R: stop at/above net breakeven
+
+def test_guardian_small_profit_guard_scales_with_target_and_market():
+    from trading_platform.execution.trade_guardian import evaluate_trade_guardian as g
+    base = dict(direction="SHORT", entry_price=5.564, initial_risk=0.125, current_stop=5.689, held_seconds=1800,
+                htf_1h_trend="BULLISH", rsi_14=60, macd_hist=0.01, prev_macd_hist=0.005, target_r=1.6)
+    assert g(current_price=5.535, mfe_r=0.3, peak_net_usd=0.26, cur_net_usd=0.18, **base).action == "TIGHTEN_BREAKEVEN"
+    assert g(current_price=5.552, mfe_r=0.3, peak_net_usd=0.26, cur_net_usd=0.08, **base).action == "EXIT_SMALL_PROFIT_RESCUE"
+    calm = {**base, "htf_1h_trend": "NEUTRAL"}
+    assert g(current_price=5.552, mfe_r=0.3, peak_net_usd=0.26, cur_net_usd=0.08, **calm).action == "HOLD"
+    big_target = {**base, "target_r": 3.0}
+    assert g(current_price=5.535, mfe_r=0.3, peak_net_usd=0.26, cur_net_usd=0.18, **big_target).action == "HOLD"
+
+def test_vision_entry_needs_timeframe_confirmation():
+    from trading_platform.api.dashboard_api import vision_entry_confirmation as v
+    down = [{"open": 101 - i * 0.1 + 0.05, "high": 101 - i * 0.1 + 0.1, "low": 101 - i * 0.1 - 0.1, "close": 101 - i * 0.1} for i in range(40)]
+    assert v(down, False, down[-1]["close"]) is None          # clean downtrend: short allowed
+    assert v(down, True, down[-1]["close"]) is not None       # long fights it
+    spike = down + [{"open": 97.1, "high": 99.2, "low": 97.0, "close": 99.1}, {"open": 99.1, "high": 99.2, "low": 99.0, "close": 99.1}]
+    assert "EMA" in v(spike, False, 99.1)                     # breakout above EMAs: short blocked
+    assert v(down[:10], False, 100.0) is None                 # too little data: other gates decide
+
+
+def test_crypto_correlated_cooldown_is_advisory(monkeypatch):
+    import trading_platform.api.server as srv
+    from datetime import timedelta
+    monkeypatch.setattr(srv._trade_rules, "session_and_daily_loss_block", lambda now, trades: None)
+    monkeypatch.setitem(srv._crypto_loss_cooldown, "SHORT", (srv.utc_now() + timedelta(minutes=20), "ETH-USDT"))
+    ok, reason, _m, meta = srv.validate_unified_entry_confluence(
+        inst_id="BTC-USDT", direction="SHORT", setup_name="AI_Vision_5m_Trend", cur_price=58000.0,
+        conviction_pct=70.0, regime="NEUTRAL", lane="ai_vision")
+    assert meta.get("code") != "CRYPTO_CORRELATED_COOLDOWN", reason
+
+def test_win_model_walk_forward_and_gate(tmp_path):
+    import random
+    from trading_platform.learning import win_model as wm
+    rng = random.Random(1)
+    trades = []
+    for i in range(220):
+        good = rng.random() < 0.5
+        win = rng.random() < (0.65 if good else 0.2)
+        feats = {k: rng.random() for k in wm.FEATURES}
+        feats["patterns_confirmed"] = 2.0 if good else 0.0
+        trades.append({"close_time": f"2026-11-{1 + i // 10:02d} {i % 10:02d}:00:00", "realized_pnl": 1.0 if win else -1.0,
+                       "prediction": {"direction": "LONG", "features": feats}})
+    doc = wm.train(trades)
+    assert doc["active"] and doc["oos_auc"] > 0.6
+    p = tmp_path / "wm.json"
+    wm.write(doc, p)
+    bad = {"direction": "LONG", "features": {**{k: 0.5 for k in wm.FEATURES}, "patterns_confirmed": 0.0}}
+    good = {"direction": "LONG", "features": {**{k: 0.5 for k in wm.FEATURES}, "patterns_confirmed": 2.0}}
+    assert wm.evaluate(bad, p)[0] is False and wm.evaluate(good, p)[0] is True
+    assert wm.evaluate(None, p)[0] is True                      # no snapshot: fail open
+    assert wm.evaluate(good, tmp_path / "missing.json")[0] is True
+
+def test_session_and_daily_loss_block():
+    from datetime import datetime, UTC
+    from trading_platform.execution import trade_rules as tr
+    am = datetime(2026, 12, 3, 9, 0, tzinfo=UTC)
+    assert tr.session_and_daily_loss_block(datetime(2026, 12, 3, 17, 0, tzinfo=UTC), [])[0] == "LATE_SESSION"
+    one = [{"close_time": "2026-12-03 08:00:00", "realized_pnl": -0.5, "setup": "X"}]
+    assert tr.session_and_daily_loss_block(am, one) is None
+    two = one + [{"close_time": "2026-12-03 08:30:00", "realized_pnl": -0.2, "setup": "Y"},
+                 {"close_time": "2026-12-02 08:30:00", "realized_pnl": -0.2, "setup": "Y"}]
+    assert tr.session_and_daily_loss_block(am, two)[0] == "DAILY_LOSS_LIMIT"
+    swing = one + [{"close_time": "2026-12-03 08:30:00", "realized_pnl": -2.0, "setup": "DailyTrend_MA10x50", "lane": "swing"}]
+    assert tr.session_and_daily_loss_block(am, swing) is None

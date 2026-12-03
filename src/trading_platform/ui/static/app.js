@@ -1200,16 +1200,42 @@ function renderTradeHistoryData(data) {
   const winrateSub = document.getElementById('pnl-winrate-sub');
   const countEl = document.getElementById('pnl-trades-count');
 
-  if (totalPnlEl) {
-    const pnl = data.total_realized_pnl || 0.0;
+  window.__winRateWindows = data.win_rate_windows || null;
+  const pnlSel = document.getElementById('pnl-window');
+  if (pnlSel && !pnlSel.dataset.bound) {
+    pnlSel.dataset.bound = '1';
+    try { pnlSel.value = localStorage.getItem('pnl:window') || 'all'; } catch (e) { /* ignore */ }
+    pnlSel.addEventListener('change', () => {
+      try { localStorage.setItem('pnl:window', pnlSel.value); } catch (e) { /* ignore */ }
+      renderPnlWindow();
+    });
+  }
+  function renderPnlWindow() {
+    const w = (window.__winRateWindows || {})[(pnlSel && pnlSel.value) || 'all'];
+    if (!w || !totalPnlEl) return;
+    const pnl = w.net || 0.0;
     const sign = pnl >= 0 ? '+' : '';
     totalPnlEl.textContent = `${sign}$${pnl.toFixed(2)}`;
     totalPnlEl.style.color = pnl >= 0 ? 'var(--accent-emerald)' : 'var(--accent-red)';
+    if (totalPnlSub) {
+      totalPnlSub.textContent = w.trades === 0
+        ? 'No closed trades in window'
+        : `${w.trades} trades (${w.wins}W / ${w.losses}L) · ${pnl >= 0 ? 'Net Positive' : 'Net Drawdown'}`;
+    }
   }
-  if (totalPnlSub) {
-    totalPnlSub.textContent = (data.total_realized_pnl || 0) >= 0 ? 'Net Positive Alpha' : 'Net Drawdown Guarded';
+  if (window.__winRateWindows) {
+    renderPnlWindow();
+  } else {
+    if (totalPnlEl) {
+      const pnl = data.total_realized_pnl || 0.0;
+      const sign = pnl >= 0 ? '+' : '';
+      totalPnlEl.textContent = `${sign}$${pnl.toFixed(2)}`;
+      totalPnlEl.style.color = pnl >= 0 ? 'var(--accent-emerald)' : 'var(--accent-red)';
+    }
+    if (totalPnlSub) {
+      totalPnlSub.textContent = (data.total_realized_pnl || 0) >= 0 ? 'Net Positive Alpha' : 'Net Drawdown Guarded';
+    }
   }
-  window.__winRateWindows = data.win_rate_windows || null;
   const wrSel = document.getElementById('winrate-window');
   if (wrSel && !wrSel.dataset.bound) {
     wrSel.dataset.bound = '1';

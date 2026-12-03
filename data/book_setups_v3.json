@@ -1,0 +1,288 @@
+{
+  "generated_at": "2026-12-02T22:06:50.794440+00:00",
+  "days": 730,
+  "costs": "0.10% fee + 0.06% spread/slip per round trip + 0.01%/8h funding",
+  "setups": {
+    "Book_S4_CHoCH_OTE": {
+      "oos": {
+        "n": 342,
+        "win_rate": 0.363,
+        "profit_factor": 1.16,
+        "expectancy_r": 0.113,
+        "net_return_pct": 19.7,
+        "sharpe": 0.92,
+        "sortino": 1.7,
+        "max_dd_pct": 12.3
+      },
+      "per_symbol": {
+        "BTCUSDT": {
+          "n": 23,
+          "win_rate": 0.478,
+          "profit_factor": 1.2,
+          "expectancy_r": 0.113,
+          "net_return_pct": 1.2,
+          "sharpe": 0.3,
+          "sortino": 0.51,
+          "max_dd_pct": 2.8
+        },
+        "ETHUSDT": {
+          "n": 129,
+          "win_rate": 0.38,
+          "profit_factor": 1.19,
+          "expectancy_r": 0.129,
+          "net_return_pct": 8.1,
+          "sharpe": 0.67,
+          "sortino": 1.29,
+          "max_dd_pct": 11.2
+        },
+        "SOLUSDT": {
+          "n": 190,
+          "win_rate": 0.337,
+          "profit_factor": 1.14,
+          "expectancy_r": 0.102,
+          "net_return_pct": 9.4,
+          "sharpe": 0.62,
+          "sortino": 1.14,
+          "max_dd_pct": 9.9
+        }
+      },
+      "params_chosen": [
+        "3R/0.9%"
+      ],
+      "oos_gross": {
+        "n": 342,
+        "win_rate": 0.374,
+        "profit_factor": 1.42,
+        "expectancy_r": 0.259,
+        "net_return_pct": 53.6,
+        "sharpe": 2.07,
+        "sortino": 4.51,
+        "max_dd_pct": 8.6
+      }
+    },
+    "Book_N1_InversionFVG": {
+      "oos": {
+        "n": 402,
+        "win_rate": 0.348,
+        "profit_factor": 0.97,
+        "expectancy_r": -0.028,
+        "net_return_pct": -6.8,
+        "sharpe": -0.22,
+        "sortino": -0.35,
+        "max_dd_pct": 26.0
+      },
+      "per_symbol": {
+        "BTCUSDT": {
+          "n": 170,
+          "win_rate": 0.388,
+          "profit_factor": 1.09,
+          "expectancy_r": 0.074,
+          "net_return_pct": 5.7,
+          "sharpe": 0.42,
+          "sortino": 0.7,
+          "max_dd_pct": 12.5
+        },
+        "ETHUSDT": {
+          "n": 48,
+          "win_rate": 0.333,
+          "profit_factor": 0.72,
+          "expectancy_r": -0.218,
+          "net_return_pct": -5.2,
+          "sharpe": -1.03,
+          "sortino": -1.37,
+          "max_dd_pct": 7.3
+        },
+        "SOLUSDT": {
+          "n": 107,
+          "win_rate": 0.271,
+          "profit_factor": 0.79,
+          "expectancy_r": -0.186,
+          "net_return_pct": -9.8,
+          "sharpe": -0.9,
+          "sortino": -1.37,
+          "max_dd_pct": 14.1
+        },
+        "BNBUSDT": {
+          "n": 55,
+          "win_rate": 0.309,
+          "profit_factor": 0.8,
+          "expectancy_r": -0.182,
+          "net_return_pct": -5.1,
+          "sharpe": -0.67,
+          "sortino": -0.99,
+          "max_dd_pct": 9.6
+        },
+        "XRPUSDT": {
+          "n": 22,
+          "win_rate": 0.545,
+          "profit_factor": 2.45,
+          "expectancy_r": 0.761,
+          "net_return_pct": 8.6,
+          "sharpe": 1.46,
+          "sortino": 3.75,
+          "max_dd_pct": 2.8
+        }
+      },
+      "params_chosen": [
+        "3R/0.3%",
+        "3R/0.6%",
+        "3R/0.9%",
+        "natural/0.6%",
+        "natural/0.9%"
+      ],
+      "oos_gross": {
+        "n": 709,
+        "win_rate": 0.331,
+        "profit_factor": 1.35,
+        "expectancy_r": 0.233,
+        "net_return_pct": 121.7,
+        "sharpe": 2.42,
+        "sortino": 5.23,
+        "max_dd_pct": 11.9
+      }
+    },
+    "Book_N2_SMTDivergence": {
+      "oos": {
+        "n": 665,
+        "win_rate": 0.326,
+        "profit_factor": 0.65,
+        "expectancy_r": -0.285,
+        "net_return_pct": -61.9,
+        "sharpe": -4.05,
+        "sortino": -4.76,
+        "max_dd_pct": 62.0
+      },
+      "per_symbol": {
+        "ETHUSDT": {
+          "n": 83,
+          "win_rate": 0.337,
+          "profit_factor": 0.81,
+          "expectancy_r": -0.126,
+          "net_return_pct": -5.3,
+          "sharpe": -0.66,
+          "sortino": -1.01,
+          "max_dd_pct": 7.4
+        },
+        "SOLUSDT": {
+          "n": 262,
+          "win_rate": 0.294,
+          "profit_factor": 0.65,
+          "expectancy_r": -0.292,
+          "net_return_pct": -32.3,
+          "sharpe": -2.6,
+          "sortino": -3.51,
+          "max_dd_pct": 32.9
+        },
+        "BTCUSDT": {
+          "n": 320,
+          "win_rate": 0.35,
+          "profit_factor": 0.62,
+          "expectancy_r": -0.32,
+          "net_return_pct": -40.6,
+          "sharpe": -3.16,
+          "sortino": -3.69,
+          "max_dd_pct": 42.9
+        }
+      },
+      "params_chosen": [
+        "2R/0.3%",
+        "2R/0.6%",
+        "2R/0.9%",
+        "3R/0.9%",
+        "natural/0.6%"
+      ],
+      "oos_gross": {
+        "n": 946,
+        "win_rate": 0.348,
+        "profit_factor": 1.05,
+        "expectancy_r": 0.033,
+        "net_return_pct": 13.6,
+        "sharpe": 0.54,
+        "sortino": 0.9,
+        "max_dd_pct": 19.1
+      }
+    },
+    "Book_N3_InducementSweep": {
+      "oos": {
+        "n": 474,
+        "win_rate": 0.323,
+        "profit_factor": 0.65,
+        "expectancy_r": -0.3,
+        "net_return_pct": -51.6,
+        "sharpe": -3.46,
+        "sortino": -4.14,
+        "max_dd_pct": 52.2
+      },
+      "per_symbol": {
+        "BTCUSDT": {
+          "n": 250,
+          "win_rate": 0.348,
+          "profit_factor": 0.59,
+          "expectancy_r": -0.363,
+          "net_return_pct": -36.9,
+          "sharpe": -3.18,
+          "sortino": -3.76,
+          "max_dd_pct": 37.6
+        },
+        "ETHUSDT": {
+          "n": 73,
+          "win_rate": 0.329,
+          "profit_factor": 0.76,
+          "expectancy_r": -0.188,
+          "net_return_pct": -6.8,
+          "sharpe": -0.84,
+          "sortino": -1.2,
+          "max_dd_pct": 9.9
+        },
+        "SOLUSDT": {
+          "n": 42,
+          "win_rate": 0.262,
+          "profit_factor": 0.72,
+          "expectancy_r": -0.237,
+          "net_return_pct": -5.0,
+          "sharpe": -0.76,
+          "sortino": -1.14,
+          "max_dd_pct": 6.4
+        },
+        "BNBUSDT": {
+          "n": 54,
+          "win_rate": 0.259,
+          "profit_factor": 0.68,
+          "expectancy_r": -0.271,
+          "net_return_pct": -7.2,
+          "sharpe": -1.22,
+          "sortino": -1.63,
+          "max_dd_pct": 12.4
+        },
+        "XRPUSDT": {
+          "n": 55,
+          "win_rate": 0.309,
+          "profit_factor": 0.68,
+          "expectancy_r": -0.241,
+          "net_return_pct": -6.5,
+          "sharpe": -1.07,
+          "sortino": -1.44,
+          "max_dd_pct": 10.6
+        }
+      },
+      "params_chosen": [
+        "2R/0.3%",
+        "2R/0.9%",
+        "3R/0.6%",
+        "3R/0.9%",
+        "natural/0.6%",
+        "natural/0.9%"
+      ],
+      "oos_gross": {
+        "n": 582,
+        "win_rate": 0.34,
+        "profit_factor": 1.03,
+        "expectancy_r": 0.02,
+        "net_return_pct": 4.3,
+        "sharpe": 0.26,
+        "sortino": 0.42,
+        "max_dd_pct": 19.2
+      }
+    }
+  }
+}

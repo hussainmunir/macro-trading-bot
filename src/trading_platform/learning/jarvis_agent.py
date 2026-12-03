@@ -17,8 +17,13 @@ logger = logging.getLogger(__name__)
 
 JARVIS_INTERVAL_SEC = 120.0
 MIN_CONVICTION_FLOOR = 50.0
-MAX_CONVICTION_CEIL = 75.0
+MAX_CONVICTION_CEIL = 62.0
 
+
+
+def _aware(dt: datetime) -> datetime:
+    """Naive timestamps in the ledger are UTC."""
+    return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
 
 class JarvisAgent:
     """Autonomous background observer and parameter/health tuner."""
@@ -100,7 +105,7 @@ class JarvisAgent:
         last_tune = self._state.get("last_tune_at")
         if last_tune:
             try:
-                if (now - datetime.fromisoformat(last_tune)).total_seconds() < 900.0:
+                if (now - _aware(datetime.fromisoformat(str(last_tune).replace("Z", "+00:00")))).total_seconds() < 900.0:
                     return False
             except ValueError:
                 pass
@@ -246,7 +251,7 @@ class JarvisAgent:
                 last_exit = trades[-1].get("close_time") or trades[-1].get("closed_at") or trades[-1].get("exit_time")
                 if last_exit:
                     try:
-                        age_min = (now - datetime.fromisoformat(str(last_exit).replace("Z", "+00:00"))).total_seconds() / 60.0
+                        age_min = (now - _aware(datetime.fromisoformat(str(last_exit).replace("Z", "+00:00")))).total_seconds() / 60.0
                         if age_min >= 30.0:
                             self._record_observation("TRADE_DROUGHT", f"No open positions and {age_min:.0f}m since last trade")
                             self._nudge_min_conviction(-2.0, f"drought {age_min:.0f}m", cfg_obj=cfg_obj)

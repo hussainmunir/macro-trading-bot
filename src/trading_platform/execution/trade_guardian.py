@@ -58,6 +58,7 @@ def evaluate_trade_guardian(
     peak_net_usd: float = 0.0,
     kronos_adverse: bool = False,
     cur_net_usd: float | None = None,
+    target_r: float = 0.0,
 ) -> TradeGuardianDecision:
     """Assess live thesis health for an open trade and return protective stop/exit actions."""
     if entry_price <= 0.0 or current_price <= 0.0 or initial_risk <= 0.0:
@@ -169,6 +170,39 @@ def evaluate_trade_guardian(
                 adverse_factors=adverse_factors,
                 summary=f"Guardian locked breakeven+cost (${new_stop}) on {adverse_count}/4 reversal signals",
             )
+
+    # Small-profit guard (below the +0.8R breakeven shield). The start level scales with the trade's own
+    # target: a <=1.4R target is guarded from +0.25R, 1.6R from ~0.29R, 2.8R+ from +0.50R. It acts only when the live
+    # market turns against the position (>= 2 reversal signals, or Kronos adverse with >= 1).
+    if unreal_r < 0.85 and peak_net_usd > 0.0:
+        start_r = min(0.50, max(0.25, 0.18 * target_r)) if target_r > 0 else 0.40
+        turning = adverse_count >= 2 or (kronos_adverse and adverse_count >= 1)
+        if mfe_r >= start_r and turning:
+            net_now = cur_net_usd if cur_net_usd is not None else 0.0
+            gave_back = peak_net_usd > 0 and net_now <= 0.6 * peak_net_usd
+            if net_now > 0.02 and (adverse_count >= 3 or gave_back):
+                factors_txt = ", ".join(adverse_factors) + (", Kronos adverse" if kronos_adverse else "")
+                reason = (f"GUARDIAN_SMALL_PROFIT_RESCUE ({unreal_r:+.2f}R, net=${net_now:+.2f}, "
+                          f"peak=${peak_net_usd:+.2f}, target {target_r:.1f}R, {factors_txt})")
+                return TradeGuardianDecision(
+                    status="PROFIT_PROTECTED", action="EXIT_SMALL_PROFIT_RESCUE", new_stop_loss=new_stop,
+                    should_exit=True, exit_reason=reason, adverse_count=adverse_count,
+                    adverse_factors=adverse_factors, summary=reason,
+                )
+            be_lock = round(
+                entry_price * (1.0 + round_trip_cost_pct) if is_long else entry_price * (1.0 - round_trip_cost_pct),
+                precision,
+            )
+            if (is_long and be_lock > new_stop and current_price > be_lock) or (
+                not is_long and (new_stop == 0.0 or be_lock < new_stop) and current_price < be_lock
+            ):
+                return TradeGuardianDecision(
+                    status="PROFIT_PROTECTED", action="TIGHTEN_BREAKEVEN", new_stop_loss=be_lock,
+                    should_exit=False, exit_reason=None, adverse_count=adverse_count,
+                    adverse_factors=adverse_factors,
+                    summary=(f"Guardian small-profit shield: stop -> breakeven+cost (${be_lock}) at "
+                             f"{unreal_r:+.2f}R, target {target_r:.1f}R, {adverse_count}/4 reversal signals"),
+                )
 
     # Early Dead-Trade Cut: cut zero-progress losers after 6m at -$0.45 net or -0.35R instead of riding to -1.0R
     loss_breached = (unreal_r <= -0.35) or (cur_net_usd is not None and cur_net_usd <= -0.45)

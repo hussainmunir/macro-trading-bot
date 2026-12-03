@@ -404,6 +404,9 @@ MEAN_REVERSION_SETUP_PREFIXES: tuple[str, ...] = (
     "FluxLiquiditySweep",
     "FluxFVGRetest",
     "ICT_SweepMSS_FVG",
+    "PA_SFP_",
+    "SniperScalp_MicroVWAP_",
+    "SniperScalp_SmallRange_",
 )
 TREND_SETUP_PREFIXES: tuple[str, ...] = (
     "TrendContinuation",
@@ -422,6 +425,8 @@ TREND_SETUP_PREFIXES: tuple[str, ...] = (
     "BreakOfStructure",
     "FluxSuperTrendVolume",
     "ICT_OTE_",
+    "PA_NR7_",
+    "SniperScalp_OBICVD_",
 )
 RANGE_REGIMES: tuple[str, ...] = ("MEAN_REVERSION_RANGE", "NEUTRAL")
 
@@ -1251,6 +1256,54 @@ def evaluate_entry_timing(
                 htf_1h_trend=htf_1h,
             )
             for s in ict_sigs:
+                candidates.append(
+                    EntrySignal(
+                        triggered=True,
+                        setup_name=str(s["setup_name"]),
+                        direction=str(s["direction"]),
+                        suggested_entry_price=float(s["suggested_entry_price"]),
+                        reason=str(s["reason"]),
+                    )
+                )
+        except Exception:
+            pass
+        try:
+            from trading_platform.features.price_action_engine import evaluate_price_action_engine
+            pa_sigs = evaluate_price_action_engine(
+                closes=closes,
+                highs=highs,
+                lows=lows,
+                opens=opens,
+                htf_1h_trend=htf_1h,
+            )
+            for s in pa_sigs:
+                candidates.append(
+                    EntrySignal(
+                        triggered=True,
+                        setup_name=str(s["setup_name"]),
+                        direction=str(s["direction"]),
+                        suggested_entry_price=float(s["suggested_entry_price"]),
+                        reason=str(s["reason"]),
+                    )
+                )
+        except Exception:
+            pass
+        try:
+            from trading_platform.features.sniper_scalper import evaluate_sniper_scalp
+            cvd_bias = str((cvd_data or {}).get("aggression_bias") or (cvd_data or {}).get("cvd_trend") or "NEUTRAL")
+            obi_val = float(indicators.get("obi_depth_ratio", 1.0) or 1.0)
+            sniper_sigs = evaluate_sniper_scalp(
+                closes=closes,
+                highs=highs,
+                lows=lows,
+                opens=opens,
+                atr=float(indicators.get("atr_14", 0.0) or 0.0),
+                rsi_14=float(indicators.get("rsi_14", 50.0) or 50.0),
+                obi_ratio=obi_val,
+                cvd_bias=cvd_bias,
+                htf_1h_trend=htf_1h,
+            )
+            for s in sniper_sigs:
                 candidates.append(
                     EntrySignal(
                         triggered=True,
@@ -2331,6 +2384,11 @@ def orchestrate_agent_consensus(
                 kronos_confirmation_gate_passed = False
                 reasons.append(f"⏳ Kronos Confirmation Gate: SHORT scalp held (Kronos 30m drift is {k_sig} {k_signed_move:+.2f}%).")
 
+    # Kronos is ADVISORY (user decision, Dec 3 2026): an adverse forecast halves size instead of blocking.
+    kronos_size_mult = 0.5 if (kronos_adverse_veto or not kronos_confirmation_gate_passed) else 1.0
+    if kronos_size_mult < 1.0:
+        reasons.append("Kronos advisory: forecast opposes the trade, size halved (not blocked).")
+    kronos_confirmation_gate_passed = True
     veto_applied = (
         toxicity_data.get("flow_toxic", False)
         or regime == "HIGH_TURBULENCE"
@@ -2338,7 +2396,6 @@ def orchestrate_agent_consensus(
         or memory_loss_streak_veto
         or htf_counter_trend_veto
         or regime_counter_trend_veto
-        or kronos_adverse_veto
         or sweep_veto
         or calendar_veto
         or (debate_veto and not is_exhaustion_pattern)
@@ -2479,6 +2536,8 @@ def orchestrate_agent_consensus(
         "total_agents": total_specialist_agents,
         "independent_confirmations": {"LONG": long_confirmations, "SHORT": short_confirmations},
         "kronos_prediction": kronos_data or {},
+        "kronos_size_mult": kronos_size_mult,
+        "kronos_adverse": kronos_size_mult < 1.0,
         "mtf_bias_direction": mtf_bias,
         "mtf_weighted_score": round(mtf_wt, 3),
         "mtf_counter_trend": is_counter_mtf,

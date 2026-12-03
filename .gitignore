@@ -78,3 +78,5 @@ data/research/xau_history/
 /KILL
 data/safety_state.json
 data/order_idempotency.json
+
+data/research_cache/

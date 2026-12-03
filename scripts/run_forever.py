@@ -61,16 +61,56 @@ def probe(base: str, timeout: float = 5.0) -> dict | None:
 NOWIN = getattr(subprocess, "CREATE_NO_WINDOW", 0) if sys.platform == "win32" else 0
 
 
+LOG_MAX_BYTES = 50 * 1024 * 1024   # server.*.log rotate at 50 MB
+LOG_BACKUPS = 3                     # keep .1 .. .3 (max ~200 MB per stream)
+
+
+def rotate_file(path: Path) -> None:
+    for i in range(LOG_BACKUPS, 0, -1):
+        src = path.with_name(f"{path.name}.{i - 1}") if i > 1 else path
+        dst = path.with_name(f"{path.name}.{i}")
+        if src.exists():
+            try:
+                dst.unlink(missing_ok=True)
+                src.rename(dst)
+            except OSError:
+                pass
+
+
+def pump(stream, path: Path) -> None:
+    """Copy a child pipe into a size-rotated log file (the watchdog owns the file, so rotation works on Windows)."""
+    fh = path.open("ab")
+    try:
+        for line in iter(stream.readline, b""):
+            fh.write(line)
+            fh.flush()
+            if fh.tell() >= LOG_MAX_BYTES:
+                fh.close()
+                rotate_file(path)
+                fh = path.open("ab")
+    except (OSError, ValueError):
+        pass
+    finally:
+        fh.close()
+
+
 def start_server(host: str, port: int) -> subprocess.Popen:
-    out = open(ROOT / "server.stdout.log", "ab")
-    err = open(ROOT / "server.stderr.log", "ab")
+    import threading
+
+    for name in ("server.stdout.log", "server.stderr.log"):
+        p = ROOT / name
+        if p.exists() and p.stat().st_size >= LOG_MAX_BYTES:
+            rotate_file(p)
     exe = sys.executable
     if sys.platform == "win32" and exe.lower().endswith("pythonw.exe"):
         exe = exe[: -len("pythonw.exe")] + "python.exe"  # the watchdog may run windowless (logon task)
     cmd = [exe, "-m", "uvicorn", "trading_platform.api.server:app", "--host", host, "--port", str(port),
            "--log-level", "info", "--no-access-log"]
     log(f"starting server: {' '.join(cmd)}")
-    return subprocess.Popen(cmd, cwd=ROOT, stdout=out, stderr=err, creationflags=NOWIN)
+    proc = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, creationflags=NOWIN)
+    threading.Thread(target=pump, args=(proc.stdout, ROOT / "server.stdout.log"), daemon=True).start()
+    threading.Thread(target=pump, args=(proc.stderr, ROOT / "server.stderr.log"), daemon=True).start()
+    return proc
 
 
 def kill_tree(pid: int) -> None:

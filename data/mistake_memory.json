@@ -1,76 +1,6 @@
 {
   "losses": [
     {
-      "instrument_id": "SOL-USDT",
-      "direction": "SHORT",
-      "setup": "Sub1m_MicroMomentum",
-      "at": "2026-11-15T19:05:11+00:00",
-      "stopped": true
-    },
-    {
-      "instrument_id": "ADA-USDT",
-      "direction": "SHORT",
-      "setup": "Sub1m_MicroMomentum",
-      "at": "2026-11-15T19:10:01+00:00",
-      "stopped": true
-    },
-    {
-      "instrument_id": "SOL-USDT",
-      "direction": "LONG",
-      "setup": "Sub1m_MicroMomentum",
-      "at": "2026-11-15T20:13:10+00:00",
-      "stopped": true
-    },
-    {
-      "instrument_id": "DOGE-USDT",
-      "direction": "SHORT",
-      "setup": "Sub1m_MicroMomentum",
-      "at": "2026-11-15T20:26:41+00:00",
-      "stopped": true
-    },
-    {
-      "instrument_id": "ADA-USDT",
-      "direction": "SHORT",
-      "setup": "Sub1m_MicroMomentum",
-      "at": "2026-11-15T20:32:37+00:00",
-      "stopped": true
-    },
-    {
-      "instrument_id": "LINK-USDT",
-      "direction": "SHORT",
-      "setup": "Sub1m_MicroMomentum",
-      "at": "2026-11-15T20:34:03+00:00",
-      "stopped": true
-    },
-    {
-      "instrument_id": "SOL-USDT",
-      "direction": "LONG",
-      "setup": "TrendContinuation",
-      "at": "2026-11-15T21:05:16+00:00",
-      "stopped": true
-    },
-    {
-      "instrument_id": "AVAX-USDT",
-      "direction": "SHORT",
-      "setup": "Sub1m_MicroMomentum",
-      "at": "2026-11-15T21:10:33+00:00",
-      "stopped": false
-    },
-    {
-      "instrument_id": "DOGE-USDT",
-      "direction": "SHORT",
-      "setup": "Sub1m_MicroMomentum",
-      "at": "2026-11-15T21:10:56+00:00",
-      "stopped": true
-    },
-    {
-      "instrument_id": "BNB-USDT",
-      "direction": "LONG",
-      "setup": "Sub1m_MicroMomentum",
-      "at": "2026-11-15T21:16:27+00:00",
-      "stopped": false
-    },
-    {
       "instrument_id": "AVAX-USDT",
       "direction": "SHORT",
       "setup": "Sub1m_MicroMomentum",
@@ -1399,6 +1329,76 @@
       "setup": "AI_Vision_5m_Trend",
       "at": "2026-11-30T16:26:39+00:00",
       "stopped": true
+    },
+    {
+      "instrument_id": "ETH-USDT",
+      "direction": "SHORT",
+      "setup": "AI_Vision_5m_Trend",
+      "at": "2026-11-30T20:46:01+00:00",
+      "stopped": false
+    },
+    {
+      "instrument_id": "BTC-USDT",
+      "direction": "SHORT",
+      "setup": "AI_Vision_5m_Trend",
+      "at": "2026-11-30T21:03:16+00:00",
+      "stopped": false
+    },
+    {
+      "instrument_id": "AVAX-USDT",
+      "direction": "SHORT",
+      "setup": "DailyTrend_MA10x50",
+      "at": "2026-12-01T02:20:11+00:00",
+      "stopped": false
+    },
+    {
+      "instrument_id": "BNB-USDT",
+      "direction": "SHORT",
+      "setup": "DailyTrend_MA10x50",
+      "at": "2026-12-01T08:54:28+00:00",
+      "stopped": false
+    },
+    {
+      "instrument_id": "ETH-USDT",
+      "direction": "SHORT",
+      "setup": "AI_Vision_5m_Reversal",
+      "at": "2026-12-02T11:49:12+00:00",
+      "stopped": true
+    },
+    {
+      "instrument_id": "XRP-USDT",
+      "direction": "SHORT",
+      "setup": "AI_Vision_5m_Trend",
+      "at": "2026-12-02T13:20:34+00:00",
+      "stopped": false
+    },
+    {
+      "instrument_id": "LINK-USDT",
+      "direction": "SHORT",
+      "setup": "SniperScalp_OBICVD_Short",
+      "at": "2026-12-02T14:52:57+00:00",
+      "stopped": false
+    },
+    {
+      "instrument_id": "DOGE-USDT",
+      "direction": "SHORT",
+      "setup": "AI_Vision_5m_Reversal",
+      "at": "2026-12-02T15:56:18+00:00",
+      "stopped": false
+    },
+    {
+      "instrument_id": "LINK-USDT",
+      "direction": "SHORT",
+      "setup": "SniperScalp_OBICVD_Short",
+      "at": "2026-12-02T19:16:52+00:00",
+      "stopped": false
+    },
+    {
+      "instrument_id": "HG-COPPER",
+      "direction": "SHORT",
+      "setup": "Pattern_InsideBarBreakdownShort4h",
+      "at": "2026-12-03T01:49:44+00:00",
+      "stopped": true
     }
   ],
   "tag_counts": {
@@ -1475,7 +1475,7 @@
       "FEE_DOMINATED": 2
     },
     "DailyTrend_MA10x50": {
-      "NEVER_WORKED": 2,
+      "NEVER_WORKED": 4,
       "FEE_DOMINATED": 1,
       "REPEATED_LOSING_IDEA": 2,
       "SMALL_KEEP": 1
@@ -1628,8 +1628,8 @@
       "SMALL_KEEP": 1
     },
     "AI_Vision_5m_Trend": {
-      "NEVER_WORKED": 5,
-      "SMALL_KEEP": 3,
+      "NEVER_WORKED": 8,
+      "SMALL_KEEP": 4,
       "REPEATED_LOSING_IDEA": 4,
       "GAVE_BACK_WINNER": 1
     },
@@ -1642,7 +1642,9 @@
     "ChartSignal_4h_EMACrossShort": {
       "NEVER_WORKED": 1
     },
-    "Pattern_InsideBarBreakdownShort4h": {},
+    "Pattern_InsideBarBreakdownShort4h": {
+      "GAVE_BACK_WINNER": 1
+    },
     "ChartSignal_1h_EMACrossLong": {
       "NEVER_WORKED": 1
     },
@@ -1658,7 +1660,17 @@
     "ChartSignal_1h_BBReversionShort": {
       "SMALL_KEEP": 1
     },
-    "AI_Vision_5m_Reversal": {}
+    "AI_Vision_5m_Reversal": {
+      "NEVER_WORKED": 1
+    },
+    "SniperScalp_OBICVD_Short": {
+      "NEVER_WORKED": 2,
+      "REPEATED_LOSING_IDEA": 1
+    },
+    "SniperScalp_OBICVD_Long": {},
+    "PA_NR7_InsideBreakoutLong": {},
+    "PA_NR7_InsideBreakoutShort": {},
+    "Hist5Y_XAU_4h_SqueezeBreakoutTrendWithEma50Long": {}
   },
   "trades_seen": {
     "ChartPattern_DoubleTop": 14,
@@ -1677,7 +1689,7 @@
     "Sub1m_MicroMomentum": 118,
     "OpeningRangeBreakout": 8,
     "TrendContinuation": 13,
-    "DailyTrend_MA10x50": 10,
+    "DailyTrend_MA10x50": 13,
     "Pattern_DeadCatBounceFadeShort": 30,
     "Pattern_MatHoldBearBreakdown": 6,
     "Pattern_EngulfingHighVolShort": 18,
@@ -1709,17 +1721,22 @@
     "AI_Vision_15m": 22,
     "FluxLiquiditySweepShort": 1,
     "ChartSignal_15m_BBReversionShort": 1,
-    "AI_Vision_5m_Trend": 24,
+    "AI_Vision_5m_Trend": 33,
     "ChartSignal_15m_EngulfingShort": 1,
     "LiquiditySweepReversalLong": 1,
     "ChartSignal_1h_EngulfingShort": 2,
     "ChartSignal_15m_EMACrossShort": 5,
     "ChartSignal_4h_EMACrossShort": 1,
-    "Pattern_InsideBarBreakdownShort4h": 1,
+    "Pattern_InsideBarBreakdownShort4h": 24,
     "ChartSignal_1h_EMACrossLong": 1,
     "ChartSignal_4h_EMACrossLong": 3,
     "ChartSignal_1h_BBReversionLong": 1,
     "ChartSignal_1h_BBReversionShort": 1,
-    "AI_Vision_5m_Reversal": 2
+    "AI_Vision_5m_Reversal": 4,
+    "SniperScalp_OBICVD_Short": 6,
+    "SniperScalp_OBICVD_Long": 3,
+    "PA_NR7_InsideBreakoutLong": 1,
+    "PA_NR7_InsideBreakoutShort": 2,
+    "Hist5Y_XAU_4h_SqueezeBreakoutTrendWithEma50Long": 1
   }
 }

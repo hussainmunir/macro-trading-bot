@@ -382,6 +382,12 @@ def evaluate_ai_trade_gate(
         if pk and pm:
             parallel_endpoints.append((lbl_p, pm, pk, pkt_base))
 
+    xk_key = os.getenv("XKIRO_API_KEY", "").strip()
+    xk_base = os.getenv("XKIRO_BASE_URL", "https://api.xkiro.com").strip()
+    if xk_key:
+        for xm in [x.strip() for x in os.getenv("XKIRO_TRADE_MODELS", "qwen/qwen3.8-max:free,cohere/command-a").split(",") if x.strip()]:
+            parallel_endpoints.append((f"xkiro:{xm}", xm, xk_key, xk_base))
+
     # Claude credit saver: Claude never joins the routine ensemble; it is a last-resort fallback only.
 
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
@@ -598,6 +604,12 @@ def evaluate_claude_research_debate(
         pm = os.getenv(m_env, m_def).strip()
         if pk and pm:
             parallel_endpoints.append((lbl_p, pm, pk, pkt_base))
+
+    xk_key = os.getenv("XKIRO_API_KEY", "").strip()
+    xk_base = os.getenv("XKIRO_BASE_URL", "https://api.xkiro.com").strip()
+    if xk_key:
+        for xm in [x.strip() for x in os.getenv("XKIRO_TRADE_MODELS", "qwen/qwen3.8-max:free,cohere/command-a").split(",") if x.strip()]:
+            parallel_endpoints.append((f"xkiro:{xm}", xm, xk_key, xk_base))
 
     # Claude credit saver: Claude never joins the routine debate ensemble.
 

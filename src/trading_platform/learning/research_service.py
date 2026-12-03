@@ -377,6 +377,13 @@ class ResearchService:
             prediction_audit.write(prediction_audit.audit(trades), self.policy_path.parent / "prediction_audit.json")
         except Exception as exc:  # noqa: BLE001
             logger.error(f"[ResearchService] prediction audit failed: {exc}")
+        try:  # retrain the learned win model (walk-forward validated) on the same ledger
+            from trading_platform.learning import win_model
+
+            if self.policy_path.parent.resolve() == win_model.DEFAULT_PATH.parent.resolve():
+                win_model.write(win_model.train(trades))
+        except Exception as exc:  # noqa: BLE001
+            logger.error(f"[ResearchService] win model training failed: {exc}")
 
     async def background_loop(self) -> None:
         """Run forever: sleep until the next run is due, run once, repeat. Never raises."""

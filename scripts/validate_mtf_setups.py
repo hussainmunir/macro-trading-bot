@@ -33,6 +33,7 @@ from trading_platform.agents.mtf_pattern_strategy import evaluate_mtf_pattern_si
 from trading_platform.execution import trade_rules  # noqa: E402
 
 OUT_JSON = REPO_ROOT / "data" / "research" / "setup_validation_mtf.json"
+OUT_TRADES_JSON = REPO_ROOT / "data" / "research" / "setup_validation_mtf_trades.json"
 ROUND_TRIP_COST = 0.0026
 DAYS = {"15m": 180, "1h": 200, "4h": 420, "1d": 700}
 WINDOW = {"15m": 240, "1h": 250, "4h": 260, "1d": 260}
@@ -147,6 +148,8 @@ def main() -> None:
            "by_setup": out}
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+    OUT_TRADES_JSON.write_text(json.dumps({"generated_at": doc["generated_at"], "total_trades": len(all_trades),
+                                           "trades": all_trades}), encoding="utf-8")
     print(f"wrote {OUT_JSON} ({len(all_trades)} trades, {time.time() - t0:.0f}s)")
 
 

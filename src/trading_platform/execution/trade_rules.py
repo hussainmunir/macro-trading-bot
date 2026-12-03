@@ -58,6 +58,39 @@ def stop_overshoot_r(direction: str, stop: float, fill: float, initial_risk: flo
     return max(0.0, beyond / initial_risk)
 
 
+# Trading-ebook rules (Dec 3 2026), kept only where the live ledger agreed:
+#  * "Maximum two losing trades in a day, then stop" (XAUUSD playbook / gold risk blueprint). Ledger replay of
+#    20 days: the trades taken after the 2nd daily loss summed -$125 of the -$140 total; it hurt on 1 day of 18.
+#  * "After 16:00 UTC: stop. Late-session moves are thin" (playbook, ICT killzones). Ledger: entries 16-24 UTC
+#    won 24% / 37% of the time in each half of the history, the worst session in both.
+# NOT wired into the entry gate: the owner wants the bot to keep trading all day (2026-12-03). Kept for research.
+MAX_DAILY_LOSING_TRADES = 2
+LATE_SESSION_START_UTC = 16
+
+
+def session_and_daily_loss_block(now: Any, closed_trades: Any) -> tuple[str, str] | None:
+    """(code, reason) when an intraday entry is outside the trading window or the day's loss limit is hit."""
+    if now.hour >= LATE_SESSION_START_UTC:
+        return "LATE_SESSION", f"No new intraday entries after {LATE_SESSION_START_UTC}:00 UTC (thin late session)."
+    today = now.strftime("%Y-%m-%d")
+    losses = 0
+    for t in closed_trades or []:
+        if not isinstance(t, dict):
+            continue
+        if not str(t.get("close_time") or "").startswith(today):
+            continue
+        if t.get("lane") == "swing" or str(t.get("setup")) in (MANUAL_SETUP, "ManualOrExecution", "DailyTrend_MA10x50"):
+            continue
+        try:
+            if float(t.get("realized_pnl")) <= 0:
+                losses += 1
+        except (TypeError, ValueError):
+            continue
+    if losses >= MAX_DAILY_LOSING_TRADES:
+        return "DAILY_LOSS_LIMIT", f"{losses} losing intraday trades today (limit {MAX_DAILY_LOSING_TRADES}); resumes 00:00 UTC."
+    return None
+
+
 def stop_touched(direction: str, price: float, stop: float) -> bool:
     if stop <= 0 or price <= 0:
         return False

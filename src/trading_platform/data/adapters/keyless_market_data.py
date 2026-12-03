@@ -222,6 +222,7 @@ def fetch_binance_vision_price(binance_symbol: str) -> NormalizedQuote | None:
 _BINANCE_METAL_SYMBOLS = {
     "XAU-USD": "XAUUSDT",
     "XAG-SILVER": "XAGUSDT",
+    "HG-COPPER": "COPPERUSDT",  # 2026-12-01: gold-api copper drifted up to 0.8% from COMEX HG=F / Binance -> phantom P&L
     "WTI-CRUDE": "CLUSDT",  # WTI crude perp: Yahoo CL=F is ~10 min delayed, so the scanner saw it as stale
 }
 

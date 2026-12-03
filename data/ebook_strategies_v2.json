@@ -1,0 +1,600 @@
+{
+ "generated_at": "2026-12-02T19:57:01.999542+00:00",
+ "symbols": [
+  "BTCUSDT",
+  "ETHUSDT",
+  "SOLUSDT",
+  "BNBUSDT",
+  "XRPUSDT",
+  "PAXGUSDT"
+ ],
+ "costs": {
+  "fee_rt": 0.001,
+  "spread_slippage_rt": "0.06% crypto / 0.10% PAXG",
+  "funding_per_8h": 0.0001
+ },
+ "intraday": {
+  "S1_asian_range_sweep": {
+   "oos": {
+    "n": 271,
+    "win_rate": 0.358,
+    "profit_factor": 0.68,
+    "expectancy_r": -0.256,
+    "net_return_pct": -29.8,
+    "sharpe": -2.05,
+    "sortino": -2.83,
+    "max_dd_pct": 32.5
+   },
+   "per_symbol": {
+    "BTCUSDT": {
+     "n": 49,
+     "win_rate": 0.571,
+     "profit_factor": 1.26,
+     "expectancy_r": 0.148,
+     "net_return_pct": 3.6,
+     "sharpe": 0.6,
+     "sortino": 0.93,
+     "max_dd_pct": 6.5
+    },
+    "ETHUSDT": {
+     "n": 77,
+     "win_rate": 0.247,
+     "profit_factor": 0.41,
+     "expectancy_r": -0.56,
+     "net_return_pct": -19.5,
+     "sharpe": -2.77,
+     "sortino": -3.57,
+     "max_dd_pct": 20.4
+    },
+    "SOLUSDT": {
+     "n": 54,
+     "win_rate": 0.333,
+     "profit_factor": 0.67,
+     "expectancy_r": -0.246,
+     "net_return_pct": -6.5,
+     "sharpe": -1.09,
+     "sortino": -1.52,
+     "max_dd_pct": 7.8
+    },
+    "BNBUSDT": {
+     "n": 37,
+     "win_rate": 0.324,
+     "profit_factor": 0.7,
+     "expectancy_r": -0.256,
+     "net_return_pct": -4.7,
+     "sharpe": -0.94,
+     "sortino": -1.4,
+     "max_dd_pct": 8.0
+    },
+    "XRPUSDT": {
+     "n": 36,
+     "win_rate": 0.333,
+     "profit_factor": 0.73,
+     "expectancy_r": -0.205,
+     "net_return_pct": -3.7,
+     "sharpe": -0.71,
+     "sortino": -1.05,
+     "max_dd_pct": 5.3
+    },
+    "PAXGUSDT": {
+     "n": 18,
+     "win_rate": 0.444,
+     "profit_factor": 0.78,
+     "expectancy_r": -0.188,
+     "net_return_pct": -1.7,
+     "sharpe": -0.55,
+     "sortino": -0.79,
+     "max_dd_pct": 4.2
+    }
+   },
+   "params_chosen": [
+    "2R/0.3%",
+    "2R/0.6%",
+    "2R/0.9%",
+    "3R/0.3%",
+    "3R/0.6%",
+    "3R/0.9%",
+    "natural/0.3%",
+    "natural/0.6%",
+    "natural/0.9%"
+   ]
+  },
+  "S2_failed_prior_day_breakout": {
+   "oos": {
+    "n": 370,
+    "win_rate": 0.37,
+    "profit_factor": 0.65,
+    "expectancy_r": -0.243,
+    "net_return_pct": -36.6,
+    "sharpe": -2.68,
+    "sortino": -3.55,
+    "max_dd_pct": 38.4
+   },
+   "per_symbol": {
+    "BTCUSDT": {
+     "n": 45,
+     "win_rate": 0.356,
+     "profit_factor": 0.5,
+     "expectancy_r": -0.35,
+     "net_return_pct": -7.6,
+     "sharpe": -1.67,
+     "sortino": -2.1,
+     "max_dd_pct": 8.2
+    },
+    "ETHUSDT": {
+     "n": 60,
+     "win_rate": 0.367,
+     "profit_factor": 0.57,
+     "expectancy_r": -0.303,
+     "net_return_pct": -8.8,
+     "sharpe": -1.6,
+     "sortino": -2.04,
+     "max_dd_pct": 9.9
+    },
+    "SOLUSDT": {
+     "n": 79,
+     "win_rate": 0.38,
+     "profit_factor": 0.9,
+     "expectancy_r": -0.062,
+     "net_return_pct": -2.6,
+     "sharpe": -0.32,
+     "sortino": -0.52,
+     "max_dd_pct": 5.2
+    },
+    "BNBUSDT": {
+     "n": 37,
+     "win_rate": 0.432,
+     "profit_factor": 0.77,
+     "expectancy_r": -0.141,
+     "net_return_pct": -2.6,
+     "sharpe": -0.58,
+     "sortino": -0.85,
+     "max_dd_pct": 3.9
+    },
+    "XRPUSDT": {
+     "n": 63,
+     "win_rate": 0.397,
+     "profit_factor": 0.89,
+     "expectancy_r": -0.069,
+     "net_return_pct": -2.3,
+     "sharpe": -0.33,
+     "sortino": -0.52,
+     "max_dd_pct": 6.6
+    },
+    "PAXGUSDT": {
+     "n": 86,
+     "win_rate": 0.326,
+     "profit_factor": 0.41,
+     "expectancy_r": -0.482,
+     "net_return_pct": -18.8,
+     "sharpe": -2.86,
+     "sortino": -3.33,
+     "max_dd_pct": 19.7
+    }
+   },
+   "params_chosen": [
+    "2R/0.3%",
+    "2R/0.6%",
+    "2R/0.9%",
+    "3R/0.3%",
+    "3R/0.9%",
+    "natural/0.6%",
+    "natural/0.9%"
+   ]
+  },
+  "S3_turtle_soup": {
+   "oos": {
+    "n": 786,
+    "win_rate": 0.302,
+    "profit_factor": 0.77,
+    "expectancy_r": -0.183,
+    "net_return_pct": -52.4,
+    "sharpe": -2.25,
+    "sortino": -3.18,
+    "max_dd_pct": 56.7
+   },
+   "per_symbol": {
+    "BTCUSDT": {
+     "n": 68,
+     "win_rate": 0.426,
+     "profit_factor": 0.98,
+     "expectancy_r": -0.012,
+     "net_return_pct": -0.6,
+     "sharpe": -0.06,
+     "sortino": -0.1,
+     "max_dd_pct": 5.1
+    },
+    "ETHUSDT": {
+     "n": 162,
+     "win_rate": 0.296,
+     "profit_factor": 0.78,
+     "expectancy_r": -0.171,
+     "net_return_pct": -13.3,
+     "sharpe": -1.17,
+     "sortino": -1.75,
+     "max_dd_pct": 19.4
+    },
+    "SOLUSDT": {
+     "n": 175,
+     "win_rate": 0.314,
+     "profit_factor": 0.9,
+     "expectancy_r": -0.074,
+     "net_return_pct": -6.8,
+     "sharpe": -0.49,
+     "sortino": -0.8,
+     "max_dd_pct": 15.6
+    },
+    "BNBUSDT": {
+     "n": 69,
+     "win_rate": 0.319,
+     "profit_factor": 0.66,
+     "expectancy_r": -0.26,
+     "net_return_pct": -8.7,
+     "sharpe": -1.47,
+     "sortino": -1.96,
+     "max_dd_pct": 10.9
+    },
+    "XRPUSDT": {
+     "n": 256,
+     "win_rate": 0.254,
+     "profit_factor": 0.71,
+     "expectancy_r": -0.262,
+     "net_return_pct": -29.2,
+     "sharpe": -2.04,
+     "sortino": -3.05,
+     "max_dd_pct": 31.5
+    },
+    "PAXGUSDT": {
+     "n": 56,
+     "win_rate": 0.321,
+     "profit_factor": 0.62,
+     "expectancy_r": -0.311,
+     "net_return_pct": -8.5,
+     "sharpe": -1.29,
+     "sortino": -1.76,
+     "max_dd_pct": 11.8
+    }
+   },
+   "params_chosen": [
+    "3R/0.3%",
+    "3R/0.6%",
+    "3R/0.9%",
+    "natural/0.6%",
+    "natural/0.9%"
+   ]
+  },
+  "S4_choch_ote": {
+   "oos": {
+    "n": 839,
+    "win_rate": 0.35,
+    "profit_factor": 0.92,
+    "expectancy_r": -0.065,
+    "net_return_pct": -26.0,
+    "sharpe": -0.77,
+    "sortino": -1.17,
+    "max_dd_pct": 38.4
+   },
+   "per_symbol": {
+    "BTCUSDT": {
+     "n": 23,
+     "win_rate": 0.478,
+     "profit_factor": 1.2,
+     "expectancy_r": 0.113,
+     "net_return_pct": 1.2,
+     "sharpe": 0.3,
+     "sortino": 0.51,
+     "max_dd_pct": 2.8
+    },
+    "ETHUSDT": {
+     "n": 129,
+     "win_rate": 0.38,
+     "profit_factor": 1.19,
+     "expectancy_r": 0.129,
+     "net_return_pct": 8.1,
+     "sharpe": 0.67,
+     "sortino": 1.29,
+     "max_dd_pct": 11.2
+    },
+    "SOLUSDT": {
+     "n": 190,
+     "win_rate": 0.337,
+     "profit_factor": 1.14,
+     "expectancy_r": 0.102,
+     "net_return_pct": 9.4,
+     "sharpe": 0.62,
+     "sortino": 1.14,
+     "max_dd_pct": 9.9
+    },
+    "BNBUSDT": {
+     "n": 176,
+     "win_rate": 0.284,
+     "profit_factor": 0.83,
+     "expectancy_r": -0.139,
+     "net_return_pct": -12.1,
+     "sharpe": -0.88,
+     "sortino": -1.36,
+     "max_dd_pct": 16.4
+    },
+    "XRPUSDT": {
+     "n": 135,
+     "win_rate": 0.378,
+     "profit_factor": 0.98,
+     "expectancy_r": -0.01,
+     "net_return_pct": -1.1,
+     "sharpe": -0.07,
+     "sortino": -0.11,
+     "max_dd_pct": 8.4
+    },
+    "PAXGUSDT": {
+     "n": 186,
+     "win_rate": 0.371,
+     "profit_factor": 0.6,
+     "expectancy_r": -0.361,
+     "net_return_pct": -28.9,
+     "sharpe": -2.44,
+     "sortino": -2.86,
+     "max_dd_pct": 31.7
+    }
+   },
+   "params_chosen": [
+    "2R/0.3%",
+    "2R/0.9%",
+    "3R/0.6%",
+    "3R/0.9%",
+    "natural/0.3%"
+   ]
+  },
+  "S5_displacement_fvg_retest": {
+   "oos": {
+    "n": 729,
+    "win_rate": 0.335,
+    "profit_factor": 0.74,
+    "expectancy_r": -0.211,
+    "net_return_pct": -54.6,
+    "sharpe": -2.44,
+    "sortino": -3.14,
+    "max_dd_pct": 57.6
+   },
+   "per_symbol": {
+    "BTCUSDT": {
+     "n": 49,
+     "win_rate": 0.265,
+     "profit_factor": 0.63,
+     "expectancy_r": -0.319,
+     "net_return_pct": -7.6,
+     "sharpe": -1.28,
+     "sortino": -1.74,
+     "max_dd_pct": 7.7
+    },
+    "ETHUSDT": {
+     "n": 52,
+     "win_rate": 0.385,
+     "profit_factor": 1.27,
+     "expectancy_r": 0.187,
+     "net_return_pct": 4.8,
+     "sharpe": 0.58,
+     "sortino": 1.1,
+     "max_dd_pct": 4.3
+    },
+    "SOLUSDT": {
+     "n": 255,
+     "win_rate": 0.349,
+     "profit_factor": 0.72,
+     "expectancy_r": -0.224,
+     "net_return_pct": -25.4,
+     "sharpe": -2.09,
+     "sortino": -2.78,
+     "max_dd_pct": 29.6
+    },
+    "BNBUSDT": {
+     "n": 168,
+     "win_rate": 0.28,
+     "profit_factor": 0.67,
+     "expectancy_r": -0.305,
+     "net_return_pct": -23.0,
+     "sharpe": -1.87,
+     "sortino": -2.44,
+     "max_dd_pct": 26.0
+    },
+    "XRPUSDT": {
+     "n": 160,
+     "win_rate": 0.406,
+     "profit_factor": 0.98,
+     "expectancy_r": -0.012,
+     "net_return_pct": -1.3,
+     "sharpe": -0.1,
+     "sortino": -0.14,
+     "max_dd_pct": 7.4
+    },
+    "PAXGUSDT": {
+     "n": 45,
+     "win_rate": 0.222,
+     "profit_factor": 0.26,
+     "expectancy_r": -0.832,
+     "net_return_pct": -17.2,
+     "sharpe": -4.58,
+     "sortino": -4.8,
+     "max_dd_pct": 17.2
+    }
+   },
+   "params_chosen": [
+    "3R/0.3%",
+    "3R/0.6%",
+    "3R/0.9%",
+    "natural/0.3%",
+    "natural/0.6%",
+    "natural/0.9%"
+   ]
+  },
+  "S6_silver_bullet": {
+   "oos": {
+    "n": 0
+   },
+   "per_symbol": {
+    "BTCUSDT": {
+     "n": 0
+    },
+    "ETHUSDT": {
+     "n": 0
+    },
+    "SOLUSDT": {
+     "n": 0
+    },
+    "BNBUSDT": {
+     "n": 0
+    },
+    "XRPUSDT": {
+     "n": 0
+    },
+    "PAXGUSDT": {
+     "n": 0
+    }
+   },
+   "params_chosen": []
+  },
+  "S7_london_continuation": {
+   "oos": {
+    "n": 111,
+    "win_rate": 0.306,
+    "profit_factor": 0.65,
+    "expectancy_r": -0.336,
+    "net_return_pct": -17.3,
+    "sharpe": -1.9,
+    "sortino": -2.5,
+    "max_dd_pct": 18.5
+   },
+   "per_symbol": {
+    "BTCUSDT": {
+     "n": 5,
+     "win_rate": 0.2,
+     "profit_factor": 0.34,
+     "expectancy_r": -0.746,
+     "net_return_pct": -1.9,
+     "sharpe": -1.94,
+     "sortino": -2.34,
+     "max_dd_pct": 2.8
+    },
+    "ETHUSDT": {
+     "n": 26,
+     "win_rate": 0.423,
+     "profit_factor": 0.86,
+     "expectancy_r": -0.109,
+     "net_return_pct": -1.5,
+     "sharpe": -0.35,
+     "sortino": -0.5,
+     "max_dd_pct": 3.2
+    },
+    "SOLUSDT": {
+     "n": 33,
+     "win_rate": 0.242,
+     "profit_factor": 0.61,
+     "expectancy_r": -0.409,
+     "net_return_pct": -6.7,
+     "sharpe": -1.24,
+     "sortino": -1.81,
+     "max_dd_pct": 7.8
+    },
+    "BNBUSDT": {
+     "n": 14,
+     "win_rate": 0.429,
+     "profit_factor": 1.06,
+     "expectancy_r": 0.044,
+     "net_return_pct": 0.3,
+     "sharpe": 0.11,
+     "sortino": 0.18,
+     "max_dd_pct": 3.5
+    },
+    "XRPUSDT": {
+     "n": 33,
+     "win_rate": 0.242,
+     "profit_factor": 0.49,
+     "expectancy_r": -0.54,
+     "net_return_pct": -8.6,
+     "sharpe": -1.77,
+     "sortino": -2.33,
+     "max_dd_pct": 9.6
+    },
+    "PAXGUSDT": {
+     "n": 0
+    }
+   },
+   "params_chosen": [
+    "2R/0.3%",
+    "3R/0.3%",
+    "natural/0.3%"
+   ]
+  }
+ },
+ "daily": {
+  "B0_bot_sma10_50_long_short": {
+   "in_sample": {
+    "cagr_pct": 2.4,
+    "sharpe": 0.22,
+    "sortino": 0.31,
+    "max_dd_pct": 34.3
+   },
+   "out_of_sample": {
+    "cagr_pct": 15.6,
+    "sharpe": 0.82,
+    "sortino": 1.21,
+    "max_dd_pct": 14.1
+   }
+  },
+  "S8_donchian_ensemble_long_only": {
+   "in_sample": {
+    "cagr_pct": 8.0,
+    "sharpe": 0.96,
+    "sortino": 1.46,
+    "max_dd_pct": 11.2
+   },
+   "out_of_sample": {
+    "cagr_pct": 4.2,
+    "sharpe": 0.48,
+    "sortino": 0.7,
+    "max_dd_pct": 12.0
+   }
+  },
+  "S9_ema_cross_momentum_long_short": {
+   "in_sample": {
+    "cagr_pct": -2.2,
+    "sharpe": -0.06,
+    "sortino": -0.09,
+    "max_dd_pct": 33.3
+   },
+   "out_of_sample": {
+    "cagr_pct": 13.4,
+    "sharpe": 0.78,
+    "sortino": 1.16,
+    "max_dd_pct": 12.3
+   }
+  },
+  "S9b_ema_cross_momentum_long_only": {
+   "in_sample": {
+    "cagr_pct": 3.6,
+    "sharpe": 0.37,
+    "sortino": 0.53,
+    "max_dd_pct": 22.2
+   },
+   "out_of_sample": {
+    "cagr_pct": 8.3,
+    "sharpe": 0.72,
+    "sortino": 1.05,
+    "max_dd_pct": 9.3
+   }
+  },
+  "buy_and_hold_vol_targeted": {
+   "in_sample": {
+    "cagr_pct": 13.0,
+    "sharpe": 0.66,
+    "sortino": 0.94,
+    "max_dd_pct": 36.4
+   },
+   "out_of_sample": {
+    "cagr_pct": -2.4,
+    "sharpe": 0.02,
+    "sortino": 0.03,
+    "max_dd_pct": 37.5
+   }
+  }
+ }
+}

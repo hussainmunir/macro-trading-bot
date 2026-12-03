@@ -29,7 +29,7 @@ def test_monthly_loss_trip_respects_limit_window_and_ack(tmp_path, monkeypatch):
     m.acknowledge()
     assert not m.check_monthly_loss([recent], equity=900) and not ks.is_active()
     m.loss_ack_until = 0
-    assert m.check_monthly_loss([recent], equity=900) and ks.is_active()  # 150/1050 = 14.3%
+    assert m.check_monthly_loss([recent], equity=900) and not ks.is_active()  # 14.3%: warns, never pauses
 
 
 def test_armed_at_ignores_older_losses():
@@ -44,7 +44,7 @@ def test_slippage_direction_and_trip(tmp_path, monkeypatch):
     assert m.check_fill("X", "buy", 100.0, 99.0) < 0 and not ks.is_active()   # better fill
     assert abs(m.check_fill("X", "sell", 100.0, 99.7) - 0.3) < 1e-9 and not ks.is_active()
     m.check_fill("X", "buy", 100.0, 100.8)
-    assert ks.is_active()
+    assert not ks.is_active()  # slippage warns only
 
 
 def test_deduper_blocks_repeat_and_reused_key(tmp_path):
