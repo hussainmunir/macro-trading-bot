@@ -163,6 +163,29 @@
      "output_tokens": 2437
     }
    }
+  },
+  "2026-12-04": {
+   "calls": 27,
+   "denied": 0,
+   "input_tokens": 21396,
+   "output_tokens": 1528,
+   "by_purpose": {
+    "gate_escalation": {
+     "calls": 11,
+     "input_tokens": 10609,
+     "output_tokens": 820
+    },
+    "ask_model": {
+     "calls": 15,
+     "input_tokens": 9943,
+     "output_tokens": 625
+    },
+    "evaluate_ai_trade_gate": {
+     "calls": 1,
+     "input_tokens": 844,
+     "output_tokens": 83
+    }
+   }
   }
  }
 }

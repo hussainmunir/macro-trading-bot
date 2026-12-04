@@ -1,26 +1,5 @@
 [
   {
-    "instrument_id": "ETH-USDT",
-    "setup": "AI_Vision_5m_Trend",
-    "pnl_usd": -0.49,
-    "facts": "NEVER_WORKED: best point only +0.06R: entry timing/direction was wrong from the start",
-    "lesson": "ETH-USDT (AI_Vision_5m_Trend): Never short against active EMA9>EMA21 bullish momentum without immediate price confirmation."
-  },
-  {
-    "instrument_id": "BTC-USDT",
-    "setup": "AI_Vision_5m_Trend",
-    "pnl_usd": -0.42,
-    "facts": "NEVER_WORKED: best point only +0.12R: entry timing/direction was wrong from the start",
-    "lesson": "BTC-USDT (AI_Vision_5m_Trend): Never short against active EMA9>EMA21 bullish momentum without immediate price confirmation."
-  },
-  {
-    "instrument_id": "AVAX-USDT",
-    "setup": "DailyTrend_MA10x50",
-    "pnl_usd": -2.51,
-    "facts": "NEVER_WORKED: best point only +0.05R: entry timing/direction was wrong from the start",
-    "lesson": "AVAX-USDT (DailyTrend_MA10x50): Avoid daily trend shorts when price immediately rallies, indicating wrong direction."
-  },
-  {
     "instrument_id": "BNB-USDT",
     "setup": "DailyTrend_MA10x50",
     "pnl_usd": -1.49,
@@ -96,5 +75,33 @@
     "pnl_usd": -0.94,
     "facts": "NEVER_WORKED: best point only +0.00R: entry timing/direction was wrong from the start",
     "lesson": "BNB-USDT (SniperScalp_OBICVD_Short): Never short against immediate order flow support during bearish trend exhaustion."
+  },
+  {
+    "instrument_id": "HG-COPPER",
+    "setup": "PA_SFP_RSIDivLong",
+    "pnl_usd": -1.06,
+    "facts": "no mechanical mistake found",
+    "lesson": "HG-COPPER (PA_SFP_RSIDivLong): Avoid long entries in mean reversion ranges without strong RSI divergence confirmation."
+  },
+  {
+    "instrument_id": "XAU-USD",
+    "setup": "Hist5Y_XAU_4h_SqueezeBreakoutTrendWithEma50Long",
+    "pnl_usd": -0.9,
+    "facts": "NEVER_WORKED: best point only +0.11R: entry timing/direction was wrong from the start",
+    "lesson": "XAU-USD (Hist5Y_XAU_4h_SqueezeBreakoutTrendWithEma50Long): Avoid squeeze breakouts when price fails to exceed entry by 0.11R."
+  },
+  {
+    "instrument_id": "BNB-USDT",
+    "setup": "PA_NR7_InsideBreakoutShort",
+    "pnl_usd": -1.19,
+    "facts": "STOP_OVERSHOOT: filled 0.30R past the stop; REPEATED_LOSING_IDEA: re-entered BNB-USDT SHORT 464m after a losing SHORT on the same market",
+    "lesson": "BNB-USDT (PA_NR7_InsideBreakoutShort): Avoid re-entering same losing direction immediately after stop-loss hit."
+  },
+  {
+    "instrument_id": "XAG-SILVER",
+    "setup": "PA_NR7_InsideBreakoutShort",
+    "pnl_usd": -0.48,
+    "facts": "NEVER_WORKED: best point only +0.00R: entry timing/direction was wrong from the start",
+    "lesson": "XAG-SILVER (PA_NR7_InsideBreakoutShort): Avoid inside bar breakouts when Kronos forecast opposes direction and CVD shows exhaustion."
   }
 ]

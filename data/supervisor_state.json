@@ -592,7 +592,34 @@
     "b1fc5fa6f17643df8be592d07297b51e",
     "16519cf15e6c4098b7c61025a4480f32",
     "edf233615f4848c99c499c2f405b8a54",
-    "ead7c68ce4d94d61a9c5e9cb2af51bfc"
+    "ead7c68ce4d94d61a9c5e9cb2af51bfc",
+    "6d8ae2a3cb3e4d64a04c45e45e20e762",
+    "352fe265cc0241ddb93e5f6f5a489fe7",
+    "ec6200832dce402fb3375a4c7d9c6ee6",
+    "a702536a3e5c49638c6627269002858e",
+    "f54d913ac5f14dad8a586a5cf8c63890",
+    "018bdee402824df3b1bb30d5d11c7645",
+    "6093ae5eada047c79986e624a5bafe6b",
+    "6558fefaa1544346be122e0301c07c24",
+    "4ac81b9a880a4610b262ec99f46302f0",
+    "94744e388e334cb395385ea7fbc41a40",
+    "446147ca140c4d7eb617ad7db0120f3f",
+    "4802b95a32ce47d3b41ba7562027b117",
+    "0086858bf66d4d9eb1cff7012b2cbd12",
+    "444f45484b884a3aad7caa3a5991c08f",
+    "4a3ab85b45094f228cf79e975a497c1e",
+    "886473897bb940a186b395c4f20f754c",
+    "2e14b5a7d9d34e628589d4ef694c3f0d",
+    "f20a3d6fd227484b8a429ff4e74b9582",
+    "21b643ace66044208dabcb668fbbeaf8",
+    "0a228c16e74d4c1d918d9a9612a8886e",
+    "d350229f9074440388e01a202ac9e98a",
+    "5729af070b6846aa803104f615c1bd8a",
+    "ed64f4b9b28543a2952add503b6ec421",
+    "8e9a7330bec24c2195434c2a235f7f2f",
+    "6f4904baf67d410fa5a090295a881317",
+    "b35d603bded94d4c866bfcbdcf08c97e",
+    "6b651eda659e4765b81c3e8b3c84c3fe"
   ],
   "stats": {
     "setup::ChartPattern_DoubleTop::DAY_TRADE_MOMENTUM": {
@@ -609,12 +636,12 @@
       "last_trade_at": "2026-11-12T23:41:56.126037+00:00"
     },
     "instrument::AVAX-USDT": {
-      "n": 7,
-      "wins": 6,
-      "sum_r": 0.5952000000000001,
-      "sum_r2": 0.8204464199999998,
-      "net_pnl": -1.440368,
-      "ewma_r": -0.5257703925390346,
+      "n": 8,
+      "wins": 7,
+      "sum_r": 1.0658,
+      "sum_r2": 1.0419107799999998,
+      "net_pnl": -1.023271,
+      "ewma_r": -0.5030132613222602,
       "last_r": [
         -0.6344,
         0.1149,
@@ -622,40 +649,20 @@
         0.5696,
         0.1063,
         0.1112,
-        0.2026
+        0.2026,
+        0.4706
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T12:09:06.267969+00:00"
+      "last_trade_at": "2026-12-04T05:58:40.516347+00:00"
     },
     "asset_class::crypto_spot": {
-      "n": 519,
-      "wins": 237,
-      "sum_r": -169.70689999999976,
-      "sum_r2": 369.5376480099995,
-      "net_pnl": -117.84869000000002,
-      "ewma_r": 0.01978105545831156,
+      "n": 540,
+      "wins": 257,
+      "sum_r": -161.2816999999998,
+      "sum_r2": 378.2044487699995,
+      "net_pnl": -110.96445999999999,
+      "ewma_r": 0.17705542433504717,
       "last_r": [
-        -1.1918,
-        -0.5249,
-        0.1704,
-        -0.8169,
-        0.5066,
-        0.1092,
-        -0.5517,
-        -0.5449,
-        0.4916,
-        0.125,
-        0.3013,
-        0.415,
-        0.1551,
-        0.5696,
-        0.3215,
-        0.4182,
-        0.1294,
-        0.137,
-        0.2444,
-        0.2327,
-        0.5104,
         0.1908,
         0.1063,
         0.1587,
@@ -684,10 +691,31 @@
         0.4167,
         -0.4488,
         -1.083,
-        -1.1506
+        -1.1506,
+        0.1805,
+        0.5035,
+        0.6952,
+        0.2047,
+        0.1325,
+        0.5455,
+        0.27,
+        0.4706,
+        -1.3675,
+        0.1881,
+        0.3549,
+        0.2404,
+        0.383,
+        0.1926,
+        0.9714,
+        0.9807,
+        0.163,
+        0.3619,
+        0.9671,
+        0.977,
+        1.0101
       ],
-      "consecutive_losses": 3,
-      "last_trade_at": "2026-12-03T21:20:11.129285+00:00"
+      "consecutive_losses": 0,
+      "last_trade_at": "2026-12-04T20:31:50.235748+00:00"
     },
     "setup::ChartPattern_HeadAndShoulders::DAY_TRADE_MOMENTUM": {
       "n": 2,
@@ -704,35 +732,30 @@
       "last_trade_at": "2026-11-13T00:15:46.055570+00:00"
     },
     "instrument::HG-COPPER": {
-      "n": 4,
+      "n": 5,
       "wins": 0,
-      "sum_r": -3.2314,
-      "sum_r2": 3.41709102,
-      "net_pnl": -2.35417,
-      "ewma_r": -1.0369084411832543,
+      "sum_r": -4.5341,
+      "sum_r2": 5.11411831,
+      "net_pnl": -3.4171389999999997,
+      "ewma_r": -1.0429791287765398,
       "last_r": [
         -1.0588,
         -0.0313,
         -1.1058,
-        -1.0355
+        -1.0355,
+        -1.3027
       ],
-      "consecutive_losses": 4,
-      "last_trade_at": "2026-12-03T19:08:53.818646+00:00"
+      "consecutive_losses": 5,
+      "last_trade_at": "2026-12-04T02:35:05.616864+00:00"
     },
     "asset_class::futures": {
-      "n": 65,
-      "wins": 25,
-      "sum_r": -27.999599999999994,
-      "sum_r2": 69.88226824,
-      "net_pnl": -18.242667999999995,
-      "ewma_r": -0.33921562733006894,
+      "n": 71,
+      "wins": 28,
+      "sum_r": -30.339199999999995,
+      "sum_r2": 74.83959533999999,
+      "net_pnl": -20.178574999999995,
+      "ewma_r": -0.34617246084290426,
       "last_r": [
-        -0.0751,
-        -0.0741,
-        -1.7529,
-        -0.7226,
-        0.0964,
-        0.0935,
         0.2657,
         -0.6534,
         -1.3655,
@@ -776,10 +799,16 @@
         0.2411,
         -1.0355,
         0.3369,
-        0.6212
+        0.6212,
+        0.7324,
+        -1.3027,
+        -1.0286,
+        0.4277,
+        -1.2168,
+        0.0484
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T19:16:02.352477+00:00"
+      "last_trade_at": "2026-12-04T15:40:02.191461+00:00"
     },
     "setup::BearishTrendContinuation::DAY_TRADE_MOMENTUM": {
       "n": 2,
@@ -796,12 +825,12 @@
       "last_trade_at": "2026-11-13T00:15:45.972917+00:00"
     },
     "instrument::ADA-USDT": {
-      "n": 8,
-      "wins": 5,
-      "sum_r": 0.9007000000000002,
-      "sum_r2": 1.15876079,
-      "net_pnl": 0.7565090000000001,
-      "ewma_r": 0.27981950170958203,
+      "n": 9,
+      "wins": 6,
+      "sum_r": 1.0933000000000002,
+      "sum_r2": 1.19585555,
+      "net_pnl": 0.929872,
+      "ewma_r": 0.27782740553738583,
       "last_r": [
         0.3141,
         -0.4615,
@@ -810,18 +839,19 @@
         0.4916,
         0.3215,
         0.2076,
-        -0.4488
+        -0.4488,
+        0.1926
       ],
-      "consecutive_losses": 1,
-      "last_trade_at": "2026-12-03T20:48:43.195133+00:00"
+      "consecutive_losses": 0,
+      "last_trade_at": "2026-12-04T08:22:40.055872+00:00"
     },
     "instrument::ETH-USDT": {
-      "n": 20,
-      "wins": 16,
-      "sum_r": 1.9793999999999996,
-      "sum_r2": 6.56118504,
-      "net_pnl": 0.4447380000000001,
-      "ewma_r": 0.7561637658667999,
+      "n": 21,
+      "wins": 17,
+      "sum_r": 2.3412999999999995,
+      "sum_r2": 6.692156649999999,
+      "net_pnl": 0.7672530000000001,
+      "ewma_r": 0.747158769009169,
       "last_r": [
         1.1451,
         -0.516,
@@ -842,18 +872,19 @@
         0.4904,
         0.718,
         0.0969,
-        0.1537
+        0.1537,
+        0.3619
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T12:09:02.233160+00:00"
+      "last_trade_at": "2026-12-04T20:04:14.034927+00:00"
     },
     "instrument::XRP-USDT": {
-      "n": 8,
-      "wins": 6,
-      "sum_r": 0.7155,
-      "sum_r2": 2.5506778900000002,
-      "net_pnl": 0.2124149999999999,
-      "ewma_r": -0.8828538526050169,
+      "n": 10,
+      "wins": 8,
+      "sum_r": 1.875,
+      "sum_r2": 3.5296774600000003,
+      "net_pnl": 1.230959,
+      "ewma_r": -0.8166006976099589,
       "last_r": [
         -1.0825,
         0.4976,
@@ -862,10 +893,12 @@
         0.415,
         0.2327,
         0.1155,
-        0.3698
+        0.3698,
+        0.1881,
+        0.9714
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T12:28:24.580921+00:00"
+      "last_trade_at": "2026-12-04T17:30:50.057383+00:00"
     },
     "setup::TSMomentumVolScaledLong::BULLISH_TREND": {
       "n": 1,
@@ -907,21 +940,22 @@
       "last_trade_at": "2026-11-14T14:02:13.733404+00:00"
     },
     "instrument::NEAR-USDT": {
-      "n": 5,
-      "wins": 4,
-      "sum_r": 0.36909999999999993,
-      "sum_r2": 0.40350545000000004,
-      "net_pnl": 0.318265,
-      "ewma_r": 0.31714589538429094,
+      "n": 6,
+      "wins": 5,
+      "sum_r": 0.5320999999999999,
+      "sum_r2": 0.43007445000000005,
+      "net_pnl": 0.44855100000000003,
+      "ewma_r": 0.31362519826798235,
       "last_r": [
         0.347,
         0.0611,
         -0.4428,
         0.1722,
-        0.2316
+        0.2316,
+        0.163
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-11-29T14:18:31.427673+00:00"
+      "last_trade_at": "2026-12-04T19:11:27.075016+00:00"
     },
     "setup::ChartPattern_BearFlag::BEARISH_TREND": {
       "n": 2,
@@ -938,40 +972,38 @@
       "last_trade_at": "2026-11-14T22:10:52.244450+00:00"
     },
     "instrument::DOGE-USDT": {
-      "n": 7,
-      "wins": 5,
-      "sum_r": -0.9358,
-      "sum_r2": 1.5839182799999998,
-      "net_pnl": -0.776367,
-      "ewma_r": 0.06981836224843117,
+      "n": 2,
+      "wins": 2,
+      "sum_r": 1.3931,
+      "sum_r2": 1.16699101,
+      "net_pnl": 1.309329,
+      "ewma_r": 0.3973229837948844,
       "last_r": [
-        0.1068,
-        -0.5517,
-        0.137,
-        0.1587,
-        0.0875,
-        0.2089,
-        -1.083
+        0.383,
+        1.0101
       ],
-      "consecutive_losses": 1,
-      "last_trade_at": "2026-12-03T21:19:29.426811+00:00"
+      "consecutive_losses": 0,
+      "last_trade_at": "2026-12-04T20:31:50.235748+00:00"
     },
     "instrument::LINK-USDT": {
-      "n": 5,
-      "wins": 3,
-      "sum_r": -0.41780000000000006,
-      "sum_r2": 1.2977572,
-      "net_pnl": -0.19917100000000004,
-      "ewma_r": 0.28318360596877423,
+      "n": 8,
+      "wins": 6,
+      "sum_r": 1.0596999999999999,
+      "sum_r2": 2.36373177,
+      "net_pnl": 1.169222,
+      "ewma_r": 0.2975619017308697,
       "last_r": [
         0.3298,
         0.4415,
         0.1727,
         -0.8169,
-        -0.5449
+        -0.5449,
+        0.27,
+        0.2404,
+        0.9671
       ],
-      "consecutive_losses": 2,
-      "last_trade_at": "2026-12-02T19:16:52.634857+00:00"
+      "consecutive_losses": 0,
+      "last_trade_at": "2026-12-04T20:24:12.580288+00:00"
     },
     "instrument::NVDA-AI": {
       "n": 2,
@@ -1098,12 +1130,12 @@
       "last_trade_at": "2026-11-13T19:15:16.900536+00:00"
     },
     "instrument::SOL-USDT": {
-      "n": 15,
-      "wins": 10,
-      "sum_r": 0.5973999999999997,
-      "sum_r2": 5.86691652,
-      "net_pnl": -2.4105390000000004,
-      "ewma_r": -0.8453936328189744,
+      "n": 20,
+      "wins": 15,
+      "sum_r": 3.114,
+      "sum_r2": 7.62496264,
+      "net_pnl": -0.8047040000000003,
+      "ewma_r": -0.6980396485174909,
       "last_r": [
         -1.2201,
         0.0949,
@@ -1119,10 +1151,15 @@
         0.1094,
         0.0809,
         0.1721,
-        0.3554
+        0.3554,
+        0.5035,
+        0.6952,
+        0.2047,
+        0.1325,
+        0.9807
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T19:32:55.347220+00:00"
+      "last_trade_at": "2026-12-04T18:53:19.672627+00:00"
     },
     "setup::TTMSqueezeLong::BULLISH_TREND": {
       "n": 9,
@@ -1186,12 +1223,12 @@
       "last_trade_at": "2026-11-14T13:45:14.944884+00:00"
     },
     "instrument::BTC-USDT": {
-      "n": 10,
-      "wins": 9,
-      "sum_r": 1.9802000000000002,
-      "sum_r2": 1.1399702,
-      "net_pnl": 1.7551560000000002,
-      "ewma_r": 0.42925353600679117,
+      "n": 13,
+      "wins": 12,
+      "sum_r": 3.4926,
+      "sum_r2": 2.25303346,
+      "net_pnl": 3.045004,
+      "ewma_r": 0.43467966377085426,
       "last_r": [
         0.488,
         0.0636,
@@ -1202,10 +1239,13 @@
         0.215,
         0.2469,
         0.1937,
-        0.4167
+        0.4167,
+        0.1805,
+        0.3549,
+        0.977
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T20:44:22.960500+00:00"
+      "last_trade_at": "2026-12-04T20:29:38.960187+00:00"
     },
     "setup::ChartPattern_HeadAndShoulders::MEAN_REVERSION_RANGE": {
       "n": 1,
@@ -1237,12 +1277,12 @@
       "last_trade_at": "2026-11-14T11:53:07.847757+00:00"
     },
     "instrument::BNB-USDT": {
-      "n": 9,
+      "n": 10,
       "wins": 7,
-      "sum_r": 0.4119999999999999,
-      "sum_r2": 2.22339886,
-      "net_pnl": -1.09583,
-      "ewma_r": 0.27409133633776367,
+      "sum_r": -0.9555,
+      "sum_r2": 4.09345511,
+      "net_pnl": -2.2864060000000004,
+      "ewma_r": 0.23659733839774072,
       "last_r": [
         0.3305,
         0.6382,
@@ -1252,10 +1292,11 @@
         0.1604,
         0.1458,
         0.2585,
-        -1.1506
+        -1.1506,
+        -1.3675
       ],
-      "consecutive_losses": 1,
-      "last_trade_at": "2026-12-03T21:20:11.129285+00:00"
+      "consecutive_losses": 2,
+      "last_trade_at": "2026-12-04T06:40:42.057455+00:00"
     },
     "setup::ManualOrExecution::UNKNOWN": {
       "n": 8,
@@ -1707,12 +1748,12 @@
       "last_trade_at": "2026-11-20T11:48:25.015786+00:00"
     },
     "instrument::XAG-SILVER": {
-      "n": 8,
-      "wins": 6,
-      "sum_r": 0.5778000000000004,
-      "sum_r2": 8.53212764,
-      "net_pnl": 1.6131980000000001,
-      "ewma_r": -1.2684452855509378,
+      "n": 11,
+      "wins": 8,
+      "sum_r": 0.5211000000000003,
+      "sum_r2": 10.73206693,
+      "net_pnl": 1.5995300000000001,
+      "ewma_r": -1.1857748575782876,
       "last_r": [
         -1.5475,
         -1.7685,
@@ -1721,10 +1762,13 @@
         1.1186,
         0.6016,
         0.4496,
-        0.3369
+        0.3369,
+        0.7324,
+        0.4277,
+        -1.2168
       ],
-      "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T19:09:51.857826+00:00"
+      "consecutive_losses": 1,
+      "last_trade_at": "2026-12-04T12:16:44.298778+00:00"
     },
     "setup::Pattern_EngulfingHighVolShort::MEAN_REVERSION_RANGE": {
       "n": 4,
@@ -1774,22 +1818,23 @@
       "last_trade_at": "2026-11-17T08:17:07.442082+00:00"
     },
     "instrument::XAU-USD": {
-      "n": 6,
+      "n": 7,
       "wins": 3,
-      "sum_r": -0.024200000000000027,
-      "sum_r2": 6.8095499,
-      "net_pnl": -0.856903,
-      "ewma_r": -0.22643227902305843,
+      "sum_r": -1.0528,
+      "sum_r2": 7.86756786,
+      "net_pnl": -1.756829,
+      "ewma_r": -0.2447538150912008,
       "last_r": [
         -0.2606,
         -1.1828,
         0.4187,
         1.9482,
         -1.1531,
-        0.2054
+        0.2054,
+        -1.0286
       ],
-      "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T06:44:40.370576+00:00"
+      "consecutive_losses": 1,
+      "last_trade_at": "2026-12-04T04:47:12.875136+00:00"
     },
     "setup::BollingerMeanReversionLong::MEAN_REVERSION_RANGE": {
       "n": 7,
@@ -3177,12 +3222,12 @@
       "last_trade_at": "2026-11-29T07:30:29.651736+00:00"
     },
     "setup::Pattern_InsideBarBreakdownShort4h::BEARISH_TREND": {
-      "n": 27,
-      "wins": 26,
-      "sum_r": 2.9259,
-      "sum_r2": 1.8519035499999998,
-      "net_pnl": 2.5869090000000003,
-      "ewma_r": -0.5231443157206772,
+      "n": 31,
+      "wins": 30,
+      "sum_r": 6.8515,
+      "sum_r2": 5.7056349299999995,
+      "net_pnl": 6.168936,
+      "ewma_r": -0.3902945477596713,
       "last_r": [
         -1.0825,
         0.1149,
@@ -3210,18 +3255,22 @@
         0.1458,
         0.1721,
         0.2089,
-        0.2026
+        0.2026,
+        0.9714,
+        0.9671,
+        0.977,
+        1.0101
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T12:09:06.267969+00:00"
+      "last_trade_at": "2026-12-04T20:31:50.235748+00:00"
     },
     "setup_all::Pattern_InsideBarBreakdownShort4h": {
-      "n": 23,
-      "wins": 22,
-      "sum_r": 2.4711,
-      "sum_r2": 1.6880682900000004,
-      "net_pnl": 2.1633380000000004,
-      "ewma_r": 0.11477861941678054,
+      "n": 29,
+      "wins": 28,
+      "sum_r": 7.5404,
+      "sum_r2": 6.53014116,
+      "net_pnl": 6.578949,
+      "ewma_r": 0.20954914008849018,
       "last_r": [
         0.1294,
         0.137,
@@ -3245,10 +3294,16 @@
         0.1721,
         0.2089,
         0.2026,
-        -1.0355
+        -1.0355,
+        0.9714,
+        0.9807,
+        0.163,
+        0.9671,
+        0.977,
+        1.0101
       ],
-      "consecutive_losses": 1,
-      "last_trade_at": "2026-12-03T19:08:53.818646+00:00"
+      "consecutive_losses": 0,
+      "last_trade_at": "2026-12-04T20:31:50.235748+00:00"
     },
     "setup::Pattern_MorningStarReversalLong::BEARISH_TREND": {
       "n": 1,
@@ -3481,36 +3536,46 @@
       "last_trade_at": "2026-11-29T22:00:01.806984+00:00"
     },
     "setup::AI_Vision_5m_Reversal::UNKNOWN": {
-      "n": 4,
-      "wins": 2,
-      "sum_r": 0.6233999999999998,
-      "sum_r2": 5.69555306,
-      "net_pnl": -0.40639800000000004,
-      "ewma_r": 0.39394857992840016,
+      "n": 9,
+      "wins": 7,
+      "sum_r": 2.7047999999999996,
+      "sum_r2": 6.78939694,
+      "net_pnl": 0.935735,
+      "ewma_r": 0.39614875841894015,
       "last_r": [
         0.4187,
         1.9482,
         -1.1918,
-        -0.5517
+        -0.5517,
+        0.5035,
+        0.6952,
+        0.2047,
+        0.1325,
+        0.5455
       ],
-      "consecutive_losses": 2,
-      "last_trade_at": "2026-12-02T15:56:18.393358+00:00"
+      "consecutive_losses": 0,
+      "last_trade_at": "2026-12-04T05:16:19.115275+00:00"
     },
     "setup_all::AI_Vision_5m_Reversal": {
-      "n": 4,
-      "wins": 2,
-      "sum_r": 0.6233999999999998,
-      "sum_r2": 5.69555306,
-      "net_pnl": -0.40639800000000004,
-      "ewma_r": 0.39394857992840016,
+      "n": 9,
+      "wins": 7,
+      "sum_r": 2.7047999999999996,
+      "sum_r2": 6.78939694,
+      "net_pnl": 0.935735,
+      "ewma_r": 0.39614875841894015,
       "last_r": [
         0.4187,
         1.9482,
         -1.1918,
-        -0.5517
+        -0.5517,
+        0.5035,
+        0.6952,
+        0.2047,
+        0.1325,
+        0.5455
       ],
-      "consecutive_losses": 2,
-      "last_trade_at": "2026-12-02T15:56:18.393358+00:00"
+      "consecutive_losses": 0,
+      "last_trade_at": "2026-12-04T05:16:19.115275+00:00"
     },
     "setup::Pattern_InsideBarBreakdownShort4h::DAY_TRADE_MOMENTUM": {
       "n": 2,
@@ -3527,12 +3592,12 @@
       "last_trade_at": "2026-12-02T15:40:31.593283+00:00"
     },
     "setup::SniperScalp_OBICVD_Short::BEARISH_TREND": {
-      "n": 12,
-      "wins": 7,
-      "sum_r": -1.2182999999999997,
-      "sum_r2": 4.87718465,
-      "net_pnl": -1.0261560000000003,
-      "ewma_r": -0.648203307947114,
+      "n": 19,
+      "wins": 14,
+      "sum_r": 0.6831,
+      "sum_r2": 5.443648049999999,
+      "net_pnl": 0.6437859999999997,
+      "ewma_r": -0.5105584016334207,
       "last_r": [
         -0.8169,
         0.5066,
@@ -3545,18 +3610,25 @@
         0.4167,
         -0.4488,
         -1.083,
-        -1.1506
+        -1.1506,
+        0.1805,
+        0.1881,
+        0.3549,
+        0.2404,
+        0.383,
+        0.1926,
+        0.3619
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T21:20:11.129285+00:00"
+      "last_trade_at": "2026-12-04T20:04:14.034927+00:00"
     },
     "setup_all::SniperScalp_OBICVD_Short": {
-      "n": 12,
-      "wins": 7,
-      "sum_r": -1.2182999999999997,
-      "sum_r2": 4.87718465,
-      "net_pnl": -1.0261560000000003,
-      "ewma_r": -0.648203307947114,
+      "n": 19,
+      "wins": 14,
+      "sum_r": 0.6831,
+      "sum_r2": 5.443648049999999,
+      "net_pnl": 0.6437859999999997,
+      "ewma_r": -0.5105584016334207,
       "last_r": [
         -0.8169,
         0.5066,
@@ -3569,44 +3641,53 @@
         0.4167,
         -0.4488,
         -1.083,
-        -1.1506
+        -1.1506,
+        0.1805,
+        0.1881,
+        0.3549,
+        0.2404,
+        0.383,
+        0.1926,
+        0.3619
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T21:20:11.129285+00:00"
+      "last_trade_at": "2026-12-04T20:04:14.034927+00:00"
     },
     "setup::SniperScalp_OBICVD_Long::BULLISH_TREND": {
-      "n": 5,
-      "wins": 5,
-      "sum_r": 2.9564000000000004,
-      "sum_r2": 2.13106038,
-      "net_pnl": 1.378574,
-      "ewma_r": 0.46468873626486107,
+      "n": 6,
+      "wins": 6,
+      "sum_r": 3.6888000000000005,
+      "sum_r2": 2.6674701400000003,
+      "net_pnl": 1.640194,
+      "ewma_r": 0.47080326997907956,
       "last_r": [
         0.4497,
         1.1186,
         0.6016,
         0.4496,
-        0.3369
+        0.3369,
+        0.7324
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T19:09:51.857826+00:00"
+      "last_trade_at": "2026-12-04T01:28:54.152987+00:00"
     },
     "setup_all::SniperScalp_OBICVD_Long": {
-      "n": 5,
-      "wins": 5,
-      "sum_r": 2.9564000000000004,
-      "sum_r2": 2.13106038,
-      "net_pnl": 1.378574,
-      "ewma_r": 0.46468873626486107,
+      "n": 6,
+      "wins": 6,
+      "sum_r": 3.6888000000000005,
+      "sum_r2": 2.6674701400000003,
+      "net_pnl": 1.640194,
+      "ewma_r": 0.47080326997907956,
       "last_r": [
         0.4497,
         1.1186,
         0.6016,
         0.4496,
-        0.3369
+        0.3369,
+        0.7324
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T19:09:51.857826+00:00"
+      "last_trade_at": "2026-12-04T01:28:54.152987+00:00"
     },
     "setup::PA_NR7_InsideBreakoutLong::BULLISH_TREND": {
       "n": 1,
@@ -3635,92 +3716,108 @@
       "last_trade_at": "2026-12-02T21:55:46.045481+00:00"
     },
     "instrument::WTI-CRUDE": {
-      "n": 3,
-      "wins": 3,
-      "sum_r": 1.4742,
-      "sum_r2": 0.81844026,
-      "net_pnl": 1.163729,
-      "ewma_r": 0.6038367627281256,
+      "n": 4,
+      "wins": 4,
+      "sum_r": 1.5226,
+      "sum_r2": 0.82078282,
+      "net_pnl": 1.204385,
+      "ewma_r": 0.5911505695346349,
       "last_r": [
         0.6119,
         0.2411,
-        0.6212
+        0.6212,
+        0.0484
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T19:16:02.352477+00:00"
+      "last_trade_at": "2026-12-04T15:40:02.191461+00:00"
     },
     "setup::PA_NR7_InsideBreakoutShort::BEARISH_TREND": {
-      "n": 5,
-      "wins": 5,
-      "sum_r": 1.8801999999999999,
-      "sum_r2": 0.8282616999999999,
-      "net_pnl": 1.5717169999999998,
-      "ewma_r": 0.47891941405338023,
+      "n": 11,
+      "wins": 9,
+      "sum_r": 0.5126000000000002,
+      "sum_r2": 4.6585544,
+      "net_pnl": 0.7936289999999998,
+      "ewma_r": 0.3854028063733186,
       "last_r": [
         0.4916,
         0.3013,
         0.2076,
         0.6212,
-        0.2585
+        0.2585,
+        0.4277,
+        0.27,
+        0.4706,
+        -1.3675,
+        -1.2168,
+        0.0484
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T19:32:59.977720+00:00"
+      "last_trade_at": "2026-12-04T15:40:02.191461+00:00"
     },
     "setup_all::PA_NR7_InsideBreakoutShort": {
-      "n": 5,
-      "wins": 5,
-      "sum_r": 1.8801999999999999,
-      "sum_r2": 0.8282616999999999,
-      "net_pnl": 1.5717169999999998,
-      "ewma_r": 0.47891941405338023,
+      "n": 11,
+      "wins": 9,
+      "sum_r": 0.5126000000000002,
+      "sum_r2": 4.6585544,
+      "net_pnl": 0.7936289999999998,
+      "ewma_r": 0.3854028063733186,
       "last_r": [
         0.4916,
         0.3013,
         0.2076,
         0.6212,
-        0.2585
+        0.2585,
+        0.4277,
+        0.27,
+        0.4706,
+        -1.3675,
+        -1.2168,
+        0.0484
       ],
       "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T19:32:59.977720+00:00"
+      "last_trade_at": "2026-12-04T15:40:02.191461+00:00"
     },
     "setup::Pattern_InsideBarBreakdownShort4h::BULLISH_TREND": {
-      "n": 1,
-      "wins": 0,
-      "sum_r": -1.1058,
-      "sum_r2": 1.2227936399999997,
-      "net_pnl": -0.96777,
-      "ewma_r": -1.1058,
+      "n": 2,
+      "wins": 1,
+      "sum_r": -0.9427999999999999,
+      "sum_r2": 1.2493626399999997,
+      "net_pnl": -0.837484,
+      "ewma_r": -1.076820567949371,
       "last_r": [
-        -1.1058
+        -1.1058,
+        0.163
       ],
-      "consecutive_losses": 1,
-      "last_trade_at": "2026-12-03T01:49:44.827864+00:00"
+      "consecutive_losses": 0,
+      "last_trade_at": "2026-12-04T19:11:27.075016+00:00"
     },
     "setup::Hist5Y_XAU_4h_SqueezeBreakoutTrendWithEma50Long::BULLISH_TREND": {
-      "n": 1,
+      "n": 2,
       "wins": 1,
-      "sum_r": 0.2054,
-      "sum_r2": 0.042189159999999996,
-      "net_pnl": 0.159284,
-      "ewma_r": 0.2054,
+      "sum_r": -0.8231999999999999,
+      "sum_r2": 1.1002071199999999,
+      "net_pnl": -0.740642,
+      "ewma_r": 0.17721540104785943,
       "last_r": [
-        0.2054
+        0.2054,
+        -1.0286
       ],
-      "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T06:44:40.370576+00:00"
+      "consecutive_losses": 1,
+      "last_trade_at": "2026-12-04T04:47:12.875136+00:00"
     },
     "setup_all::Hist5Y_XAU_4h_SqueezeBreakoutTrendWithEma50Long": {
-      "n": 1,
+      "n": 2,
       "wins": 1,
-      "sum_r": 0.2054,
-      "sum_r2": 0.042189159999999996,
-      "net_pnl": 0.159284,
-      "ewma_r": 0.2054,
+      "sum_r": -0.8231999999999999,
+      "sum_r2": 1.1002071199999999,
+      "net_pnl": -0.740642,
+      "ewma_r": 0.17721540104785943,
       "last_r": [
-        0.2054
+        0.2054,
+        -1.0286
       ],
-      "consecutive_losses": 0,
-      "last_trade_at": "2026-12-03T06:44:40.370576+00:00"
+      "consecutive_losses": 1,
+      "last_trade_at": "2026-12-04T04:47:12.875136+00:00"
     },
     "setup::AI_Vision_15m_Trend::UNKNOWN": {
       "n": 1,
@@ -3749,17 +3846,44 @@
       "last_trade_at": "2026-12-03T12:28:24.580921+00:00"
     },
     "setup::Pattern_InsideBarBreakdownShort4h::MEAN_REVERSION_RANGE": {
+      "n": 2,
+      "wins": 1,
+      "sum_r": -0.05480000000000007,
+      "sum_r2": 2.0340327400000002,
+      "net_pnl": -0.24939600000000006,
+      "ewma_r": -0.9894499283571266,
+      "last_r": [
+        -1.0355,
+        0.9807
+      ],
+      "consecutive_losses": 0,
+      "last_trade_at": "2026-12-04T18:53:19.672627+00:00"
+    },
+    "setup::PA_SFP_RSIDivLong::MEAN_REVERSION_RANGE": {
       "n": 1,
       "wins": 0,
-      "sum_r": -1.0355,
-      "sum_r2": 1.0722602500000002,
-      "net_pnl": -0.952694,
-      "ewma_r": -1.0355,
+      "sum_r": -1.3027,
+      "sum_r2": 1.6970272899999999,
+      "net_pnl": -1.062969,
+      "ewma_r": -1.3027,
       "last_r": [
-        -1.0355
+        -1.3027
       ],
       "consecutive_losses": 1,
-      "last_trade_at": "2026-12-03T19:08:53.818646+00:00"
+      "last_trade_at": "2026-12-04T02:35:05.616864+00:00"
+    },
+    "setup_all::PA_SFP_RSIDivLong": {
+      "n": 1,
+      "wins": 0,
+      "sum_r": -1.3027,
+      "sum_r2": 1.6970272899999999,
+      "net_pnl": -1.062969,
+      "ewma_r": -1.3027,
+      "last_r": [
+        -1.3027
+      ],
+      "consecutive_losses": 1,
+      "last_trade_at": "2026-12-04T02:35:05.616864+00:00"
     }
   },
   "gates": {
@@ -3771,19 +3895,11 @@
       "probation_r": []
     },
     "instrument::AVAX-USDT": {
-      "status": "probation",
+      "status": "active",
       "until": null,
-      "reason": "probation_failed",
-      "disable_count": 4,
-      "probation_r": [
-        -0.6344,
-        0.1149,
-        0.125,
-        0.5696,
-        0.1063,
-        0.1112,
-        0.2026
-      ]
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
     },
     "setup::ChartPattern_HeadAndShoulders::DAY_TRADE_MOMENTUM": {
       "status": "active",
@@ -3801,7 +3917,8 @@
         -1.0588,
         -0.0313,
         -1.1058,
-        -1.0355
+        -1.0355,
+        -1.3027
       ]
     },
     "setup::BearishTrendContinuation::DAY_TRADE_MOMENTUM": {
@@ -3865,7 +3982,8 @@
         0.0611,
         -0.4428,
         0.1722,
-        0.2316
+        0.2316,
+        0.163
       ]
     },
     "setup::ChartPattern_BearFlag::BEARISH_TREND": {
@@ -3876,32 +3994,18 @@
       "probation_r": []
     },
     "instrument::DOGE-USDT": {
-      "status": "probation",
-      "until": null,
+      "status": "disabled",
+      "until": "2026-12-07T05:16:19.115477+00:00",
       "reason": "probation_failed",
-      "disable_count": 4,
-      "probation_r": [
-        0.1068,
-        -0.5517,
-        0.137,
-        0.1587,
-        0.0875,
-        0.2089,
-        -1.083
-      ]
+      "disable_count": 5,
+      "probation_r": []
     },
     "instrument::LINK-USDT": {
-      "status": "probation",
+      "status": "active",
       "until": null,
-      "reason": "probation_failed",
-      "disable_count": 4,
-      "probation_r": [
-        0.3298,
-        0.4415,
-        0.1727,
-        -0.8169,
-        -0.5449
-      ]
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
     },
     "instrument::NVDA-AI": {
       "status": "active",
@@ -4141,7 +4245,8 @@
         0.4187,
         1.9482,
         -1.1531,
-        0.2054
+        0.2054,
+        -1.0286
       ]
     },
     "setup::Pattern_MatHoldBearBreakdown::MEAN_REVERSION_RANGE": {
@@ -4792,19 +4897,11 @@
       "probation_r": []
     },
     "setup_all::Pattern_InsideBarBreakdownShort4h": {
-      "status": "probation",
+      "status": "active",
       "until": null,
-      "reason": "negative_expectancy",
-      "disable_count": 1,
-      "probation_r": [
-        0.1537,
-        0.1937,
-        0.1458,
-        0.1721,
-        0.2089,
-        0.2026,
-        -1.0355
-      ]
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
     },
     "setup::Pattern_InsideBarBreakdownShort4h::MEAN_REVERSION_RANGE": {
       "status": "active",
@@ -5374,15 +5471,15 @@
       "probation_r": []
     },
     "setup::SniperScalp_OBICVD_Short::BEARISH_TREND": {
-      "status": "cooldown",
-      "until": "2026-12-03T21:50:11.129406+00:00",
+      "status": "active",
+      "until": null,
       "reason": "loss_streak",
       "disable_count": 0,
       "probation_r": []
     },
     "setup_all::SniperScalp_OBICVD_Short": {
-      "status": "cooldown",
-      "until": "2026-12-03T21:50:11.138490+00:00",
+      "status": "active",
+      "until": null,
       "reason": "loss_streak",
       "disable_count": 0,
       "probation_r": []
@@ -5470,42 +5567,71 @@
       "reason": "",
       "disable_count": 0,
       "probation_r": []
+    },
+    "setup::PA_SFP_RSIDivLong::MEAN_REVERSION_RANGE": {
+      "status": "active",
+      "until": null,
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
+    },
+    "setup_all::PA_SFP_RSIDivLong": {
+      "status": "active",
+      "until": null,
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
+    },
+    "setup::Hist5Y_XAU_4h_Nr7ExpansionTrendWithEma50Long::DAY_TRADE_MOMENTUM": {
+      "status": "active",
+      "until": null,
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
+    },
+    "setup_all::Hist5Y_XAU_4h_Nr7ExpansionTrendWithEma50Long": {
+      "status": "active",
+      "until": null,
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
+    },
+    "setup::Hist5Y_XAU_4h_Nr7ExpansionTrendWithEma50Long::BEARISH_TREND": {
+      "status": "active",
+      "until": null,
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
+    },
+    "setup::Hist5Y_XAU_4h_Nr7ExpansionTrendWithEma50Long::BULLISH_TREND": {
+      "status": "active",
+      "until": null,
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
+    },
+    "setup::Hist5Y_XAU_4h_Donchian10BreakoutTrendNySessionLong::BULLISH_TREND": {
+      "status": "active",
+      "until": null,
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
+    },
+    "setup_all::Hist5Y_XAU_4h_Donchian10BreakoutTrendNySessionLong": {
+      "status": "active",
+      "until": null,
+      "reason": "",
+      "disable_count": 0,
+      "probation_r": []
     }
   },
   "drift_alarms": {},
   "portfolio": {
-    "consecutive_losses": 3,
+    "consecutive_losses": 0,
     "pause_until": "2026-11-24T03:36:17.608653+00:00",
     "equity_peak": 401.93,
-    "drawdown_pct": 0.19173425483516934,
+    "drawdown_pct": 0.18008957684646512,
     "recent_r": [
-      1.1186,
-      -1.1058,
-      0.125,
-      0.3013,
-      0.415,
-      0.1551,
-      0.5696,
-      0.3215,
-      0.2054,
-      0.4182,
-      0.1294,
-      0.137,
-      0.2444,
-      0.2327,
-      0.5104,
-      0.1908,
-      0.1063,
-      0.1587,
-      0.1976,
-      0.215,
-      0.4904,
-      0.1094,
-      0.718,
-      0.1112,
-      0.0969,
-      0.1155,
-      0.0809,
       0.0875,
       0.2469,
       0.6016,
@@ -5528,15 +5654,42 @@
       0.4167,
       -0.4488,
       -1.083,
-      -1.1506
+      -1.1506,
+      0.1805,
+      0.7324,
+      -1.3027,
+      0.5035,
+      0.6952,
+      0.2047,
+      0.1325,
+      -1.0286,
+      0.4277,
+      0.5455,
+      0.27,
+      0.4706,
+      -1.3675,
+      0.1881,
+      0.3549,
+      0.2404,
+      0.383,
+      0.1926,
+      -1.2168,
+      0.0484,
+      0.9714,
+      0.9807,
+      0.163,
+      0.3619,
+      0.9671,
+      0.977,
+      1.0101
     ],
-    "n": 592
+    "n": 619
   },
   "params": {
-    "min_conviction_percent": 64.0559,
+    "min_conviction_percent": 64.6295,
     "risk_per_trade_pct": 1.0,
     "reward_risk_target": 1.8
   },
   "last_tune_n": 579,
-  "last_tune_at": "2026-12-03T12:09:06.033612+00:00"
+  "last_tune_at": "2026-12-04T20:31:50.246980+00:00"
 }

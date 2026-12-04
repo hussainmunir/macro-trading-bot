@@ -14444,6 +14444,573 @@
    },
    "price_path_ok": false,
    "investigated_at": "2026-12-03T20:48:06.174650+00:00"
+  },
+  "6d8ae2a3cb3e4d64a04c45e45e20e762": {
+   "trade_id": "6d8ae2a3cb3e4d64a04c45e45e20e762",
+   "instrument_id": "BTC-USDT",
+   "setup": "SniperScalp_OBICVD_Short",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 00:15:19",
+   "pnl_usd": 0.1559,
+   "r": 0.18051778690916842,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": false,
+    "ema_against": false,
+    "crowded_side": false,
+    "against_order_flow": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T00:17:52.128687+00:00"
+  },
+  "352fe265cc0241ddb93e5f6f5a489fe7": {
+   "trade_id": "352fe265cc0241ddb93e5f6f5a489fe7",
+   "instrument_id": "XAG-SILVER",
+   "setup": "SniperScalp_OBICVD_Long",
+   "direction": "LONG",
+   "close_time": "2026-12-04 01:28:54",
+   "pnl_usd": 0.2616,
+   "r": 0.7324188129899216,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": false,
+    "ema_against": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T01:38:31.031768+00:00"
+  },
+  "356aa82bd2fd475d90a53e48c9afa9f6": {
+   "trade_id": "356aa82bd2fd475d90a53e48c9afa9f6",
+   "instrument_id": "HG-COPPER",
+   "setup": "Pattern_InsideBarBreakdownShort4h",
+   "direction": "SHORT",
+   "close_time": "2026-12-03 01:49:44",
+   "pnl_usd": -0.9678,
+   "r": -1.1057928522295934,
+   "conditions": {
+    "counter_regime": true
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T01:58:40.484789+00:00",
+   "cause": "NOISE",
+   "why": "ordinary loss: stop hit without a clear structural mistake",
+   "evidence": {
+    "peak_r": 0.72
+   },
+   "against_at_entry": [
+    "counter_regime"
+   ],
+   "lesson": "Normal loss. At entry these argued against it: counter regime."
+  },
+  "f54d913ac5f14dad8a586a5cf8c63890": {
+   "trade_id": "f54d913ac5f14dad8a586a5cf8c63890",
+   "instrument_id": "SOL-USDT",
+   "setup": "AI_Vision_5m_Reversal",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 02:38:20",
+   "pnl_usd": 0.2252,
+   "r": 0.6952476818901819,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": true,
+    "ema_against": false,
+    "crowded_side": false,
+    "against_order_flow": true
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T02:39:00.952641+00:00"
+  },
+  "a702536a3e5c49638c6627269002858e": {
+   "trade_id": "a702536a3e5c49638c6627269002858e",
+   "instrument_id": "SOL-USDT",
+   "setup": "AI_Vision_5m_Reversal",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 02:37:58",
+   "pnl_usd": 0.4063,
+   "r": 0.8410599316840908,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": true,
+    "ema_against": false,
+    "crowded_side": false,
+    "against_order_flow": true
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T02:39:00.957263+00:00"
+  },
+  "018bdee402824df3b1bb30d5d11c7645": {
+   "trade_id": "018bdee402824df3b1bb30d5d11c7645",
+   "instrument_id": "SOL-USDT",
+   "setup": "AI_Vision_5m_Reversal",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 02:54:31",
+   "pnl_usd": 0.1644,
+   "r": 0.20472304630383825,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": true,
+    "ema_against": false,
+    "crowded_side": false,
+    "against_order_flow": true
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T02:59:09.266095+00:00"
+  },
+  "6093ae5eada047c79986e624a5bafe6b": {
+   "trade_id": "6093ae5eada047c79986e624a5bafe6b",
+   "instrument_id": "SOL-USDT",
+   "setup": "AI_Vision_5m_Reversal",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 04:20:34",
+   "pnl_usd": 0.1067,
+   "r": 0.13254568238863657,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": true,
+    "ema_against": false,
+    "crowded_side": false,
+    "against_order_flow": true
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T04:29:50.281574+00:00"
+  },
+  "4ac81b9a880a4610b262ec99f46302f0": {
+   "trade_id": "4ac81b9a880a4610b262ec99f46302f0",
+   "instrument_id": "XAG-SILVER",
+   "setup": "PA_NR7_InsideBreakoutShort",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 04:54:30",
+   "pnl_usd": 0.2022,
+   "r": 0.42770467526972705,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": true,
+    "counter_4h_structure": true,
+    "counter_mtf": false,
+    "chasing": false,
+    "fvg_against": false,
+    "ema_against": true
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T04:59:59.054000+00:00"
+  },
+  "94744e388e334cb395385ea7fbc41a40": {
+   "trade_id": "94744e388e334cb395385ea7fbc41a40",
+   "instrument_id": "DOGE-USDT",
+   "setup": "AI_Vision_5m_Reversal",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 05:16:18",
+   "pnl_usd": 0.4396,
+   "r": 0.5454748503528991,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": true,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": false,
+    "ema_against": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T05:20:00.069358+00:00"
+  },
+  "4802b95a32ce47d3b41ba7562027b117": {
+   "trade_id": "4802b95a32ce47d3b41ba7562027b117",
+   "instrument_id": "AVAX-USDT",
+   "setup": "PA_NR7_InsideBreakoutShort",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 05:58:40",
+   "pnl_usd": 0.4171,
+   "r": 0.4705782140238055,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": false,
+    "ema_against": false,
+    "crowded_side": true,
+    "against_order_flow": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T06:00:01.391904+00:00"
+  },
+  "446147ca140c4d7eb617ad7db0120f3f": {
+   "trade_id": "446147ca140c4d7eb617ad7db0120f3f",
+   "instrument_id": "LINK-USDT",
+   "setup": "PA_NR7_InsideBreakoutShort",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 05:55:54",
+   "pnl_usd": 0.23,
+   "r": 0.27000856898029135,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": false,
+    "ema_against": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T06:00:02.362266+00:00"
+  },
+  "444f45484b884a3aad7caa3a5991c08f": {
+   "trade_id": "444f45484b884a3aad7caa3a5991c08f",
+   "instrument_id": "XRP-USDT",
+   "setup": "SniperScalp_OBICVD_Short",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 07:14:58",
+   "pnl_usd": 0.1688,
+   "r": 0.1881004926547627,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": false,
+    "ema_against": false,
+    "crowded_side": false,
+    "against_order_flow": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T07:20:06.882653+00:00"
+  },
+  "886473897bb940a186b395c4f20f754c": {
+   "trade_id": "886473897bb940a186b395c4f20f754c",
+   "instrument_id": "LINK-USDT",
+   "setup": "SniperScalp_OBICVD_Short",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 07:50:35",
+   "pnl_usd": 0.2112,
+   "r": 0.24042715484363084,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": false,
+    "fvg_against": false,
+    "ema_against": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T07:50:57.525923+00:00"
+  },
+  "4a3ab85b45094f228cf79e975a497c1e": {
+   "trade_id": "4a3ab85b45094f228cf79e975a497c1e",
+   "instrument_id": "BTC-USDT",
+   "setup": "SniperScalp_OBICVD_Short",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 07:50:18",
+   "pnl_usd": 0.2981,
+   "r": 0.3548855979619533,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": false,
+    "ema_against": false,
+    "crowded_side": false,
+    "against_order_flow": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T07:50:57.942127+00:00"
+  },
+  "2e14b5a7d9d34e628589d4ef694c3f0d": {
+   "trade_id": "2e14b5a7d9d34e628589d4ef694c3f0d",
+   "instrument_id": "DOGE-USDT",
+   "setup": "SniperScalp_OBICVD_Short",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 07:51:01",
+   "pnl_usd": 0.3401,
+   "r": 0.3830427927927928,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": true,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": false,
+    "fvg_against": false,
+    "ema_against": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T08:01:03.457837+00:00"
+  },
+  "f20a3d6fd227484b8a429ff4e74b9582": {
+   "trade_id": "f20a3d6fd227484b8a429ff4e74b9582",
+   "instrument_id": "ADA-USDT",
+   "setup": "SniperScalp_OBICVD_Short",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 08:22:39",
+   "pnl_usd": 0.1734,
+   "r": 0.19262555555555555,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": false,
+    "fvg_against": false,
+    "ema_against": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T08:31:21.434948+00:00"
+  },
+  "0a228c16e74d4c1d918d9a9612a8886e": {
+   "trade_id": "0a228c16e74d4c1d918d9a9612a8886e",
+   "instrument_id": "WTI-CRUDE",
+   "setup": "PA_NR7_InsideBreakoutShort",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 15:40:01",
+   "pnl_usd": 0.0407,
+   "r": 0.0484,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": false,
+    "ema_against": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T15:47:35.004479+00:00"
+  },
+  "d350229f9074440388e01a202ac9e98a": {
+   "trade_id": "d350229f9074440388e01a202ac9e98a",
+   "instrument_id": "XRP-USDT",
+   "setup": "Pattern_InsideBarBreakdownShort4h",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 17:30:49",
+   "pnl_usd": 0.8498,
+   "r": 0.9714037494284408,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": false,
+    "ema_against": false,
+    "crowded_side": false,
+    "against_order_flow": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T17:37:41.432720+00:00"
+  },
+  "5729af070b6846aa803104f615c1bd8a": {
+   "trade_id": "5729af070b6846aa803104f615c1bd8a",
+   "instrument_id": "SOL-USDT",
+   "setup": "Pattern_InsideBarBreakdownShort4h",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 18:53:19",
+   "pnl_usd": 0.7033,
+   "r": 0.9806846545353134,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": false,
+    "fvg_against": true,
+    "ema_against": false,
+    "crowded_side": false,
+    "against_order_flow": true
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T18:57:45.119874+00:00"
+  },
+  "576cec7395d44a66ae70500427295800": {
+   "trade_id": "576cec7395d44a66ae70500427295800",
+   "instrument_id": "HG-COPPER",
+   "setup": "Pattern_InsideBarBreakdownShort4h",
+   "direction": "SHORT",
+   "close_time": "2026-12-03 19:08:53",
+   "pnl_usd": -0.9527,
+   "r": -1.0355369565217392,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": true,
+    "counter_mtf": true,
+    "chasing": false,
+    "fvg_against": false,
+    "ema_against": true
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T19:11:05.118309+00:00",
+   "cause": "NOISE",
+   "why": "ordinary loss: stop hit without a clear structural mistake",
+   "evidence": {
+    "peak_r": 0.03
+   },
+   "against_at_entry": [
+    "counter_4h_structure",
+    "counter_mtf",
+    "ema_against"
+   ],
+   "lesson": "Normal loss. At entry these argued against it: counter 4h structure, counter mtf, ema against."
+  },
+  "ed64f4b9b28543a2952add503b6ec421": {
+   "trade_id": "ed64f4b9b28543a2952add503b6ec421",
+   "instrument_id": "NEAR-USDT",
+   "setup": "Pattern_InsideBarBreakdownShort4h",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 19:11:26",
+   "pnl_usd": 0.1303,
+   "r": 0.16302052052052055,
+   "conditions": {
+    "counter_regime": true,
+    "counter_1d_structure": true,
+    "counter_4h_structure": true,
+    "counter_mtf": true,
+    "chasing": false,
+    "fvg_against": false,
+    "ema_against": true
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T19:21:12.625919+00:00"
+  },
+  "8e9a7330bec24c2195434c2a235f7f2f": {
+   "trade_id": "8e9a7330bec24c2195434c2a235f7f2f",
+   "instrument_id": "ETH-USDT",
+   "setup": "SniperScalp_OBICVD_Short",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 20:04:13",
+   "pnl_usd": 0.3225,
+   "r": 0.3619311072332355,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": false,
+    "fvg_against": false,
+    "ema_against": false,
+    "crowded_side": false,
+    "against_order_flow": true
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T20:11:18.648182+00:00"
+  },
+  "b35d603bded94d4c866bfcbdcf08c97e": {
+   "trade_id": "b35d603bded94d4c866bfcbdcf08c97e",
+   "instrument_id": "BTC-USDT",
+   "setup": "Pattern_InsideBarBreakdownShort4h",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 20:29:38",
+   "pnl_usd": 0.8359,
+   "r": 0.9770417913971883,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": false,
+    "ema_against": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T20:31:19.933277+00:00"
+  },
+  "6f4904baf67d410fa5a090295a881317": {
+   "trade_id": "6f4904baf67d410fa5a090295a881317",
+   "instrument_id": "LINK-USDT",
+   "setup": "Pattern_InsideBarBreakdownShort4h",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 20:24:12",
+   "pnl_usd": 0.9272,
+   "r": 0.9670779661016948,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": false,
+    "fvg_against": false,
+    "ema_against": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T20:31:20.384313+00:00"
+  },
+  "6b651eda659e4765b81c3e8b3c84c3fe": {
+   "trade_id": "6b651eda659e4765b81c3e8b3c84c3fe",
+   "instrument_id": "DOGE-USDT",
+   "setup": "Pattern_InsideBarBreakdownShort4h",
+   "direction": "SHORT",
+   "close_time": "2026-12-04 20:31:50",
+   "pnl_usd": 0.9692,
+   "r": 1.0100958832725377,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": true,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": false,
+    "fvg_against": false,
+    "ema_against": false
+   },
+   "price_path_ok": false,
+   "investigated_at": "2026-12-04T20:41:20.939053+00:00"
+  },
+  "16519cf15e6c4098b7c61025a4480f32": {
+   "trade_id": "16519cf15e6c4098b7c61025a4480f32",
+   "instrument_id": "ADA-USDT",
+   "setup": "SniperScalp_OBICVD_Short",
+   "direction": "SHORT",
+   "close_time": "2026-12-03 20:48:43",
+   "pnl_usd": -0.3963,
+   "r": -0.44875000000000004,
+   "conditions": {
+    "counter_regime": false,
+    "counter_1d_structure": false,
+    "counter_4h_structure": false,
+    "counter_mtf": false,
+    "chasing": true,
+    "fvg_against": false,
+    "ema_against": false
+   },
+   "price_path_ok": true,
+   "investigated_at": "2026-12-04T20:51:22.429116+00:00",
+   "cause": "WRONG_SIDE",
+   "why": "never went +0.3R in favour, then ran 2.3R against: the read was wrong",
+   "evidence": {
+    "peak_r": 0.13,
+    "target_hit_after_exit": false,
+    "adverse_after_exit_r": -2.28
+   },
+   "against_at_entry": [
+    "chasing"
+   ],
+   "lesson": "The directional read was wrong. At entry these argued against it: chasing."
   }
  },
  "fixes": {
@@ -14470,5 +15037,5 @@
    "why": "Sub1m_MicroMomentum with chasing: 64 trades, -0.73R avg (both halves negative) vs -0.31R without it"
   }
  },
- "updated_at": "2026-12-03T23:02:08.019125+00:00"
+ "updated_at": "2026-12-04T21:11:22.878450+00:00"
 }

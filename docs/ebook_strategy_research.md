@@ -359,3 +359,41 @@ It is tested by `scripts/research_chart_read.py` (6 markets, 730 days of 1h data
 - **Crypto funding**. High 7-day funding preceded weaker 1–3 day returns on 4 of 5 coins in both halves (BTC 3-day correlation −0.13 in both halves). BNB went the other way. It is reported as `crowding_tilt`.
 
 A background job (`analysis_refresh`, every 15 minutes) stores both reads for the main markets. Every entry's prediction snapshot now records `cr_*` and `fr_*` features, so the win model can learn from them once enough trades accumulate.
+
+## 13. Direction study v2 (2026-12-04): book ideas not tested in v1
+
+`scripts/research_direction_v2.py` → `data/research/direction_study_v2.json`. 5 coins, 730 days of 1h data, walk-forward.
+A feature counts as stable only if its IC has the same sign in both halves (each at least 0.015) and agrees on ≥4 of 5 coins.
+
+| Feature (source) | 24h IC halves | Verdict |
+|---|---|---|
+| taker_imb: taker-buy share of 24h volume, z (order flow) | +0.047 / +0.029, 5/5 coins | **stable**, the strongest feature measured so far |
+| donch_ens (Concretum) | +0.007 / +0.051 | positive but unstable |
+| ema_cross (Gbadebo) | +0.012 / +0.042 (72h: stable) | weak |
+| xs_mom (Gbadebo cross-sectional) | ~0 | none, as the paper warns (high correlation) |
+| ichimoku (Binance ebook) | +0.003 / +0.020 | none |
+| vol_confirm (Dow volume confirmation) | −0.041 / +0.062 | flips sign |
+| basis_z (perp premium) | −0.022 / +0.021 | flips sign |
+| funding_z | ~0 at 24h | none at this horizon |
+
+Models (out-of-sample folds, top-20% most confident predictions):
+- 24h: chart read + taker_imb lifts the hit rate from 51.0/53.5% to 52.2/55.4%, but the confident calls still lose on size (−7.5 / −5.6 bp). **No usable direction signal at 24h.**
+- 72h: the v1 chart read's confident calls are positive in both folds (+48 / +27 bp, hit 56.6 / 55.1%). This is the only positive result, and its AUC (0.53 / 0.54) does not beat momentum, so it stays inactive.
+- `struct_1d`, `premium_discount_1d` and `ret_7d` flip sign between halves: they depend on the regime and must not be trusted as fixed rules.
+
+Changes: `flow_tilt` / `taker_imb` were added to the crypto fundamental read and to the entry snapshot (`fr_flow_tilt`), and `against_order_flow` was added as a loss-investigator condition. A fix is applied only if losses under that condition repeat in both halves of the history.
+
+## 14. Gold COT and 2-year yield (2026-12-04)
+
+`scripts/research_gold_cot.py` → `data/research/gold_cot_study.json`. Gold framework p.21–22. Data: CFTC Legacy COMEX gold, used from the Saturday after each report; FRED DGS2, lagged 1 day. Target: PAXG forward 5d and 20d returns, 396 samples, Jun 2021 – Nov 2026.
+
+| Feature | 20d IC by third | Verdict |
+|---|---|---|
+| y2_chg_20d (2-year yield change) | −0.04 / −0.10 / −0.16 (5d also negative in every third) | **stable, as the framework predicts**. Added as `y2_tilt` |
+| real_yield_chg_20d | −0.05 / −0.07 / −0.00 | right sign, too weak |
+| cot_chg_3w (framework's COT factor) | −0.16 / +0.18 / +0.07 | flips sign, rejected |
+| cot_net_oi, cot_net_z_1y | negative in 2021–23, positive after | flips sign, rejected |
+| dollar_chg_20d | +0.10 / −0.10 / −0.15 | flips sign |
+| price_vs_120d | +0.02 / −0.17 / +0.08 | none |
+
+Caveat: 20d windows overlap, so the effective sample is only about 100 independent periods. `y2_tilt` is shown in the gold read and recorded in entry snapshots (`fr_y2_tilt`) for the win model. It does not gate any trades.

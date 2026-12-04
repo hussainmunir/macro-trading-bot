@@ -6426,8 +6426,9 @@ def _loss_fix_for(inst_id: str, setup: str, direction: str, regime: str) -> dict
         cr = _chart_read_cached(inst_id)
         feats = (cr or {}).get("features") if (cr or {}).get("available") else None
         fhit = _fundamental_store.get(inst_id)
-        tilt = (((fhit[1] if fhit else {}) or {}).get("features") or {}).get("crowding_tilt")
-        conds = entry_conditions({"action": direction, "regime": regime}, feats, tilt)
+        ffeats = ((fhit[1] if fhit else {}) or {}).get("features") or {}
+        conds = entry_conditions({"action": direction, "regime": regime}, feats, ffeats.get("crowding_tilt"),
+                                 ffeats.get("flow_tilt"))
         return loss_investigator.fix_for_entry(setup, conds)
     except Exception:  # noqa: BLE001 - never let the investigator break entries
         return {"action": None, "size_mult": 1.0, "stop_mult": 1.0, "reasons": []}

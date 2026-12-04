@@ -195,7 +195,7 @@
     const el = document.createElement('div'); el.className = 'panel'; el.id = 'swing-panel'; el.style.marginBottom = '24px';
     el.innerHTML = `<div class="panel-header"><h2 class="panel-title">Daily trend lane <span class="pc-swing-state" id="swing-state"></span></h2><span class="pc-swing-meta" id="swing-meta"></span></div>
       <div class="pc-swing-evidence" id="swing-evidence"></div><div id="swing-table"><div class="swarm-empty">Waiting for today's daily signals...</div></div>`;
-    const anchor = $('#swarm-panel'); if (anchor && anchor.nextSibling) host.insertBefore(el, anchor.nextSibling); else host.appendChild(el);
+    const anchor = $('#swarm-panel'); if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor.nextSibling); else host.appendChild(el);
     // the panel lives on a hidden tab: load as soon as that tab is opened, then keep it fresh
     $$('.nav-link[data-target="view-agents"]').forEach((b) => b.addEventListener('click', () => setTimeout(loadSwing, 60)));
     loadSwing(); setInterval(loadSwing, 15000);
@@ -222,7 +222,7 @@
     const el = document.createElement('div'); el.className = 'panel'; el.id = 'pred-panel'; el.style.marginBottom = '24px';
     el.innerHTML = `<div class="panel-header"><h2 class="panel-title">Prediction model audit <span class="pc-swing-state" id="pred-state"></span></h2><span class="pc-swing-meta" id="pred-meta"></span></div>
       <div class="pc-swing-evidence" id="pred-note"></div><div id="pred-table"></div>`;
-    const anchor = $('#swing-panel'); if (anchor && anchor.nextSibling) host.insertBefore(el, anchor.nextSibling); else host.appendChild(el);
+    const anchor = $('#swing-panel'); if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor.nextSibling); else host.appendChild(el);
     $$('.nav-link[data-target="view-agents"]').forEach((b) => b.addEventListener('click', () => setTimeout(loadPredAudit, 80)));
     loadPredAudit(); setInterval(loadPredAudit, 60000);
   }

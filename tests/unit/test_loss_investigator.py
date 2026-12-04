@@ -67,3 +67,15 @@ def test_4h_setups_only_trade_validated_markets():
     assert srv._unvalidated_market("Pattern_InsideBarBreakdownShort4h", "HG-COPPER")
     assert not srv._unvalidated_market("Pattern_InsideBarBreakdownShort4h", "BTC-USDT")
     assert not srv._unvalidated_market("SniperScalp_OBICVD_Short", "HG-COPPER")
+
+
+def test_taker_imbalance_and_flow_condition():
+    from trading_platform.features.fundamental_read import taker_imbalance
+    rows = [[0, 0, 0, 0, 0, 0, 0, 100.0, 0, 0, 50.0]] * 800
+    assert taker_imbalance(rows) == 0.0
+    rows = rows[:-24] + [[0, 0, 0, 0, 0, 0, 0, 100.0, 0, 0, 80.0]] * 24 + [[0, 0, 0, 0, 0, 0, 0, 100.0, 0, 0, 49.0]]
+    assert taker_imbalance(rows[:-1]) > 1          # buyers dominated the last 24h
+    assert taker_imbalance(rows[:10]) is None
+    c = li.entry_conditions({"action": "SHORT"}, None, None, 0.8)
+    assert c["against_order_flow"]
+    assert not li.entry_conditions({"action": "LONG"}, None, None, 0.8)["against_order_flow"]

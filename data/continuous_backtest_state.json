@@ -1,8 +1,8 @@
 {
   "enabled": true,
   "interval_seconds": 21600,
-  "last_run_timestamp": 1796334344.7781792,
-  "current_index": 1,
+  "last_run_timestamp": 1796399179.9505653,
+  "current_index": 0,
   "instruments": [
     "BTC-USDT",
     "ETH-USDT",
@@ -12,9 +12,9 @@
   "timeframe": "15m",
   "bars_count": 1000,
   "generations": 3,
-  "total_cycles_completed": 4049,
-  "total_lessons_accumulated": 12220,
-  "last_cycle_summary": "Walk-forward cycle #4049 on BTC-USDT: OOS trades 37, PF 0.68, expectancy $-0.3513, net $-13.0. Promotable: False.",
+  "total_cycles_completed": 4052,
+  "total_lessons_accumulated": 12229,
+  "last_cycle_summary": "Walk-forward cycle #4052 on XAU-USD: OOS trades 33, PF 0.74, expectancy $-0.1723, net $-5.69. Promotable: False.",
   "reports": {
     "BTC-USDT": {
       "at": "2026-12-03T21:45:48.437521+00:00",
@@ -44,16 +44,16 @@
       }
     },
     "ETH-USDT": {
-      "at": "2026-12-03T03:45:27.375897+00:00",
+      "at": "2026-12-04T03:46:00.501595+00:00",
       "oos_metrics": {
-        "trades": 32,
-        "win_rate_pct": 34.4,
-        "profit_factor": 0.58,
-        "expectancy_usd": -0.4473,
-        "net_pnl_usd": -14.31,
-        "fees_usd": 7.7,
-        "max_drawdown_pct": 1.48,
-        "sharpe": -1.33,
+        "trades": 33,
+        "win_rate_pct": 42.4,
+        "profit_factor": 0.78,
+        "expectancy_usd": -0.2181,
+        "net_pnl_usd": -7.2,
+        "fees_usd": 7.92,
+        "max_drawdown_pct": 1.42,
+        "sharpe": -0.64,
         "promotion_rule": "PF>1.15, expectancy>0, trades>=6",
         "folds": 3
       },
@@ -71,16 +71,43 @@
       }
     },
     "SOL-USDT": {
-      "at": "2026-12-03T09:45:32.094625+00:00",
+      "at": "2026-12-04T09:46:19.571653+00:00",
       "oos_metrics": {
-        "trades": 40,
-        "win_rate_pct": 37.5,
-        "profit_factor": 0.65,
-        "expectancy_usd": -0.369,
-        "net_pnl_usd": -14.76,
-        "fees_usd": 9.6,
-        "max_drawdown_pct": 2.84,
-        "sharpe": -1.23,
+        "trades": 33,
+        "win_rate_pct": 93.9,
+        "profit_factor": 67.76,
+        "expectancy_usd": 0.4999,
+        "net_pnl_usd": 16.5,
+        "fees_usd": 7.94,
+        "max_drawdown_pct": 0.01,
+        "sharpe": 15.11,
+        "promotion_rule": "PF>1.15, expectancy>0, trades>=6",
+        "folds": 3
+      },
+      "promotable": true,
+      "best_parameters": {
+        "fast_period": 9,
+        "slow_period": 21,
+        "stop_multiplier": 2.0,
+        "target_multiplier": 4.0,
+        "rsi_threshold": 50.0,
+        "trailing_stop_activation": 1.5,
+        "conviction_hurdle": 2.5,
+        "fee_rate": 0.0008,
+        "slippage_rate": 0.0002
+      }
+    },
+    "XAU-USD": {
+      "at": "2026-12-04T15:46:30.430726+00:00",
+      "oos_metrics": {
+        "trades": 33,
+        "win_rate_pct": 45.5,
+        "profit_factor": 0.74,
+        "expectancy_usd": -0.1723,
+        "net_pnl_usd": -5.69,
+        "fees_usd": 7.92,
+        "max_drawdown_pct": 0.71,
+        "sharpe": -0.78,
         "promotion_rule": "PF>1.15, expectancy>0, trades>=6",
         "folds": 3
       },
@@ -96,38 +123,11 @@
         "fee_rate": 0.0008,
         "slippage_rate": 0.0002
       }
-    },
-    "XAU-USD": {
-      "at": "2026-12-03T15:45:35.974921+00:00",
-      "oos_metrics": {
-        "trades": 33,
-        "win_rate_pct": 48.5,
-        "profit_factor": 0.79,
-        "expectancy_usd": -0.1412,
-        "net_pnl_usd": -4.66,
-        "fees_usd": 7.92,
-        "max_drawdown_pct": 0.89,
-        "sharpe": -0.6,
-        "promotion_rule": "PF>1.15, expectancy>0, trades>=6",
-        "folds": 3
-      },
-      "promotable": false,
-      "best_parameters": {
-        "fast_period": 9,
-        "slow_period": 21,
-        "stop_multiplier": 2.0,
-        "target_multiplier": 4.0,
-        "rsi_threshold": 50.0,
-        "trailing_stop_activation": 1.5,
-        "conviction_hurdle": 2.5,
-        "fee_rate": 0.0008,
-        "slippage_rate": 0.0002
-      }
     }
   },
   "promotion_candidates": {
     "SOL-USDT": {
-      "at": "2026-12-02T09:45:33.204780+00:00",
+      "at": "2026-12-04T09:46:19.576523+00:00",
       "best_parameters": {
         "fast_period": 9,
         "slow_period": 21,

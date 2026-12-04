@@ -1,0 +1,199 @@
+{
+  "generated_at": "2026-12-04T07:39:01.259290+00:00",
+  "samples": 396,
+  "period": [
+    "2021-06-14",
+    "2026-11-10"
+  ],
+  "features": {
+    "cot_chg_3w": {
+      "expected": "+ (framework: rising spec longs confirm)",
+      "5d": {
+        "ic_halves": [
+          -0.1072,
+          0.0214
+        ],
+        "ic_thirds": [
+          -0.0886,
+          -0.0628,
+          0.0317
+        ],
+        "consistent_all_thirds": false
+      },
+      "20d": {
+        "ic_halves": [
+          -0.1463,
+          0.151
+        ],
+        "ic_thirds": [
+          -0.1594,
+          0.176,
+          0.0715
+        ],
+        "consistent_all_thirds": false
+      }
+    },
+    "cot_net_oi": {
+      "expected": "? (crowding vs trend)",
+      "5d": {
+        "ic_halves": [
+          -0.193,
+          0.0262
+        ],
+        "ic_thirds": [
+          -0.1752,
+          0.0225,
+          0.0673
+        ],
+        "consistent_all_thirds": false
+      },
+      "20d": {
+        "ic_halves": [
+          -0.2703,
+          0.0704
+        ],
+        "ic_thirds": [
+          -0.268,
+          0.1098,
+          0.0985
+        ],
+        "consistent_all_thirds": false
+      }
+    },
+    "cot_net_z_1y": {
+      "expected": "- if contrarian / + if trend",
+      "5d": {
+        "ic_halves": [
+          -0.0911,
+          0.0247
+        ],
+        "ic_thirds": [
+          -0.0491,
+          -0.0768,
+          0.0161
+        ],
+        "consistent_all_thirds": false
+      },
+      "20d": {
+        "ic_halves": [
+          -0.14,
+          0.0518
+        ],
+        "ic_thirds": [
+          -0.0914,
+          -0.0501,
+          0.0001
+        ],
+        "consistent_all_thirds": false
+      }
+    },
+    "y2_chg_20d": {
+      "expected": "- (rising yields = headwind)",
+      "5d": {
+        "ic_halves": [
+          -0.0195,
+          -0.0909
+        ],
+        "ic_thirds": [
+          -0.0225,
+          -0.0797,
+          -0.0917
+        ],
+        "consistent_all_thirds": true
+      },
+      "20d": {
+        "ic_halves": [
+          0.0138,
+          -0.1819
+        ],
+        "ic_thirds": [
+          -0.0351,
+          -0.1028,
+          -0.1561
+        ],
+        "consistent_all_thirds": true
+      }
+    },
+    "real_yield_chg_20d": {
+      "expected": "-",
+      "5d": {
+        "ic_halves": [
+          -0.0067,
+          -0.0074
+        ],
+        "ic_thirds": [
+          -0.0231,
+          -0.0243,
+          0.0148
+        ],
+        "consistent_all_thirds": false
+      },
+      "20d": {
+        "ic_halves": [
+          -0.0121,
+          -0.0596
+        ],
+        "ic_thirds": [
+          -0.0542,
+          -0.0684,
+          -0.0035
+        ],
+        "consistent_all_thirds": true
+      }
+    },
+    "dollar_chg_20d": {
+      "expected": "-",
+      "5d": {
+        "ic_halves": [
+          -0.0095,
+          -0.0633
+        ],
+        "ic_thirds": [
+          -0.0224,
+          -0.0068,
+          -0.0752
+        ],
+        "consistent_all_thirds": true
+      },
+      "20d": {
+        "ic_halves": [
+          0.0682,
+          -0.1448
+        ],
+        "ic_thirds": [
+          0.0957,
+          -0.097,
+          -0.1512
+        ],
+        "consistent_all_thirds": false
+      }
+    },
+    "price_vs_120d": {
+      "expected": "+ (framework price factor)",
+      "5d": {
+        "ic_halves": [
+          -0.0054,
+          -0.0209
+        ],
+        "ic_thirds": [
+          0.0297,
+          -0.0731,
+          0.0023
+        ],
+        "consistent_all_thirds": false
+      },
+      "20d": {
+        "ic_halves": [
+          -0.0546,
+          0.031
+        ],
+        "ic_thirds": [
+          0.0204,
+          -0.17,
+          0.0839
+        ],
+        "consistent_all_thirds": false
+      }
+    }
+  }
+}

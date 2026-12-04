@@ -1201,67 +1201,64 @@ function renderTradeHistoryData(data) {
   const countEl = document.getElementById('pnl-trades-count');
 
   window.__winRateWindows = data.win_rate_windows || null;
+  window.__lastTradeHistoryData = data;
+  const _WINDOW_DAYS = { '1d': 1, '3d': 3, '1w': 7, '2w': 14, '1m': 30, 'all': null };
+  const rerender = () => { if (window.__lastTradeHistoryData) renderTradeHistoryData(window.__lastTradeHistoryData); };
   const pnlSel = document.getElementById('pnl-window');
   if (pnlSel && !pnlSel.dataset.bound) {
     pnlSel.dataset.bound = '1';
     try { pnlSel.value = localStorage.getItem('pnl:window') || 'all'; } catch (e) { /* ignore */ }
     pnlSel.addEventListener('change', () => {
       try { localStorage.setItem('pnl:window', pnlSel.value); } catch (e) { /* ignore */ }
-      renderPnlWindow();
+      rerender();
     });
   }
-  function renderPnlWindow() {
-    const w = (window.__winRateWindows || {})[(pnlSel && pnlSel.value) || 'all'];
-    if (!w || !totalPnlEl) return;
-    const pnl = w.net || 0.0;
-    const sign = pnl >= 0 ? '+' : '';
-    totalPnlEl.textContent = `${sign}$${pnl.toFixed(2)}`;
-    totalPnlEl.style.color = pnl >= 0 ? 'var(--accent-emerald)' : 'var(--accent-red)';
-    if (totalPnlSub) {
-      totalPnlSub.textContent = w.trades === 0
-        ? 'No closed trades in window'
-        : `${w.trades} trades (${w.wins}W / ${w.losses}L) · ${pnl >= 0 ? 'Net Positive' : 'Net Drawdown'}`;
-    }
-  }
-  if (window.__winRateWindows) {
-    renderPnlWindow();
-  } else {
+  const activePnlWin = (pnlSel && pnlSel.value) || 'all';
+  const pw = (window.__winRateWindows || {})[activePnlWin];
+  if (pw) {
+    const pnl = pw.net || 0.0;
     if (totalPnlEl) {
-      const pnl = data.total_realized_pnl || 0.0;
-      const sign = pnl >= 0 ? '+' : '';
-      totalPnlEl.textContent = `${sign}$${pnl.toFixed(2)}`;
+      totalPnlEl.textContent = `${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}`;
       totalPnlEl.style.color = pnl >= 0 ? 'var(--accent-emerald)' : 'var(--accent-red)';
     }
     if (totalPnlSub) {
-      totalPnlSub.textContent = (data.total_realized_pnl || 0) >= 0 ? 'Net Positive Alpha' : 'Net Drawdown Guarded';
+      totalPnlSub.textContent = pw.trades === 0
+        ? 'No closed trades in window'
+        : `${pw.trades} trades (${pw.wins}W / ${pw.losses}L) · ${pnl >= 0 ? 'Net Positive' : 'Net Drawdown'}`;
     }
+    if (countEl) countEl.textContent = pw.trades;
+  } else {
+    const pnl = data.total_realized_pnl || 0.0;
+    if (totalPnlEl) {
+      totalPnlEl.textContent = `${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}`;
+      totalPnlEl.style.color = pnl >= 0 ? 'var(--accent-emerald)' : 'var(--accent-red)';
+    }
+    if (totalPnlSub) totalPnlSub.textContent = pnl >= 0 ? 'Net Positive Alpha' : 'Net Drawdown Guarded';
+    if (countEl) countEl.textContent = data.total_trades || 0;
   }
+
   const wrSel = document.getElementById('winrate-window');
   if (wrSel && !wrSel.dataset.bound) {
     wrSel.dataset.bound = '1';
     try { wrSel.value = localStorage.getItem('winrate:window') || 'all'; } catch (e) { /* ignore */ }
     wrSel.addEventListener('change', () => {
       try { localStorage.setItem('winrate:window', wrSel.value); } catch (e) { /* ignore */ }
-      renderWinRateWindow();
+      rerender();
     });
   }
-  function renderWinRateWindow() {
-    const w = (window.__winRateWindows || {})[(wrSel && wrSel.value) || 'all'];
-    if (!w || !winrateEl) return;
-    winrateEl.textContent = `${w.win_rate_pct.toFixed(1)}%`;
-    winrateEl.style.color = w.trades === 0 ? 'var(--text-muted)' : (w.win_rate_pct >= 50 ? 'var(--accent-emerald)' : 'var(--accent-amber)');
-    if (winrateSub) winrateSub.textContent = `${w.wins} Wins / ${w.losses} Losses · net ${w.net >= 0 ? '+' : ''}$${w.net.toFixed(2)}`;
-  }
-  if (window.__winRateWindows) renderWinRateWindow();
-  else {
+  const ww = (window.__winRateWindows || {})[(wrSel && wrSel.value) || 'all'];
+  if (ww) {
+    if (winrateEl) {
+      winrateEl.textContent = `${ww.win_rate_pct.toFixed(1)}%`;
+      winrateEl.style.color = ww.trades === 0 ? 'var(--text-muted)' : (ww.win_rate_pct >= 50 ? 'var(--accent-emerald)' : 'var(--accent-amber)');
+    }
+    if (winrateSub) winrateSub.textContent = `${ww.wins} Wins / ${ww.losses} Losses · net ${ww.net >= 0 ? '+' : ''}$${ww.net.toFixed(2)}`;
+  } else {
     if (winrateEl && data.win_rate_pct !== undefined) {
       winrateEl.textContent = `${data.win_rate_pct.toFixed(1)}%`;
       winrateEl.style.color = data.win_rate_pct >= 50 ? 'var(--accent-emerald)' : 'var(--accent-amber)';
     }
     if (winrateSub) winrateSub.textContent = `${data.winning_trades || 0} Wins / ${data.losing_trades || 0} Losses`;
-  }
-  if (countEl) {
-    countEl.textContent = data.total_trades || 0;
   }
 
   // Trades PnL Table (in Tab 2) and Quick Overview Table (in Tab 1)
@@ -1269,35 +1266,49 @@ function renderTradeHistoryData(data) {
   const overviewTbody = document.getElementById('trades-pnl-overview-body');
   if (!tbody && !overviewTbody) return;
 
-  const trades = data.trades || [];
-  if (trades.length === 0) {
-    const emptyRow = '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:18px;">No completed round-trip trades yet.</td></tr>';
-    if (tbody) tbody.innerHTML = emptyRow;
-    if (overviewTbody) overviewTbody.innerHTML = emptyRow;
-    return;
-  }
+  // server sends local 12-hr time "YYYY-MM-DD hh:mm:ss AM"; Date.parse can't read the AM/PM form
+  const parseLocal = (raw) => {
+    const m = String(raw || '').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2}):(\d{2})\s*(AM|PM)?/i);
+    if (!m) return NaN;
+    let h = +m[4];
+    if (m[7]) h = (h % 12) + (m[7].toUpperCase() === 'PM' ? 12 : 0);
+    return new Date(+m[1], +m[2] - 1, +m[3], h, +m[5], +m[6]).getTime();
+  };
+  const allTrades = data.trades || [];
+  const winDays = _WINDOW_DAYS[activePnlWin];
+  const nowMs = Date.now();
+  const trades = winDays == null ? allTrades : allTrades.filter((t) => {
+    const ms = parseLocal(t.close_time || t.open_time || t.time);
+    return !Number.isNaN(ms) && (nowMs - ms) <= winDays * 86400 * 1000;
+  });
+      if (trades.length === 0) {
+        const emptyRow = '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:18px;">No completed round-trip trades yet.</td></tr>';
+        if (tbody) tbody.innerHTML = emptyRow;
+        if (overviewTbody) overviewTbody.innerHTML = emptyRow;
+        return;
+      }
 
-  if (tbody) tbody.innerHTML = '';
-  if (overviewTbody) overviewTbody.innerHTML = '';
+      if (tbody) tbody.innerHTML = '';
+      if (overviewTbody) overviewTbody.innerHTML = '';
 
-  trades.forEach((t, idx) => {
-    const isWin = (t.realized_pnl || 0) >= 0;
-    const sign = isWin ? '+' : '';
-    const entryP = t.entry_price || 0.0;
-    const exitP = t.exit_price || 0.0;
-    const fmtEntryPrice = entryP < 5.0 ? `$${entryP.toFixed(4)}` : `$${entryP.toFixed(2)}`;
-    const fmtExitPrice = exitP < 5.0 ? `$${exitP.toFixed(4)}` : `$${exitP.toFixed(2)}`;
-    const qty = t.quantity || 0.0;
-    const fmtQty = qty < 0.01 ? qty.toFixed(6) : (qty < 1.0 ? qty.toFixed(4) : qty.toFixed(2));
-    const rawOpenTime = t.open_time || t.time || '--:--:--';
-    const rawCloseTime = t.close_time || t.time || '--:--:--';
-    const openTime = formatLocal12Hour(rawOpenTime);
-    const closeTime = formatLocal12Hour(rawCloseTime);
-    const exitReason = (t.trigger || t.status || 'CLOSED') + (t.legacy ? ' · legacy' : '');
+      trades.forEach((t, idx) => {
+        const isWin = (t.realized_pnl || 0) >= 0;
+        const sign = isWin ? '+' : '';
+        const entryP = t.entry_price || 0.0;
+        const exitP = t.exit_price || 0.0;
+        const fmtEntryPrice = entryP < 5.0 ? `$${entryP.toFixed(4)}` : `$${entryP.toFixed(2)}`;
+        const fmtExitPrice = exitP < 5.0 ? `$${exitP.toFixed(4)}` : `$${exitP.toFixed(2)}`;
+        const qty = t.quantity || 0.0;
+        const fmtQty = qty < 0.01 ? qty.toFixed(6) : (qty < 1.0 ? qty.toFixed(4) : qty.toFixed(2));
+        const rawOpenTime = t.open_time || t.time || '--:--:--';
+        const rawCloseTime = t.close_time || t.time || '--:--:--';
+        const openTime = formatLocal12Hour(rawOpenTime);
+        const closeTime = formatLocal12Hour(rawCloseTime);
+        const exitReason = (t.trigger || t.status || 'CLOSED') + (t.legacy ? ' · legacy' : '');
 
-    const buildRow = () => {
-      const row = document.createElement('tr');
-      row.innerHTML = `
+        const buildRow = () => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
         <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-subtle);">${openTime}</td>
         <td style="font-family:var(--font-mono);font-size:12px;font-weight:600;">${closeTime}</td>
         <td><strong>${t.instrument_id}</strong>${(t.trade_id && !t.legacy) ? ` <button class="pc-replay-btn" data-trade-id="${t.trade_id}" title="Replay this trade on the chart">&#9654; replay</button>` : ""}</td>
@@ -1313,61 +1324,61 @@ function renderTradeHistoryData(data) {
         </td>
         <td><span class="status-badge ${isWin ? 'status-approved' : 'status-rejected'}" style="font-size:10px;">${exitReason}</span></td>
       `;
-      return row;
-    };
+          return row;
+        };
 
-    if (tbody) tbody.appendChild(buildRow());
-    if (overviewTbody && idx < 25) overviewTbody.appendChild(buildRow());
-  });
-}
-
-// Close/Liquidate specific open position
-async function closePosition(instrumentId) {
-  if (!confirm(`Are you sure you want to close and liquidate your entire position in ${instrumentId}?`)) {
-    return;
-  }
-  try {
-    const res = await fetch('/positions/close', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ instrument_id: instrumentId }),
-    });
-
-    const data = await res.json();
-    if (res.ok) {
-      showToast(`Position in ${instrumentId} closed.`);
-      await fetchBalancesAndPositions();
-      await fetchMarketData(currentInstrument);
-      await fetchTradeHistory();
-    } else {
-      showToast(`Error: ${data.detail || 'Failed to close position'}`, true);
-    }
-  } catch (err) {
-    console.error('Close error:', err);
-    showToast('Failed to close position', true);
-  }
-}
-
-// Fetch Order Audit History
-async function fetchOrderHistory() {
-  try {
-    const res = await fetch('/orders/history');
-    if (!res.ok) return;
-    const logs = await res.json();
-    const tbody = document.getElementById('orders-audit-body');
-    if (!tbody) return;
-
-    if (logs.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:18px;">No recent orders placed in this session.</td></tr>';
-      return;
+        if (tbody) tbody.appendChild(buildRow());
+        if (overviewTbody && idx < 25) overviewTbody.appendChild(buildRow());
+      });
     }
 
-    tbody.innerHTML = '';
-    logs.forEach(ord => {
-      const isBuy = ord.side === 'BUY';
-      const orderTime = formatLocal12Hour(ord.date_time || ord.time);
-      const row = document.createElement('tr');
-      row.innerHTML = `
+    // Close/Liquidate specific open position
+    async function closePosition(instrumentId) {
+      if (!confirm(`Are you sure you want to close and liquidate your entire position in ${instrumentId}?`)) {
+        return;
+      }
+      try {
+        const res = await fetch('/positions/close', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ instrument_id: instrumentId }),
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          showToast(`Position in ${instrumentId} closed.`);
+          await fetchBalancesAndPositions();
+          await fetchMarketData(currentInstrument);
+          await fetchTradeHistory();
+        } else {
+          showToast(`Error: ${data.detail || 'Failed to close position'}`, true);
+        }
+      } catch (err) {
+        console.error('Close error:', err);
+        showToast('Failed to close position', true);
+      }
+    }
+
+    // Fetch Order Audit History
+    async function fetchOrderHistory() {
+      try {
+        const res = await fetch('/orders/history');
+        if (!res.ok) return;
+        const logs = await res.json();
+        const tbody = document.getElementById('orders-audit-body');
+        if (!tbody) return;
+
+        if (logs.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:18px;">No recent orders placed in this session.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = '';
+        logs.forEach(ord => {
+          const isBuy = ord.side === 'BUY';
+          const orderTime = formatLocal12Hour(ord.date_time || ord.time);
+          const row = document.createElement('tr');
+          row.innerHTML = `
         <td style="font-family:var(--font-mono);font-size:12px;">${orderTime}</td>
         <td style="font-family:var(--font-mono);font-size:11px;color:var(--text-subtle);">${ord.client_order_id}</td>
         <td><strong>${ord.instrument_id}</strong></td>
@@ -1377,1003 +1388,1003 @@ async function fetchOrderHistory() {
         <td style="font-family:var(--font-mono);font-weight:700;">$${ord.notional_usd.toFixed(2)}</td>
         <td><span class="status-badge status-approved">${ord.state.toUpperCase()}</span></td>
       `;
-      tbody.appendChild(row);
-    });
-  } catch (err) {
-    console.error('History fetch error:', err);
-  }
-}
-
-// -----------------------------------------------------------------------------
-// Order Placement Ticket Logic
-// -----------------------------------------------------------------------------
-function updateTicketEstimatedQty() {
-  const usdInput = document.getElementById('input-order-usd');
-  const usdVal = parseFloat(usdInput?.value || 50);
-  const qty = usdVal / Math.max(1.0, currentMarketPrice);
-  const baseAsset = currentInstrument.split('-')[0];
-  const estEl = document.getElementById('ticket-est-qty');
-  if (estEl) {
-    estEl.textContent = `${qty.toFixed(6)} ${baseAsset} (~$${usdVal.toFixed(2)})`;
-  }
-}
-
-async function placeOrderFromTicket() {
-  const usdInput = document.getElementById('input-order-usd');
-  const usdVal = parseFloat(usdInput?.value || 50);
-
-  if (isNaN(usdVal) || usdVal < 10) {
-    showToast('Minimum order slot size is $10 USDT', true);
-    return;
-  }
-
-  const btn = document.getElementById('btn-submit-order');
-  btn.disabled = true;
-  btn.textContent = 'TRANSMITTING TO RISK ENGINE...';
-
-  try {
-    const res = await fetch('/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        instrument_id: currentInstrument,
-        side: currentOrderSide,
-        amount_usd: usdVal,
-        order_type: 'market',
-      }),
-    });
-
-    const data = await res.json();
-    if (res.ok) {
-      showToast(`${currentOrderSide.toUpperCase()} ${data.order.quantity} ${currentInstrument} executed at $${data.order.price.toFixed(2)}!`);
-      await fetchBalancesAndPositions();
-    } else {
-      showToast(`Risk Gate Reject: ${data.detail || 'Execution Failed'}`, true);
-    }
-  } catch (err) {
-    console.error('Order submit error:', err);
-    showToast('Failed to submit order', true);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = `PLACE ${currentOrderSide.toUpperCase()} ORDER`;
-  }
-}
-
-// -----------------------------------------------------------------------------
-// Trading & Risk Settings Configuration Sync
-// -----------------------------------------------------------------------------
-async function loadTradingSettings() {
-  try {
-    const res = await fetch('/settings/trading');
-    if (!res.ok) return;
-    const cfg = await res.json();
-
-    const lotModeEl = document.getElementById('cfg-lot-mode');
-    const defaultLotEl = document.getElementById('cfg-default-lot');
-    const minLotEl = document.getElementById('cfg-min-lot');
-    const lotStepEl = document.getElementById('cfg-lot-step');
-
-    if (lotModeEl) lotModeEl.value = cfg.lot_sizing_mode || 'mt_lot';
-    if (defaultLotEl) defaultLotEl.value = cfg.default_lot_size !== undefined ? cfg.default_lot_size : 0.20;
-    if (minLotEl) minLotEl.value = cfg.min_lot_size !== undefined ? cfg.min_lot_size : 0.01;
-    if (lotStepEl) lotStepEl.value = cfg.lot_step !== undefined ? cfg.lot_step : 0.01;
-    const minConvEl = document.getElementById('cfg-min-conviction');
-    if (minConvEl) minConvEl.value = cfg.min_conviction_percent !== undefined ? cfg.min_conviction_percent : 58.0;
-
-    // Market category switches
-    const chkCrypto = document.getElementById('cfg-trade-crypto');
-    const chkForex = document.getElementById('cfg-trade-forex');
-    const chkCommodities = document.getElementById('cfg-trade-commodities');
-    const chkGoldSilver = document.getElementById('cfg-trade-gold-silver');
-    const chkEquities = document.getElementById('cfg-trade-equities');
-    const chkWeekdayFocus = document.getElementById('cfg-weekday-metals-focus');
-    if (chkCrypto) chkCrypto.checked = cfg.trade_crypto !== undefined ? cfg.trade_crypto : true;
-    if (chkForex) chkForex.checked = cfg.trade_forex !== undefined ? cfg.trade_forex : false;
-    if (chkCommodities) chkCommodities.checked = cfg.trade_commodities !== undefined ? cfg.trade_commodities : true;
-    if (chkGoldSilver) chkGoldSilver.checked = cfg.trade_gold_silver !== undefined ? cfg.trade_gold_silver : true;
-    if (chkEquities) chkEquities.checked = cfg.trade_equities !== undefined ? cfg.trade_equities : false;
-    if (chkWeekdayFocus) chkWeekdayFocus.checked = cfg.weekday_metals_focus !== undefined ? cfg.weekday_metals_focus : true;
-
-    // Update Quick Market Routing Bar in header strip
-    updateQuickRoutingUI(cfg);
-
-    window.__tradingCfg = cfg;
-    const sm = document.getElementById('cfg-size-mult'); if (sm) sm.value = cfg.position_size_multiplier ?? 1;
-    const rp = document.getElementById('cfg-risk-pct'); if (rp) rp.value = cfg.risk_per_trade_pct ?? 0.5;
-    const hb = document.getElementById('cfg-hc-boost'); if (hb) hb.checked = cfg.high_conviction_boost ?? true;
-    const hr = document.getElementById('cfg-hc-risk'); if (hr) hr.value = cfg.high_conviction_max_risk_pct ?? 2;
-    document.getElementById('cfg-slot-size').value = cfg.trading_slot_size_usd;
-    document.getElementById('cfg-stop-loss').value = cfg.default_stop_loss_pct;
-    document.getElementById('cfg-take-profit').value = cfg.default_take_profit_pct;
-    document.getElementById('cfg-max-notional').value = cfg.max_position_notional_usd;
-    document.getElementById('cfg-max-exposure').value = cfg.max_total_exposure_usd;
-    document.getElementById('cfg-max-daily-loss').value = cfg.max_daily_loss_usd;
-    document.getElementById('cfg-max-drawdown').value = cfg.max_drawdown_percent;
-
-    // Update hints & rules displays
-    document.getElementById('input-order-usd').value = cfg.trading_slot_size_usd;
-    document.getElementById('ticket-slot-hint').textContent = cfg.lot_sizing_mode === 'mt_lot'
-      ? `MT Lot: ${cfg.default_lot_size} (Min: ${cfg.min_lot_size})`
-      : `Config: $${cfg.trading_slot_size_usd}`;
-    document.getElementById('exposure-sub').textContent = `Limit: $${cfg.max_total_exposure_usd.toFixed(2)} Max`;
-
-    document.getElementById('rule-max-pos').textContent = `$${cfg.max_position_notional_usd.toFixed(2)} USD`;
-    document.getElementById('rule-max-exp').textContent = `$${cfg.max_total_exposure_usd.toFixed(2)} USD`;
-    document.getElementById('rule-max-loss').textContent = `$${cfg.max_daily_loss_usd.toFixed(2)} USD`;
-
-    updateTicketEstimatedQty();
-  } catch (err) {
-    console.error('Failed to load settings:', err);
-  }
-}
-
-async function saveTradingSettings(e) {
-  e.preventDefault();
-  // Start from the loaded config so fields this form doesn't show (max positions, hold time...) are not reset.
-  const payload = {
-    ...(window.__tradingCfg || {}),
-    position_size_multiplier: parseFloat(document.getElementById('cfg-size-mult')?.value || 1),
-    risk_per_trade_pct: parseFloat(document.getElementById('cfg-risk-pct')?.value || 0.5),
-    high_conviction_boost: document.getElementById('cfg-hc-boost')?.checked ?? true,
-    high_conviction_max_risk_pct: parseFloat(document.getElementById('cfg-hc-risk')?.value || 2),
-    trading_slot_size_usd: parseFloat(document.getElementById('cfg-slot-size').value),
-    default_stop_loss_pct: parseFloat(document.getElementById('cfg-stop-loss').value),
-    default_take_profit_pct: parseFloat(document.getElementById('cfg-take-profit').value),
-    max_position_notional_usd: parseFloat(document.getElementById('cfg-max-notional').value),
-    max_total_exposure_usd: parseFloat(document.getElementById('cfg-max-exposure').value),
-    max_daily_loss_usd: parseFloat(document.getElementById('cfg-max-daily-loss').value),
-    max_drawdown_percent: parseFloat(document.getElementById('cfg-max-drawdown').value),
-    lot_sizing_mode: document.getElementById('cfg-lot-mode')?.value || 'mt_lot',
-    default_lot_size: parseFloat(document.getElementById('cfg-default-lot')?.value || 0.20),
-    min_lot_size: parseFloat(document.getElementById('cfg-min-lot')?.value || 0.01),
-    lot_step: parseFloat(document.getElementById('cfg-lot-step')?.value || 0.01),
-    min_conviction_percent: parseFloat(document.getElementById('cfg-min-conviction')?.value || 58.0),
-    trade_crypto: document.getElementById('cfg-trade-crypto')?.checked ?? true,
-    trade_forex: document.getElementById('cfg-trade-forex')?.checked ?? false,
-    trade_commodities: document.getElementById('cfg-trade-commodities')?.checked ?? true,
-    trade_gold_silver: document.getElementById('cfg-trade-gold-silver')?.checked ?? true,
-    trade_equities: document.getElementById('cfg-trade-equities')?.checked ?? false,
-    weekday_metals_focus: document.getElementById('cfg-weekday-metals-focus')?.checked ?? true,
-    max_lot_size: 50.0,
-  };
-
-  try {
-    const res = await fetch('/settings/trading', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    if (res.ok) {
-      showToast('Settings saved.');
-      const feedback = document.getElementById('settings-saved-feedback');
-      if (feedback) {
-        feedback.style.display = 'inline';
-        setTimeout(() => { feedback.style.display = 'none'; }, 2500);
+          tbody.appendChild(row);
+        });
+      } catch (err) {
+        console.error('History fetch error:', err);
       }
-      loadTradingSettings();
-    } else {
-      const err = await res.json();
-      showToast(`Error saving settings: ${err.detail || 'Validation failed'}`, true);
     }
-  } catch (err) {
-    console.error('Settings save error:', err);
-    showToast('Failed to save settings', true);
-  }
-}
 
-// -----------------------------------------------------------------------------
-// Quick Market Routing Bar Helpers
-// -----------------------------------------------------------------------------
-function updateQuickRoutingUI(cfg) {
-  const btnGoldSilver = document.getElementById('quick-toggle-gold-silver');
-  const txtGoldSilver = document.getElementById('quick-state-gold-silver');
-  const btnCrypto = document.getElementById('quick-toggle-crypto');
-  const txtCrypto = document.getElementById('quick-state-crypto');
-  const btnForex = document.getElementById('quick-toggle-forex');
-  const txtForex = document.getElementById('quick-state-forex');
-  const btnWeekday = document.getElementById('quick-toggle-weekday-focus');
-  const txtWeekday = document.getElementById('quick-state-weekday-focus');
-
-  const isGoldOn = (cfg.trade_gold_silver !== false) && (cfg.trade_commodities !== false);
-  if (btnGoldSilver && txtGoldSilver) {
-    btnGoldSilver.classList.toggle('active', isGoldOn);
-    txtGoldSilver.textContent = isGoldOn ? 'ON' : 'OFF';
-    btnGoldSilver.style.background = isGoldOn ? 'rgba(216, 165, 72, 0.18)' : 'rgba(255, 255, 255, 0.04)';
-    btnGoldSilver.style.borderColor = isGoldOn ? '#d8a548' : 'var(--border-color)';
-    btnGoldSilver.style.color = isGoldOn ? '#fef08a' : 'var(--text-muted)';
-    const dot = btnGoldSilver.querySelector('.pulse-dot');
-    if (dot) dot.style.background = isGoldOn ? '#d8a548' : 'var(--text-subtle)';
-  }
-
-  const isCryptoOn = cfg.trade_crypto !== false;
-  if (btnCrypto && txtCrypto) {
-    btnCrypto.classList.toggle('active', isCryptoOn);
-    txtCrypto.textContent = isCryptoOn ? 'ON' : 'OFF';
-    btnCrypto.style.background = isCryptoOn ? 'rgba(138, 169, 201, 0.18)' : 'rgba(255, 255, 255, 0.04)';
-    btnCrypto.style.borderColor = isCryptoOn ? 'var(--accent-cyan)' : 'var(--border-color)';
-    btnCrypto.style.color = isCryptoOn ? 'var(--accent-cyan)' : 'var(--text-muted)';
-    const dot = btnCrypto.querySelector('.pulse-dot');
-    if (dot) dot.style.background = isCryptoOn ? 'var(--accent-cyan)' : 'var(--text-subtle)';
-  }
-
-  const isForexOn = !!cfg.trade_forex;
-  if (btnForex && txtForex) {
-    btnForex.classList.toggle('active', isForexOn);
-    txtForex.textContent = isForexOn ? 'ON' : 'OFF';
-    btnForex.style.background = isForexOn ? 'rgba(79, 174, 132, 0.18)' : 'rgba(255, 255, 255, 0.04)';
-    btnForex.style.borderColor = isForexOn ? 'var(--accent-emerald)' : 'var(--border-color)';
-    btnForex.style.color = isForexOn ? 'var(--accent-emerald)' : 'var(--text-muted)';
-    const dot = btnForex.querySelector('.pulse-dot');
-    if (dot) dot.style.background = isForexOn ? 'var(--accent-emerald)' : 'var(--text-subtle)';
-  }
-
-  const isWeekdayOn = cfg.weekday_metals_focus !== false;
-  if (btnWeekday && txtWeekday) {
-    btnWeekday.classList.toggle('active', isWeekdayOn);
-    txtWeekday.textContent = isWeekdayOn ? 'ACTIVE' : 'OFF';
-    btnWeekday.style.background = isWeekdayOn ? 'rgba(79, 174, 132, 0.18)' : 'rgba(255, 255, 255, 0.04)';
-    btnWeekday.style.borderColor = isWeekdayOn ? 'var(--accent-emerald)' : 'var(--border-color)';
-    btnWeekday.style.color = isWeekdayOn ? 'var(--accent-emerald)' : 'var(--text-muted)';
-  }
-}
-
-async function quickToggleMarketSetting(fieldKey, labelName) {
-  try {
-    const getRes = await fetch('/settings/trading');
-    if (!getRes.ok) return;
-    const currentCfg = await getRes.json();
-    const currentVal = currentCfg[fieldKey] !== undefined ? currentCfg[fieldKey] : (fieldKey === 'trade_forex' ? false : true);
-    const newVal = !currentVal;
-
-    const payload = { ...currentCfg, [fieldKey]: newVal };
-    const postRes = await fetch('/settings/trading', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    if (postRes.ok) {
-      showToast(`${labelName} ${newVal ? 'ENABLED' : 'DISABLED'}`);
-      loadTradingSettings();
-    } else {
-      showToast(`Failed to update ${labelName}`, true);
+    // -----------------------------------------------------------------------------
+    // Order Placement Ticket Logic
+    // -----------------------------------------------------------------------------
+    function updateTicketEstimatedQty() {
+      const usdInput = document.getElementById('input-order-usd');
+      const usdVal = parseFloat(usdInput?.value || 50);
+      const qty = usdVal / Math.max(1.0, currentMarketPrice);
+      const baseAsset = currentInstrument.split('-')[0];
+      const estEl = document.getElementById('ticket-est-qty');
+      if (estEl) {
+        estEl.textContent = `${qty.toFixed(6)} ${baseAsset} (~$${usdVal.toFixed(2)})`;
+      }
     }
-  } catch (err) {
-    console.error('quickToggleMarketSetting error:', err);
-    showToast(`Error updating ${labelName}`, true);
-  }
-}
 
-// -----------------------------------------------------------------------------
-// Kill Switch Toggle
-// -----------------------------------------------------------------------------
-async function toggleKillSwitch() {
-  try {
-    if (isKillActive) {
-      await fetch('/risk/kill-switch/deactivate', { method: 'POST' });
-      showToast('Kill switch released. Trading resumed.');
-    } else {
-      await fetch('/risk/kill-switch', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ reason: 'Manual operator emergency stop via Cockpit UI' }),
-      });
-      showToast('Kill switch on. New orders are blocked.', true);
+    async function placeOrderFromTicket() {
+      const usdInput = document.getElementById('input-order-usd');
+      const usdVal = parseFloat(usdInput?.value || 50);
+
+      if (isNaN(usdVal) || usdVal < 10) {
+        showToast('Minimum order slot size is $10 USDT', true);
+        return;
+      }
+
+      const btn = document.getElementById('btn-submit-order');
+      btn.disabled = true;
+      btn.textContent = 'TRANSMITTING TO RISK ENGINE...';
+
+      try {
+        const res = await fetch('/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            instrument_id: currentInstrument,
+            side: currentOrderSide,
+            amount_usd: usdVal,
+            order_type: 'market',
+          }),
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          showToast(`${currentOrderSide.toUpperCase()} ${data.order.quantity} ${currentInstrument} executed at $${data.order.price.toFixed(2)}!`);
+          await fetchBalancesAndPositions();
+        } else {
+          showToast(`Risk Gate Reject: ${data.detail || 'Execution Failed'}`, true);
+        }
+      } catch (err) {
+        console.error('Order submit error:', err);
+        showToast('Failed to submit order', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = `PLACE ${currentOrderSide.toUpperCase()} ORDER`;
+      }
     }
-    await fetchStatus();
-  } catch (err) {
-    console.error('Failed to toggle kill switch:', err);
-  }
-}
 
-// -----------------------------------------------------------------------------
-// Integrated Day Trading Skills Loaders
-// -----------------------------------------------------------------------------
-async function loadSkillsCatalog() {
-  try {
-    const res = await fetch('/skills/catalog');
-    if (!res.ok) return;
-    const skills = await res.json();
-    const tbody = document.getElementById('skills-catalog-body');
-    if (!tbody) return;
+    // -----------------------------------------------------------------------------
+    // Trading & Risk Settings Configuration Sync
+    // -----------------------------------------------------------------------------
+    async function loadTradingSettings() {
+      try {
+        const res = await fetch('/settings/trading');
+        if (!res.ok) return;
+        const cfg = await res.json();
 
-    tbody.innerHTML = '';
-    skills.forEach(s => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
+        const lotModeEl = document.getElementById('cfg-lot-mode');
+        const defaultLotEl = document.getElementById('cfg-default-lot');
+        const minLotEl = document.getElementById('cfg-min-lot');
+        const lotStepEl = document.getElementById('cfg-lot-step');
+
+        if (lotModeEl) lotModeEl.value = cfg.lot_sizing_mode || 'mt_lot';
+        if (defaultLotEl) defaultLotEl.value = cfg.default_lot_size !== undefined ? cfg.default_lot_size : 0.20;
+        if (minLotEl) minLotEl.value = cfg.min_lot_size !== undefined ? cfg.min_lot_size : 0.01;
+        if (lotStepEl) lotStepEl.value = cfg.lot_step !== undefined ? cfg.lot_step : 0.01;
+        const minConvEl = document.getElementById('cfg-min-conviction');
+        if (minConvEl) minConvEl.value = cfg.min_conviction_percent !== undefined ? cfg.min_conviction_percent : 58.0;
+
+        // Market category switches
+        const chkCrypto = document.getElementById('cfg-trade-crypto');
+        const chkForex = document.getElementById('cfg-trade-forex');
+        const chkCommodities = document.getElementById('cfg-trade-commodities');
+        const chkGoldSilver = document.getElementById('cfg-trade-gold-silver');
+        const chkEquities = document.getElementById('cfg-trade-equities');
+        const chkWeekdayFocus = document.getElementById('cfg-weekday-metals-focus');
+        if (chkCrypto) chkCrypto.checked = cfg.trade_crypto !== undefined ? cfg.trade_crypto : true;
+        if (chkForex) chkForex.checked = cfg.trade_forex !== undefined ? cfg.trade_forex : false;
+        if (chkCommodities) chkCommodities.checked = cfg.trade_commodities !== undefined ? cfg.trade_commodities : true;
+        if (chkGoldSilver) chkGoldSilver.checked = cfg.trade_gold_silver !== undefined ? cfg.trade_gold_silver : true;
+        if (chkEquities) chkEquities.checked = cfg.trade_equities !== undefined ? cfg.trade_equities : false;
+        if (chkWeekdayFocus) chkWeekdayFocus.checked = cfg.weekday_metals_focus !== undefined ? cfg.weekday_metals_focus : true;
+
+        // Update Quick Market Routing Bar in header strip
+        updateQuickRoutingUI(cfg);
+
+        window.__tradingCfg = cfg;
+        const sm = document.getElementById('cfg-size-mult'); if (sm) sm.value = cfg.position_size_multiplier ?? 1;
+        const rp = document.getElementById('cfg-risk-pct'); if (rp) rp.value = cfg.risk_per_trade_pct ?? 0.5;
+        const hb = document.getElementById('cfg-hc-boost'); if (hb) hb.checked = cfg.high_conviction_boost ?? true;
+        const hr = document.getElementById('cfg-hc-risk'); if (hr) hr.value = cfg.high_conviction_max_risk_pct ?? 2;
+        document.getElementById('cfg-slot-size').value = cfg.trading_slot_size_usd;
+        document.getElementById('cfg-stop-loss').value = cfg.default_stop_loss_pct;
+        document.getElementById('cfg-take-profit').value = cfg.default_take_profit_pct;
+        document.getElementById('cfg-max-notional').value = cfg.max_position_notional_usd;
+        document.getElementById('cfg-max-exposure').value = cfg.max_total_exposure_usd;
+        document.getElementById('cfg-max-daily-loss').value = cfg.max_daily_loss_usd;
+        document.getElementById('cfg-max-drawdown').value = cfg.max_drawdown_percent;
+
+        // Update hints & rules displays
+        document.getElementById('input-order-usd').value = cfg.trading_slot_size_usd;
+        document.getElementById('ticket-slot-hint').textContent = cfg.lot_sizing_mode === 'mt_lot'
+          ? `MT Lot: ${cfg.default_lot_size} (Min: ${cfg.min_lot_size})`
+          : `Config: $${cfg.trading_slot_size_usd}`;
+        document.getElementById('exposure-sub').textContent = `Limit: $${cfg.max_total_exposure_usd.toFixed(2)} Max`;
+
+        document.getElementById('rule-max-pos').textContent = `$${cfg.max_position_notional_usd.toFixed(2)} USD`;
+        document.getElementById('rule-max-exp').textContent = `$${cfg.max_total_exposure_usd.toFixed(2)} USD`;
+        document.getElementById('rule-max-loss').textContent = `$${cfg.max_daily_loss_usd.toFixed(2)} USD`;
+
+        updateTicketEstimatedQty();
+      } catch (err) {
+        console.error('Failed to load settings:', err);
+      }
+    }
+
+    async function saveTradingSettings(e) {
+      e.preventDefault();
+      // Start from the loaded config so fields this form doesn't show (max positions, hold time...) are not reset.
+      const payload = {
+        ...(window.__tradingCfg || {}),
+        position_size_multiplier: parseFloat(document.getElementById('cfg-size-mult')?.value || 1),
+        risk_per_trade_pct: parseFloat(document.getElementById('cfg-risk-pct')?.value || 0.5),
+        high_conviction_boost: document.getElementById('cfg-hc-boost')?.checked ?? true,
+        high_conviction_max_risk_pct: parseFloat(document.getElementById('cfg-hc-risk')?.value || 2),
+        trading_slot_size_usd: parseFloat(document.getElementById('cfg-slot-size').value),
+        default_stop_loss_pct: parseFloat(document.getElementById('cfg-stop-loss').value),
+        default_take_profit_pct: parseFloat(document.getElementById('cfg-take-profit').value),
+        max_position_notional_usd: parseFloat(document.getElementById('cfg-max-notional').value),
+        max_total_exposure_usd: parseFloat(document.getElementById('cfg-max-exposure').value),
+        max_daily_loss_usd: parseFloat(document.getElementById('cfg-max-daily-loss').value),
+        max_drawdown_percent: parseFloat(document.getElementById('cfg-max-drawdown').value),
+        lot_sizing_mode: document.getElementById('cfg-lot-mode')?.value || 'mt_lot',
+        default_lot_size: parseFloat(document.getElementById('cfg-default-lot')?.value || 0.20),
+        min_lot_size: parseFloat(document.getElementById('cfg-min-lot')?.value || 0.01),
+        lot_step: parseFloat(document.getElementById('cfg-lot-step')?.value || 0.01),
+        min_conviction_percent: parseFloat(document.getElementById('cfg-min-conviction')?.value || 58.0),
+        trade_crypto: document.getElementById('cfg-trade-crypto')?.checked ?? true,
+        trade_forex: document.getElementById('cfg-trade-forex')?.checked ?? false,
+        trade_commodities: document.getElementById('cfg-trade-commodities')?.checked ?? true,
+        trade_gold_silver: document.getElementById('cfg-trade-gold-silver')?.checked ?? true,
+        trade_equities: document.getElementById('cfg-trade-equities')?.checked ?? false,
+        weekday_metals_focus: document.getElementById('cfg-weekday-metals-focus')?.checked ?? true,
+        max_lot_size: 50.0,
+      };
+
+      try {
+        const res = await fetch('/settings/trading', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (res.ok) {
+          showToast('Settings saved.');
+          const feedback = document.getElementById('settings-saved-feedback');
+          if (feedback) {
+            feedback.style.display = 'inline';
+            setTimeout(() => { feedback.style.display = 'none'; }, 2500);
+          }
+          loadTradingSettings();
+        } else {
+          const err = await res.json();
+          showToast(`Error saving settings: ${err.detail || 'Validation failed'}`, true);
+        }
+      } catch (err) {
+        console.error('Settings save error:', err);
+        showToast('Failed to save settings', true);
+      }
+    }
+
+    // -----------------------------------------------------------------------------
+    // Quick Market Routing Bar Helpers
+    // -----------------------------------------------------------------------------
+    function updateQuickRoutingUI(cfg) {
+      const btnGoldSilver = document.getElementById('quick-toggle-gold-silver');
+      const txtGoldSilver = document.getElementById('quick-state-gold-silver');
+      const btnCrypto = document.getElementById('quick-toggle-crypto');
+      const txtCrypto = document.getElementById('quick-state-crypto');
+      const btnForex = document.getElementById('quick-toggle-forex');
+      const txtForex = document.getElementById('quick-state-forex');
+      const btnWeekday = document.getElementById('quick-toggle-weekday-focus');
+      const txtWeekday = document.getElementById('quick-state-weekday-focus');
+
+      const isGoldOn = (cfg.trade_gold_silver !== false) && (cfg.trade_commodities !== false);
+      if (btnGoldSilver && txtGoldSilver) {
+        btnGoldSilver.classList.toggle('active', isGoldOn);
+        txtGoldSilver.textContent = isGoldOn ? 'ON' : 'OFF';
+        btnGoldSilver.style.background = isGoldOn ? 'rgba(216, 165, 72, 0.18)' : 'rgba(255, 255, 255, 0.04)';
+        btnGoldSilver.style.borderColor = isGoldOn ? '#d8a548' : 'var(--border-color)';
+        btnGoldSilver.style.color = isGoldOn ? '#fef08a' : 'var(--text-muted)';
+        const dot = btnGoldSilver.querySelector('.pulse-dot');
+        if (dot) dot.style.background = isGoldOn ? '#d8a548' : 'var(--text-subtle)';
+      }
+
+      const isCryptoOn = cfg.trade_crypto !== false;
+      if (btnCrypto && txtCrypto) {
+        btnCrypto.classList.toggle('active', isCryptoOn);
+        txtCrypto.textContent = isCryptoOn ? 'ON' : 'OFF';
+        btnCrypto.style.background = isCryptoOn ? 'rgba(138, 169, 201, 0.18)' : 'rgba(255, 255, 255, 0.04)';
+        btnCrypto.style.borderColor = isCryptoOn ? 'var(--accent-cyan)' : 'var(--border-color)';
+        btnCrypto.style.color = isCryptoOn ? 'var(--accent-cyan)' : 'var(--text-muted)';
+        const dot = btnCrypto.querySelector('.pulse-dot');
+        if (dot) dot.style.background = isCryptoOn ? 'var(--accent-cyan)' : 'var(--text-subtle)';
+      }
+
+      const isForexOn = !!cfg.trade_forex;
+      if (btnForex && txtForex) {
+        btnForex.classList.toggle('active', isForexOn);
+        txtForex.textContent = isForexOn ? 'ON' : 'OFF';
+        btnForex.style.background = isForexOn ? 'rgba(79, 174, 132, 0.18)' : 'rgba(255, 255, 255, 0.04)';
+        btnForex.style.borderColor = isForexOn ? 'var(--accent-emerald)' : 'var(--border-color)';
+        btnForex.style.color = isForexOn ? 'var(--accent-emerald)' : 'var(--text-muted)';
+        const dot = btnForex.querySelector('.pulse-dot');
+        if (dot) dot.style.background = isForexOn ? 'var(--accent-emerald)' : 'var(--text-subtle)';
+      }
+
+      const isWeekdayOn = cfg.weekday_metals_focus !== false;
+      if (btnWeekday && txtWeekday) {
+        btnWeekday.classList.toggle('active', isWeekdayOn);
+        txtWeekday.textContent = isWeekdayOn ? 'ACTIVE' : 'OFF';
+        btnWeekday.style.background = isWeekdayOn ? 'rgba(79, 174, 132, 0.18)' : 'rgba(255, 255, 255, 0.04)';
+        btnWeekday.style.borderColor = isWeekdayOn ? 'var(--accent-emerald)' : 'var(--border-color)';
+        btnWeekday.style.color = isWeekdayOn ? 'var(--accent-emerald)' : 'var(--text-muted)';
+      }
+    }
+
+    async function quickToggleMarketSetting(fieldKey, labelName) {
+      try {
+        const getRes = await fetch('/settings/trading');
+        if (!getRes.ok) return;
+        const currentCfg = await getRes.json();
+        const currentVal = currentCfg[fieldKey] !== undefined ? currentCfg[fieldKey] : (fieldKey === 'trade_forex' ? false : true);
+        const newVal = !currentVal;
+
+        const payload = { ...currentCfg, [fieldKey]: newVal };
+        const postRes = await fetch('/settings/trading', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (postRes.ok) {
+          showToast(`${labelName} ${newVal ? 'ENABLED' : 'DISABLED'}`);
+          loadTradingSettings();
+        } else {
+          showToast(`Failed to update ${labelName}`, true);
+        }
+      } catch (err) {
+        console.error('quickToggleMarketSetting error:', err);
+        showToast(`Error updating ${labelName}`, true);
+      }
+    }
+
+    // -----------------------------------------------------------------------------
+    // Kill Switch Toggle
+    // -----------------------------------------------------------------------------
+    async function toggleKillSwitch() {
+      try {
+        if (isKillActive) {
+          await fetch('/risk/kill-switch/deactivate', { method: 'POST' });
+          showToast('Kill switch released. Trading resumed.');
+        } else {
+          await fetch('/risk/kill-switch', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ reason: 'Manual operator emergency stop via Cockpit UI' }),
+          });
+          showToast('Kill switch on. New orders are blocked.', true);
+        }
+        await fetchStatus();
+      } catch (err) {
+        console.error('Failed to toggle kill switch:', err);
+      }
+    }
+
+    // -----------------------------------------------------------------------------
+    // Integrated Day Trading Skills Loaders
+    // -----------------------------------------------------------------------------
+    async function loadSkillsCatalog() {
+      try {
+        const res = await fetch('/skills/catalog');
+        if (!res.ok) return;
+        const skills = await res.json();
+        const tbody = document.getElementById('skills-catalog-body');
+        if (!tbody) return;
+
+        tbody.innerHTML = '';
+        skills.forEach(s => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
         <td><code style="color: var(--accent-cyan);">${s.id}</code></td>
         <td><strong>${s.name}</strong></td>
         <td><span class="chart-timeframe-badge">${s.category}</span></td>
         <td><span class="status-badge status-approved">ACTIVE</span></td>
         <td style="color: var(--text-muted); font-size: 12px;">${s.description}</td>
       `;
-      tbody.appendChild(tr);
-    });
-  } catch (err) {
-    console.error('Failed to load skills catalog:', err);
-  }
-}
-
-async function loadSkillsAnalysis() {
-  try {
-    const instEl = document.getElementById('skill-target-inst');
-    if (instEl) instEl.textContent = currentInstrument;
-
-    const res = await fetch(`/skills/analyze?instrument_id=${encodeURIComponent(currentInstrument)}`);
-    if (!res.ok) return;
-    const data = await res.json();
-
-    // Entry Setup
-    const entryEl = document.getElementById('skill-entry-setup');
-    const entryReasonEl = document.getElementById('skill-entry-reason');
-    if (entryEl) {
-      entryEl.textContent = data.entry.triggered ? `${data.entry.setup}` : 'Awaiting Setup';
-      entryEl.style.color = data.entry.triggered ? 'var(--accent-emerald)' : 'var(--accent-amber)';
-    }
-    if (entryReasonEl) entryReasonEl.textContent = data.entry.reason;
-
-    // Exit Levels
-    const fmtSkillPx = (v) => {
-      const n = Number(v);
-      if (!Number.isFinite(n) || n <= 0) return '--';
-      const dec = n >= 100 ? 2 : (n >= 1 ? 4 : (n >= 0.01 ? 5 : 6));
-      return `$${n.toFixed(dec)}`;
-    };
-    const exitTargetEl = document.getElementById('skill-exit-target');
-    const exitStopEl = document.getElementById('skill-exit-stop');
-    if (exitTargetEl && data.exit_plan) {
-      exitTargetEl.textContent = `TP: ${fmtSkillPx(data.exit_plan.take_profit)}`;
-    }
-    if (exitStopEl && data.exit_plan) {
-      exitStopEl.textContent = `SL: ${fmtSkillPx(data.exit_plan.stop_loss)} (${data.exit_plan.stop_distance_pct}% risk)`;
-    }
-
-    // Time Machine Monte Carlo
-    const winRateEl = document.getElementById('skill-win-rate');
-    const evREl = document.getElementById('skill-ev-r');
-    if (winRateEl && data.time_machine) {
-      winRateEl.textContent = `${data.time_machine.win_rate_pct}% Odds`;
-      winRateEl.style.color = data.time_machine.edge_confirmed ? 'var(--accent-emerald)' : 'var(--accent-red)';
-    }
-    if (evREl && data.time_machine) {
-      evREl.textContent = `EV: +${data.time_machine.expected_value_r}R (R:R ${data.time_machine.risk_reward_ratio}:1)`;
-    }
-
-    // News Sentiment
-    const newsEl = document.getElementById('skill-news-sentiment');
-    if (newsEl && data.news_sentiment) {
-      newsEl.textContent = data.news_sentiment.sentiment;
-      newsEl.style.color = data.news_sentiment.sentiment === 'BULLISH' ? 'var(--accent-emerald)' : (data.news_sentiment.sentiment === 'BEARISH' ? 'var(--accent-red)' : 'var(--accent-cyan)');
-    }
-
-    // Market Regime & Turbulence
-    const regimeEl = document.getElementById('skill-regime');
-    const regimeSubEl = document.getElementById('skill-regime-sub');
-    const dashRegimeEl = document.getElementById('dash-regime-text');
-    const dashRegimeSubEl = document.getElementById('dash-regime-sub');
-    if (data.market_regime) {
-      const reg = data.market_regime;
-      const text = `${reg.regime} (${reg.turbulence_level})`;
-      if (regimeEl) regimeEl.textContent = text;
-      if (regimeSubEl) regimeSubEl.textContent = `Vol Ratio: ${Number(reg.volatility_ratio ?? 0).toFixed(2)}x | Risk Mult: ${reg.risk_multiplier ?? '--'}x`;
-      if (dashRegimeEl) dashRegimeEl.textContent = reg.regime;
-      if (dashRegimeSubEl) dashRegimeSubEl.textContent = `Turbulence: ${Number(reg.volatility_ratio ?? 0).toFixed(2)}x (${reg.turbulence_level ?? '--'})`;
-    }
-
-    // Order Book Toxicity (VPIN)
-    const toxEl = document.getElementById('skill-toxicity');
-    const toxSubEl = document.getElementById('skill-toxicity-sub');
-    const dashToxEl = document.getElementById('dash-toxicity-text');
-    const dashToxSubEl = document.getElementById('dash-toxicity-sub');
-    if (data.order_book_toxicity) {
-      const tox = data.order_book_toxicity;
-      if (toxEl) toxEl.textContent = `${tox.toxicity_regime} (VPIN ${tox.vpin_proxy.toFixed(2)})`;
-      if (toxSubEl) toxSubEl.textContent = `Imbalance: ${tox.flow_imbalance_ratio.toFixed(2)} | Adverse Sel: ${tox.adverse_selection_risk}`;
-      if (dashToxEl) {
-        dashToxEl.textContent = tox.toxicity_regime;
-        dashToxEl.style.color = tox.toxicity_regime === 'TOXIC_IMBALANCE' ? 'var(--accent-red)' : 'var(--accent-emerald)';
-      }
-      if (dashToxSubEl) dashToxSubEl.textContent = `VPIN: ${tox.vpin_proxy.toFixed(2)} (${tox.adverse_selection_risk})`;
-    }
-
-    // Fractional Kelly Sizing
-    const kellyEl = document.getElementById('skill-kelly');
-    const kellySubEl = document.getElementById('skill-kelly-sub');
-    if (data.fractional_kelly) {
-      const kel = data.fractional_kelly;
-      if (kellyEl) kellyEl.textContent = `$${kel.allocated_usd.toFixed(2)} (${kel.half_kelly_pct}% Kelly)`;
-      if (kellySubEl) kellySubEl.textContent = kel.recommendation;
-    }
-
-    // Multi-Agent Consensus
-    const dashConsensusEl = document.getElementById('dash-consensus-action');
-    const dashConsensusSubEl = document.getElementById('dash-consensus-sub');
-    if (data.multi_agent_consensus) {
-      const con = data.multi_agent_consensus;
-      if (dashConsensusEl) {
-        dashConsensusEl.textContent = con.consensus_action;
-        dashConsensusEl.style.color = con.consensus_action === 'EXECUTE_BUY' ? 'var(--accent-emerald)' : (con.consensus_action === 'REDUCE_EXPOSURE' ? 'var(--accent-red)' : 'var(--accent-amber)');
-      }
-      if (dashConsensusSubEl) {
-        dashConsensusSubEl.textContent = `Conviction: ${con.conviction_score.toFixed(1)} | ${con.rationale}`;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        console.error('Failed to load skills catalog:', err);
       }
     }
 
-    // Render Dedicated Multi-Agent Signal Pipeline
-    if (data.signal_pipeline) {
-      renderSignalPipeline(data.signal_pipeline);
-    }
+    async function loadSkillsAnalysis() {
+      try {
+        const instEl = document.getElementById('skill-target-inst');
+        if (instEl) instEl.textContent = currentInstrument;
 
-    // Update Macro Economic Calendar & CVD Real-Time Stream Banner
-    if (data.economic_calendar) {
-      const cal = data.economic_calendar;
-      const calStatusEl = document.getElementById('macro-calendar-status');
-      const nextEvEl = document.getElementById('macro-next-event-text');
-      if (calStatusEl) {
-        calStatusEl.textContent = cal.blackout_reason || 'Economic calendar clear.';
-        calStatusEl.style.color = cal.is_blackout_active ? '#ef4444' : '#34d399';
-      }
-      if (nextEvEl && cal.next_high_impact_event) {
-        nextEvEl.textContent = cal.next_high_impact_event;
-      }
-    }
+        const res = await fetch(`/skills/analyze?instrument_id=${encodeURIComponent(currentInstrument)}`);
+        if (!res.ok) return;
+        const data = await res.json();
 
-    if (data.cvd_analysis) {
-      const cvd = data.cvd_analysis;
-      const cvdEl = document.getElementById('macro-cvd-flow-text');
-      if (cvdEl) {
-        const absText = cvd.absorption_signal !== 'NONE' ? ` &bull; ${cvd.absorption_signal}` : '';
-        cvdEl.innerHTML = `${cvd.buy_ratio_pct}% Buy / ${cvd.sell_ratio_pct}% Sell (${cvd.cvd_trend}${absText})`;
-        cvdEl.style.color = cvd.cvd_trend === 'BUYER_AGGRESSION' ? '#34d399' : (cvd.cvd_trend === 'SELLER_AGGRESSION' ? '#f87171' : '#38bdf8');
-      }
-    }
-
-    if (data.kalman_trend) {
-      const kt = data.kalman_trend;
-      const kalmanEl = document.getElementById('macro-kalman-text');
-      if (kalmanEl) {
-        kalmanEl.textContent = `${kt.trend_state} (${kt.kalman_slope >= 0 ? '+' : ''}${kt.kalman_slope.toFixed(2)}%)`;
-        kalmanEl.style.color = kt.trend_state.includes('BULLISH') ? '#34d399' : (kt.trend_state.includes('BEARISH') ? '#f87171' : '#a78bfa');
-      }
-    }
-
-    if (data.whale_intelligence) {
-      const wh = data.whale_intelligence;
-      const whaleEl = document.getElementById('macro-whale-text');
-      if (whaleEl) {
-        const supStr = wh.nearest_support_block ? ` | Sup $${(wh.nearest_support_block / 1e3).toFixed(1)}k` : '';
-        const resStr = wh.nearest_resistance_block ? ` | Res $${(wh.nearest_resistance_block / 1e3).toFixed(1)}k` : '';
-        whaleEl.textContent = `${wh.top_long_account_pct}% Long (${wh.top_position_ratio.toFixed(2)}x)${supStr}${resStr}`;
-        whaleEl.style.color = wh.top_position_ratio >= 1.3 ? '#34d399' : (wh.top_position_ratio <= 0.8 ? '#f87171' : '#38bdf8');
-      }
-    }
-  } catch (err) {
-    console.error('Failed to load skills analysis:', err);
-  }
-}
-
-// -----------------------------------------------------------------------------
-// Dedicated Multi-Agent Research & Signal Pipeline Renderer & Realtime Animation
-// -----------------------------------------------------------------------------
-let activeSignalData = null;
-let isPipelineAnimating = false;
-
-async function fetchSignalPipeline() {
-  const btn = document.getElementById('btn-pipeline-rescan');
-  const streamStateEl = document.getElementById('pipeline-stream-state');
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = 'Scanning Agents...';
-  }
-  if (streamStateEl) {
-    streamStateEl.textContent = 'Pipeline Stream: AGENTS EVALUATING...';
-    streamStateEl.style.color = 'var(--accent-cyan)';
-  }
-
-  // Trigger real-time sequential scanning beam animation across the 6 pipeline cards
-  triggerPipelineWaveAnimation();
-
-  try {
-    const res = await fetch(`/signals/pipeline?instrument_id=${encodeURIComponent(currentInstrument)}`);
-    if (!res.ok) return;
-    const data = await res.json();
-    activeSignalData = data;
-    renderSignalPipeline(data);
-    if (streamStateEl) {
-      streamStateEl.textContent = 'Pipeline Stream: CONSENSUS SYNCHRONIZED';
-      streamStateEl.style.color = 'var(--accent-emerald)';
-    }
-  } catch (err) {
-    console.error('Failed to fetch signal pipeline:', err);
-    if (streamStateEl) {
-      streamStateEl.textContent = 'Pipeline Stream: LIVE CACHE ACTIVE';
-    }
-  } finally {
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = 'Run research again';
-    }
-  }
-}
-
-// Sequential wave scan highlighting each agent node and avatar in real time
-function triggerPipelineWaveAnimation() {
-  if (isPipelineAnimating) return;
-  isPipelineAnimating = true;
-
-  const totalSteps = 6;
-  const stageDelay = 200; // ms per agent stage
-
-  for (let i = 1; i <= totalSteps; i++) {
-    setTimeout(() => {
-      const card = document.getElementById(`pipe-card-${i}`);
-      const badge = document.getElementById(`pipe-badge-${i}`);
-      const avatarNode = document.getElementById(`node-agent-${i}`);
-      const statusEl = document.getElementById(`node-status-${i}`);
-
-      if (card) {
-        card.classList.add('stage-scanning');
-      }
-      if (avatarNode) {
-        avatarNode.classList.add('active-broadcasting');
-      }
-      if (statusEl) {
-        statusEl.textContent = 'COMMUNICATING';
-        statusEl.style.color = '#10b981';
-      }
-      if (badge && i !== 4 && i !== 6) {
-        badge.className = 'pipeline-live-scanner-tag scanning';
-        badge.innerHTML = '<span class="scanner-spinner"></span> SCANNING';
-      }
-
-      // Revert from scanning state after short pulse
-      setTimeout(() => {
-        if (card) {
-          card.classList.remove('stage-scanning');
-          card.classList.add('stage-passed');
+        // Entry Setup
+        const entryEl = document.getElementById('skill-entry-setup');
+        const entryReasonEl = document.getElementById('skill-entry-reason');
+        if (entryEl) {
+          entryEl.textContent = data.entry.triggered ? `${data.entry.setup}` : 'Awaiting Setup';
+          entryEl.style.color = data.entry.triggered ? 'var(--accent-emerald)' : 'var(--accent-amber)';
         }
-        if (avatarNode) {
-          avatarNode.classList.remove('active-broadcasting');
+        if (entryReasonEl) entryReasonEl.textContent = data.entry.reason;
+
+        // Exit Levels
+        const fmtSkillPx = (v) => {
+          const n = Number(v);
+          if (!Number.isFinite(n) || n <= 0) return '--';
+          const dec = n >= 100 ? 2 : (n >= 1 ? 4 : (n >= 0.01 ? 5 : 6));
+          return `$${n.toFixed(dec)}`;
+        };
+        const exitTargetEl = document.getElementById('skill-exit-target');
+        const exitStopEl = document.getElementById('skill-exit-stop');
+        if (exitTargetEl && data.exit_plan) {
+          exitTargetEl.textContent = `TP: ${fmtSkillPx(data.exit_plan.take_profit)}`;
         }
-        if (statusEl) {
-          const defaultStatuses = ['ANALYZING', 'SCANNING', 'MEASURING', '5/5 PASSED', 'SIZED', 'VERIFIED'];
-          statusEl.textContent = defaultStatuses[i - 1] || 'SYNCHRONIZED';
-          statusEl.style.color = '';
+        if (exitStopEl && data.exit_plan) {
+          exitStopEl.textContent = `SL: ${fmtSkillPx(data.exit_plan.stop_loss)} (${data.exit_plan.stop_distance_pct}% risk)`;
         }
-        if (badge && i !== 4 && i !== 6) {
-          badge.className = 'pipeline-live-scanner-tag verified';
-          badge.textContent = 'Approved';
+
+        // Time Machine Monte Carlo
+        const winRateEl = document.getElementById('skill-win-rate');
+        const evREl = document.getElementById('skill-ev-r');
+        if (winRateEl && data.time_machine) {
+          winRateEl.textContent = `${data.time_machine.win_rate_pct}% Odds`;
+          winRateEl.style.color = data.time_machine.edge_confirmed ? 'var(--accent-emerald)' : 'var(--accent-red)';
         }
-        if (i === totalSteps) {
-          isPipelineAnimating = false;
+        if (evREl && data.time_machine) {
+          evREl.textContent = `EV: +${data.time_machine.expected_value_r}R (R:R ${data.time_machine.risk_reward_ratio}:1)`;
         }
-      }, 600);
-    }, (i - 1) * stageDelay);
-  }
-}
 
-function renderSignalPipeline(sig) {
-  if (!sig) return;
-  activeSignalData = sig;
-
-  // Header Instrument and Timestamp
-  const instBadge = document.getElementById('sig-pipeline-inst');
-  if (instBadge) instBadge.textContent = sig.instrument_id || currentInstrument;
-  const timeEl = document.getElementById('sig-pipeline-time');
-  if (timeEl) timeEl.textContent = `Scanned: ${sig.timestamp || new Date().toTimeString().slice(0, 8) + ' UTC'}`;
-
-  // Executive Signal Badges
-  const typeBadge = document.getElementById('sig-type-badge');
-  const actionBadge = document.getElementById('sig-action-badge');
-  const execBtn = document.getElementById('btn-quick-execute');
-  const type = sig.signal_type || 'NEUTRAL';
-  const action = sig.action || 'HOLD_AND_MONITOR';
-
-  if (typeBadge) {
-    if (type === 'BUY') {
-      typeBadge.textContent = 'Buy signal';
-      typeBadge.className = 'sig-type-pill buy';
-    } else if (type === 'SELL') {
-      typeBadge.textContent = 'Sell / reduce';
-      typeBadge.className = 'sig-type-pill sell';
-    } else {
-      typeBadge.textContent = 'Hold';
-      typeBadge.className = 'sig-type-pill neutral';
-    }
-  }
-
-  if (actionBadge) {
-    actionBadge.textContent = action;
-  }
-
-  // Conviction Score & Animated Meter
-  const conv = sig.conviction !== undefined ? sig.conviction : 0.0;
-  const convPct = Math.min(100, Math.max(10, Math.round((conv / 5.0) * 100)));
-  const convValEl = document.getElementById('sig-conviction-val');
-  const convBarEl = document.getElementById('sig-conviction-bar');
-
-  if (convValEl) {
-    convValEl.textContent = `${conv.toFixed(1)} / 5.0 (${convPct}%)`;
-    convValEl.style.color = conv >= 2.0 ? 'var(--accent-emerald)' : 'var(--accent-cyan)';
-  }
-  if (convBarEl) {
-    convBarEl.style.width = `${convPct}%`;
-    convBarEl.style.background = conv >= 2.0
-      ? 'linear-gradient(90deg, #06b6d4, #10b981)'
-      : 'linear-gradient(90deg, #64748b, #06b6d4)';
-  }
-
-  // Quick Action Button State
-  if (execBtn) {
-    const sizeUsd = sig.position_size_usd || 50.0;
-    if (type === 'BUY') {
-      execBtn.className = 'btn-quick-execute buy';
-      execBtn.textContent = `Buy ($${sizeUsd.toFixed(2)} USDT)`;
-      execBtn.disabled = false;
-    } else if (type === 'SELL') {
-      execBtn.className = 'btn-quick-execute sell';
-      execBtn.textContent = `Sell ($${sizeUsd.toFixed(2)} USDT)`;
-      execBtn.disabled = false;
-    } else {
-      execBtn.className = 'btn-quick-execute neutral';
-      execBtn.textContent = `Stand Aside / Awaiting Setup`;
-      execBtn.disabled = true;
-    }
-  }
-
-  // Format Prices Matrix
-  const fmtP = (p) => p !== undefined && p !== null ? (p < 5.0 ? `$${p.toFixed(4)}` : `$${p.toFixed(2)}`) : '$--';
-
-  const entryEl = document.getElementById('sig-entry-val');
-  if (entryEl) entryEl.textContent = fmtP(sig.suggested_entry);
-
-  const slEl = document.getElementById('sig-sl-val');
-  if (slEl) slEl.textContent = fmtP(sig.suggested_stop_loss);
-
-  const tpEl = document.getElementById('sig-tp-val');
-  if (tpEl) tpEl.textContent = fmtP(sig.suggested_take_profit);
-
-  const rrEl = document.getElementById('sig-rr-val');
-  if (rrEl) rrEl.textContent = sig.risk_reward_ratio ? `${sig.risk_reward_ratio.toFixed(1)}:1` : '2.0:1';
-
-  const sizeEl = document.getElementById('sig-size-val');
-  if (sizeEl) sizeEl.textContent = sig.position_size_usd ? `$${sig.position_size_usd.toFixed(2)}` : '$50.00';
-
-  const ratEl = document.getElementById('sig-rationale-text');
-  if (ratEl) ratEl.textContent = sig.rationale || 'Synthesizing multi-agent research inputs across sentiment, order flow, regime, and risk.';
-
-  // Hydrate the 6 Operational Step Cards
-  if (sig.stages && Array.isArray(sig.stages)) {
-    sig.stages.forEach(st => {
-      const stepNum = st.step;
-      const findingsEl = document.getElementById(`pipe-find-${stepNum}`);
-      if (findingsEl) findingsEl.textContent = st.findings;
-
-      // Update specific step tags
-      if (stepNum === 1 && st.metrics) {
-        const sentEl = document.getElementById('pipe-tag-sentiment');
-        const scoreEl = document.getElementById('pipe-tag-score');
-        if (sentEl) sentEl.textContent = st.metrics.sentiment || 'NEUTRAL';
-        if (scoreEl) scoreEl.textContent = (st.metrics.sentiment_score !== undefined ? `${st.metrics.sentiment_score >= 0 ? '+' : ''}${st.metrics.sentiment_score.toFixed(2)}` : '+0.00');
-      } else if (stepNum === 2 && st.metrics) {
-        const patternEl = document.getElementById('pipe-tag-pattern');
-        const targetEl = document.getElementById('pipe-tag-pattern-target');
-        const rsiEl = document.getElementById('pipe-tag-rsi');
-        if (patternEl) {
-          const pName = st.metrics.primary_pattern || 'None';
-          const pDir = st.metrics.pattern_direction || '';
-          patternEl.textContent = pName !== 'None' ? `${pName} (${pDir})` : 'Consolidation';
-          patternEl.style.color = pDir === 'BULLISH' ? 'var(--accent-emerald)' : (pDir === 'BEARISH' ? 'var(--accent-red)' : 'var(--accent-cyan)');
+        // News Sentiment
+        const newsEl = document.getElementById('skill-news-sentiment');
+        if (newsEl && data.news_sentiment) {
+          newsEl.textContent = data.news_sentiment.sentiment;
+          newsEl.style.color = data.news_sentiment.sentiment === 'BULLISH' ? 'var(--accent-emerald)' : (data.news_sentiment.sentiment === 'BEARISH' ? 'var(--accent-red)' : 'var(--accent-cyan)');
         }
-        if (targetEl) {
-          targetEl.textContent = st.metrics.pattern_target ? fmtP(st.metrics.pattern_target) : '--';
+
+        // Market Regime & Turbulence
+        const regimeEl = document.getElementById('skill-regime');
+        const regimeSubEl = document.getElementById('skill-regime-sub');
+        const dashRegimeEl = document.getElementById('dash-regime-text');
+        const dashRegimeSubEl = document.getElementById('dash-regime-sub');
+        if (data.market_regime) {
+          const reg = data.market_regime;
+          const text = `${reg.regime} (${reg.turbulence_level})`;
+          if (regimeEl) regimeEl.textContent = text;
+          if (regimeSubEl) regimeSubEl.textContent = `Vol Ratio: ${Number(reg.volatility_ratio ?? 0).toFixed(2)}x | Risk Mult: ${reg.risk_multiplier ?? '--'}x`;
+          if (dashRegimeEl) dashRegimeEl.textContent = reg.regime;
+          if (dashRegimeSubEl) dashRegimeSubEl.textContent = `Turbulence: ${Number(reg.volatility_ratio ?? 0).toFixed(2)}x (${reg.turbulence_level ?? '--'})`;
         }
-        if (rsiEl) rsiEl.textContent = st.metrics.rsi_14 !== undefined ? st.metrics.rsi_14.toFixed(1) : '50.0';
-      } else if (stepNum === 3 && st.metrics) {
-        const regEl = document.getElementById('pipe-tag-regime');
-        const vpinEl = document.getElementById('pipe-tag-vpin');
-        const toxEl = document.getElementById('pipe-tag-tox');
-        const vpinValEl = document.getElementById('sig-vpin-val');
-        if (regEl) regEl.textContent = st.metrics.regime || 'NORMAL';
-        if (vpinEl) vpinEl.textContent = st.metrics.vpin !== undefined ? st.metrics.vpin.toFixed(2) : '0.14';
-        if (toxEl) toxEl.textContent = st.metrics.adverse_risk || 'LOW';
-        if (vpinValEl && st.metrics.vpin !== undefined) vpinValEl.textContent = st.metrics.vpin.toFixed(2);
-      } else if (stepNum === 4 && st.metrics) {
-        const countEl = document.getElementById('pipe-tag-hb-count');
-        const pctEl = document.getElementById('pipe-tag-hb-pct');
-        const gateEl = document.getElementById('pipe-tag-hb-gate');
-        const badgeEl = document.getElementById('pipe-badge-4');
-        if (countEl) countEl.textContent = `${st.metrics.passed_count}/${st.metrics.total_count} Passed`;
-        if (pctEl) pctEl.textContent = `${st.metrics.confluence_score_pct}%`;
-        if (gateEl) {
-          gateEl.textContent = st.metrics.authorized ? 'AUTHORIZED' : 'VETOED';
-          gateEl.style.color = st.metrics.authorized ? 'var(--accent-emerald)' : 'var(--accent-red)';
-        }
-        if (badgeEl) {
-          badgeEl.textContent = st.metrics.authorized ? 'Approved' : 'Vetoed';
-          badgeEl.className = st.metrics.authorized ? 'status-badge status-approved' : 'status-badge status-rejected';
-        }
-      } else if (stepNum === 5 && st.metrics) {
-        const slotEl = document.getElementById('pipe-tag-slot');
-        const limitEl = document.getElementById('pipe-tag-timelimit');
-        const rrTagEl = document.getElementById('pipe-tag-rr');
-        if (slotEl) slotEl.textContent = `$${st.metrics.allocated_usd ? st.metrics.allocated_usd.toFixed(2) : '50.00'}`;
-        if (limitEl) limitEl.textContent = `${Math.round((st.metrics.time_limit_sec || 2700) / 60)} min`;
-        if (rrTagEl) rrTagEl.textContent = `${st.metrics.risk_reward ? st.metrics.risk_reward.toFixed(1) : '2.0'}:1`;
-      } else if (stepNum === 6 && st.metrics) {
-        const actEl = document.getElementById('pipe-tag-action');
-        const convEl2 = document.getElementById('pipe-tag-conv');
-        if (actEl) actEl.textContent = st.metrics.action || action;
-        if (convEl2) convEl2.textContent = st.metrics.conviction !== undefined ? st.metrics.conviction.toFixed(1) : '0.0';
-      }
-    });
 
-    // Update real-time Inter-Agent communication narrative ticker
-    const commTickerEl = document.getElementById('agent-comm-stream-text');
-    if (commTickerEl && sig.stages) {
-      const s1 = sig.stages[0]?.metrics?.sentiment || 'NEUTRAL';
-      const s2 = sig.stages[1]?.metrics?.setup || 'ORB Breakout';
-      const s3 = sig.stages[2]?.metrics?.vpin || 0.14;
-      const s4 = sig.stages[3]?.metrics?.authorized ? '5/5 Authorized' : 'Vetoed';
-      const s5 = `$${sig.stages[4]?.metrics?.allocated_usd || 50.0} (2.0:1 R:R)`;
-      const s6 = sig.action || 'HOLD_AND_MONITOR';
-      const aiMod = sig.stages[5]?.metrics?.ai_engine || 'Groq Qwen 27B';
-      commTickerEl.textContent = `[Macro Intel ➔ Tech Scout]: Sentiment ${s1} | [Tech Scout ➔ Regime]: ${s2} | [Regime ➔ HB Guard]: Microstructure VPIN ${s3} | [HB Guard ➔ Kelly]: ${s4} | [Kelly ➔ ${aiMod}]: ${s5} | [${aiMod}]: Directive ${s6}.`;
-    }
-  }
-}
-
-// Quick 1-Click Execution of the active agent signal
-async function quickExecuteCurrentSignal() {
-  if (!activeSignalData) {
-    showToast('No active signal loaded yet. Please wait for the scan to finish.', true);
-    return;
-  }
-
-  const act = activeSignalData.action || '';
-  const type = activeSignalData.signal_type || 'NEUTRAL';
-  let side = 'buy';
-
-  if (type === 'BUY' || act === 'EXECUTE_LONG' || act === 'EXECUTE_BUY' || act === 'ACCUMULATE_ON_DIP') {
-    side = 'buy';
-  } else if (type === 'SELL' || act === 'EXECUTE_SHORT' || act === 'REDUCE_EXPOSURE' || act === 'TAKE_PROFIT') {
-    side = 'sell';
-  } else {
-    showToast('AI Consensus is currently MONITORING. Market conditions do not warrant entering a new position.', true);
-    return;
-  }
-
-  const sizeUsd = activeSignalData.position_size_usd || 50.0;
-  const inputUsd = document.getElementById('input-order-usd');
-  if (inputUsd) {
-    inputUsd.value = sizeUsd;
-    updateTicketEstimatedQty();
-  }
-
-  // Switch Order Ticket Tab
-  const tabBuy = document.getElementById('tab-order-buy');
-  const tabSell = document.getElementById('tab-order-sell');
-  const btnSubmit = document.getElementById('btn-submit-order');
-
-  if (side === 'buy' && tabBuy && btnSubmit) {
-    currentOrderSide = 'buy';
-    tabBuy.classList.add('active');
-    tabSell?.classList.remove('active');
-    btnSubmit.className = 'btn-submit-order buy';
-    btnSubmit.textContent = 'PLACE BUY / LONG ORDER';
-  } else if (side === 'sell' && tabSell && btnSubmit) {
-    currentOrderSide = 'sell';
-    tabSell.classList.add('active');
-    tabBuy?.classList.remove('active');
-    btnSubmit.className = 'btn-submit-order sell';
-    btnSubmit.textContent = 'PLACE SELL / SHORT ORDER';
-  }
-
-  showToast(`Submitting ${side.toUpperCase()} order for $${sizeUsd.toFixed(2)} from signal…`);
-  await placeOrderFromTicket();
-  await fetchSignalPipeline();
-}
-
-// -----------------------------------------------------------------------------
-// Navigation & Event Wiring
-// -----------------------------------------------------------------------------
-function setupNavigation() {
-  const tabs = document.querySelectorAll('.nav-link');
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      tabs.forEach((t) => t.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach((c) => c.classList.remove('active'));
-
-      tab.classList.add('active');
-      const targetId = tab.getAttribute('data-target');
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) targetEl.classList.add('active');
-
-      if (targetId === 'view-overview') {
-        setTimeout(() => {
-          if (chartInstance) {
-            chartInstance.setupResize();
-            chartInstance.draw();
+        // Order Book Toxicity (VPIN)
+        const toxEl = document.getElementById('skill-toxicity');
+        const toxSubEl = document.getElementById('skill-toxicity-sub');
+        const dashToxEl = document.getElementById('dash-toxicity-text');
+        const dashToxSubEl = document.getElementById('dash-toxicity-sub');
+        if (data.order_book_toxicity) {
+          const tox = data.order_book_toxicity;
+          if (toxEl) toxEl.textContent = `${tox.toxicity_regime} (VPIN ${tox.vpin_proxy.toFixed(2)})`;
+          if (toxSubEl) toxSubEl.textContent = `Imbalance: ${tox.flow_imbalance_ratio.toFixed(2)} | Adverse Sel: ${tox.adverse_selection_risk}`;
+          if (dashToxEl) {
+            dashToxEl.textContent = tox.toxicity_regime;
+            dashToxEl.style.color = tox.toxicity_regime === 'TOXIC_IMBALANCE' ? 'var(--accent-red)' : 'var(--accent-emerald)';
           }
-        }, 50);
-      } else if (targetId === 'view-positions') {
-        fetchTradeHistory();
-        fetchBalancesAndPositions();
-      } else if (targetId === 'view-agents') {
-        loadSkillsCatalog();
-        loadSkillsAnalysis();
-      } else if (targetId === 'view-ai-models') {
-        refreshAiModels();
-      } else if (targetId === 'view-architecture') {
-        if (typeof window.refreshSystemFlow === 'function') window.refreshSystemFlow();
-      } else if (targetId === 'view-pattern-lab-5y') {
-        if (typeof window.refreshPatternLab5Y === 'function') window.refreshPatternLab5Y();
+          if (dashToxSubEl) dashToxSubEl.textContent = `VPIN: ${tox.vpin_proxy.toFixed(2)} (${tox.adverse_selection_risk})`;
+        }
+
+        // Fractional Kelly Sizing
+        const kellyEl = document.getElementById('skill-kelly');
+        const kellySubEl = document.getElementById('skill-kelly-sub');
+        if (data.fractional_kelly) {
+          const kel = data.fractional_kelly;
+          if (kellyEl) kellyEl.textContent = `$${kel.allocated_usd.toFixed(2)} (${kel.half_kelly_pct}% Kelly)`;
+          if (kellySubEl) kellySubEl.textContent = kel.recommendation;
+        }
+
+        // Multi-Agent Consensus
+        const dashConsensusEl = document.getElementById('dash-consensus-action');
+        const dashConsensusSubEl = document.getElementById('dash-consensus-sub');
+        if (data.multi_agent_consensus) {
+          const con = data.multi_agent_consensus;
+          if (dashConsensusEl) {
+            dashConsensusEl.textContent = con.consensus_action;
+            dashConsensusEl.style.color = con.consensus_action === 'EXECUTE_BUY' ? 'var(--accent-emerald)' : (con.consensus_action === 'REDUCE_EXPOSURE' ? 'var(--accent-red)' : 'var(--accent-amber)');
+          }
+          if (dashConsensusSubEl) {
+            dashConsensusSubEl.textContent = `Conviction: ${con.conviction_score.toFixed(1)} | ${con.rationale}`;
+          }
+        }
+
+        // Render Dedicated Multi-Agent Signal Pipeline
+        if (data.signal_pipeline) {
+          renderSignalPipeline(data.signal_pipeline);
+        }
+
+        // Update Macro Economic Calendar & CVD Real-Time Stream Banner
+        if (data.economic_calendar) {
+          const cal = data.economic_calendar;
+          const calStatusEl = document.getElementById('macro-calendar-status');
+          const nextEvEl = document.getElementById('macro-next-event-text');
+          if (calStatusEl) {
+            calStatusEl.textContent = cal.blackout_reason || 'Economic calendar clear.';
+            calStatusEl.style.color = cal.is_blackout_active ? '#ef4444' : '#34d399';
+          }
+          if (nextEvEl && cal.next_high_impact_event) {
+            nextEvEl.textContent = cal.next_high_impact_event;
+          }
+        }
+
+        if (data.cvd_analysis) {
+          const cvd = data.cvd_analysis;
+          const cvdEl = document.getElementById('macro-cvd-flow-text');
+          if (cvdEl) {
+            const absText = cvd.absorption_signal !== 'NONE' ? ` &bull; ${cvd.absorption_signal}` : '';
+            cvdEl.innerHTML = `${cvd.buy_ratio_pct}% Buy / ${cvd.sell_ratio_pct}% Sell (${cvd.cvd_trend}${absText})`;
+            cvdEl.style.color = cvd.cvd_trend === 'BUYER_AGGRESSION' ? '#34d399' : (cvd.cvd_trend === 'SELLER_AGGRESSION' ? '#f87171' : '#38bdf8');
+          }
+        }
+
+        if (data.kalman_trend) {
+          const kt = data.kalman_trend;
+          const kalmanEl = document.getElementById('macro-kalman-text');
+          if (kalmanEl) {
+            kalmanEl.textContent = `${kt.trend_state} (${kt.kalman_slope >= 0 ? '+' : ''}${kt.kalman_slope.toFixed(2)}%)`;
+            kalmanEl.style.color = kt.trend_state.includes('BULLISH') ? '#34d399' : (kt.trend_state.includes('BEARISH') ? '#f87171' : '#a78bfa');
+          }
+        }
+
+        if (data.whale_intelligence) {
+          const wh = data.whale_intelligence;
+          const whaleEl = document.getElementById('macro-whale-text');
+          if (whaleEl) {
+            const supStr = wh.nearest_support_block ? ` | Sup $${(wh.nearest_support_block / 1e3).toFixed(1)}k` : '';
+            const resStr = wh.nearest_resistance_block ? ` | Res $${(wh.nearest_resistance_block / 1e3).toFixed(1)}k` : '';
+            whaleEl.textContent = `${wh.top_long_account_pct}% Long (${wh.top_position_ratio.toFixed(2)}x)${supStr}${resStr}`;
+            whaleEl.style.color = wh.top_position_ratio >= 1.3 ? '#34d399' : (wh.top_position_ratio <= 0.8 ? '#f87171' : '#38bdf8');
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load skills analysis:', err);
       }
-    });
-  });
-}
+    }
 
-function updateClock() {
-  const now = new Date();
-  const el = document.getElementById('clock-display');
-  if (el) el.textContent = now.toUTCString().slice(17, 25) + ' UTC';
-}
+    // -----------------------------------------------------------------------------
+    // Dedicated Multi-Agent Research & Signal Pipeline Renderer & Realtime Animation
+    // -----------------------------------------------------------------------------
+    let activeSignalData = null;
+    let isPipelineAnimating = false;
 
-document.addEventListener('DOMContentLoaded', () => {
-  setupNavigation();
-  if (!chartInstance) {
-    chartInstance = (window.createCockpitChart && window.createCockpitChart()) || new CandlestickChart('market-chart');
-  }
-  fetchStatus();
-  loadTradingSettings();
-  fetchMarketData(currentInstrument);
-  fetchBalancesAndPositions();
-  fetchTradeHistory();
-  loadSkillsCatalog();
-  loadSkillsAnalysis();
-  fetchSignalPipeline();
-
-  // Clock & Polling
-  setInterval(updateClock, 1000);
-  setInterval(fetchStatus, 3000);
-  setInterval(() => fetchMarketData(currentInstrument, currentTimeframe), 4000);
-  setInterval(fetchBalancesAndPositions, 3500);
-  setInterval(fetchTradeHistory, 4000);
-  setInterval(fetchSignalPipeline, 4500);
-
-  // Bot Service Controls: Restart, Pause/Resume, Stop
-  document.getElementById('btn-service-restart')?.addEventListener('click', restartBotServices);
-  document.getElementById('btn-service-pause')?.addEventListener('click', pauseOrResumeBotServices);
-  document.getElementById('btn-service-stop')?.addEventListener('click', stopBotServices);
-
-  // Auto-Pilot Autonomous Engine
-  document.getElementById('auto-pilot-btn')?.addEventListener('click', toggleAutoPilot);
-
-  // Kill Switch
-  document.getElementById('kill-btn')?.addEventListener('click', toggleKillSwitch);
-
-  // Quick Market Routing Toggles (Cockpit Header)
-  document.getElementById('quick-toggle-gold-silver')?.addEventListener('click', () => {
-    quickToggleMarketSetting('trade_gold_silver', 'Gold & Silver Scalping');
-  });
-  document.getElementById('quick-toggle-crypto')?.addEventListener('click', () => {
-    quickToggleMarketSetting('trade_crypto', 'Crypto Markets');
-  });
-  document.getElementById('quick-toggle-forex')?.addEventListener('click', () => {
-    quickToggleMarketSetting('trade_forex', 'Forex Currencies');
-  });
-  document.getElementById('quick-toggle-weekday-focus')?.addEventListener('click', () => {
-    quickToggleMarketSetting('weekday_metals_focus', 'Weekday Metals Priority Focus');
-  });
-
-  // Next Candle simulation button
-  document.getElementById('btn-next-tick')?.addEventListener('click', advanceMarketTick);
-
-  // Live Sync button
-  document.getElementById('btn-live-sync')?.addEventListener('click', forceLiveSync);
-
-  // Market Chip Switchers
-  document.querySelectorAll('.instrument-chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('.instrument-chip').forEach((c) => c.classList.remove('active'));
-      chip.classList.add('active');
-      currentInstrument = chip.getAttribute('data-inst');
-      fetchMarketData(currentInstrument, currentTimeframe);
-      loadSkillsAnalysis();
-      fetchSignalPipeline();
-      updateLiquidationHeatmap();
-    });
-  });
-
-  // TradingView-Style Timeframe Switchers (1m, 5m, 15m, 1h, 4h, 1D)
-  document.querySelectorAll('#chart-timeframe-controls .btn-timeframe').forEach((btn) => {
-    btn.addEventListener('click', async (e) => {
-      e.preventDefault();
-      const tf = btn.getAttribute('data-tf');
-      if (!tf) return;
-      document.querySelectorAll('#chart-timeframe-controls .btn-timeframe').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentTimeframe = tf;
-      if (chartInstance) {
-        chartInstance.panOffset = 0; // Snap to latest candles when switching timeframe
+    async function fetchSignalPipeline() {
+      const btn = document.getElementById('btn-pipeline-rescan');
+      const streamStateEl = document.getElementById('pipeline-stream-state');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Scanning Agents...';
       }
-      showToast(`Loading ${currentTimeframe.toUpperCase()} chart for ${currentInstrument}...`);
-      await fetchMarketData(currentInstrument, currentTimeframe);
-    });
-  });
+      if (streamStateEl) {
+        streamStateEl.textContent = 'Pipeline Stream: AGENTS EVALUATING...';
+        streamStateEl.style.color = 'var(--accent-cyan)';
+      }
 
-  // Order Ticket Buy / Sell Tabs
-  const tabBuy = document.getElementById('tab-order-buy');
-  const tabSell = document.getElementById('tab-order-sell');
-  const btnSubmit = document.getElementById('btn-submit-order');
+      // Trigger real-time sequential scanning beam animation across the 6 pipeline cards
+      triggerPipelineWaveAnimation();
 
-  tabBuy?.addEventListener('click', () => {
-    currentOrderSide = 'buy';
-    tabBuy.classList.add('active');
-    tabSell.classList.remove('active');
-    btnSubmit.className = 'btn-submit-order buy';
-    btnSubmit.textContent = 'PLACE BUY ORDER';
-  });
+      try {
+        const res = await fetch(`/signals/pipeline?instrument_id=${encodeURIComponent(currentInstrument)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        activeSignalData = data;
+        renderSignalPipeline(data);
+        if (streamStateEl) {
+          streamStateEl.textContent = 'Pipeline Stream: CONSENSUS SYNCHRONIZED';
+          streamStateEl.style.color = 'var(--accent-emerald)';
+        }
+      } catch (err) {
+        console.error('Failed to fetch signal pipeline:', err);
+        if (streamStateEl) {
+          streamStateEl.textContent = 'Pipeline Stream: LIVE CACHE ACTIVE';
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Run research again';
+        }
+      }
+    }
 
-  tabSell?.addEventListener('click', () => {
-    currentOrderSide = 'sell';
-    tabSell.classList.add('active');
-    tabBuy.classList.remove('active');
-    btnSubmit.className = 'btn-submit-order sell';
-    btnSubmit.textContent = 'PLACE SELL / SHORT ORDER';
-  });
+    // Sequential wave scan highlighting each agent node and avatar in real time
+    function triggerPipelineWaveAnimation() {
+      if (isPipelineAnimating) return;
+      isPipelineAnimating = true;
 
-  // USD Amount Input change
-  document.getElementById('input-order-usd')?.addEventListener('input', updateTicketEstimatedQty);
+      const totalSteps = 6;
+      const stageDelay = 200; // ms per agent stage
 
-  // Quick Slot Preset Buttons
-  document.querySelectorAll('.btn-slot').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const amt = btn.getAttribute('data-amount');
-      const input = document.getElementById('input-order-usd');
-      if (input) {
-        input.value = amt;
+      for (let i = 1; i <= totalSteps; i++) {
+        setTimeout(() => {
+          const card = document.getElementById(`pipe-card-${i}`);
+          const badge = document.getElementById(`pipe-badge-${i}`);
+          const avatarNode = document.getElementById(`node-agent-${i}`);
+          const statusEl = document.getElementById(`node-status-${i}`);
+
+          if (card) {
+            card.classList.add('stage-scanning');
+          }
+          if (avatarNode) {
+            avatarNode.classList.add('active-broadcasting');
+          }
+          if (statusEl) {
+            statusEl.textContent = 'COMMUNICATING';
+            statusEl.style.color = '#10b981';
+          }
+          if (badge && i !== 4 && i !== 6) {
+            badge.className = 'pipeline-live-scanner-tag scanning';
+            badge.innerHTML = '<span class="scanner-spinner"></span> SCANNING';
+          }
+
+          // Revert from scanning state after short pulse
+          setTimeout(() => {
+            if (card) {
+              card.classList.remove('stage-scanning');
+              card.classList.add('stage-passed');
+            }
+            if (avatarNode) {
+              avatarNode.classList.remove('active-broadcasting');
+            }
+            if (statusEl) {
+              const defaultStatuses = ['ANALYZING', 'SCANNING', 'MEASURING', '5/5 PASSED', 'SIZED', 'VERIFIED'];
+              statusEl.textContent = defaultStatuses[i - 1] || 'SYNCHRONIZED';
+              statusEl.style.color = '';
+            }
+            if (badge && i !== 4 && i !== 6) {
+              badge.className = 'pipeline-live-scanner-tag verified';
+              badge.textContent = 'Approved';
+            }
+            if (i === totalSteps) {
+              isPipelineAnimating = false;
+            }
+          }, 600);
+        }, (i - 1) * stageDelay);
+      }
+    }
+
+    function renderSignalPipeline(sig) {
+      if (!sig) return;
+      activeSignalData = sig;
+
+      // Header Instrument and Timestamp
+      const instBadge = document.getElementById('sig-pipeline-inst');
+      if (instBadge) instBadge.textContent = sig.instrument_id || currentInstrument;
+      const timeEl = document.getElementById('sig-pipeline-time');
+      if (timeEl) timeEl.textContent = `Scanned: ${sig.timestamp || new Date().toTimeString().slice(0, 8) + ' UTC'}`;
+
+      // Executive Signal Badges
+      const typeBadge = document.getElementById('sig-type-badge');
+      const actionBadge = document.getElementById('sig-action-badge');
+      const execBtn = document.getElementById('btn-quick-execute');
+      const type = sig.signal_type || 'NEUTRAL';
+      const action = sig.action || 'HOLD_AND_MONITOR';
+
+      if (typeBadge) {
+        if (type === 'BUY') {
+          typeBadge.textContent = 'Buy signal';
+          typeBadge.className = 'sig-type-pill buy';
+        } else if (type === 'SELL') {
+          typeBadge.textContent = 'Sell / reduce';
+          typeBadge.className = 'sig-type-pill sell';
+        } else {
+          typeBadge.textContent = 'Hold';
+          typeBadge.className = 'sig-type-pill neutral';
+        }
+      }
+
+      if (actionBadge) {
+        actionBadge.textContent = action;
+      }
+
+      // Conviction Score & Animated Meter
+      const conv = sig.conviction !== undefined ? sig.conviction : 0.0;
+      const convPct = Math.min(100, Math.max(10, Math.round((conv / 5.0) * 100)));
+      const convValEl = document.getElementById('sig-conviction-val');
+      const convBarEl = document.getElementById('sig-conviction-bar');
+
+      if (convValEl) {
+        convValEl.textContent = `${conv.toFixed(1)} / 5.0 (${convPct}%)`;
+        convValEl.style.color = conv >= 2.0 ? 'var(--accent-emerald)' : 'var(--accent-cyan)';
+      }
+      if (convBarEl) {
+        convBarEl.style.width = `${convPct}%`;
+        convBarEl.style.background = conv >= 2.0
+          ? 'linear-gradient(90deg, #06b6d4, #10b981)'
+          : 'linear-gradient(90deg, #64748b, #06b6d4)';
+      }
+
+      // Quick Action Button State
+      if (execBtn) {
+        const sizeUsd = sig.position_size_usd || 50.0;
+        if (type === 'BUY') {
+          execBtn.className = 'btn-quick-execute buy';
+          execBtn.textContent = `Buy ($${sizeUsd.toFixed(2)} USDT)`;
+          execBtn.disabled = false;
+        } else if (type === 'SELL') {
+          execBtn.className = 'btn-quick-execute sell';
+          execBtn.textContent = `Sell ($${sizeUsd.toFixed(2)} USDT)`;
+          execBtn.disabled = false;
+        } else {
+          execBtn.className = 'btn-quick-execute neutral';
+          execBtn.textContent = `Stand Aside / Awaiting Setup`;
+          execBtn.disabled = true;
+        }
+      }
+
+      // Format Prices Matrix
+      const fmtP = (p) => p !== undefined && p !== null ? (p < 5.0 ? `$${p.toFixed(4)}` : `$${p.toFixed(2)}`) : '$--';
+
+      const entryEl = document.getElementById('sig-entry-val');
+      if (entryEl) entryEl.textContent = fmtP(sig.suggested_entry);
+
+      const slEl = document.getElementById('sig-sl-val');
+      if (slEl) slEl.textContent = fmtP(sig.suggested_stop_loss);
+
+      const tpEl = document.getElementById('sig-tp-val');
+      if (tpEl) tpEl.textContent = fmtP(sig.suggested_take_profit);
+
+      const rrEl = document.getElementById('sig-rr-val');
+      if (rrEl) rrEl.textContent = sig.risk_reward_ratio ? `${sig.risk_reward_ratio.toFixed(1)}:1` : '2.0:1';
+
+      const sizeEl = document.getElementById('sig-size-val');
+      if (sizeEl) sizeEl.textContent = sig.position_size_usd ? `$${sig.position_size_usd.toFixed(2)}` : '$50.00';
+
+      const ratEl = document.getElementById('sig-rationale-text');
+      if (ratEl) ratEl.textContent = sig.rationale || 'Synthesizing multi-agent research inputs across sentiment, order flow, regime, and risk.';
+
+      // Hydrate the 6 Operational Step Cards
+      if (sig.stages && Array.isArray(sig.stages)) {
+        sig.stages.forEach(st => {
+          const stepNum = st.step;
+          const findingsEl = document.getElementById(`pipe-find-${stepNum}`);
+          if (findingsEl) findingsEl.textContent = st.findings;
+
+          // Update specific step tags
+          if (stepNum === 1 && st.metrics) {
+            const sentEl = document.getElementById('pipe-tag-sentiment');
+            const scoreEl = document.getElementById('pipe-tag-score');
+            if (sentEl) sentEl.textContent = st.metrics.sentiment || 'NEUTRAL';
+            if (scoreEl) scoreEl.textContent = (st.metrics.sentiment_score !== undefined ? `${st.metrics.sentiment_score >= 0 ? '+' : ''}${st.metrics.sentiment_score.toFixed(2)}` : '+0.00');
+          } else if (stepNum === 2 && st.metrics) {
+            const patternEl = document.getElementById('pipe-tag-pattern');
+            const targetEl = document.getElementById('pipe-tag-pattern-target');
+            const rsiEl = document.getElementById('pipe-tag-rsi');
+            if (patternEl) {
+              const pName = st.metrics.primary_pattern || 'None';
+              const pDir = st.metrics.pattern_direction || '';
+              patternEl.textContent = pName !== 'None' ? `${pName} (${pDir})` : 'Consolidation';
+              patternEl.style.color = pDir === 'BULLISH' ? 'var(--accent-emerald)' : (pDir === 'BEARISH' ? 'var(--accent-red)' : 'var(--accent-cyan)');
+            }
+            if (targetEl) {
+              targetEl.textContent = st.metrics.pattern_target ? fmtP(st.metrics.pattern_target) : '--';
+            }
+            if (rsiEl) rsiEl.textContent = st.metrics.rsi_14 !== undefined ? st.metrics.rsi_14.toFixed(1) : '50.0';
+          } else if (stepNum === 3 && st.metrics) {
+            const regEl = document.getElementById('pipe-tag-regime');
+            const vpinEl = document.getElementById('pipe-tag-vpin');
+            const toxEl = document.getElementById('pipe-tag-tox');
+            const vpinValEl = document.getElementById('sig-vpin-val');
+            if (regEl) regEl.textContent = st.metrics.regime || 'NORMAL';
+            if (vpinEl) vpinEl.textContent = st.metrics.vpin !== undefined ? st.metrics.vpin.toFixed(2) : '0.14';
+            if (toxEl) toxEl.textContent = st.metrics.adverse_risk || 'LOW';
+            if (vpinValEl && st.metrics.vpin !== undefined) vpinValEl.textContent = st.metrics.vpin.toFixed(2);
+          } else if (stepNum === 4 && st.metrics) {
+            const countEl = document.getElementById('pipe-tag-hb-count');
+            const pctEl = document.getElementById('pipe-tag-hb-pct');
+            const gateEl = document.getElementById('pipe-tag-hb-gate');
+            const badgeEl = document.getElementById('pipe-badge-4');
+            if (countEl) countEl.textContent = `${st.metrics.passed_count}/${st.metrics.total_count} Passed`;
+            if (pctEl) pctEl.textContent = `${st.metrics.confluence_score_pct}%`;
+            if (gateEl) {
+              gateEl.textContent = st.metrics.authorized ? 'AUTHORIZED' : 'VETOED';
+              gateEl.style.color = st.metrics.authorized ? 'var(--accent-emerald)' : 'var(--accent-red)';
+            }
+            if (badgeEl) {
+              badgeEl.textContent = st.metrics.authorized ? 'Approved' : 'Vetoed';
+              badgeEl.className = st.metrics.authorized ? 'status-badge status-approved' : 'status-badge status-rejected';
+            }
+          } else if (stepNum === 5 && st.metrics) {
+            const slotEl = document.getElementById('pipe-tag-slot');
+            const limitEl = document.getElementById('pipe-tag-timelimit');
+            const rrTagEl = document.getElementById('pipe-tag-rr');
+            if (slotEl) slotEl.textContent = `$${st.metrics.allocated_usd ? st.metrics.allocated_usd.toFixed(2) : '50.00'}`;
+            if (limitEl) limitEl.textContent = `${Math.round((st.metrics.time_limit_sec || 2700) / 60)} min`;
+            if (rrTagEl) rrTagEl.textContent = `${st.metrics.risk_reward ? st.metrics.risk_reward.toFixed(1) : '2.0'}:1`;
+          } else if (stepNum === 6 && st.metrics) {
+            const actEl = document.getElementById('pipe-tag-action');
+            const convEl2 = document.getElementById('pipe-tag-conv');
+            if (actEl) actEl.textContent = st.metrics.action || action;
+            if (convEl2) convEl2.textContent = st.metrics.conviction !== undefined ? st.metrics.conviction.toFixed(1) : '0.0';
+          }
+        });
+
+        // Update real-time Inter-Agent communication narrative ticker
+        const commTickerEl = document.getElementById('agent-comm-stream-text');
+        if (commTickerEl && sig.stages) {
+          const s1 = sig.stages[0]?.metrics?.sentiment || 'NEUTRAL';
+          const s2 = sig.stages[1]?.metrics?.setup || 'ORB Breakout';
+          const s3 = sig.stages[2]?.metrics?.vpin || 0.14;
+          const s4 = sig.stages[3]?.metrics?.authorized ? '5/5 Authorized' : 'Vetoed';
+          const s5 = `$${sig.stages[4]?.metrics?.allocated_usd || 50.0} (2.0:1 R:R)`;
+          const s6 = sig.action || 'HOLD_AND_MONITOR';
+          const aiMod = sig.stages[5]?.metrics?.ai_engine || 'Groq Qwen 27B';
+          commTickerEl.textContent = `[Macro Intel ➔ Tech Scout]: Sentiment ${s1} | [Tech Scout ➔ Regime]: ${s2} | [Regime ➔ HB Guard]: Microstructure VPIN ${s3} | [HB Guard ➔ Kelly]: ${s4} | [Kelly ➔ ${aiMod}]: ${s5} | [${aiMod}]: Directive ${s6}.`;
+        }
+      }
+    }
+
+    // Quick 1-Click Execution of the active agent signal
+    async function quickExecuteCurrentSignal() {
+      if (!activeSignalData) {
+        showToast('No active signal loaded yet. Please wait for the scan to finish.', true);
+        return;
+      }
+
+      const act = activeSignalData.action || '';
+      const type = activeSignalData.signal_type || 'NEUTRAL';
+      let side = 'buy';
+
+      if (type === 'BUY' || act === 'EXECUTE_LONG' || act === 'EXECUTE_BUY' || act === 'ACCUMULATE_ON_DIP') {
+        side = 'buy';
+      } else if (type === 'SELL' || act === 'EXECUTE_SHORT' || act === 'REDUCE_EXPOSURE' || act === 'TAKE_PROFIT') {
+        side = 'sell';
+      } else {
+        showToast('AI Consensus is currently MONITORING. Market conditions do not warrant entering a new position.', true);
+        return;
+      }
+
+      const sizeUsd = activeSignalData.position_size_usd || 50.0;
+      const inputUsd = document.getElementById('input-order-usd');
+      if (inputUsd) {
+        inputUsd.value = sizeUsd;
         updateTicketEstimatedQty();
       }
+
+      // Switch Order Ticket Tab
+      const tabBuy = document.getElementById('tab-order-buy');
+      const tabSell = document.getElementById('tab-order-sell');
+      const btnSubmit = document.getElementById('btn-submit-order');
+
+      if (side === 'buy' && tabBuy && btnSubmit) {
+        currentOrderSide = 'buy';
+        tabBuy.classList.add('active');
+        tabSell?.classList.remove('active');
+        btnSubmit.className = 'btn-submit-order buy';
+        btnSubmit.textContent = 'PLACE BUY / LONG ORDER';
+      } else if (side === 'sell' && tabSell && btnSubmit) {
+        currentOrderSide = 'sell';
+        tabSell.classList.add('active');
+        tabBuy?.classList.remove('active');
+        btnSubmit.className = 'btn-submit-order sell';
+        btnSubmit.textContent = 'PLACE SELL / SHORT ORDER';
+      }
+
+      showToast(`Submitting ${side.toUpperCase()} order for $${sizeUsd.toFixed(2)} from signal…`);
+      await placeOrderFromTicket();
+      await fetchSignalPipeline();
+    }
+
+    // -----------------------------------------------------------------------------
+    // Navigation & Event Wiring
+    // -----------------------------------------------------------------------------
+    function setupNavigation() {
+      const tabs = document.querySelectorAll('.nav-link');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach((c) => c.classList.remove('active'));
+
+          tab.classList.add('active');
+          const targetId = tab.getAttribute('data-target');
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) targetEl.classList.add('active');
+
+          if (targetId === 'view-overview') {
+            setTimeout(() => {
+              if (chartInstance) {
+                chartInstance.setupResize();
+                chartInstance.draw();
+              }
+            }, 50);
+          } else if (targetId === 'view-positions') {
+            fetchTradeHistory();
+            fetchBalancesAndPositions();
+          } else if (targetId === 'view-agents') {
+            loadSkillsCatalog();
+            loadSkillsAnalysis();
+          } else if (targetId === 'view-ai-models') {
+            refreshAiModels();
+          } else if (targetId === 'view-architecture') {
+            if (typeof window.refreshSystemFlow === 'function') window.refreshSystemFlow();
+          } else if (targetId === 'view-pattern-lab-5y') {
+            if (typeof window.refreshPatternLab5Y === 'function') window.refreshPatternLab5Y();
+          }
+        });
+      });
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const el = document.getElementById('clock-display');
+      if (el) el.textContent = now.toUTCString().slice(17, 25) + ' UTC';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setupNavigation();
+      if (!chartInstance) {
+        chartInstance = (window.createCockpitChart && window.createCockpitChart()) || new CandlestickChart('market-chart');
+      }
+      fetchStatus();
+      loadTradingSettings();
+      fetchMarketData(currentInstrument);
+      fetchBalancesAndPositions();
+      fetchTradeHistory();
+      loadSkillsCatalog();
+      loadSkillsAnalysis();
+      fetchSignalPipeline();
+
+      // Clock & Polling
+      setInterval(updateClock, 1000);
+      setInterval(fetchStatus, 3000);
+      setInterval(() => fetchMarketData(currentInstrument, currentTimeframe), 4000);
+      setInterval(fetchBalancesAndPositions, 3500);
+      setInterval(fetchTradeHistory, 4000);
+      setInterval(fetchSignalPipeline, 4500);
+
+      // Bot Service Controls: Restart, Pause/Resume, Stop
+      document.getElementById('btn-service-restart')?.addEventListener('click', restartBotServices);
+      document.getElementById('btn-service-pause')?.addEventListener('click', pauseOrResumeBotServices);
+      document.getElementById('btn-service-stop')?.addEventListener('click', stopBotServices);
+
+      // Auto-Pilot Autonomous Engine
+      document.getElementById('auto-pilot-btn')?.addEventListener('click', toggleAutoPilot);
+
+      // Kill Switch
+      document.getElementById('kill-btn')?.addEventListener('click', toggleKillSwitch);
+
+      // Quick Market Routing Toggles (Cockpit Header)
+      document.getElementById('quick-toggle-gold-silver')?.addEventListener('click', () => {
+        quickToggleMarketSetting('trade_gold_silver', 'Gold & Silver Scalping');
+      });
+      document.getElementById('quick-toggle-crypto')?.addEventListener('click', () => {
+        quickToggleMarketSetting('trade_crypto', 'Crypto Markets');
+      });
+      document.getElementById('quick-toggle-forex')?.addEventListener('click', () => {
+        quickToggleMarketSetting('trade_forex', 'Forex Currencies');
+      });
+      document.getElementById('quick-toggle-weekday-focus')?.addEventListener('click', () => {
+        quickToggleMarketSetting('weekday_metals_focus', 'Weekday Metals Priority Focus');
+      });
+
+      // Next Candle simulation button
+      document.getElementById('btn-next-tick')?.addEventListener('click', advanceMarketTick);
+
+      // Live Sync button
+      document.getElementById('btn-live-sync')?.addEventListener('click', forceLiveSync);
+
+      // Market Chip Switchers
+      document.querySelectorAll('.instrument-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.instrument-chip').forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          currentInstrument = chip.getAttribute('data-inst');
+          fetchMarketData(currentInstrument, currentTimeframe);
+          loadSkillsAnalysis();
+          fetchSignalPipeline();
+          updateLiquidationHeatmap();
+        });
+      });
+
+      // TradingView-Style Timeframe Switchers (1m, 5m, 15m, 1h, 4h, 1D)
+      document.querySelectorAll('#chart-timeframe-controls .btn-timeframe').forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          const tf = btn.getAttribute('data-tf');
+          if (!tf) return;
+          document.querySelectorAll('#chart-timeframe-controls .btn-timeframe').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentTimeframe = tf;
+          if (chartInstance) {
+            chartInstance.panOffset = 0; // Snap to latest candles when switching timeframe
+          }
+          showToast(`Loading ${currentTimeframe.toUpperCase()} chart for ${currentInstrument}...`);
+          await fetchMarketData(currentInstrument, currentTimeframe);
+        });
+      });
+
+      // Order Ticket Buy / Sell Tabs
+      const tabBuy = document.getElementById('tab-order-buy');
+      const tabSell = document.getElementById('tab-order-sell');
+      const btnSubmit = document.getElementById('btn-submit-order');
+
+      tabBuy?.addEventListener('click', () => {
+        currentOrderSide = 'buy';
+        tabBuy.classList.add('active');
+        tabSell.classList.remove('active');
+        btnSubmit.className = 'btn-submit-order buy';
+        btnSubmit.textContent = 'PLACE BUY ORDER';
+      });
+
+      tabSell?.addEventListener('click', () => {
+        currentOrderSide = 'sell';
+        tabSell.classList.add('active');
+        tabBuy.classList.remove('active');
+        btnSubmit.className = 'btn-submit-order sell';
+        btnSubmit.textContent = 'PLACE SELL / SHORT ORDER';
+      });
+
+      // USD Amount Input change
+      document.getElementById('input-order-usd')?.addEventListener('input', updateTicketEstimatedQty);
+
+      // Quick Slot Preset Buttons
+      document.querySelectorAll('.btn-slot').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const amt = btn.getAttribute('data-amount');
+          const input = document.getElementById('input-order-usd');
+          if (input) {
+            input.value = amt;
+            updateTicketEstimatedQty();
+          }
+        });
+      });
+
+      // Place Order Submit
+      document.getElementById('btn-submit-order')?.addEventListener('click', placeOrderFromTicket);
+
+      // Trading Settings Form
+      document.getElementById('trading-settings-form')?.addEventListener('submit', saveTradingSettings);
+
+      // Section 25 Telemetry & Feed Refresh
+      document.getElementById('refresh-feeds-btn')?.addEventListener('click', () => {
+        fetchSection25Telemetry();
+        showToast('Feeds refreshed');
+      });
+
+      // Polling Section 25 Feeds Telemetry
+      setInterval(fetchSection25Telemetry, 3500);
+
+      // Initial fetch and continuous polling of Liquidation Heatmap & Sweep Radar
+      updateLiquidationHeatmap();
+      setInterval(updateLiquidationHeatmap, 5000);
     });
-  });
 
-  // Place Order Submit
-  document.getElementById('btn-submit-order')?.addEventListener('click', placeOrderFromTicket);
-
-  // Trading Settings Form
-  document.getElementById('trading-settings-form')?.addEventListener('submit', saveTradingSettings);
-
-  // Section 25 Telemetry & Feed Refresh
-  document.getElementById('refresh-feeds-btn')?.addEventListener('click', () => {
-    fetchSection25Telemetry();
-    showToast('Feeds refreshed');
-  });
-
-  // Polling Section 25 Feeds Telemetry
-  setInterval(fetchSection25Telemetry, 3500);
-
-  // Initial fetch and continuous polling of Liquidation Heatmap & Sweep Radar
-  updateLiquidationHeatmap();
-  setInterval(updateLiquidationHeatmap, 5000);
-});
-
-async function fetchSection25Telemetry() {
-  try {
-    // 1. Providers Health
-    const healthRes = await fetch('/api/v1/providers/health');
-    if (healthRes.ok) {
-      const providers = await healthRes.json();
-      const tbody = document.getElementById('providers-health-tbody');
-      if (tbody) {
-        tbody.innerHTML = Object.values(providers).map((p) => {
-          const isHealthy = p.status === 'healthy';
-          const badgeClass = isHealthy ? 'badge-approved' : (p.status === 'degraded' ? 'badge-warning' : 'badge-rejected');
-          const p50 = p.latency ? p.latency.p50_ms.toFixed(1) : '0.0';
-          const p95 = p.latency ? p.latency.p95_ms.toFixed(1) : '0.0';
-          const hb = p.last_heartbeat_at ? new Date(p.last_heartbeat_at).toLocaleTimeString() : '--';
-          return `
+    async function fetchSection25Telemetry() {
+      try {
+        // 1. Providers Health
+        const healthRes = await fetch('/api/v1/providers/health');
+        if (healthRes.ok) {
+          const providers = await healthRes.json();
+          const tbody = document.getElementById('providers-health-tbody');
+          if (tbody) {
+            tbody.innerHTML = Object.values(providers).map((p) => {
+              const isHealthy = p.status === 'healthy';
+              const badgeClass = isHealthy ? 'badge-approved' : (p.status === 'degraded' ? 'badge-warning' : 'badge-rejected');
+              const p50 = p.latency ? p.latency.p50_ms.toFixed(1) : '0.0';
+              const p95 = p.latency ? p.latency.p95_ms.toFixed(1) : '0.0';
+              const hb = p.last_heartbeat_at ? new Date(p.last_heartbeat_at).toLocaleTimeString() : '--';
+              return `
             <tr>
               <td><strong style="color: var(--text-primary);">${p.provider_id}</strong></td>
               <td><span class="badge-status ${badgeClass}">${p.status.toUpperCase()}</span></td>
@@ -2384,47 +2395,47 @@ async function fetchSection25Telemetry() {
               <td style="color: var(--text-muted); font-size: 11px;">${hb}</td>
             </tr>
           `;
-        }).join('');
-      }
-    }
-
-    // 2. Order Book (Current selected crypto or default BTC-USDT)
-    const obInst = currentInstrument.includes('USDT') ? currentInstrument : 'BTC-USDT';
-    const obElem = document.getElementById('ob-instrument');
-    if (obElem) obElem.textContent = obInst;
-
-    const obRes = await fetch(`/api/v1/market/orderbook?instrument_id=${obInst}&depth=10`);
-    if (obRes.ok) {
-      const ob = await obRes.json();
-      const spreadElem = document.getElementById('ob-spread');
-      const midElem = document.getElementById('ob-mid');
-      const microElem = document.getElementById('ob-micro');
-      const badge = document.getElementById('ob-status-badge');
-
-      if (badge) {
-        if (ob.is_valid) {
-          badge.className = 'badge-status badge-approved';
-          badge.textContent = 'SYNCHRONIZED';
-        } else {
-          badge.className = 'badge-status badge-rejected';
-          badge.textContent = ob.sequence_gap_detected ? 'SEQUENCE GAP' : 'DISCONNECTED';
+            }).join('');
+          }
         }
-      }
 
-      if (ob.state) {
-        if (spreadElem) spreadElem.textContent = `${ob.state.spread_bps ? Number(ob.state.spread_bps).toFixed(2) : '--'} bps`;
-        if (midElem) midElem.textContent = `$${Number(ob.state.mid_price || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        if (microElem) microElem.textContent = `$${Number(ob.state.micro_price || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      }
+        // 2. Order Book (Current selected crypto or default BTC-USDT)
+        const obInst = currentInstrument.includes('USDT') ? currentInstrument : 'BTC-USDT';
+        const obElem = document.getElementById('ob-instrument');
+        if (obElem) obElem.textContent = obInst;
 
-      const rowsTbody = document.getElementById('orderbook-rows-tbody');
-      if (rowsTbody && ob.bids && ob.asks) {
-        const rows = [];
-        const maxLen = Math.min(8, Math.max(ob.bids.length, ob.asks.length));
-        for (let i = 0; i < maxLen; i++) {
-          const bid = ob.bids[i] || [0, 0];
-          const ask = ob.asks[i] || [0, 0];
-          rows.push(`
+        const obRes = await fetch(`/api/v1/market/orderbook?instrument_id=${obInst}&depth=10`);
+        if (obRes.ok) {
+          const ob = await obRes.json();
+          const spreadElem = document.getElementById('ob-spread');
+          const midElem = document.getElementById('ob-mid');
+          const microElem = document.getElementById('ob-micro');
+          const badge = document.getElementById('ob-status-badge');
+
+          if (badge) {
+            if (ob.is_valid) {
+              badge.className = 'badge-status badge-approved';
+              badge.textContent = 'SYNCHRONIZED';
+            } else {
+              badge.className = 'badge-status badge-rejected';
+              badge.textContent = ob.sequence_gap_detected ? 'SEQUENCE GAP' : 'DISCONNECTED';
+            }
+          }
+
+          if (ob.state) {
+            if (spreadElem) spreadElem.textContent = `${ob.state.spread_bps ? Number(ob.state.spread_bps).toFixed(2) : '--'} bps`;
+            if (midElem) midElem.textContent = `$${Number(ob.state.mid_price || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            if (microElem) microElem.textContent = `$${Number(ob.state.micro_price || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+          }
+
+          const rowsTbody = document.getElementById('orderbook-rows-tbody');
+          if (rowsTbody && ob.bids && ob.asks) {
+            const rows = [];
+            const maxLen = Math.min(8, Math.max(ob.bids.length, ob.asks.length));
+            for (let i = 0; i < maxLen; i++) {
+              const bid = ob.bids[i] || [0, 0];
+              const ask = ob.asks[i] || [0, 0];
+              rows.push(`
             <tr>
               <td style="color: var(--accent-emerald); font-weight: 600;">$${bid[0].toFixed(2)}</td>
               <td>${bid[1].toFixed(4)}</td>
@@ -2432,146 +2443,146 @@ async function fetchSection25Telemetry() {
               <td>${ask[1].toFixed(4)}</td>
             </tr>
           `);
+            }
+            rowsTbody.innerHTML = rows.join('');
+          }
         }
-        rowsTbody.innerHTML = rows.join('');
-      }
-    }
 
-    // 3. Cross-Check
-    const ccRes = await fetch(`/api/v1/market/crosscheck?instrument_id=${obInst}`);
-    if (ccRes.ok) {
-      const cc = await ccRes.json();
-      const bMid = document.getElementById('cc-binance-mid');
-      const cMid = document.getElementById('cc-coinbase-mid');
-      const disp = document.getElementById('cc-dispersion');
-      const statusBadge = document.getElementById('cc-status');
+        // 3. Cross-Check
+        const ccRes = await fetch(`/api/v1/market/crosscheck?instrument_id=${obInst}`);
+        if (ccRes.ok) {
+          const cc = await ccRes.json();
+          const bMid = document.getElementById('cc-binance-mid');
+          const cMid = document.getElementById('cc-coinbase-mid');
+          const disp = document.getElementById('cc-dispersion');
+          const statusBadge = document.getElementById('cc-status');
 
-      if (bMid) bMid.textContent = cc.binance_mid ? `$${cc.binance_mid.toFixed(2)}` : '--';
-      // The API returns the venue mids under other_venues (coinbase, bybit, ...), not a flat coinbase_mid.
-      const cbMid = cc.coinbase_mid ?? (cc.other_venues ? cc.other_venues.coinbase : null);
-      if (cMid) cMid.textContent = cbMid ? `$${Number(cbMid).toFixed(2)}` : '--';
-      if (disp) disp.textContent = `${cc.dispersion_bps ? cc.dispersion_bps.toFixed(2) : '--'} bps`;
-      if (statusBadge) {
-        if (cc.is_divergent) {
-          statusBadge.className = 'badge-status badge-rejected';
-          statusBadge.textContent = 'DIVERGENT (>35 bps)';
-        } else {
-          statusBadge.className = 'badge-status badge-approved';
-          statusBadge.textContent = 'CONVERGENT';
+          if (bMid) bMid.textContent = cc.binance_mid ? `$${cc.binance_mid.toFixed(2)}` : '--';
+          // The API returns the venue mids under other_venues (coinbase, bybit, ...), not a flat coinbase_mid.
+          const cbMid = cc.coinbase_mid ?? (cc.other_venues ? cc.other_venues.coinbase : null);
+          if (cMid) cMid.textContent = cbMid ? `$${Number(cbMid).toFixed(2)}` : '--';
+          if (disp) disp.textContent = `${cc.dispersion_bps ? cc.dispersion_bps.toFixed(2) : '--'} bps`;
+          if (statusBadge) {
+            if (cc.is_divergent) {
+              statusBadge.className = 'badge-status badge-rejected';
+              statusBadge.textContent = 'DIVERGENT (>35 bps)';
+            } else {
+              statusBadge.className = 'badge-status badge-approved';
+              statusBadge.textContent = 'CONVERGENT';
+            }
+          }
         }
+
+        // 4. Derivatives
+        const derivRes = await fetch(`/api/v1/market/derivatives?instrument_id=${obInst}`);
+        if (derivRes.ok) {
+          const d = await derivRes.json();
+          const oiElem = document.getElementById('deriv-oi');
+          const oiUsdElem = document.getElementById('deriv-oi-usd');
+          const fundingElem = document.getElementById('deriv-funding');
+          const nextTimeElem = document.getElementById('deriv-next-time');
+
+          if (oiElem) oiElem.textContent = d.open_interest ? Number(d.open_interest).toLocaleString(undefined, { maximumFractionDigits: 2 }) : '--';
+          if (oiUsdElem) oiUsdElem.textContent = d.open_interest_usd ? `$${(d.open_interest_usd / 1e6).toFixed(1)}M` : '--';
+          if (fundingElem) {
+            const ratePct = (d.funding_rate || 0) * 100.0;
+            fundingElem.textContent = `${ratePct >= 0 ? '+' : ''}${ratePct.toFixed(4)}%`;
+          }
+          if (nextTimeElem) nextTimeElem.textContent = d.next_funding_time ? new Date(d.next_funding_time).toLocaleTimeString() : '--';
+        }
+      } catch (err) {
+        console.debug('Section 25 telemetry update error:', err);
       }
     }
 
-    // 4. Derivatives
-    const derivRes = await fetch(`/api/v1/market/derivatives?instrument_id=${obInst}`);
-    if (derivRes.ok) {
-      const d = await derivRes.json();
-      const oiElem = document.getElementById('deriv-oi');
-      const oiUsdElem = document.getElementById('deriv-oi-usd');
-      const fundingElem = document.getElementById('deriv-funding');
-      const nextTimeElem = document.getElementById('deriv-next-time');
+    // -----------------------------------------------------------------------------
+    // Liquidation Heatmap & Sweep Radar Renderer
+    // -----------------------------------------------------------------------------
+    async function updateLiquidationHeatmap() {
+      const symbol = currentInstrument || 'BTC-USDT';
+      try {
+        const res = await fetch(`/api/v1/market/liquidation_heatmap?instrument_id=${encodeURIComponent(symbol)}`);
+        if (!res.ok) return;
+        const data = await res.json();
 
-      if (oiElem) oiElem.textContent = d.open_interest ? Number(d.open_interest).toLocaleString(undefined, { maximumFractionDigits: 2 }) : '--';
-      if (oiUsdElem) oiUsdElem.textContent = d.open_interest_usd ? `$${(d.open_interest_usd / 1e6).toFixed(1)}M` : '--';
-      if (fundingElem) {
-        const ratePct = (d.funding_rate || 0) * 100.0;
-        fundingElem.textContent = `${ratePct >= 0 ? '+' : ''}${ratePct.toFixed(4)}%`;
-      }
-      if (nextTimeElem) nextTimeElem.textContent = d.next_funding_time ? new Date(d.next_funding_time).toLocaleTimeString() : '--';
-    }
-  } catch (err) {
-    console.debug('Section 25 telemetry update error:', err);
-  }
-}
+        const oiEl = document.getElementById('liq-metric-oi');
+        const lsEl = document.getElementById('liq-metric-ls');
+        const targetEl = document.getElementById('liq-metric-target');
+        const distEl = document.getElementById('liq-metric-dist');
+        const actEl = document.getElementById('liq-metric-action');
+        const radarBadge = document.getElementById('liq-radar-badge');
+        const dominantBadge = document.getElementById('liq-dominant-badge');
 
-// -----------------------------------------------------------------------------
-// Liquidation Heatmap & Sweep Radar Renderer
-// -----------------------------------------------------------------------------
-async function updateLiquidationHeatmap() {
-  const symbol = currentInstrument || 'BTC-USDT';
-  try {
-    const res = await fetch(`/api/v1/market/liquidation_heatmap?instrument_id=${encodeURIComponent(symbol)}`);
-    if (!res.ok) return;
-    const data = await res.json();
+        if (oiEl) {
+          const oiVal = data.open_interest_usd || 0;
+          oiEl.textContent = oiVal > 1e9 ? `$${(oiVal / 1e9).toFixed(2)}B` : `$${(oiVal / 1e6).toFixed(1)}M`;
+        }
 
-    const oiEl = document.getElementById('liq-metric-oi');
-    const lsEl = document.getElementById('liq-metric-ls');
-    const targetEl = document.getElementById('liq-metric-target');
-    const distEl = document.getElementById('liq-metric-dist');
-    const actEl = document.getElementById('liq-metric-action');
-    const radarBadge = document.getElementById('liq-radar-badge');
-    const dominantBadge = document.getElementById('liq-dominant-badge');
+        if (lsEl) {
+          lsEl.textContent = `${(data.global_account_ls_ratio || 1.0).toFixed(2)}x (${data.long_account_pct || 50}% L)`;
+        }
 
-    if (oiEl) {
-      const oiVal = data.open_interest_usd || 0;
-      oiEl.textContent = oiVal > 1e9 ? `$${(oiVal / 1e9).toFixed(2)}B` : `$${(oiVal / 1e6).toFixed(1)}M`;
-    }
+        if (targetEl) {
+          targetEl.textContent = `$${(data.liquidity_magnet_target_price || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
 
-    if (lsEl) {
-      lsEl.textContent = `${(data.global_account_ls_ratio || 1.0).toFixed(2)}x (${data.long_account_pct || 50}% L)`;
-    }
+        if (distEl) {
+          const d = data.distance_to_nearest_pool_pct || 0;
+          distEl.textContent = `${data.dominant_liquidity_side === 'LONG_POOLS_DOWNSIDE' ? '-' : '+'}${d.toFixed(2)}% away (${data.liquidity_magnet_target_type})`;
+        }
 
-    if (targetEl) {
-      targetEl.textContent = `$${(data.liquidity_magnet_target_price || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    }
+        if (actEl) {
+          actEl.textContent = data.sweep_recommendation || 'CLEAR';
+          if (data.sweep_recommendation.includes('IMMINENT') || data.sweep_recommendation.includes('STAND_ASIDE')) {
+            actEl.style.color = '#ef4444';
+          } else {
+            actEl.style.color = '#10b981';
+          }
+        }
 
-    if (distEl) {
-      const d = data.distance_to_nearest_pool_pct || 0;
-      distEl.textContent = `${data.dominant_liquidity_side === 'LONG_POOLS_DOWNSIDE' ? '-' : '+'}${d.toFixed(2)}% away (${data.liquidity_magnet_target_type})`;
-    }
+        if (dominantBadge) {
+          if (data.dominant_liquidity_side === 'LONG_POOLS_DOWNSIDE') {
+            dominantBadge.textContent = 'MAGNET: DOWNSIDE LONG SWEEP';
+            dominantBadge.style.color = '#f87171';
+            dominantBadge.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+            dominantBadge.style.background = 'rgba(239, 68, 68, 0.15)';
+          } else if (data.dominant_liquidity_side === 'SHORT_POOLS_UPSIDE') {
+            dominantBadge.textContent = 'MAGNET: UPSIDE SHORT SQUEEZE';
+            dominantBadge.style.color = '#34d399';
+            dominantBadge.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+            dominantBadge.style.background = 'rgba(16, 185, 129, 0.15)';
+          } else {
+            dominantBadge.textContent = 'MAGNET: BALANCED';
+            dominantBadge.style.color = '#38bdf8';
+            dominantBadge.style.borderColor = 'rgba(56, 189, 248, 0.4)';
+            dominantBadge.style.background = 'rgba(56, 189, 248, 0.15)';
+          }
+        }
 
-    if (actEl) {
-      actEl.textContent = data.sweep_recommendation || 'CLEAR';
-      if (data.sweep_recommendation.includes('IMMINENT') || data.sweep_recommendation.includes('STAND_ASIDE')) {
-        actEl.style.color = '#ef4444';
-      } else {
-        actEl.style.color = '#10b981';
-      }
-    }
+        if (radarBadge) {
+          if (data.sweep_imminent) {
+            radarBadge.textContent = 'Sweep likely';
+            radarBadge.style.color = '#f59e0b';
+            radarBadge.style.borderColor = 'rgba(245, 158, 11, 0.5)';
+            radarBadge.style.background = 'rgba(245, 158, 11, 0.2)';
+          } else {
+            radarBadge.textContent = 'RADAR MONITORING ●';
+            radarBadge.style.color = '#38bdf8';
+            radarBadge.style.borderColor = 'rgba(56, 189, 248, 0.4)';
+            radarBadge.style.background = 'rgba(14, 165, 233, 0.15)';
+          }
+        }
 
-    if (dominantBadge) {
-      if (data.dominant_liquidity_side === 'LONG_POOLS_DOWNSIDE') {
-        dominantBadge.textContent = 'MAGNET: DOWNSIDE LONG SWEEP';
-        dominantBadge.style.color = '#f87171';
-        dominantBadge.style.borderColor = 'rgba(239, 68, 68, 0.4)';
-        dominantBadge.style.background = 'rgba(239, 68, 68, 0.15)';
-      } else if (data.dominant_liquidity_side === 'SHORT_POOLS_UPSIDE') {
-        dominantBadge.textContent = 'MAGNET: UPSIDE SHORT SQUEEZE';
-        dominantBadge.style.color = '#34d399';
-        dominantBadge.style.borderColor = 'rgba(16, 185, 129, 0.4)';
-        dominantBadge.style.background = 'rgba(16, 185, 129, 0.15)';
-      } else {
-        dominantBadge.textContent = 'MAGNET: BALANCED';
-        dominantBadge.style.color = '#38bdf8';
-        dominantBadge.style.borderColor = 'rgba(56, 189, 248, 0.4)';
-        dominantBadge.style.background = 'rgba(56, 189, 248, 0.15)';
-      }
-    }
-
-    if (radarBadge) {
-      if (data.sweep_imminent) {
-        radarBadge.textContent = 'Sweep likely';
-        radarBadge.style.color = '#f59e0b';
-        radarBadge.style.borderColor = 'rgba(245, 158, 11, 0.5)';
-        radarBadge.style.background = 'rgba(245, 158, 11, 0.2)';
-      } else {
-        radarBadge.textContent = 'RADAR MONITORING ●';
-        radarBadge.style.color = '#38bdf8';
-        radarBadge.style.borderColor = 'rgba(56, 189, 248, 0.4)';
-        radarBadge.style.background = 'rgba(14, 165, 233, 0.15)';
-      }
-    }
-
-    // Render Short Liquidation Pools (Above Price)
-    const shortCont = document.getElementById('liq-short-pools-container');
-    const shortTotEl = document.getElementById('liq-short-total-vol');
-    if (shortCont && data.short_liquidation_pools) {
-      let totalShortVol = 0;
-      const html = data.short_liquidation_pools.map(p => {
-        totalShortVol += p.estimated_volume_usd;
-        const volM = (p.estimated_volume_usd / 1e6).toFixed(1);
-        const barWidth = Math.min(100, Math.max(15, (p.estimated_volume_usd / (data.open_interest_usd * 0.4)) * 100));
-        return `
+        // Render Short Liquidation Pools (Above Price)
+        const shortCont = document.getElementById('liq-short-pools-container');
+        const shortTotEl = document.getElementById('liq-short-total-vol');
+        if (shortCont && data.short_liquidation_pools) {
+          let totalShortVol = 0;
+          const html = data.short_liquidation_pools.map(p => {
+            totalShortVol += p.estimated_volume_usd;
+            const volM = (p.estimated_volume_usd / 1e6).toFixed(1);
+            const barWidth = Math.min(100, Math.max(15, (p.estimated_volume_usd / (data.open_interest_usd * 0.4)) * 100));
+            return `
           <div style="background: rgba(30, 41, 59, 0.5); padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(16, 185, 129, 0.15);">
             <div style="display: flex; justify-content: space-between; font-size: 11px; font-family: var(--font-mono); margin-bottom: 4px;">
               <span style="font-weight: 700; color: #34d399;">${p.leverage}x Lev &bull; $${p.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
@@ -2582,21 +2593,21 @@ async function updateLiquidationHeatmap() {
             </div>
           </div>
         `;
-      }).join('');
-      shortCont.innerHTML = html;
-      if (shortTotEl) shortTotEl.textContent = `$${(totalShortVol / 1e9).toFixed(2)}B Total`;
-    }
+          }).join('');
+          shortCont.innerHTML = html;
+          if (shortTotEl) shortTotEl.textContent = `$${(totalShortVol / 1e9).toFixed(2)}B Total`;
+        }
 
-    // Render Long Liquidation Pools (Below Price)
-    const longCont = document.getElementById('liq-long-pools-container');
-    const longTotEl = document.getElementById('liq-long-total-vol');
-    if (longCont && data.long_liquidation_pools) {
-      let totalLongVol = 0;
-      const html = data.long_liquidation_pools.map(p => {
-        totalLongVol += p.estimated_volume_usd;
-        const volM = (p.estimated_volume_usd / 1e6).toFixed(1);
-        const barWidth = Math.min(100, Math.max(15, (p.estimated_volume_usd / (data.open_interest_usd * 0.4)) * 100));
-        return `
+        // Render Long Liquidation Pools (Below Price)
+        const longCont = document.getElementById('liq-long-pools-container');
+        const longTotEl = document.getElementById('liq-long-total-vol');
+        if (longCont && data.long_liquidation_pools) {
+          let totalLongVol = 0;
+          const html = data.long_liquidation_pools.map(p => {
+            totalLongVol += p.estimated_volume_usd;
+            const volM = (p.estimated_volume_usd / 1e6).toFixed(1);
+            const barWidth = Math.min(100, Math.max(15, (p.estimated_volume_usd / (data.open_interest_usd * 0.4)) * 100));
+            return `
           <div style="background: rgba(30, 41, 59, 0.5); padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(239, 68, 68, 0.15);">
             <div style="display: flex; justify-content: space-between; font-size: 11px; font-family: var(--font-mono); margin-bottom: 4px;">
               <span style="font-weight: 700; color: #f87171;">${p.leverage}x Lev &bull; $${p.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
@@ -2607,52 +2618,52 @@ async function updateLiquidationHeatmap() {
             </div>
           </div>
         `;
-      }).join('');
-      longCont.innerHTML = html;
-      if (longTotEl) longTotEl.textContent = `$${(totalLongVol / 1e9).toFixed(2)}B Total`;
-    }
+          }).join('');
+          longCont.innerHTML = html;
+          if (longTotEl) longTotEl.textContent = `$${(totalLongVol / 1e9).toFixed(2)}B Total`;
+        }
 
-  } catch (err) {
-    console.debug('Liquidation heatmap error:', err);
-  }
-}
-
-// ---------------------------------------------------------------- AI models status
-function aiAge(sec) { return sec == null ? '--' : sec < 90 ? sec + 's ago' : sec < 5400 ? Math.round(sec / 60) + 'm ago' : Math.round(sec / 3600) + 'h ago'; }
-function aiEsc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
-async function toggleAiModel(key, enable) {
-  try {
-    const res = await fetch('/api/v1/ai/toggle', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model_key: key, enabled: enable })
-    });
-    if (res.ok) {
-      if (typeof showToast === 'function') {
-        showToast(`Model ${key} ${enable ? 'enabled' : 'disabled'}`);
+      } catch (err) {
+        console.debug('Liquidation heatmap error:', err);
       }
-      await refreshAiModels();
     }
-  } catch (err) {
-    console.error('Failed to toggle AI model:', err);
-  }
-}
-window.toggleAiModel = toggleAiModel;
 
-async function refreshAiModels() {
-  const body = document.getElementById('ai-models-tbody');
-  if (!body) return;
-  try {
-    const r = await fetch('/api/v1/ai/status');
-    if (!r.ok) return;
-    const d = await r.json();
-    const cls = (st) => (st === 'AVAILABLE' ? 'badge-approved' : st === 'DOWN' ? 'badge-rejected' : st === 'DISABLED' ? 'badge-rejected' : 'badge-warning');
-    const ov = document.getElementById('ai-overall');
-    if (ov) { ov.textContent = d.overall; ov.className = 'badge-status ' + cls(d.overall); }
-    body.innerHTML = d.models.length ? d.models.map((m) => {
-      const isEn = m.enabled !== false;
-      const toggleBtn = `<button class="btn-secondary" style="padding:2px 8px;font-size:11px;background:${isEn ? 'rgba(222,107,98,0.15)' : 'rgba(79,174,132,0.15)'};color:${isEn ? '#de6b62' : '#4fae84'};border:1px solid ${isEn ? '#de6b62' : '#4fae84'};border-radius:4px;cursor:pointer;" onclick="toggleAiModel('${aiEsc(m.key)}', ${!isEn})">${isEn ? 'Disable' : 'Enable'}</button>`;
-      return `<tr>
+    // ---------------------------------------------------------------- AI models status
+    function aiAge(sec) { return sec == null ? '--' : sec < 90 ? sec + 's ago' : sec < 5400 ? Math.round(sec / 60) + 'm ago' : Math.round(sec / 3600) + 'h ago'; }
+    function aiEsc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+    async function toggleAiModel(key, enable) {
+      try {
+        const res = await fetch('/api/v1/ai/toggle', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model_key: key, enabled: enable })
+        });
+        if (res.ok) {
+          if (typeof showToast === 'function') {
+            showToast(`Model ${key} ${enable ? 'enabled' : 'disabled'}`);
+          }
+          await refreshAiModels();
+        }
+      } catch (err) {
+        console.error('Failed to toggle AI model:', err);
+      }
+    }
+    window.toggleAiModel = toggleAiModel;
+
+    async function refreshAiModels() {
+      const body = document.getElementById('ai-models-tbody');
+      if (!body) return;
+      try {
+        const r = await fetch('/api/v1/ai/status');
+        if (!r.ok) return;
+        const d = await r.json();
+        const cls = (st) => (st === 'AVAILABLE' ? 'badge-approved' : st === 'DOWN' ? 'badge-rejected' : st === 'DISABLED' ? 'badge-rejected' : 'badge-warning');
+        const ov = document.getElementById('ai-overall');
+        if (ov) { ov.textContent = d.overall; ov.className = 'badge-status ' + cls(d.overall); }
+        body.innerHTML = d.models.length ? d.models.map((m) => {
+          const isEn = m.enabled !== false;
+          const toggleBtn = `<button class="btn-secondary" style="padding:2px 8px;font-size:11px;background:${isEn ? 'rgba(222,107,98,0.15)' : 'rgba(79,174,132,0.15)'};color:${isEn ? '#de6b62' : '#4fae84'};border:1px solid ${isEn ? '#de6b62' : '#4fae84'};border-radius:4px;cursor:pointer;" onclick="toggleAiModel('${aiEsc(m.key)}', ${!isEn})">${isEn ? 'Disable' : 'Enable'}</button>`;
+          return `<tr>
         <td><strong style="color:var(--text-primary);">${aiEsc(m.provider)}</strong></td><td>${aiEsc(m.model)}</td>
         <td><span class="badge-status ${cls(m.state)}">${m.state}</span></td>
         <td>${m.success_rate == null ? '--' : m.success_rate + '%'}</td><td>${m.calls} (${m.ok} / ${m.fail})</td>
@@ -2660,28 +2671,28 @@ async function refreshAiModels() {
         <td style="color:var(--text-muted);">${aiAge(m.last_ok_age_s)}</td>
         <td style="color:var(--accent-rose);font-size:11px;">${m.last_error ? aiEsc(m.last_error) + ' (' + aiAge(m.last_fail_age_s) + ')' : ''}</td>
         <td>${toggleBtn}</td></tr>`;
-    }).join('')
-      : '<tr><td colspan="9" style="text-align:center;padding:16px;color:var(--text-muted);">No model calls yet. Press "Test all now".</td></tr>';
-    const c = d.configured || {};
-    const line = document.getElementById('ai-config-line');
-    if (line) line.textContent = `Claude: key ${c.claude && c.claude.key_set ? 'set' : 'MISSING'} via ${(c.claude && c.claude.base_url) || 'default'} (${((c.claude && c.claude.models) || []).join(', ')}) · Groq: key ${c.groq && c.groq.key_set ? 'set' : 'MISSING'} (${((c.groq && c.groq.models) || []).join(', ')})`;
-    const rv = d.review || {}, t = rv.totals || {};
-    const badge = document.getElementById('ai-review-badge');
-    if (badge) { badge.textContent = rv.enabled ? 'ON' : 'OFF'; badge.className = 'badge-status ' + (rv.enabled ? 'badge-approved' : 'badge-warning'); }
-    const sum = document.getElementById('ai-review-summary');
-    if (sum) sum.textContent = `Every ${rv.interval_s}s per open trade · hold ${t.HOLD || 0} · stop moves ${t.SET_STOP || 0} · closes ${t.CLOSE || 0} · blocked by safety rules ${t.blocked || 0} · errors ${rv.errors || 0}`;
-    const rb = document.getElementById('ai-review-tbody');
-    if (rb && (rv.last || []).length) rb.innerHTML = rv.last.map((x) => `<tr><td>${aiEsc(x.time)}</td><td>${aiEsc(x.instrument_id)}</td><td>${aiEsc(x.model)}</td><td>${aiEsc(x.asked)}</td><td>${aiEsc(x.action)}${x.new_stop ? ' @ ' + x.new_stop : ''}</td><td>${Math.round((x.confidence || 0) * 100)}%</td><td>${x.unreal_r}R</td><td style="color:var(--text-muted);">${aiEsc(String(x.reason).slice(0, 110))}</td></tr>`).join('');
-  } catch (e) { /* dashboard must keep working if the endpoint is briefly unavailable */ }
-}
-document.addEventListener('DOMContentLoaded', () => {
-  refreshAiModels();
-  setInterval(refreshAiModels, 10000);
-  const btn = document.getElementById('ai-probe-btn');
-  if (btn) btn.addEventListener('click', async () => {
-    btn.disabled = true; btn.textContent = 'Testing...';
-    try { await fetch('/api/v1/ai/probe', { method: 'POST' }); } catch (e) { /* ignore */ }
-    await refreshAiModels();
-    btn.disabled = false; btn.textContent = 'Test all now';
-  });
-});
+        }).join('')
+          : '<tr><td colspan="9" style="text-align:center;padding:16px;color:var(--text-muted);">No model calls yet. Press "Test all now".</td></tr>';
+        const c = d.configured || {};
+        const line = document.getElementById('ai-config-line');
+        if (line) line.textContent = `Claude: key ${c.claude && c.claude.key_set ? 'set' : 'MISSING'} via ${(c.claude && c.claude.base_url) || 'default'} (${((c.claude && c.claude.models) || []).join(', ')}) · Groq: key ${c.groq && c.groq.key_set ? 'set' : 'MISSING'} (${((c.groq && c.groq.models) || []).join(', ')})`;
+        const rv = d.review || {}, t = rv.totals || {};
+        const badge = document.getElementById('ai-review-badge');
+        if (badge) { badge.textContent = rv.enabled ? 'ON' : 'OFF'; badge.className = 'badge-status ' + (rv.enabled ? 'badge-approved' : 'badge-warning'); }
+        const sum = document.getElementById('ai-review-summary');
+        if (sum) sum.textContent = `Every ${rv.interval_s}s per open trade · hold ${t.HOLD || 0} · stop moves ${t.SET_STOP || 0} · closes ${t.CLOSE || 0} · blocked by safety rules ${t.blocked || 0} · errors ${rv.errors || 0}`;
+        const rb = document.getElementById('ai-review-tbody');
+        if (rb && (rv.last || []).length) rb.innerHTML = rv.last.map((x) => `<tr><td>${aiEsc(x.time)}</td><td>${aiEsc(x.instrument_id)}</td><td>${aiEsc(x.model)}</td><td>${aiEsc(x.asked)}</td><td>${aiEsc(x.action)}${x.new_stop ? ' @ ' + x.new_stop : ''}</td><td>${Math.round((x.confidence || 0) * 100)}%</td><td>${x.unreal_r}R</td><td style="color:var(--text-muted);">${aiEsc(String(x.reason).slice(0, 110))}</td></tr>`).join('');
+      } catch (e) { /* dashboard must keep working if the endpoint is briefly unavailable */ }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      refreshAiModels();
+      setInterval(refreshAiModels, 10000);
+      const btn = document.getElementById('ai-probe-btn');
+      if (btn) btn.addEventListener('click', async () => {
+        btn.disabled = true; btn.textContent = 'Testing...';
+        try { await fetch('/api/v1/ai/probe', { method: 'POST' }); } catch (e) { /* ignore */ }
+        await refreshAiModels();
+        btn.disabled = false; btn.textContent = 'Test all now';
+      });
+    });

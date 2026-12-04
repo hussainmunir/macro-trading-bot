@@ -1,161 +1,186 @@
 {
   "status": "idle",
-  "cycles": 4983,
-  "last_run_at": "2026-12-03T23:10:17.525232+00:00",
-  "last_tune_at": "2026-12-03T08:26:35.593801+00:00",
+  "cycles": 5572,
+  "last_run_at": "2026-12-04T21:15:22.589678+00:00",
+  "last_tune_at": "2026-12-04T04:47:54.268549+00:00",
   "observations": [
     {
-      "at": "2026-12-03T23:10:17.525970+00:00",
+      "at": "2026-12-04T21:15:22.591106+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T23:08:17.468601+00:00",
+      "at": "2026-12-04T21:13:22.550767+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T23:06:17.437846+00:00",
+      "at": "2026-12-04T21:11:22.490079+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T23:04:13.103951+00:00",
+      "at": "2026-12-04T21:09:22.333803+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T23:02:13.070080+00:00",
+      "at": "2026-12-04T21:07:22.294438+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T23:00:13.027847+00:00",
+      "at": "2026-12-04T21:05:22.245953+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:58:12.988896+00:00",
+      "at": "2026-12-04T21:03:22.198912+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:56:12.952080+00:00",
+      "at": "2026-12-04T21:01:22.137684+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:54:07.948055+00:00",
+      "at": "2026-12-04T20:59:22.081974+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:52:07.902866+00:00",
+      "at": "2026-12-04T20:57:22.033321+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:50:07.804595+00:00",
+      "at": "2026-12-04T20:55:21.980902+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:48:07.717439+00:00",
+      "at": "2026-12-04T20:53:21.762083+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:46:07.682975+00:00",
+      "at": "2026-12-04T20:51:21.688795+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:44:07.637640+00:00",
+      "at": "2026-12-04T20:49:21.608868+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:42:07.559425+00:00",
+      "at": "2026-12-04T20:47:21.546784+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:40:02.546800+00:00",
+      "at": "2026-12-04T20:45:21.480646+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:38:02.388479+00:00",
+      "at": "2026-12-04T20:43:21.422154+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:36:02.348201+00:00",
+      "at": "2026-12-04T20:41:21.304517+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:34:02.289077+00:00",
+      "at": "2026-12-04T20:39:21.119122+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:32:02.037173+00:00",
+      "at": "2026-12-04T20:37:20.978751+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:29:56.863647+00:00",
+      "at": "2026-12-04T20:35:20.817294+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:27:56.825593+00:00",
+      "at": "2026-12-04T20:33:20.710792+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:25:56.762352+00:00",
+      "at": "2026-12-04T20:31:20.659068+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:23:56.715962+00:00",
+      "at": "2026-12-04T20:29:20.623953+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:21:56.645765+00:00",
+      "at": "2026-12-04T20:27:20.548337+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:19:51.493945+00:00",
+      "at": "2026-12-04T20:25:20.482971+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "6 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:17:51.464809+00:00",
+      "at": "2026-12-04T20:23:20.431607+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "6 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:15:51.427726+00:00",
+      "at": "2026-12-04T20:21:20.368378+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "6 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:13:51.304516+00:00",
+      "at": "2026-12-04T20:19:20.300485+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "6 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-03T22:11:51.231177+00:00",
+      "at": "2026-12-04T20:17:20.237962+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+      "detail": "6 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     }
   ],
   "actions": [
+    {
+      "at": "2026-12-04T18:03:58.175865+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=15.3s)"
+    },
+    {
+      "at": "2026-12-04T17:33:37.607144+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=16.4s)"
+    },
+    {
+      "at": "2026-12-04T17:23:29.986457+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=15.1s)"
+    },
+    {
+      "at": "2026-12-04T12:16:42.914596+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=9996.6s)"
+    },
+    {
+      "at": "2026-12-04T04:47:54.270149+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 60.0 -> 62.0 (loss streak=1, net10=$-2.57)"
+    },
     {
       "at": "2026-12-03T08:26:35.594767+00:00",
       "action": "TUNE_CONVICTION",
@@ -280,50 +305,25 @@
       "at": "2026-12-01T09:28:14.260738+00:00",
       "action": "TUNE_CONVICTION",
       "detail": "min_conviction_percent 62.0 -> 64.0 (loss streak=4, net10=$-4.29)"
-    },
-    {
-      "at": "2026-12-01T09:12:13.807649+00:00",
-      "action": "TUNE_CONVICTION",
-      "detail": "min_conviction_percent 60.0 -> 62.0 (loss streak=4, net10=$-4.29)"
-    },
-    {
-      "at": "2026-12-01T08:56:13.542584+00:00",
-      "action": "TUNE_CONVICTION",
-      "detail": "min_conviction_percent 58.0 -> 60.0 (loss streak=4, net10=$-4.29)"
-    },
-    {
-      "at": "2026-11-29T18:25:25.023329+00:00",
-      "action": "FEED_HEAL",
-      "detail": "Refreshed 10 Binance quotes via REST (age=18.8s)"
-    },
-    {
-      "at": "2026-11-29T06:02:38.488328+00:00",
-      "action": "FEED_HEAL",
-      "detail": "Refreshed 10 Binance quotes via REST (age=16.3s)"
-    },
-    {
-      "at": "2026-11-29T05:52:24.533092+00:00",
-      "action": "FEED_HEAL",
-      "detail": "Refreshed 10 Binance quotes via REST (age=15.8s)"
     }
   ],
   "ai_models": {
-    "available": 14,
-    "down": 4,
+    "available": 11,
+    "down": 5,
     "total": 20
   },
   "ledger_summary": {
-    "recent_10_wr_pct": 60.0,
-    "recent_10_net_usd": -1.49
+    "recent_10_wr_pct": 90.0,
+    "recent_10_net_usd": 4.47
   },
   "vision_summary": {
     "recent": 12,
-    "holds": 6,
+    "holds": 5,
     "low_vote_blocks": 0
   },
   "latest_lessons": [
-    "ADA-USDT (SniperScalp_OBICVD_Short): Avoid shorting when EMA9 exceeds EMA21, indicating bullish momentum despite bearish trend.",
-    "DOGE-USDT (SniperScalp_OBICVD_Short): Avoid tight stops on high-volatility assets where normal noise triggers immediate liquidation.",
-    "BNB-USDT (SniperScalp_OBICVD_Short): Never short against immediate order flow support during bearish trend exhaustion."
+    "XAU-USD (Hist5Y_XAU_4h_SqueezeBreakoutTrendWithEma50Long): Avoid squeeze breakouts when price fails to exceed entry by 0.11R.",
+    "BNB-USDT (PA_NR7_InsideBreakoutShort): Avoid re-entering same losing direction immediately after stop-loss hit.",
+    "XAG-SILVER (PA_NR7_InsideBreakoutShort): Avoid inside bar breakouts when Kronos forecast opposes direction and CVD shows exhaustion."
   ]
 }

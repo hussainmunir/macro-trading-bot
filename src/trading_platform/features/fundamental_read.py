@@ -11,6 +11,8 @@ Crypto positioning (Binance USD-M futures, public endpoints):
   funding_z            latest 7d funding vs its 90-day mean / std
   long_short_ratio     global account long/short ratio (display only: only 30 days of history exist)
   oi_change_24h_pct    open-interest change over 24h (display only)
+  taker_imb            taker-buy share of 24h spot volume, z-scored vs the last 30 days (order flow)
+  flow_tilt            taker_imb / 2 clipped to [-1, 1]; + = aggressive buyers dominate
 
 Every signed score is "+ = bullish for the asset".
 """
@@ -28,7 +30,7 @@ from typing import Any
 
 _CTX = ssl.create_default_context()
 _cache: dict[str, tuple[float, Any]] = {}
-FRED_LAG_DAYS = {"DFII10": 1, "T10YIE": 1, "DTWEXBGS": 7}
+FRED_LAG_DAYS = {"DGS2": 1, "DFII10": 1, "T10YIE": 1, "DTWEXBGS": 7}
 
 
 def _get(url: str, ttl: float = 3600.0) -> Any:
@@ -88,6 +90,16 @@ def gold_read() -> dict[str, Any]:
     f = gold_features(datetime.now(UTC).date(), ry, usd, be)
     if not f:
         return {"available": False, "reason": "not enough FRED history"}
+    try:
+        y2 = fred_series("DGS2")
+        a, b = value_asof(y2, datetime.now(UTC).date()), value_asof(y2, datetime.now(UTC).date(), 20)
+        if a is not None and b is not None:
+            # research_gold_cot.py (PAXG 2021-26): rising 2y yields preceded weaker gold in all three time thirds
+            # at 5d and 20d (20d IC -0.04 / -0.10 / -0.16). The only gold macro read with a stable sign.
+            f["y2_chg_20d"] = a - b
+            f["y2_tilt"] = max(-1.0, min(1.0, -(a - b) / 0.25))
+    except Exception:  # noqa: BLE001
+        pass
     score = -f["real_yield_chg_20d"] * 2 - f["dollar_chg_20d"] + f["breakeven_chg_20d"] * 2
     lines = [
         f"10y real yield {f['real_yield_level']:.2f}% ({f['real_yield_chg_20d']:+.2f} over 20d): "
@@ -95,6 +107,9 @@ def gold_read() -> dict[str, Any]:
         f"Broad dollar {f['dollar_chg_20d']:+.2f}% over 20d: " + ("weaker - supportive" if f["dollar_chg_20d"] < 0 else "stronger - headwind"),
         f"Breakeven inflation {f['breakeven_chg_20d']:+.2f} over 20d",
     ]
+    if "y2_chg_20d" in f:
+        lines.insert(0, f"2y Treasury yield {f['y2_chg_20d']:+.2f} over 20d: "
+                     + ("falling - supportive (validated read)" if f["y2_chg_20d"] < 0 else "rising - headwind (validated read)"))
     return {"available": True, "features": {k: round(v, 4) for k, v in f.items()}, "macro_score": round(score, 3),
             "bias": "BULLISH" if score > 0.25 else "BEARISH" if score < -0.25 else "NEUTRAL", "summary": lines,
             "source": "FRED DFII10 / DTWEXBGS / T10YIE (lagged to publication)"}
@@ -128,6 +143,25 @@ def funding_features(hist: list[tuple[int, float]], k: int) -> dict[str, float] 
     return {"funding_7d": f7 * 10_000, "funding_z": (f7 - mu) / sd}
 
 
+def taker_imbalance(rows: list[list]) -> float | None:
+    """z-score of the 24h taker-buy share of quote volume vs its own last 30 days (Binance kline rows).
+
+    research_direction_v2.py (730d, 5 coins): the only new feature positive on all 5 coins in both halves
+    for the next 24h return (IC +0.047 / +0.029) - stronger than any chart-read feature, still small.
+    """
+    if len(rows) < 744:
+        return None
+    vol = [float(r[7]) for r in rows]
+    buy = [float(r[10]) for r in rows]
+    share = []
+    for i in range(23, len(rows)):
+        v = sum(vol[i - 23:i + 1])
+        share.append(sum(buy[i - 23:i + 1]) / v if v > 0 else 0.5)
+    seg = share[-721:]
+    sd = statistics.pstdev(seg)
+    return max(-4.0, min(4.0, (seg[-1] - statistics.fmean(seg)) / sd)) if sd > 0 else 0.0
+
+
 def crypto_positioning_read(symbol: str) -> dict[str, Any]:
     try:
         hist = funding_history(symbol, 100)
@@ -143,12 +177,24 @@ def crypto_positioning_read(symbol: str) -> dict[str, Any]:
         f["oi_change_24h_pct"] = (float(oi[-1]["sumOpenInterest"]) / float(oi[0]["sumOpenInterest"]) - 1) * 100
     # Research (scripts/research_fundamentals.py, 730d): high 7d funding preceded WEAKER returns over the next
     # 1-3 days on BTC/ETH/XRP/SOL in both halves (BTC 3d IC -0.13 / -0.13); BNB disagreed. Contrarian tilt only.
+    try:
+        rows = _get(f"https://api.binance.com/api/v3/klines?symbol={symbol}&interval=1h&limit=1000", ttl=900)
+        ti = taker_imbalance([r for r in rows[:-1]])        # closed bars only
+        if ti is not None:
+            f["taker_imb"] = ti
+            f["flow_tilt"] = max(-1.0, min(1.0, ti / 2.0))
+    except Exception:  # noqa: BLE001 - order flow is optional
+        pass
     if "funding_7d" in f:
         f["crowding_tilt"] = -max(-1.0, min(1.0, f["funding_z"] / 2.0))
     lines = []
     if "funding_7d" in f:
         lines.append(f"Funding 7d avg {f['funding_7d']:+.2f} bp/8h (z {f['funding_z']:+.1f} vs 90d): "
                      + ("longs crowded" if f["funding_z"] > 1 else "shorts crowded" if f["funding_z"] < -1 else "normal"))
+    if "taker_imb" in f:
+        lines.append(f"Taker flow 24h z {f['taker_imb']:+.1f}: "
+                     + ("aggressive buyers" if f["taker_imb"] > 1 else "aggressive sellers" if f["taker_imb"] < -1
+                        else "balanced"))
     if "long_short_ratio" in f:
         lines.append(f"Accounts long/short {f['long_short_ratio']:.2f}")
     if "oi_change_24h_pct" in f:

@@ -127,7 +127,7 @@ def klines(symbol: str, interval: str, start_ms: int, end_ms: int) -> list[tuple
 
 # ----------------------------------------------------------------------------- evidence
 def entry_conditions(t: dict[str, Any], read: dict[str, float] | None,
-                     funding_tilt: float | None = None) -> dict[str, bool]:
+                     funding_tilt: float | None = None, flow_tilt: float | None = None) -> dict[str, bool]:
     """Which entry conditions argued against the trade. ``read`` = chart_read features at entry."""
     d = direction_of(t)
     regime = str(t.get("regime") or "").upper()
@@ -145,6 +145,8 @@ def entry_conditions(t: dict[str, Any], read: dict[str, float] | None,
         })
     if funding_tilt is not None:
         c["crowded_side"] = d * funding_tilt < -0.25
+    if flow_tilt is not None:
+        c["against_order_flow"] = d * flow_tilt < -0.25
     return c
 
 
@@ -301,7 +303,9 @@ class LossInvestigator:
                 d = direction_of(t)
                 read = {k[3:]: d * _f(v) for k, v in snap.items() if k.startswith("cr_")}
         tilt = (t.get("prediction") or {}).get("features", {}).get("fr_crowding_tilt")
-        conds = entry_conditions(t, read, (direction_of(t) * _f(tilt)) if tilt is not None else None)
+        flow = (t.get("prediction") or {}).get("features", {}).get("fr_flow_tilt")
+        conds = entry_conditions(t, read, (direction_of(t) * _f(tilt)) if tilt is not None else None,
+                                 (direction_of(t) * _f(flow)) if flow is not None else None)
         res = {"trade_id": t.get("trade_id"), "instrument_id": t.get("instrument_id"), "setup": t.get("setup"),
                "direction": "LONG" if direction_of(t) == 1 else "SHORT", "close_time": t.get("close_time"),
                "pnl_usd": round(_f(t.get("realized_pnl")), 4), "r": r_multiple(t), "conditions": conds,
