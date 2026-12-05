@@ -188,15 +188,20 @@
    }
   },
   "2026-12-05": {
-   "calls": 4,
+   "calls": 23,
    "denied": 0,
-   "input_tokens": 3370,
-   "output_tokens": 440,
+   "input_tokens": 11455,
+   "output_tokens": 4710,
    "by_purpose": {
     "gate_escalation": {
-     "calls": 4,
-     "input_tokens": 3370,
-     "output_tokens": 440
+     "calls": 5,
+     "input_tokens": 4239,
+     "output_tokens": 550
+    },
+    "ask_model": {
+     "calls": 18,
+     "input_tokens": 7216,
+     "output_tokens": 4160
     }
    }
   }

@@ -1,5 +1,78 @@
 {
- "open": [],
+ "open": [
+  {
+   "setup": "Book_S4_CHoCH_OTE",
+   "symbol": "SOLUSDT",
+   "direction": -1,
+   "signal_ts": 1796480100000,
+   "signal_time": "2026-12-05T14:15:00+00:00",
+   "entry": 56.32645,
+   "stop": 57.81092857142857,
+   "target": 53.02,
+   "max_bars": 64,
+   "risk_pct": 2.635
+  },
+  {
+   "setup": "Book_S4_CHoCH_OTE",
+   "symbol": "BTCUSDT",
+   "direction": 1,
+   "signal_ts": 1796499000000,
+   "signal_time": "2026-12-05T19:30:00+00:00",
+   "entry": 42875.74575,
+   "stop": 41915.73028571428,
+   "target": 44997.69,
+   "max_bars": 64,
+   "risk_pct": 2.239
+  },
+  {
+   "setup": "Book_S4_CHoCH_OTE",
+   "symbol": "ETHUSDT",
+   "direction": 1,
+   "signal_ts": 1796499000000,
+   "signal_time": "2026-12-05T19:30:00+00:00",
+   "entry": 1304.46785,
+   "stop": 1270.9179285714288,
+   "target": 1379.36,
+   "max_bars": 64,
+   "risk_pct": 2.572
+  },
+  {
+   "setup": "Book_N1_InversionFVG",
+   "symbol": "XRPUSDT",
+   "direction": -1,
+   "signal_ts": 1796504400000,
+   "signal_time": "2026-12-05T21:00:00+00:00",
+   "entry": 0.73605,
+   "stop": 0.7442142857142857,
+   "target": 0.7197214285714285,
+   "max_bars": 48,
+   "risk_pct": 1.109
+  },
+  {
+   "setup": "Book_N1_InversionFVG",
+   "symbol": "ETHUSDT",
+   "direction": -1,
+   "signal_ts": 1796505300000,
+   "signal_time": "2026-12-05T21:15:00+00:00",
+   "entry": 1333.9650000000001,
+   "stop": 1354.4464285714284,
+   "target": 1293.0021428571436,
+   "max_bars": 48,
+   "risk_pct": 1.535
+  },
+  {
+   "setup": "Book_N1_InversionFVG",
+   "symbol": "BTCUSDT",
+   "direction": -1,
+   "signal_ts": 1796506200000,
+   "signal_time": "2026-12-05T21:30:00+00:00",
+   "entry": 43789.47,
+   "stop": 44282.658214285715,
+   "target": 42803.09357142857,
+   "max_bars": 48,
+   "risk_pct": 1.126
+  }
+ ],
  "seen": [
   "Book_S4_CHoCH_OTE|ETHUSDT|1796261400000",
   "Book_N1_InversionFVG|ETHUSDT|1796264100000",
@@ -22,7 +95,18 @@
   "Book_N1_InversionFVG|XRPUSDT|1796382900000",
   "Book_N1_InversionFVG|BTCUSDT|1796395500000",
   "Book_S4_CHoCH_OTE|ETHUSDT|1796464800000",
-  "Book_S4_CHoCH_OTE|SOLUSDT|1796466600000"
+  "Book_S4_CHoCH_OTE|SOLUSDT|1796466600000",
+  "Book_S4_CHoCH_OTE|SOLUSDT|1796480100000",
+  "Book_N1_InversionFVG|ETHUSDT|1796482800000",
+  "Book_S4_CHoCH_OTE|BTCUSDT|1796489100000",
+  "Book_S4_CHoCH_OTE|SOLUSDT|1796489100000",
+  "Book_S4_CHoCH_OTE|BTCUSDT|1796499000000",
+  "Book_S4_CHoCH_OTE|ETHUSDT|1796499000000",
+  "Book_N1_InversionFVG|SOLUSDT|1796499000000",
+  "Book_N1_InversionFVG|BNBUSDT|1796500800000",
+  "Book_N1_InversionFVG|XRPUSDT|1796504400000",
+  "Book_N1_InversionFVG|ETHUSDT|1796505300000",
+  "Book_N1_InversionFVG|BTCUSDT|1796506200000"
  ],
- "last_run": "2026-12-05T13:45:22.479858+00:00"
+ "last_run": "2026-12-05T22:00:23.551162+00:00"
 }

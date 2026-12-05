@@ -1,13 +1,6 @@
 {
   "losses": [
     {
-      "instrument_id": "BNB-USDT",
-      "direction": "LONG",
-      "setup": "OpeningRangeBreakout",
-      "at": "2026-11-16T09:08:02+00:00",
-      "stopped": false
-    },
-    {
       "instrument_id": "XRP-USDT",
       "direction": "LONG",
       "setup": "TrendContinuation",
@@ -1399,6 +1392,13 @@
       "setup": "SniperScalp_OBICVD_Short",
       "at": "2026-12-05T10:18:51+00:00",
       "stopped": false
+    },
+    {
+      "instrument_id": "AVAX-USDT",
+      "direction": "SHORT",
+      "setup": "SniperScalp_OBICVD_Short",
+      "at": "2026-12-05T21:03:35+00:00",
+      "stopped": true
     }
   ],
   "tag_counts": {
@@ -1739,13 +1739,13 @@
     "ChartSignal_1h_EngulfingShort": 2,
     "ChartSignal_15m_EMACrossShort": 5,
     "ChartSignal_4h_EMACrossShort": 1,
-    "Pattern_InsideBarBreakdownShort4h": 42,
+    "Pattern_InsideBarBreakdownShort4h": 43,
     "ChartSignal_1h_EMACrossLong": 1,
     "ChartSignal_4h_EMACrossLong": 3,
     "ChartSignal_1h_BBReversionLong": 1,
     "ChartSignal_1h_BBReversionShort": 1,
     "AI_Vision_5m_Reversal": 9,
-    "SniperScalp_OBICVD_Short": 31,
+    "SniperScalp_OBICVD_Short": 36,
     "SniperScalp_OBICVD_Long": 6,
     "PA_NR7_InsideBreakoutLong": 1,
     "PA_NR7_InsideBreakoutShort": 12,

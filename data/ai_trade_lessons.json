@@ -1,12 +1,5 @@
 [
   {
-    "instrument_id": "XRP-USDT",
-    "setup": "AI_Vision_5m_Trend",
-    "pnl_usd": -0.42,
-    "facts": "NEVER_WORKED: best point only +0.00R: entry timing/direction was wrong from the start",
-    "lesson": "XRP-USDT (AI_Vision_5m_Trend): Avoid shorting during bullish momentum without immediate price confirmation."
-  },
-  {
     "instrument_id": "LINK-USDT",
     "setup": "SniperScalp_OBICVD_Short",
     "pnl_usd": -0.68,
@@ -103,5 +96,12 @@
     "pnl_usd": -0.47,
     "facts": "NEVER_WORKED: best point only +0.12R: entry timing/direction was wrong from the start",
     "lesson": "LINK-USDT (SniperScalp_OBICVD_Short): Avoid shorting when EMA9 exceeds EMA21, indicating immediate bullish momentum reversal."
+  },
+  {
+    "instrument_id": "AVAX-USDT",
+    "setup": "SniperScalp_OBICVD_Short",
+    "pnl_usd": -0.99,
+    "facts": "no mechanical mistake found",
+    "lesson": "AVAX-USDT (SniperScalp_OBICVD_Short): Avoid tight stops on high-volatility assets where normal noise triggers immediate invalidation."
   }
 ]

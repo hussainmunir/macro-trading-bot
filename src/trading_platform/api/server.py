@@ -5915,8 +5915,13 @@ async def _scan_one_instrument(inst_id: str, scan_semaphore: asyncio.Semaphore) 
             # Stage 1: Ultra-Fast Scout (~2-10ms, zero PyTorch/Kronos/HTTP blocking)
             scout_res = await asyncio.to_thread(fast_scout_instrument, inst_id)
             if not scout_res.get("triggered"):
-                _note(inst_id, "NO_SETUP", "Fast-scouted; no entry setup triggered.")
-                return None
+                # High-confidence lane: no named setup, but still run the full analysis (throttled per coin) so the
+                # win model can score it. Without this the lane was unreachable.
+                now_m = time.monotonic()
+                if now_m - _hc_deep_scan_at.get(inst_id, 0.0) < HIGH_CONF_DEEP_SCAN_SEC:
+                    _note(inst_id, "NO_SETUP", "Fast-scouted; no entry setup triggered.")
+                    return None
+                _hc_deep_scan_at[inst_id] = now_m
 
             # Stage 2: Deep AI & Kronos Confirmation Swarm (ONLY for triggered setups!)
             await _warm_market_intelligence_caches(inst_id, live_p)
@@ -6448,6 +6453,8 @@ def _chart_read_cached(inst_id: str, max_age: float = 900.0) -> dict[str, Any] |
 
 
 HIGH_CONF_SETUP = "HighConf_WinModel"
+HIGH_CONF_DEEP_SCAN_SEC = 60.0  # full analysis per coin at most once a minute when no setup fired
+_hc_deep_scan_at: dict[str, float] = {}
 HIGH_CONF_MIN_P = 0.60      # learned win probability needed when no named setup fired
 HIGH_CONF_SIZE_MULT = 0.5   # unproven lane: half size until the live ledger grades it
 
