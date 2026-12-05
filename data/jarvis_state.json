@@ -1,9 +1,19 @@
 {
   "status": "idle",
-  "cycles": 6309,
-  "last_run_at": "2026-12-05T22:03:56.356363+00:00",
+  "cycles": 6311,
+  "last_run_at": "2026-12-05T22:07:56.458098+00:00",
   "last_tune_at": "2026-12-05T00:33:50.068202+00:00",
   "observations": [
+    {
+      "at": "2026-12-05T22:07:56.458786+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+    },
+    {
+      "at": "2026-12-05T22:05:56.413860+00:00",
+      "kind": "AI_MODELS_DOWN",
+      "detail": "3 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
+    },
     {
       "at": "2026-12-05T22:03:56.358607+00:00",
       "kind": "AI_MODELS_DOWN",
@@ -141,16 +151,6 @@
     },
     {
       "at": "2026-12-05T21:09:54.074479+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
-    },
-    {
-      "at": "2026-12-05T21:07:54.026954+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
-    },
-    {
-      "at": "2026-12-05T21:05:53.974970+00:00",
       "kind": "AI_MODELS_DOWN",
       "detail": "5 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
     }

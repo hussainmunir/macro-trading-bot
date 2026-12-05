@@ -280,7 +280,7 @@
         },
         "captured_at": "2026-12-05T14:01:59.106095+00:00"
       },
-      "ticks": 29852,
+      "ticks": 30151,
       "funding_periods_charged": 1,
       "funding_paid": 0.00085395
     },
@@ -562,7 +562,7 @@
         "plan": null,
         "captured_at": "2026-12-05T14:01:35.622119+00:00"
       },
-      "ticks": 29861,
+      "ticks": 30160,
       "funding_periods_charged": 1,
       "funding_paid": 0.0016111139999999999
     }
@@ -580,5 +580,5 @@
     "BNB-USDT": "SHORT",
     "LINK-USDT": "SHORT"
   },
-  "saved_at": "2026-12-05T22:04:53.799882+00:00"
+  "saved_at": "2026-12-05T22:08:26.977872+00:00"
 }
