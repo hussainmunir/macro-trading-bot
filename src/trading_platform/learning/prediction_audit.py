@@ -55,6 +55,8 @@ def snapshot_from_analysis(analysis: dict[str, Any], direction: str, setup: str,
         feats["fr_funding_7d"] = _f(fund.get("funding_7d"), 0.0)
     if fund and "y2_tilt" in fund:
         feats["fr_y2_tilt"] = sign * _f(fund.get("y2_tilt"), 0.0)
+    if fund and "whale_tilt" in fund:
+        feats["fr_whale_tilt"] = sign * _f(fund.get("whale_tilt"), 0.0)
     if fund and "flow_tilt" in fund:
         feats["fr_flow_tilt"] = sign * _f(fund.get("flow_tilt"), 0.0)
     if direction == "SHORT":  # make directional features "in favour of the trade" so wins/losses are comparable

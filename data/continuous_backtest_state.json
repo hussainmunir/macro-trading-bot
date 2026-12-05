@@ -1,8 +1,8 @@
 {
   "enabled": true,
   "interval_seconds": 21600,
-  "last_run_timestamp": 1796399179.9505653,
-  "current_index": 0,
+  "last_run_timestamp": 1796464014.7135432,
+  "current_index": 3,
   "instruments": [
     "BTC-USDT",
     "ETH-USDT",
@@ -12,21 +12,21 @@
   "timeframe": "15m",
   "bars_count": 1000,
   "generations": 3,
-  "total_cycles_completed": 4052,
-  "total_lessons_accumulated": 12229,
-  "last_cycle_summary": "Walk-forward cycle #4052 on XAU-USD: OOS trades 33, PF 0.74, expectancy $-0.1723, net $-5.69. Promotable: False.",
+  "total_cycles_completed": 4055,
+  "total_lessons_accumulated": 12238,
+  "last_cycle_summary": "Walk-forward cycle #4055 on SOL-USDT: OOS trades 37, PF 1.04, expectancy $0.0424, net $1.57. Promotable: False.",
   "reports": {
     "BTC-USDT": {
-      "at": "2026-12-03T21:45:48.437521+00:00",
+      "at": "2026-12-04T21:46:41.230332+00:00",
       "oos_metrics": {
-        "trades": 37,
-        "win_rate_pct": 37.8,
-        "profit_factor": 0.68,
-        "expectancy_usd": -0.3513,
-        "net_pnl_usd": -13.0,
-        "fees_usd": 8.88,
-        "max_drawdown_pct": 1.49,
-        "sharpe": -0.95,
+        "trades": 32,
+        "win_rate_pct": 50.0,
+        "profit_factor": 0.98,
+        "expectancy_usd": -0.0206,
+        "net_pnl_usd": -0.66,
+        "fees_usd": 7.67,
+        "max_drawdown_pct": 1.87,
+        "sharpe": -0.04,
         "promotion_rule": "PF>1.15, expectancy>0, trades>=6",
         "folds": 3
       },
@@ -44,43 +44,16 @@
       }
     },
     "ETH-USDT": {
-      "at": "2026-12-04T03:46:00.501595+00:00",
+      "at": "2026-12-05T03:46:44.212233+00:00",
       "oos_metrics": {
         "trades": 33,
-        "win_rate_pct": 42.4,
-        "profit_factor": 0.78,
-        "expectancy_usd": -0.2181,
-        "net_pnl_usd": -7.2,
-        "fees_usd": 7.92,
-        "max_drawdown_pct": 1.42,
-        "sharpe": -0.64,
-        "promotion_rule": "PF>1.15, expectancy>0, trades>=6",
-        "folds": 3
-      },
-      "promotable": false,
-      "best_parameters": {
-        "fast_period": 9,
-        "slow_period": 21,
-        "stop_multiplier": 2.0,
-        "target_multiplier": 4.0,
-        "rsi_threshold": 50.0,
-        "trailing_stop_activation": 1.5,
-        "conviction_hurdle": 2.5,
-        "fee_rate": 0.0008,
-        "slippage_rate": 0.0002
-      }
-    },
-    "SOL-USDT": {
-      "at": "2026-12-04T09:46:19.571653+00:00",
-      "oos_metrics": {
-        "trades": 33,
-        "win_rate_pct": 93.9,
-        "profit_factor": 67.76,
-        "expectancy_usd": 0.4999,
-        "net_pnl_usd": 16.5,
-        "fees_usd": 7.94,
-        "max_drawdown_pct": 0.01,
-        "sharpe": 15.11,
+        "win_rate_pct": 45.5,
+        "profit_factor": 1.42,
+        "expectancy_usd": 0.456,
+        "net_pnl_usd": 15.05,
+        "fees_usd": 7.9,
+        "max_drawdown_pct": 1.15,
+        "sharpe": 0.82,
         "promotion_rule": "PF>1.15, expectancy>0, trades>=6",
         "folds": 3
       },
@@ -89,10 +62,37 @@
         "fast_period": 9,
         "slow_period": 21,
         "stop_multiplier": 2.0,
-        "target_multiplier": 4.0,
+        "target_multiplier": 3.6,
         "rsi_threshold": 50.0,
         "trailing_stop_activation": 1.5,
         "conviction_hurdle": 2.5,
+        "fee_rate": 0.0008,
+        "slippage_rate": 0.0002
+      }
+    },
+    "SOL-USDT": {
+      "at": "2026-12-05T09:47:00.265290+00:00",
+      "oos_metrics": {
+        "trades": 37,
+        "win_rate_pct": 45.9,
+        "profit_factor": 1.04,
+        "expectancy_usd": 0.0424,
+        "net_pnl_usd": 1.57,
+        "fees_usd": 8.86,
+        "max_drawdown_pct": 2.19,
+        "sharpe": 0.09,
+        "promotion_rule": "PF>1.15, expectancy>0, trades>=6",
+        "folds": 3
+      },
+      "promotable": false,
+      "best_parameters": {
+        "fast_period": 13,
+        "slow_period": 34,
+        "stop_multiplier": 2.0,
+        "target_multiplier": 4.0,
+        "rsi_threshold": 50.0,
+        "trailing_stop_activation": 1.5,
+        "conviction_hurdle": 3.0,
         "fee_rate": 0.0008,
         "slippage_rate": 0.0002
       }
@@ -181,12 +181,12 @@
       "auto_promoted": true
     },
     "ETH-USDT": {
-      "at": "2026-11-30T04:00:56.320696+00:00",
+      "at": "2026-12-05T03:46:44.215272+00:00",
       "best_parameters": {
         "fast_period": 9,
         "slow_period": 21,
         "stop_multiplier": 2.0,
-        "target_multiplier": 4.0,
+        "target_multiplier": 3.6,
         "rsi_threshold": 50.0,
         "trailing_stop_activation": 1.5,
         "conviction_hurdle": 2.5,
@@ -194,14 +194,14 @@
         "slippage_rate": 0.0002
       },
       "oos_metrics": {
-        "trades": 32,
-        "win_rate_pct": 93.8,
-        "profit_factor": 33.23,
-        "expectancy_usd": 0.5077,
-        "net_pnl_usd": 16.25,
-        "fees_usd": 7.7,
-        "max_drawdown_pct": 0.03,
-        "sharpe": 14.11,
+        "trades": 33,
+        "win_rate_pct": 45.5,
+        "profit_factor": 1.42,
+        "expectancy_usd": 0.456,
+        "net_pnl_usd": 15.05,
+        "fees_usd": 7.9,
+        "max_drawdown_pct": 1.15,
+        "sharpe": 0.82,
         "promotion_rule": "PF>1.15, expectancy>0, trades>=6",
         "folds": 3
       },

@@ -186,6 +186,19 @@
      "output_tokens": 83
     }
    }
+  },
+  "2026-12-05": {
+   "calls": 4,
+   "denied": 0,
+   "input_tokens": 3370,
+   "output_tokens": 440,
+   "by_purpose": {
+    "gate_escalation": {
+     "calls": 4,
+     "input_tokens": 3370,
+     "output_tokens": 440
+    }
+   }
   }
  }
 }

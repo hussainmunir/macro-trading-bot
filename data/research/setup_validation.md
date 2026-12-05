@@ -1,6 +1,6 @@
 # Setup Validation Report
 
-Runtime: 1.9 min. Total trades: 4540. Eval step: every 1 closed 15m bar(s) when flat.
+Runtime: 1.9 min. Total trades: 4599. Eval step: every 1 closed 15m bar(s) when flat.
 
 ## Limitations
 - Orderbook OBI/CVD/whale walls, funding, and news inputs are unavailable offline and treated as neutral/absent.
@@ -12,34 +12,34 @@ Runtime: 1.9 min. Total trades: 4540. Eval step: every 1 closed 15m bar(s) when 
 
 | Setup | Trades | WinRate | AvgR | ExpR | ExpUSD | PF | MaxConsecLoss | MC p5 TotalR | MC p95 MaxDD | Jackpot ExpR | WF Folds+/N | Flag |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ChartPattern_DoubleTop | 325 | 0.2862 | -0.4351 | -0.4351 | -2.18 | 0.149 | 15 | -159.379 | 158.974 | -0.4874 | 0/4 | DISABLE |
-| OrderBlockRetestShort | 320 | 0.3281 | -0.4098 | -0.4098 | -2.05 | 0.203 | 12 | -150.107 | 150.143 | -0.4688 | 0/4 | DISABLE |
+| ChartPattern_DoubleTop | 331 | 0.287 | -0.4345 | -0.4345 | -2.17 | 0.148 | 15 | -161.478 | 161.205 | -0.4859 | 0/4 | DISABLE |
+| OrderBlockRetestShort | 326 | 0.3313 | -0.4054 | -0.4054 | -2.03 | 0.204 | 13 | -149.679 | 149.796 | -0.4631 | 0/4 | DISABLE |
 | TSMomentumVolScaledLong | 315 | 0.2381 | -0.4388 | -0.4388 | -2.19 | 0.122 | 16 | -152.913 | 152.86 | -0.485 | 0/4 | DISABLE |
-| BreakOfStructureShort | 281 | 0.2776 | -0.4745 | -0.4745 | -2.37 | 0.14 | 13 | -151.109 | 150.656 | -0.5209 | 0/4 | DISABLE |
-| TSMomentumVolScaledShort | 264 | 0.447 | -0.2362 | -0.2362 | -1.18 | 0.34 | 13 | -78.296 | 78.78 | -0.2862 | 0/4 | DISABLE |
-| OrderBlockRetestLong | 248 | 0.254 | -0.487 | -0.487 | -2.44 | 0.122 | 18 | -134.806 | 134.328 | -0.5368 | 0/4 | DISABLE |
-| MACDMomentumAccelerationShort | 221 | 0.2941 | -0.4464 | -0.4464 | -2.23 | 0.183 | 11 | -114.311 | 114.476 | -0.509 | 0/4 | DISABLE |
+| BreakOfStructureShort | 288 | 0.2847 | -0.4699 | -0.4699 | -2.35 | 0.14 | 10 | -152.695 | 152.361 | -0.5203 | 0/4 | DISABLE |
+| TSMomentumVolScaledShort | 265 | 0.4491 | -0.2347 | -0.2347 | -1.17 | 0.341 | 13 | -78.753 | 79.0 | -0.2845 | 0/4 | DISABLE |
+| OrderBlockRetestLong | 247 | 0.2551 | -0.4838 | -0.4838 | -2.42 | 0.123 | 18 | -134.54 | 134.001 | -0.5337 | 0/4 | DISABLE |
+| MACDMomentumAccelerationShort | 226 | 0.3009 | -0.4409 | -0.4409 | -2.2 | 0.184 | 11 | -115.832 | 115.415 | -0.5018 | 0/4 | DISABLE |
 | ChartPattern_DoubleBottom | 216 | 0.2083 | -0.4756 | -0.4756 | -2.38 | 0.113 | 19 | -116.169 | 115.72 | -0.5222 | 0/4 | DISABLE |
-| TTMSqueezeShort | 186 | 0.3226 | -0.4346 | -0.4346 | -2.17 | 0.169 | 14 | -95.305 | 95.35 | -0.4949 | 0/4 | DISABLE |
-| DonchianATRBreakoutShort | 184 | 0.2337 | -0.522 | -0.522 | -2.61 | 0.15 | 10 | -111.654 | 111.291 | -0.592 | 0/4 | DISABLE |
+| TTMSqueezeShort | 206 | 0.3107 | -0.465 | -0.465 | -2.33 | 0.152 | 12 | -110.333 | 110.084 | -0.5203 | 0/4 | DISABLE |
+| DonchianATRBreakoutShort | 196 | 0.2347 | -0.4959 | -0.4959 | -2.48 | 0.174 | 11 | -114.362 | 114.342 | -0.5617 | 0/4 | DISABLE |
 | ICT_OTE_PremiumShort | 179 | 0.3966 | -0.3454 | -0.3454 | -1.73 | 0.252 | 9 | -77.201 | 77.262 | -0.3917 | 0/4 | DISABLE |
-| ICT_OTE_DiscountLong | 166 | 0.2831 | -0.4877 | -0.4877 | -2.44 | 0.125 | 8 | -93.617 | 93.06 | -0.5331 | 0/4 | DISABLE |
-| MACDMomentumAccelerationLong | 161 | 0.2609 | -0.4246 | -0.4246 | -2.12 | 0.172 | 18 | -80.856 | 80.614 | -0.4822 | 0/4 | DISABLE |
-| ChartPattern_HeadAndShoulders | 153 | 0.2614 | -0.4816 | -0.4816 | -2.41 | 0.127 | 12 | -87.21 | 86.541 | -0.5347 | 0/4 | DISABLE |
+| ICT_OTE_DiscountLong | 166 | 0.2831 | -0.4879 | -0.4879 | -2.44 | 0.125 | 8 | -93.656 | 93.063 | -0.5333 | 0/4 | DISABLE |
+| MACDMomentumAccelerationLong | 162 | 0.2593 | -0.4298 | -0.4298 | -2.15 | 0.17 | 18 | -82.432 | 82.474 | -0.4871 | 0/4 | DISABLE |
+| ChartPattern_HeadAndShoulders | 154 | 0.2662 | -0.4773 | -0.4773 | -2.39 | 0.129 | 12 | -86.501 | 85.871 | -0.5299 | 0/4 | DISABLE |
 | ChartPattern_InverseHeadAndShoulders | 148 | 0.2365 | -0.4393 | -0.4393 | -2.2 | 0.122 | 16 | -76.362 | 76.069 | -0.4825 | 0/4 | DISABLE |
 | BreakOfStructureLong | 143 | 0.2238 | -0.5446 | -0.5446 | -2.72 | 0.078 | 12 | -88.619 | 88.204 | -0.579 | 0/4 | DISABLE |
 | TrendPullbackLong | 117 | 0.2906 | -0.5099 | -0.5099 | -2.55 | 0.114 | 10 | -70.417 | 69.827 | -0.559 | 0/4 | DISABLE |
-| TrendPullbackShort | 110 | 0.3636 | -0.398 | -0.398 | -1.99 | 0.167 | 8 | -54.388 | 54.202 | -0.442 | 0/4 | DISABLE |
+| TrendPullbackShort | 112 | 0.375 | -0.3747 | -0.3747 | -1.87 | 0.201 | 8 | -53.205 | 53.314 | -0.4237 | 0/4 | DISABLE |
 | DonchianATRBreakoutLong | 103 | 0.1845 | -0.5856 | -0.5856 | -2.93 | 0.138 | 13 | -71.027 | 70.418 | -0.6507 | 0/4 | DISABLE |
-| RangeBoundarySnapbackLong | 91 | 0.3516 | -0.3837 | -0.3837 | -1.92 | 0.121 | 6 | -43.148 | 42.706 | -0.4096 | 0/4 | DISABLE |
+| RangeBoundarySnapbackLong | 92 | 0.3478 | -0.3931 | -0.3931 | -1.97 | 0.118 | 6 | -44.412 | 44.283 | -0.419 | 0/4 | DISABLE |
 | BollingerMeanReversionShort | 59 | 0.3559 | -0.3008 | -0.3008 | -1.5 | 0.258 | 7 | -25.501 | 25.363 | -0.366 | 0/4 | DISABLE |
 | SniperScalp_SmallRange_Short | 53 | 0.3774 | -0.3459 | -0.3459 | -1.73 | 0.198 | 5 | -25.032 | 24.888 | -0.3842 | 0/4 | DISABLE |
-| ChartPattern_DescendingTriangle | 49 | 0.3469 | -0.3793 | -0.3793 | -1.9 | 0.318 | 6 | -27.415 | 27.227 | -0.4203 | 0/4 | DISABLE |
+| ChartPattern_DescendingTriangle | 51 | 0.3529 | -0.3838 | -0.3838 | -1.92 | 0.31 | 5 | -28.474 | 28.7 | -0.4636 | 0/4 | DISABLE |
 | SniperScalp_OBICVD_Long | 49 | 0.2857 | -0.4037 | -0.4037 | -2.02 | 0.089 | 8 | -25.477 | 25.062 | -0.4159 | 0/4 | DISABLE |
-| TTMSqueezeLong | 44 | 0.2955 | -0.4982 | -0.4982 | -2.49 | 0.069 | 14 | -27.488 | 26.993 | -0.514 | 0/4 | DISABLE |
-| SniperScalp_SmallRange_Long | 44 | 0.2955 | -0.3586 | -0.3586 | -1.79 | 0.275 | 8 | -24.247 | 24.315 | -0.4036 | 0/4 | DISABLE |
-| ChartPattern_AscendingTriangle | 38 | 0.2632 | -0.4735 | -0.4735 | -2.37 | 0.075 | 8 | -23.309 | 22.893 | -0.4957 | 0/4 | DISABLE |
-| ValueAreaLowRejection | 37 | 0.2703 | -0.4825 | -0.4825 | -2.41 | 0.081 | 6 | -23.231 | 22.864 | -0.5063 | 0/4 | DISABLE |
+| TTMSqueezeLong | 44 | 0.2727 | -0.5156 | -0.5156 | -2.58 | 0.062 | 21 | -28.279 | 27.757 | -0.5317 | 0/4 | DISABLE |
+| SniperScalp_SmallRange_Long | 43 | 0.3023 | -0.3639 | -0.3639 | -1.82 | 0.277 | 8 | -24.106 | 23.614 | -0.4101 | 0/4 | DISABLE |
+| ChartPattern_AscendingTriangle | 36 | 0.2778 | -0.4685 | -0.4685 | -2.34 | 0.08 | 7 | -21.968 | 21.575 | -0.4919 | 0/4 | DISABLE |
+| ValueAreaLowRejection | 36 | 0.2778 | -0.4648 | -0.4648 | -2.32 | 0.086 | 6 | -21.711 | 21.45 | -0.4888 | 0/4 | DISABLE |
 | LiquiditySweepReversalShort | 29 | 0.4138 | -0.2486 | -0.2486 | -1.24 | 0.238 | 6 | -11.639 | 11.545 | -0.2798 | 0/4 | INSUFFICIENT |
 | FairValueGapFillLong | 28 | 0.25 | -0.2672 | -0.2672 | -1.34 | 0.288 | 9 | -12.146 | 12.057 | -0.3343 | 0/4 | INSUFFICIENT |
 | LiquiditySweepReversalLong | 27 | 0.2593 | -0.4324 | -0.4324 | -2.16 | 0.056 | 13 | -16.342 | 15.67 | -0.4559 | 0/4 | INSUFFICIENT |
@@ -63,41 +63,41 @@ Runtime: 1.9 min. Total trades: 4540. Eval step: every 1 closed 15m bar(s) when 
 
 | Setup::Regime | Trades | WinRate | AvgR | ExpR | ExpUSD | PF | Flag |
 |---|---|---|---|---|---|---|---|
-| OrderBlockRetestShort::BEARISH_TREND | 310 | 0.3226 | -0.4158 | -0.4158 | -2.08 | 0.202 | DISABLE |
+| OrderBlockRetestShort::BEARISH_TREND | 316 | 0.3259 | -0.4112 | -0.4112 | -2.06 | 0.203 | DISABLE |
 | TSMomentumVolScaledLong::BULLISH_TREND | 296 | 0.2399 | -0.4411 | -0.4411 | -2.21 | 0.126 | DISABLE |
-| BreakOfStructureShort::BEARISH_TREND | 268 | 0.2649 | -0.4966 | -0.4966 | -2.48 | 0.115 | DISABLE |
-| TSMomentumVolScaledShort::BEARISH_TREND | 254 | 0.4449 | -0.2417 | -0.2417 | -1.21 | 0.333 | DISABLE |
-| OrderBlockRetestLong::BULLISH_TREND | 237 | 0.2489 | -0.4962 | -0.4962 | -2.48 | 0.112 | DISABLE |
-| ChartPattern_DoubleTop::BEARISH_TREND | 233 | 0.2361 | -0.4914 | -0.4914 | -2.46 | 0.122 | DISABLE |
-| MACDMomentumAccelerationShort::BEARISH_TREND | 209 | 0.2919 | -0.4467 | -0.4467 | -2.23 | 0.185 | DISABLE |
-| TTMSqueezeShort::BEARISH_TREND | 184 | 0.3261 | -0.4346 | -0.4346 | -2.17 | 0.171 | DISABLE |
-| DonchianATRBreakoutShort::BEARISH_TREND | 181 | 0.232 | -0.5374 | -0.5374 | -2.69 | 0.137 | DISABLE |
+| BreakOfStructureShort::BEARISH_TREND | 275 | 0.2727 | -0.4913 | -0.4913 | -2.46 | 0.116 | DISABLE |
+| TSMomentumVolScaledShort::BEARISH_TREND | 255 | 0.4471 | -0.2402 | -0.2402 | -1.2 | 0.335 | DISABLE |
+| ChartPattern_DoubleTop::BEARISH_TREND | 239 | 0.2385 | -0.4892 | -0.4892 | -2.45 | 0.121 | DISABLE |
+| OrderBlockRetestLong::BULLISH_TREND | 236 | 0.25 | -0.4929 | -0.4929 | -2.46 | 0.113 | DISABLE |
+| MACDMomentumAccelerationShort::BEARISH_TREND | 214 | 0.2991 | -0.4408 | -0.4408 | -2.2 | 0.186 | DISABLE |
+| TTMSqueezeShort::BEARISH_TREND | 204 | 0.3137 | -0.4653 | -0.4653 | -2.33 | 0.153 | DISABLE |
+| DonchianATRBreakoutShort::BEARISH_TREND | 193 | 0.2332 | -0.5099 | -0.5099 | -2.55 | 0.161 | DISABLE |
 | ICT_OTE_PremiumShort::BEARISH_TREND | 161 | 0.4099 | -0.308 | -0.308 | -1.54 | 0.277 | DISABLE |
 | ChartPattern_DoubleBottom::BULLISH_TREND | 161 | 0.205 | -0.4787 | -0.4787 | -2.39 | 0.128 | DISABLE |
-| MACDMomentumAccelerationLong::BULLISH_TREND | 155 | 0.2516 | -0.4379 | -0.4379 | -2.19 | 0.167 | DISABLE |
-| ICT_OTE_DiscountLong::BULLISH_TREND | 144 | 0.2708 | -0.489 | -0.489 | -2.45 | 0.127 | DISABLE |
+| MACDMomentumAccelerationLong::BULLISH_TREND | 156 | 0.25 | -0.4431 | -0.4431 | -2.22 | 0.165 | DISABLE |
+| ICT_OTE_DiscountLong::BULLISH_TREND | 144 | 0.2708 | -0.4892 | -0.4892 | -2.45 | 0.127 | DISABLE |
 | BreakOfStructureLong::BULLISH_TREND | 138 | 0.2174 | -0.5536 | -0.5536 | -2.77 | 0.068 | DISABLE |
-| ChartPattern_HeadAndShoulders::BEARISH_TREND | 124 | 0.2661 | -0.5094 | -0.5094 | -2.55 | 0.102 | DISABLE |
+| ChartPattern_HeadAndShoulders::BEARISH_TREND | 125 | 0.272 | -0.5039 | -0.5039 | -2.52 | 0.105 | DISABLE |
 | TrendPullbackLong::BULLISH_TREND | 113 | 0.2743 | -0.533 | -0.533 | -2.66 | 0.088 | DISABLE |
-| TrendPullbackShort::BEARISH_TREND | 108 | 0.3704 | -0.3934 | -0.3934 | -1.97 | 0.171 | DISABLE |
+| TrendPullbackShort::BEARISH_TREND | 110 | 0.3818 | -0.3698 | -0.3698 | -1.85 | 0.206 | DISABLE |
 | DonchianATRBreakoutLong::BULLISH_TREND | 102 | 0.1863 | -0.5791 | -0.5791 | -2.9 | 0.14 | DISABLE |
-| RangeBoundarySnapbackLong::MEAN_REVERSION_RANGE | 91 | 0.3516 | -0.3837 | -0.3837 | -1.92 | 0.121 | DISABLE |
+| RangeBoundarySnapbackLong::MEAN_REVERSION_RANGE | 92 | 0.3478 | -0.3931 | -0.3931 | -1.97 | 0.118 | DISABLE |
 | ChartPattern_InverseHeadAndShoulders::BULLISH_TREND | 88 | 0.25 | -0.4424 | -0.4424 | -2.21 | 0.126 | DISABLE |
 | BollingerMeanReversionShort::MEAN_REVERSION_RANGE | 59 | 0.3559 | -0.3008 | -0.3008 | -1.5 | 0.258 | DISABLE |
 | ChartPattern_DoubleTop::MEAN_REVERSION_RANGE | 54 | 0.5185 | -0.1643 | -0.1643 | -0.82 | 0.457 | DISABLE |
 | SniperScalp_SmallRange_Short::MEAN_REVERSION_RANGE | 53 | 0.3774 | -0.3459 | -0.3459 | -1.73 | 0.198 | DISABLE |
 | SniperScalp_OBICVD_Long::BULLISH_TREND | 47 | 0.2766 | -0.419 | -0.419 | -2.1 | 0.089 | DISABLE |
-| SniperScalp_SmallRange_Long::MEAN_REVERSION_RANGE | 44 | 0.2955 | -0.3586 | -0.3586 | -1.79 | 0.275 | DISABLE |
+| SniperScalp_SmallRange_Long::MEAN_REVERSION_RANGE | 43 | 0.3023 | -0.3639 | -0.3639 | -1.82 | 0.277 | DISABLE |
 | ChartPattern_DoubleBottom::MEAN_REVERSION_RANGE | 42 | 0.1905 | -0.4642 | -0.4642 | -2.32 | 0.066 | DISABLE |
-| ChartPattern_DescendingTriangle::BEARISH_TREND | 40 | 0.375 | -0.3393 | -0.3393 | -1.7 | 0.343 | DISABLE |
-| TTMSqueezeLong::BULLISH_TREND | 38 | 0.2632 | -0.5582 | -0.5582 | -2.79 | 0.064 | DISABLE |
-| ValueAreaLowRejection::MEAN_REVERSION_RANGE | 37 | 0.2703 | -0.4825 | -0.4825 | -2.41 | 0.081 | DISABLE |
+| ChartPattern_DescendingTriangle::BEARISH_TREND | 41 | 0.3902 | -0.3275 | -0.3275 | -1.64 | 0.35 | DISABLE |
+| TTMSqueezeLong::BULLISH_TREND | 38 | 0.2368 | -0.5782 | -0.5782 | -2.89 | 0.056 | DISABLE |
+| ValueAreaLowRejection::MEAN_REVERSION_RANGE | 36 | 0.2778 | -0.4648 | -0.4648 | -2.32 | 0.086 | DISABLE |
 | ChartPattern_DoubleTop::BULLISH_TREND | 33 | 0.2727 | -0.4568 | -0.4568 | -2.28 | 0.075 | DISABLE |
 | ChartPattern_InverseHeadAndShoulders::MEAN_REVERSION_RANGE | 32 | 0.1875 | -0.4229 | -0.4229 | -2.11 | 0.143 | DISABLE |
 | LiquiditySweepReversalShort::MEAN_REVERSION_RANGE | 29 | 0.4138 | -0.2486 | -0.2486 | -1.24 | 0.238 | INSUFFICIENT |
 | FairValueGapFillLong::MEAN_REVERSION_RANGE | 28 | 0.25 | -0.2672 | -0.2672 | -1.34 | 0.288 | INSUFFICIENT |
 | LiquiditySweepReversalLong::MEAN_REVERSION_RANGE | 27 | 0.2593 | -0.4324 | -0.4324 | -2.16 | 0.056 | INSUFFICIENT |
-| ChartPattern_AscendingTriangle::BULLISH_TREND | 27 | 0.2963 | -0.4782 | -0.4782 | -2.39 | 0.064 | INSUFFICIENT |
+| ChartPattern_AscendingTriangle::BULLISH_TREND | 27 | 0.2963 | -0.4554 | -0.4554 | -2.28 | 0.067 | INSUFFICIENT |
 | SniperScalp_OBICVD_Short::BEARISH_TREND | 23 | 0.3913 | -0.1266 | -0.1266 | -0.63 | 0.639 | INSUFFICIENT |
 | ICT_OTE_DiscountLong::DAY_TRADE_MOMENTUM | 22 | 0.3636 | -0.4794 | -0.4794 | -2.4 | 0.112 | INSUFFICIENT |
 | BearishBreakdown::BEARISH_TREND | 20 | 0.55 | -0.1199 | -0.1199 | -0.6 | 0.616 | INSUFFICIENT |
@@ -123,15 +123,15 @@ Runtime: 1.9 min. Total trades: 4540. Eval step: every 1 closed 15m bar(s) when 
 | OpeningRangeBreakout::BULLISH_TREND | 7 | 0.0 | -1.0236 | -1.0236 | -5.12 | 0.0 | INSUFFICIENT |
 | TTMSqueezeLong::DAY_TRADE_MOMENTUM | 6 | 0.5 | -0.1187 | -0.1187 | -0.59 | 0.214 | INSUFFICIENT |
 | MACDMomentumAccelerationLong::DAY_TRADE_MOMENTUM | 6 | 0.5 | -0.082 | -0.082 | -0.41 | 0.54 | INSUFFICIENT |
+| ChartPattern_DescendingTriangle::MEAN_REVERSION_RANGE | 6 | 0.1667 | -0.6596 | -0.6596 | -3.3 | 0.006 | INSUFFICIENT |
 | PA_NR7_InsideBreakoutShort::BEARISH_TREND | 6 | 0.1667 | -0.0897 | -0.0897 | -0.45 | 0.672 | INSUFFICIENT |
 | ChartPattern_AscendingTriangle::BEARISH_TREND | 6 | 0.3333 | -0.369 | -0.369 | -1.84 | 0.209 | INSUFFICIENT |
 | BreakOfStructureLong::DAY_TRADE_MOMENTUM | 5 | 0.4 | -0.298 | -0.298 | -1.49 | 0.403 | INSUFFICIENT |
-| ChartPattern_DescendingTriangle::MEAN_REVERSION_RANGE | 5 | 0.2 | -0.5647 | -0.5647 | -2.82 | 0.008 | INSUFFICIENT |
 | ChartPattern_DoubleTop::DAY_TRADE_MOMENTUM | 5 | 0.2 | -0.5924 | -0.5924 | -2.96 | 0.057 | INSUFFICIENT |
-| ChartPattern_AscendingTriangle::MEAN_REVERSION_RANGE | 5 | 0.0 | -0.573 | -0.573 | -2.87 | 0.0 | INSUFFICIENT |
 | TrendPullbackLong::DAY_TRADE_MOMENTUM | 4 | 0.75 | 0.1435 | 0.1435 | 0.72 | 1.46 | INSUFFICIENT |
 | DonchianATRBreakoutShort::DAY_TRADE_MOMENTUM | 3 | 0.3333 | 0.4042 | 0.4042 | 2.02 | 4.584 | INSUFFICIENT |
 | ChartPattern_DescendingTriangle::BULLISH_TREND | 3 | 0.3333 | -0.3074 | -0.3074 | -1.54 | 0.627 | INSUFFICIENT |
+| ChartPattern_AscendingTriangle::MEAN_REVERSION_RANGE | 3 | 0.0 | -0.7846 | -0.7846 | -3.92 | 0.0 | INSUFFICIENT |
 | ICT_SweepMSS_FVGShort::MEAN_REVERSION_RANGE | 3 | 0.6667 | -0.3049 | -0.3049 | -1.52 | 0.278 | INSUFFICIENT |
 | SniperScalp_OBICVD_Long::DAY_TRADE_MOMENTUM | 2 | 0.5 | -0.0433 | -0.0433 | -0.22 | 0.154 | INSUFFICIENT |
 | SniperScalp_MicroVWAP_SnapLong::MEAN_REVERSION_RANGE | 2 | 0.5 | 0.0607 | 0.0607 | 0.3 | 15.743 | INSUFFICIENT |
@@ -150,13 +150,13 @@ Runtime: 1.9 min. Total trades: 4540. Eval step: every 1 closed 15m bar(s) when 
 
 | Symbol | Trades | WinRate | AvgR | ExpR | ExpUSD | PF | Flag |
 |---|---|---|---|---|---|---|---|
-| NEARUSDT | 665 | 0.2872 | -0.4833 | -0.4833 | -2.42 | 0.164 | DISABLE |
-| DOGEUSDT | 600 | 0.295 | -0.4301 | -0.4301 | -2.15 | 0.152 | DISABLE |
-| ADAUSDT | 556 | 0.3237 | -0.4359 | -0.4359 | -2.18 | 0.184 | DISABLE |
-| LINKUSDT | 485 | 0.3216 | -0.4501 | -0.4501 | -2.25 | 0.16 | DISABLE |
-| AVAXUSDT | 485 | 0.2887 | -0.462 | -0.462 | -2.31 | 0.154 | DISABLE |
-| SOLUSDT | 407 | 0.3194 | -0.3948 | -0.3948 | -1.97 | 0.184 | DISABLE |
-| XRPUSDT | 400 | 0.31 | -0.4011 | -0.4011 | -2.01 | 0.17 | DISABLE |
-| ETHUSDT | 344 | 0.2297 | -0.4331 | -0.4331 | -2.17 | 0.107 | DISABLE |
-| BNBUSDT | 315 | 0.2794 | -0.3482 | -0.3482 | -1.74 | 0.19 | DISABLE |
-| BTCUSDT | 283 | 0.2544 | -0.3827 | -0.3827 | -1.91 | 0.14 | DISABLE |
+| NEARUSDT | 674 | 0.2864 | -0.4821 | -0.4821 | -2.41 | 0.166 | DISABLE |
+| DOGEUSDT | 607 | 0.2949 | -0.4332 | -0.4332 | -2.17 | 0.151 | DISABLE |
+| ADAUSDT | 560 | 0.3286 | -0.4318 | -0.4318 | -2.16 | 0.186 | DISABLE |
+| LINKUSDT | 491 | 0.3198 | -0.452 | -0.452 | -2.26 | 0.158 | DISABLE |
+| AVAXUSDT | 490 | 0.2878 | -0.4646 | -0.4646 | -2.32 | 0.152 | DISABLE |
+| SOLUSDT | 413 | 0.322 | -0.3908 | -0.3908 | -1.95 | 0.191 | DISABLE |
+| XRPUSDT | 407 | 0.3145 | -0.3955 | -0.3955 | -1.98 | 0.177 | DISABLE |
+| ETHUSDT | 349 | 0.235 | -0.4295 | -0.4295 | -2.15 | 0.109 | DISABLE |
+| BNBUSDT | 320 | 0.2812 | -0.3467 | -0.3467 | -1.73 | 0.19 | DISABLE |
+| BTCUSDT | 288 | 0.2535 | -0.3846 | -0.3846 | -1.92 | 0.138 | DISABLE |

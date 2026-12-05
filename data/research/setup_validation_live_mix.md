@@ -1,6 +1,6 @@
 # Setup Validation Report
 
-Runtime: 3.2 min. Total trades: 1729. Eval step: every 1 closed 15m bar(s) when flat.
+Runtime: 3.2 min. Total trades: 1741. Eval step: every 1 closed 15m bar(s) when flat.
 
 ## Limitations
 - Orderbook OBI/CVD/whale walls, funding, and news inputs are unavailable offline and treated as neutral/absent.
@@ -12,12 +12,12 @@ Runtime: 3.2 min. Total trades: 1729. Eval step: every 1 closed 15m bar(s) when 
 
 | Setup | Trades | WinRate | AvgR | ExpR | ExpUSD | PF | MaxConsecLoss | MC p5 TotalR | MC p95 MaxDD | Jackpot ExpR | WF Folds+/N | Flag |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| SniperScalp_OBICVD_Short | 490 | 0.3408 | -0.3708 | -0.3708 | -1.85 | 0.213 | 13 | -204.486 | 204.442 | -0.4269 | 0/4 | DISABLE |
+| SniperScalp_OBICVD_Short | 495 | 0.3434 | -0.3657 | -0.3657 | -1.83 | 0.22 | 13 | -202.489 | 202.6 | -0.4226 | 0/4 | DISABLE |
 | SniperScalp_OBICVD_Long | 468 | 0.2585 | -0.5077 | -0.5077 | -2.54 | 0.1 | 14 | -257.361 | 256.787 | -0.5524 | 0/4 | DISABLE |
-| PA_NR7_InsideBreakoutShort | 211 | 0.2701 | -0.4142 | -0.4142 | -2.07 | 0.137 | 19 | -100.522 | 100.343 | -0.4591 | 0/4 | DISABLE |
+| PA_NR7_InsideBreakoutShort | 220 | 0.2864 | -0.3865 | -0.3865 | -1.93 | 0.172 | 19 | -99.048 | 99.299 | -0.4421 | 0/4 | DISABLE |
 | PA_NR7_InsideBreakoutLong | 169 | 0.1716 | -0.5505 | -0.5505 | -2.75 | 0.05 | 20 | -103.627 | 103.046 | -0.579 | 0/4 | DISABLE |
 | SniperScalp_SmallRange_Short | 147 | 0.3878 | -0.2759 | -0.2759 | -1.38 | 0.273 | 6 | -52.138 | 52.481 | -0.3225 | 0/4 | DISABLE |
-| SniperScalp_SmallRange_Long | 146 | 0.3151 | -0.328 | -0.328 | -1.64 | 0.211 | 12 | -58.849 | 58.796 | -0.3765 | 0/4 | DISABLE |
+| SniperScalp_SmallRange_Long | 144 | 0.3194 | -0.3299 | -0.3299 | -1.65 | 0.212 | 12 | -58.784 | 58.865 | -0.3792 | 0/4 | DISABLE |
 | PA_SFP_RSIDivLong | 50 | 0.32 | -0.3538 | -0.3538 | -1.77 | 0.14 | 6 | -24.1 | 23.786 | -0.3837 | 0/4 | DISABLE |
 | PA_SFP_RSIDivShort | 26 | 0.3846 | -0.2163 | -0.2163 | -1.08 | 0.382 | 6 | -10.51 | 10.644 | -0.2642 | 2/4 | INSUFFICIENT |
 | SniperScalp_MicroVWAP_SnapLong | 16 | 0.1875 | -0.7268 | -0.7268 | -3.63 | 0.031 | 7 | -15.069 | 14.118 | -0.787 | n/a | INSUFFICIENT |
@@ -27,12 +27,12 @@ Runtime: 3.2 min. Total trades: 1729. Eval step: every 1 closed 15m bar(s) when 
 
 | Setup::Regime | Trades | WinRate | AvgR | ExpR | ExpUSD | PF | Flag |
 |---|---|---|---|---|---|---|---|
-| SniperScalp_OBICVD_Short::BEARISH_TREND | 474 | 0.3376 | -0.3807 | -0.3807 | -1.9 | 0.205 | DISABLE |
+| SniperScalp_OBICVD_Short::BEARISH_TREND | 479 | 0.3403 | -0.3753 | -0.3753 | -1.88 | 0.212 | DISABLE |
 | SniperScalp_OBICVD_Long::BULLISH_TREND | 454 | 0.2533 | -0.5132 | -0.5132 | -2.57 | 0.101 | DISABLE |
-| PA_NR7_InsideBreakoutShort::BEARISH_TREND | 203 | 0.266 | -0.4236 | -0.4236 | -2.12 | 0.12 | DISABLE |
+| PA_NR7_InsideBreakoutShort::BEARISH_TREND | 212 | 0.283 | -0.3945 | -0.3945 | -1.97 | 0.157 | DISABLE |
 | PA_NR7_InsideBreakoutLong::BULLISH_TREND | 158 | 0.1772 | -0.5473 | -0.5473 | -2.74 | 0.052 | DISABLE |
 | SniperScalp_SmallRange_Short::MEAN_REVERSION_RANGE | 147 | 0.3878 | -0.2759 | -0.2759 | -1.38 | 0.273 | DISABLE |
-| SniperScalp_SmallRange_Long::MEAN_REVERSION_RANGE | 146 | 0.3151 | -0.328 | -0.328 | -1.64 | 0.211 | DISABLE |
+| SniperScalp_SmallRange_Long::MEAN_REVERSION_RANGE | 144 | 0.3194 | -0.3299 | -0.3299 | -1.65 | 0.212 | DISABLE |
 | PA_SFP_RSIDivLong::MEAN_REVERSION_RANGE | 50 | 0.32 | -0.3538 | -0.3538 | -1.77 | 0.14 | DISABLE |
 | PA_SFP_RSIDivShort::MEAN_REVERSION_RANGE | 26 | 0.3846 | -0.2163 | -0.2163 | -1.08 | 0.382 | INSUFFICIENT |
 | SniperScalp_MicroVWAP_SnapLong::MEAN_REVERSION_RANGE | 16 | 0.1875 | -0.7268 | -0.7268 | -3.63 | 0.031 | INSUFFICIENT |
@@ -46,13 +46,13 @@ Runtime: 3.2 min. Total trades: 1729. Eval step: every 1 closed 15m bar(s) when 
 
 | Symbol | Trades | WinRate | AvgR | ExpR | ExpUSD | PF | Flag |
 |---|---|---|---|---|---|---|---|
-| DOGEUSDT | 263 | 0.2966 | -0.4295 | -0.4295 | -2.15 | 0.13 | DISABLE |
-| NEARUSDT | 227 | 0.2819 | -0.4861 | -0.4861 | -2.43 | 0.133 | DISABLE |
-| AVAXUSDT | 203 | 0.3054 | -0.4048 | -0.4048 | -2.02 | 0.202 | DISABLE |
+| DOGEUSDT | 264 | 0.2992 | -0.4308 | -0.4308 | -2.15 | 0.131 | DISABLE |
+| NEARUSDT | 230 | 0.2826 | -0.4735 | -0.4735 | -2.37 | 0.146 | DISABLE |
+| AVAXUSDT | 204 | 0.3088 | -0.4022 | -0.4022 | -2.01 | 0.204 | DISABLE |
 | LINKUSDT | 199 | 0.3166 | -0.4426 | -0.4426 | -2.21 | 0.136 | DISABLE |
-| ADAUSDT | 198 | 0.3131 | -0.4326 | -0.4326 | -2.16 | 0.171 | DISABLE |
-| SOLUSDT | 151 | 0.3311 | -0.3887 | -0.3887 | -1.94 | 0.18 | DISABLE |
-| XRPUSDT | 148 | 0.3041 | -0.4278 | -0.4278 | -2.14 | 0.125 | DISABLE |
-| ETHUSDT | 131 | 0.2443 | -0.4134 | -0.4134 | -2.07 | 0.13 | DISABLE |
+| ADAUSDT | 198 | 0.3182 | -0.4306 | -0.4306 | -2.15 | 0.173 | DISABLE |
+| SOLUSDT | 153 | 0.3399 | -0.3719 | -0.3719 | -1.86 | 0.205 | DISABLE |
+| XRPUSDT | 149 | 0.3087 | -0.4248 | -0.4248 | -2.12 | 0.125 | DISABLE |
+| ETHUSDT | 133 | 0.2556 | -0.3941 | -0.3941 | -1.97 | 0.158 | DISABLE |
 | BNBUSDT | 115 | 0.2609 | -0.3042 | -0.3042 | -1.52 | 0.237 | DISABLE |
-| BTCUSDT | 94 | 0.234 | -0.3509 | -0.3509 | -1.75 | 0.106 | DISABLE |
+| BTCUSDT | 96 | 0.2292 | -0.3572 | -0.3572 | -1.79 | 0.103 | DISABLE |

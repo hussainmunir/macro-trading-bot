@@ -1,161 +1,206 @@
 {
   "status": "idle",
-  "cycles": 5572,
-  "last_run_at": "2026-12-04T21:15:22.589678+00:00",
-  "last_tune_at": "2026-12-04T04:47:54.268549+00:00",
+  "cycles": 6068,
+  "last_run_at": "2026-12-05T13:55:53.614551+00:00",
+  "last_tune_at": "2026-12-05T00:33:50.068202+00:00",
   "observations": [
     {
-      "at": "2026-12-04T21:15:22.591106+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:55:53.679657+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 58m since last trade"
     },
     {
-      "at": "2026-12-04T21:13:22.550767+00:00",
+      "at": "2026-12-05T13:55:53.615573+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
     },
     {
-      "at": "2026-12-04T21:11:22.490079+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:53:53.605841+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 56m since last trade"
     },
     {
-      "at": "2026-12-04T21:09:22.333803+00:00",
+      "at": "2026-12-05T13:53:53.571332+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
     },
     {
-      "at": "2026-12-04T21:07:22.294438+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:51:53.566747+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 54m since last trade"
     },
     {
-      "at": "2026-12-04T21:05:22.245953+00:00",
+      "at": "2026-12-05T13:51:53.534372+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
     },
     {
-      "at": "2026-12-04T21:03:22.198912+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:49:53.457520+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 52m since last trade"
     },
     {
-      "at": "2026-12-04T21:01:22.137684+00:00",
+      "at": "2026-12-05T13:49:53.351673+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
     },
     {
-      "at": "2026-12-04T20:59:22.081974+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:47:45.974892+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 49m since last trade"
     },
     {
-      "at": "2026-12-04T20:57:22.033321+00:00",
+      "at": "2026-12-05T13:47:45.941355+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "4 AI models DOWN: freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra, freemodel.in:grok-4.6"
     },
     {
-      "at": "2026-12-04T20:55:21.980902+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:45:45.935582+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 47m since last trade"
     },
     {
-      "at": "2026-12-04T20:53:21.762083+00:00",
+      "at": "2026-12-05T13:45:45.900759+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-04T20:51:21.688795+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:43:45.891938+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 45m since last trade"
     },
     {
-      "at": "2026-12-04T20:49:21.608868+00:00",
+      "at": "2026-12-05T13:43:45.788929+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-04T20:47:21.546784+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:41:45.776687+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 43m since last trade"
     },
     {
-      "at": "2026-12-04T20:45:21.480646+00:00",
+      "at": "2026-12-05T13:41:45.719458+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-04T20:43:21.422154+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:39:45.704443+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 41m since last trade"
     },
     {
-      "at": "2026-12-04T20:41:21.304517+00:00",
+      "at": "2026-12-05T13:39:45.607140+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-04T20:39:21.119122+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:37:37.909917+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 39m since last trade"
     },
     {
-      "at": "2026-12-04T20:37:20.978751+00:00",
+      "at": "2026-12-05T13:37:37.863903+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-04T20:35:20.817294+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:35:37.793413+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 37m since last trade"
     },
     {
-      "at": "2026-12-04T20:33:20.710792+00:00",
+      "at": "2026-12-05T13:35:37.747700+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-04T20:31:20.659068+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:33:37.743013+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 35m since last trade"
     },
     {
-      "at": "2026-12-04T20:29:20.623953+00:00",
+      "at": "2026-12-05T13:33:37.679845+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-04T20:27:20.548337+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "5 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:31:37.606867+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 33m since last trade"
     },
     {
-      "at": "2026-12-04T20:25:20.482971+00:00",
+      "at": "2026-12-05T13:31:37.567215+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "6 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-04T20:23:20.431607+00:00",
-      "kind": "AI_MODELS_DOWN",
-      "detail": "6 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "at": "2026-12-05T13:29:37.559280+00:00",
+      "kind": "TRADE_DROUGHT",
+      "detail": "No open positions and 31m since last trade"
     },
     {
-      "at": "2026-12-04T20:21:20.368378+00:00",
+      "at": "2026-12-05T13:29:37.476602+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "6 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-04T20:19:20.300485+00:00",
+      "at": "2026-12-05T13:27:30.071782+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "6 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     },
     {
-      "at": "2026-12-04T20:17:20.237962+00:00",
+      "at": "2026-12-05T13:25:30.014679+00:00",
       "kind": "AI_MODELS_DOWN",
-      "detail": "6 AI models DOWN: claude:claude-haiku-5-5, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
+      "detail": "5 AI models DOWN: 100milionseek.top:deepseek-v4.1-flash-free, freemodel.in:deepseek-v4-pro-max, freemodel.in:gpt-5.6-terra"
     }
   ],
   "actions": [
+    {
+      "at": "2026-12-05T11:58:29.174439+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=1386.6s)"
+    },
+    {
+      "at": "2026-12-05T10:59:11.152986+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=15.1s)"
+    },
+    {
+      "at": "2026-12-05T10:57:09.479910+00:00",
+      "action": "FEED_HEAL",
+      "detail": "Refreshed 10 Binance quotes via REST (age=20.6s)"
+    },
+    {
+      "at": "2026-12-05T00:33:50.076438+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 52.0 -> 50.0 (drought 113m)"
+    },
+    {
+      "at": "2026-12-05T00:17:43.605707+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 54.0 -> 52.0 (drought 96m)"
+    },
+    {
+      "at": "2026-12-05T00:01:31.453411+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 56.0 -> 54.0 (drought 80m)"
+    },
+    {
+      "at": "2026-12-04T23:45:19.999227+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 58.0 -> 56.0 (drought 64m)"
+    },
+    {
+      "at": "2026-12-04T23:29:14.188179+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 60.0 -> 58.0 (drought 48m)"
+    },
+    {
+      "at": "2026-12-04T23:13:01.663626+00:00",
+      "action": "TUNE_CONVICTION",
+      "detail": "min_conviction_percent 62.0 -> 60.0 (drought 32m)"
+    },
     {
       "at": "2026-12-04T18:03:58.175865+00:00",
       "action": "FEED_HEAL",
@@ -260,70 +305,25 @@
       "at": "2026-12-01T14:44:53.715460+00:00",
       "action": "TUNE_CONVICTION",
       "detail": "min_conviction_percent 61.0 -> 63.0 (loss streak=4, net10=$-4.29)"
-    },
-    {
-      "at": "2026-12-01T14:28:53.383467+00:00",
-      "action": "TUNE_CONVICTION",
-      "detail": "min_conviction_percent 59.0 -> 61.0 (loss streak=4, net10=$-4.29)"
-    },
-    {
-      "at": "2026-12-01T14:12:52.894633+00:00",
-      "action": "TUNE_CONVICTION",
-      "detail": "min_conviction_percent 57.0 -> 59.0 (loss streak=4, net10=$-4.29)"
-    },
-    {
-      "at": "2026-12-01T11:04:17.248692+00:00",
-      "action": "TUNE_CONVICTION",
-      "detail": "min_conviction_percent 74.0 -> 75.0 (loss streak=4, net10=$-4.29)"
-    },
-    {
-      "at": "2026-12-01T10:48:16.721731+00:00",
-      "action": "TUNE_CONVICTION",
-      "detail": "min_conviction_percent 72.0 -> 74.0 (loss streak=4, net10=$-4.29)"
-    },
-    {
-      "at": "2026-12-01T10:32:16.330401+00:00",
-      "action": "TUNE_CONVICTION",
-      "detail": "min_conviction_percent 70.0 -> 72.0 (loss streak=4, net10=$-4.29)"
-    },
-    {
-      "at": "2026-12-01T10:16:15.702914+00:00",
-      "action": "TUNE_CONVICTION",
-      "detail": "min_conviction_percent 68.0 -> 70.0 (loss streak=4, net10=$-4.29)"
-    },
-    {
-      "at": "2026-12-01T10:00:15.107916+00:00",
-      "action": "TUNE_CONVICTION",
-      "detail": "min_conviction_percent 66.0 -> 68.0 (loss streak=4, net10=$-4.29)"
-    },
-    {
-      "at": "2026-12-01T09:44:14.777859+00:00",
-      "action": "TUNE_CONVICTION",
-      "detail": "min_conviction_percent 64.0 -> 66.0 (loss streak=4, net10=$-4.29)"
-    },
-    {
-      "at": "2026-12-01T09:28:14.260738+00:00",
-      "action": "TUNE_CONVICTION",
-      "detail": "min_conviction_percent 62.0 -> 64.0 (loss streak=4, net10=$-4.29)"
     }
   ],
   "ai_models": {
     "available": 11,
-    "down": 5,
+    "down": 4,
     "total": 20
   },
   "ledger_summary": {
-    "recent_10_wr_pct": 90.0,
-    "recent_10_net_usd": 4.47
+    "recent_10_wr_pct": 100.0,
+    "recent_10_net_usd": 2.72
   },
   "vision_summary": {
     "recent": 12,
-    "holds": 5,
+    "holds": 4,
     "low_vote_blocks": 0
   },
   "latest_lessons": [
-    "XAU-USD (Hist5Y_XAU_4h_SqueezeBreakoutTrendWithEma50Long): Avoid squeeze breakouts when price fails to exceed entry by 0.11R.",
-    "BNB-USDT (PA_NR7_InsideBreakoutShort): Avoid re-entering same losing direction immediately after stop-loss hit.",
-    "XAG-SILVER (PA_NR7_InsideBreakoutShort): Avoid inside bar breakouts when Kronos forecast opposes direction and CVD shows exhaustion."
+    "XAG-SILVER (PA_NR7_InsideBreakoutShort): Avoid inside bar breakouts when Kronos forecast opposes direction and CVD shows exhaustion.",
+    "ETH-USDT (SniperScalp_OBICVD_Short): Never short against bullish momentum when Kronos and CVD confirm upward reversal.",
+    "LINK-USDT (SniperScalp_OBICVD_Short): Avoid shorting when EMA9 exceeds EMA21, indicating immediate bullish momentum reversal."
   ]
 }

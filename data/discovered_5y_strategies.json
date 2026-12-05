@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-04T19:55:07.240818+00:00",
-  "runtime_seconds": 115.98,
+  "generated_at": "2026-12-05T13:38:16.712606+00:00",
+  "runtime_seconds": 107.64,
   "total_raw_bars_scanned": 1343047,
   "candidates_tested": 10344,
   "passing_before_dedup": 28,
@@ -124,8 +124,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 21.175,
-      "ai_rationale": "The 4\u2011hour squeeze reveals compressed volatility that, when broken out with a macro\u2011trend EMA50/200 bias, re\u2011establishes directional momentum driven by London\u2011NY gold flow.",
-      "promoted_at": "2026-12-04T19:54:35.771848+00:00",
+      "ai_rationale": "The 4\u2011hour squeeze reveals compressed volatility that, when broken out with a macro\u2011trend EMA50/200 bias, repeatedly captures the resumption of the prevailing gold trend.",
+      "promoted_at": "2026-12-05T13:37:46.912571+00:00",
       "auto_promoted": true
     },
     {
@@ -169,8 +169,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 2.401,
-      "ai_rationale": "NR7 expansion signals a rapid price acceleration after a tight range, aligning with the prevailing EMA\u2011guided macro trend to capture sustained upward moves.",
-      "promoted_at": "2026-12-04T19:54:35.394347+00:00",
+      "ai_rationale": "NR7 expansion shows a rapid price expansion after a narrow range, and when aligned with the macro trend and EMA50/200 filter it reliably continues the gold uptrend.",
+      "promoted_at": "2026-12-05T13:37:46.546063+00:00",
       "auto_promoted": true
     },
     {
@@ -214,8 +214,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 2.183,
-      "ai_rationale": "A daily engulfing candle shows a decisive shift in market sentiment that respects the longer\u2011term EMA trend, reinforcing the continuation of the macro\u2011driven uptrend.",
-      "promoted_at": "2026-12-04T19:54:34.887460+00:00",
+      "ai_rationale": "A daily engulfing candle within the macro\u2011trend EMA50/200 framework signals a strong reversal\u2011to\u2011trend move, making the pattern repeatable in gold's directional flow.",
+      "promoted_at": "2026-12-05T13:37:46.101439+00:00",
       "auto_promoted": true
     },
     {
@@ -259,8 +259,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.945,
-      "ai_rationale": "The 4\u2011hour squeeze breakout confirms a volatility\u2011driven price surge that aligns with the EMA50 filter, indicating a short\u2011term continuation of the prevailing trend.",
-      "promoted_at": "2026-12-04T19:54:35.786793+00:00",
+      "ai_rationale": "The 4\u2011hour squeeze breakout combined with EMA50 confirmation captures the moment volatility re\u2011expands, repeatedly delivering trend\u2011following gold moves.",
+      "promoted_at": "2026-12-05T13:37:46.925800+00:00",
       "auto_promoted": true
     },
     {
@@ -304,8 +304,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.892,
-      "ai_rationale": "A Donchian10 breakout above recent highs, filtered by the macro EMA trend, reflects a liquidity\u2011driven surge as price breaches key resistance levels.",
-      "promoted_at": "2026-12-04T19:54:35.465934+00:00",
+      "ai_rationale": "A 10\u2011period Donchian breakout above recent highs, filtered by the macro EMA50/200 trend, repeatedly triggers continuation rallies in gold.",
+      "promoted_at": "2026-12-05T13:37:46.603592+00:00",
       "auto_promoted": true
     },
     {
@@ -349,8 +349,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.752,
-      "ai_rationale": "NR7 expansion combined with EMA50 confirmation captures the moment when compressed price action erupts, aligning with the dominant trend for a strong directional move.",
-      "promoted_at": "2026-12-04T19:54:35.399050+00:00",
+      "ai_rationale": "NR7 expansion with EMA50 alignment shows a burst of momentum that historically repeats as a short\u2011term gold trend continuation.",
+      "promoted_at": "2026-12-05T13:37:46.549863+00:00",
       "auto_promoted": true
     },
     {
@@ -394,8 +394,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.678,
-      "ai_rationale": "The breakout is faded by a counter\u2011EMA50 signal, indicating that the initial momentum is exhausted and a short\u2011term reversal is likely despite the broader trend.",
-      "promoted_at": "2026-12-04T19:54:35.488755+00:00",
+      "ai_rationale": "The Donchian breakout is faded against the EMA50, exploiting the over\u2011extension that often reverts, and this contrarian edge repeats in gold's mean\u2011reverting bursts.",
+      "promoted_at": "2026-12-05T13:37:46.622676+00:00",
       "auto_promoted": true
     },
     {
@@ -439,8 +439,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.655,
-      "ai_rationale": "An engulfing pattern occurring during the New\u202fYork session shows heightened liquidity and market participation, reinforcing the trend continuation in gold pricing.",
-      "promoted_at": "2026-12-04T19:54:35.337833+00:00",
+      "ai_rationale": "An engulfing candle during the New\u202fYork session, within the macro trend, repeatedly captures the heightened liquidity\u2011driven gold momentum.",
+      "promoted_at": "2026-12-05T13:37:46.491984+00:00",
       "auto_promoted": true
     },
     {
@@ -484,8 +484,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.605,
-      "ai_rationale": "A 1\u2011day Donchian20 sweep that fades into an RSI zone signals a temporary over\u2011extension that often resolves into a renewed upward move within the macro trend.",
-      "promoted_at": "2026-12-04T19:54:35.013799+00:00",
+      "ai_rationale": "A 20\u2011period Donchian sweep that fades into an RSI zone signals a liquidity grab followed by a reversal, a repeatable edge in gold's daily flow.",
+      "promoted_at": "2026-12-05T13:37:46.198226+00:00",
       "auto_promoted": true
     },
     {
@@ -529,8 +529,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.571,
-      "ai_rationale": "The 4\u2011hour Donchian10 breakout during the NY session reflects strong order flow from major gold venues, supporting a trend\u2011following trade.",
-      "promoted_at": "2026-12-04T19:54:35.498227+00:00",
+      "ai_rationale": "Donchian10 breakout during the NY session, aligned with the prevailing trend, repeatedly exploits the surge of NY\u2011session liquidity in gold.",
+      "promoted_at": "2026-12-05T13:37:46.632392+00:00",
       "auto_promoted": true
     },
     {
@@ -574,8 +574,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.497,
-      "ai_rationale": "A 1\u2011hour Donchian20 sweep aligned with the EMA50/200 macro trend captures rapid price discovery as liquidity shifts across London and NY markets.",
-      "promoted_at": "2026-12-04T19:54:40.103716+00:00",
+      "ai_rationale": "The 1\u2011hour Donchian20 sweep, filtered by macro EMA50/200, repeatedly captures short\u2011term gold breakouts that continue the trend.",
+      "promoted_at": "2026-12-05T13:37:50.721461+00:00",
       "auto_promoted": true
     },
     {
@@ -619,8 +619,8 @@
       "coins_traded": 1,
       "coins_profitable": 1,
       "score": 1.396,
-      "ai_rationale": "An inside\u2011bar break that fades into an RSI zone indicates a loss of momentum and impending reversal, prompting a short position as liquidity wanes.",
-      "promoted_at": "2026-12-04T19:54:37.242844+00:00",
+      "ai_rationale": "An inside\u2011bar break below the RSI zone on the 1\u2011hour chart signals a liquidity\u2011driven reversal, a repeatable short\u2011term edge in gold's micro\u2011structure.",
+      "promoted_at": "2026-12-05T13:37:48.318348+00:00",
       "auto_promoted": true
     },
     {
@@ -663,8 +663,8 @@
       "coins_traded": 10,
       "coins_profitable": 10,
       "score": 2.245,
-      "ai_rationale": "The exhaustion of volume at a climax signals a short-term liquidity vacuum, and fading the reversal while staying within the longer-term EMA trend captures the ensuing price bounce in crypto order flow.",
-      "promoted_at": "2026-12-04T19:53:15.282525+00:00",
+      "ai_rationale": "A sudden surge in volume at a price climax exhausts the dominant side, and when price pulls back to test the 50/200 EMA trend, the fading momentum creates a high\u2011probability contrarian long.",
+      "promoted_at": "2026-12-05T13:36:33.920413+00:00",
       "auto_promoted": true
     },
     {
@@ -707,8 +707,8 @@
       "coins_traded": 10,
       "coins_profitable": 10,
       "score": 1.814,
-      "ai_rationale": "An inside bar after a prolonged move compresses volatility, and a breakout in the opposite direction exploits the trapped liquidity from the stretched price action.",
-      "promoted_at": "2026-12-04T19:53:15.137570+00:00",
+      "ai_rationale": "After a prolonged, stretched move that compresses into an inside bar, the breakout in the opposite direction signals trapped traders and a quick reversal, making a short the logical contrarian play.",
+      "promoted_at": "2026-12-05T13:36:33.687025+00:00",
       "auto_promoted": true
     },
     {
@@ -751,8 +751,8 @@
       "coins_traded": 10,
       "coins_profitable": 6,
       "score": 1.689,
-      "ai_rationale": "A volatility squeeze builds pent\u2011up order flow, and the subsequent breakout aligns with the prevailing EMA trend, allowing the market to ride the surge of accumulated liquidity.",
-      "promoted_at": "2026-12-04T19:53:15.240709+00:00",
+      "ai_rationale": "A Bollinger\u2011type squeeze contracts volatility, and when price breaks out with the 50/200 EMA trend, the released pent\u2011up energy drives a strong continuation long.",
+      "promoted_at": "2026-12-05T13:36:33.863351+00:00",
       "auto_promoted": true
     },
     {
@@ -795,8 +795,8 @@
       "coins_traded": 10,
       "coins_profitable": 7,
       "score": 1.645,
-      "ai_rationale": "A hammer or shooting star at a key price level with high volume indicates a temporary imbalance, and fading the candle\u2019s bias captures the quick re\u2011absorption of that liquidity.",
-      "promoted_at": "2026-12-04T19:53:15.194688+00:00",
+      "ai_rationale": "A hammer or shooting star at a key price level with elevated volume shows a failed attempt to push higher/lower, and the subsequent fade toward the level offers a contrarian long opportunity.",
+      "promoted_at": "2026-12-05T13:36:33.784160+00:00",
       "auto_promoted": true
     },
     {
@@ -839,8 +839,8 @@
       "coins_traded": 10,
       "coins_profitable": 9,
       "score": 1.526,
-      "ai_rationale": "When volume spikes at a 20\u2011bar price level, the climax exhausts buying pressure, creating a liquidity void that a contrarian fade can profit from.",
-      "promoted_at": "2026-12-04T19:53:15.276015+00:00",
+      "ai_rationale": "When volume spikes at a 20\u2011bar price level, the climax exhausts the prevailing pressure, and a pull\u2011back to that level often triggers a reversal long as the market re\u2011balances.",
+      "promoted_at": "2026-12-05T13:36:33.913237+00:00",
       "auto_promoted": true
     },
     {
@@ -883,8 +883,8 @@
       "coins_traded": 10,
       "coins_profitable": 10,
       "score": 1.444,
-      "ai_rationale": "Even in a counter\u2011trend move, a volume climax shows a temporary liquidity surge that can be reversed for a short\u2011term long as the market rebalances.",
-      "promoted_at": "2026-12-04T19:53:15.269782+00:00",
+      "ai_rationale": "A volume climax occurring against the prevailing trend exhausts the opposite side, and the ensuing counter\u2011trend pull\u2011back creates a high\u2011probability long as the market corrects the over\u2011extension.",
+      "promoted_at": "2026-12-05T13:36:33.907779+00:00",
       "auto_promoted": true
     },
     {
@@ -927,8 +927,8 @@
       "coins_traded": 10,
       "coins_profitable": 6,
       "score": 1.319,
-      "ai_rationale": "A volume climax within a multi\u2011hour trend signals a brief liquidity vacuum, and staying aligned with the EMA trend lets the trader capture the ensuing price continuation.",
-      "promoted_at": "2026-12-04T19:53:24.590680+00:00",
+      "ai_rationale": "In a 4\u2011hour chart, a volume climax that aligns with the 50/200 EMA trend shows exhausted buying pressure, and the subsequent pull\u2011back to the trend line offers a natural long entry.",
+      "promoted_at": "2026-12-05T13:36:45.129439+00:00",
       "auto_promoted": true
     }
   ]

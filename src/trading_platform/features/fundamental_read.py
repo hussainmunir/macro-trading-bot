@@ -13,6 +13,10 @@ Crypto positioning (Binance USD-M futures, public endpoints):
   oi_change_24h_pct    open-interest change over 24h (display only)
   taker_imb            taker-buy share of 24h spot volume, z-scored vs the last 30 days (order flow)
   flow_tilt            taker_imb / 2 clipped to [-1, 1]; + = aggressive buyers dominate
+  top_ratio_z          top-trader long/short POSITION ratio vs its own last ~20 days (1h points)
+  whale_tilt           -top_ratio_z / 2 clipped: contrarian (research_whale_liq.py, 30 days only: higher
+                       top-trader long ratio preceded weaker 4h/24h returns on 9 of 10 coins in both halves).
+                       Telemetry for the win model, not a gate, until more history accumulates.
 
 Every signed score is "+ = bullish for the asset".
 """
@@ -185,6 +189,18 @@ def crypto_positioning_read(symbol: str) -> dict[str, Any]:
             f["flow_tilt"] = max(-1.0, min(1.0, ti / 2.0))
     except Exception:  # noqa: BLE001 - order flow is optional
         pass
+    try:
+        top = _get(f"https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol={symbol}&period=1h"
+                   f"&limit=500", ttl=900)
+        vals = [float(r["longShortRatio"]) for r in top or []]
+        if len(vals) >= 200:
+            sd = statistics.pstdev(vals)
+            z = (vals[-1] - statistics.fmean(vals)) / sd if sd > 0 else 0.0
+            f["top_ratio"] = vals[-1]
+            f["top_ratio_z"] = max(-4.0, min(4.0, z))
+            f["whale_tilt"] = max(-1.0, min(1.0, -f["top_ratio_z"] / 2.0))
+    except Exception:  # noqa: BLE001 - optional
+        pass
     if "funding_7d" in f:
         f["crowding_tilt"] = -max(-1.0, min(1.0, f["funding_z"] / 2.0))
     lines = []
@@ -195,6 +211,10 @@ def crypto_positioning_read(symbol: str) -> dict[str, Any]:
         lines.append(f"Taker flow 24h z {f['taker_imb']:+.1f}: "
                      + ("aggressive buyers" if f["taker_imb"] > 1 else "aggressive sellers" if f["taker_imb"] < -1
                         else "balanced"))
+    if "top_ratio_z" in f:
+        lines.append(f"Top traders long/short {f['top_ratio']:.2f} (z {f['top_ratio_z']:+.1f} vs 20d): "
+                     + ("whales unusually long" if f["top_ratio_z"] > 1 else "whales unusually short"
+                        if f["top_ratio_z"] < -1 else "normal"))
     if "long_short_ratio" in f:
         lines.append(f"Accounts long/short {f['long_short_ratio']:.2f}")
     if "oi_change_24h_pct" in f:

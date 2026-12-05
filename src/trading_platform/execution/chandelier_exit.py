@@ -42,6 +42,8 @@ TRAIL_AT_R = 1.50
 HARVEST_MIN_R = 1.0
 DYNAMIC_HARVEST_MIN_R = 1.2
 MIN_TP_R = 1.5
+USD_TRAIL_START = 0.40   # net USD profit at which the dollar lock always engages
+USD_TRAIL_GAP = 0.10     # lock trails this far behind the peak net profit
 from trading_platform.execution.trade_rules import MIN_PROFIT_LOCK_R, SWING_LOCK_ACTIVATION_PCT  # noqa: E402
 
 
@@ -57,6 +59,11 @@ def compute_target_locked_profit_usd(
     instead of getting stopped out on minor noise ticks.
     """
     peak = float(peak_net_usd)
+    if not runner_mode and peak >= USD_TRAIL_START:
+        # Owner rule (Dec 5 2026): once a trade is +$0.40 net, lock profit and trail it $0.10 behind the peak
+        # (+$0.42 -> lock +$0.32, +$0.52 -> +$0.42 ...), whatever the R multiple. Above +$1.00 the gap is 10% of
+        # the peak so large winners are not shaken out by one tick of noise.
+        return round(peak - max(USD_TRAIL_GAP, 0.10 * peak), 4)
     if not runner_mode and peak_r < MIN_PROFIT_LOCK_R:
         # Loss review 2026-11-30: dollar locks at +$0.08..0.25 (~0.2R) turned would-be winners into +$0.01 exits.
         return None

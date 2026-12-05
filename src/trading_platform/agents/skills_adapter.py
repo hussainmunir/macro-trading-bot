@@ -2155,16 +2155,14 @@ def orchestrate_agent_consensus(
         w_boost = whale_data.get("whale_conviction_boost", 0.0)
         w_pos_ratio = whale_data.get("top_position_ratio", 1.0)
         imbalance = whale_data.get("order_book_imbalance_pct", 0.0)
-        if w_sent == "BULLISH_WHALE_ACCUMULATION" or (w_pos_ratio >= 1.30 and imbalance > 10.0):
-            agent_votes["whale_agent"] = "BULLISH"
-            score += max(0.6, abs(w_boost))
-            reasons.append(f"🐋 Whale Smart Money: Bullish Accumulation (L/S {w_pos_ratio:.2f}, Imbalance {imbalance:+.1f}%)")
-        elif w_sent == "BEARISH_WHALE_DISTRIBUTION" or (w_pos_ratio <= 0.80 and imbalance < -10.0):
-            agent_votes["whale_agent"] = "BEARISH"
-            score -= max(0.6, abs(w_boost))
-            reasons.append(f"🐋 Whale Smart Money: Bearish Distribution (L/S {w_pos_ratio:.2f}, Imbalance {imbalance:+.1f}%)")
-        else:
-            agent_votes["whale_agent"] = "NEUTRAL"
+        # Display only (Dec 5 2026, scripts/research_whale_liq.py): the top-trader L/S ratio sits above 1.35 on
+        # 9 of 10 coins almost all the time, so this "accumulation" rule was a near-permanent BULLISH vote that
+        # never fired bearish, and higher top-trader long ratios preceded WEAKER returns on 9/10 coins in both
+        # halves. It no longer adds score or counts as a confirmation; the measured, coin-relative version
+        # (whale_tilt) is recorded in entry snapshots via the fundamental read so the win model can learn it.
+        agent_votes["whale_agent"] = "NEUTRAL"
+        if w_sent != "NEUTRAL" or abs(imbalance) > 10.0:
+            reasons.append(f"🐋 Whale positioning (info only): {w_sent} (top L/S {w_pos_ratio:.2f}, book {imbalance:+.1f}%)")
 
         if whale_data.get("nearest_support_block"):
             reasons.append(f"🛡️ Major Bid Order Block: ${whale_data['nearest_support_block']:,.2f}")
@@ -2228,11 +2226,8 @@ def orchestrate_agent_consensus(
     sweep_veto = False
     if liquidity_data:
         sweep_veto = liquidity_data.get("sweep_veto", False)
-        c_delta = liquidity_data.get("conviction_delta", 0.0)
-        if entry_signal.direction == "SHORT":
-            score -= c_delta
-        else:
-            score += c_delta
+        # The liquidation "heatmap" is modelled (fixed leverage-tier distances from price, not real liquidations);
+        # its crowded-side rule fired 27 times in 30 days on 10 coins with no edge over the base rate. Info only.
         if liquidity_data.get("insight"):
             reasons.append(liquidity_data["insight"])
 

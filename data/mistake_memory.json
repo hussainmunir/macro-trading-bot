@@ -1,20 +1,6 @@
 {
   "losses": [
     {
-      "instrument_id": "XRP-USDT",
-      "direction": "LONG",
-      "setup": "TrendContinuation",
-      "at": "2026-11-16T05:00:07+00:00",
-      "stopped": true
-    },
-    {
-      "instrument_id": "DOGE-USDT",
-      "direction": "LONG",
-      "setup": "TrendContinuation",
-      "at": "2026-11-16T06:14:17+00:00",
-      "stopped": false
-    },
-    {
       "instrument_id": "BNB-USDT",
       "direction": "LONG",
       "setup": "OpeningRangeBreakout",
@@ -1399,6 +1385,20 @@
       "setup": "PA_NR7_InsideBreakoutShort",
       "at": "2026-12-04T12:16:43+00:00",
       "stopped": true
+    },
+    {
+      "instrument_id": "ETH-USDT",
+      "direction": "SHORT",
+      "setup": "SniperScalp_OBICVD_Short",
+      "at": "2026-12-05T10:10:52+00:00",
+      "stopped": false
+    },
+    {
+      "instrument_id": "LINK-USDT",
+      "direction": "SHORT",
+      "setup": "SniperScalp_OBICVD_Short",
+      "at": "2026-12-05T10:18:51+00:00",
+      "stopped": false
     }
   ],
   "tag_counts": {
@@ -1667,7 +1667,7 @@
       "SMALL_KEEP": 1
     },
     "SniperScalp_OBICVD_Short": {
-      "NEVER_WORKED": 4,
+      "NEVER_WORKED": 6,
       "REPEATED_LOSING_IDEA": 1
     },
     "SniperScalp_OBICVD_Long": {},
@@ -1739,16 +1739,16 @@
     "ChartSignal_1h_EngulfingShort": 2,
     "ChartSignal_15m_EMACrossShort": 5,
     "ChartSignal_4h_EMACrossShort": 1,
-    "Pattern_InsideBarBreakdownShort4h": 37,
+    "Pattern_InsideBarBreakdownShort4h": 42,
     "ChartSignal_1h_EMACrossLong": 1,
     "ChartSignal_4h_EMACrossLong": 3,
     "ChartSignal_1h_BBReversionLong": 1,
     "ChartSignal_1h_BBReversionShort": 1,
     "AI_Vision_5m_Reversal": 9,
-    "SniperScalp_OBICVD_Short": 19,
+    "SniperScalp_OBICVD_Short": 31,
     "SniperScalp_OBICVD_Long": 6,
     "PA_NR7_InsideBreakoutLong": 1,
-    "PA_NR7_InsideBreakoutShort": 11,
+    "PA_NR7_InsideBreakoutShort": 12,
     "Hist5Y_XAU_4h_SqueezeBreakoutTrendWithEma50Long": 2,
     "AI_Vision_15m_Trend": 1,
     "PA_SFP_RSIDivLong": 1

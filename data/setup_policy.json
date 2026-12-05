@@ -411,6 +411,13 @@
       "evidence": "Operator enabled Small-Range Micro-Move Scalper for quick few-pips range bounces/rejections.",
       "date": "2026-12-02",
       "source": "operator"
+    },
+    "HighConf_WinModel": {
+      "status": "ENABLE",
+      "evidence": "Operator 2026-12-05: trade when agents agree and learned win prob >=60% though no named setup fired; half size; live-ledger auto-disable grades it.",
+      "date": "2026-12-05",
+      "last_changed_at": "2026-12-05T01:22:59.034670+00:00",
+      "source": "operator"
     }
   },
   "default": "DISABLE",

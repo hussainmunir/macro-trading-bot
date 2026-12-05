@@ -397,3 +397,24 @@ Changes: `flow_tilt` / `taker_imb` were added to the crypto fundamental read and
 | price_vs_120d | +0.02 / −0.17 / +0.08 | none |
 
 Caveat: 20d windows overlap, so the effective sample is only about 100 independent periods. `y2_tilt` is shown in the gold read and recorded in entry snapshots (`fr_y2_tilt`) for the win model. It does not gate any trades.
+
+## 15. Whale and liquidation feeds audit (2026-12-05)
+
+`scripts/research_whale_liq.py` → `data/research/whale_liq_study.json`. 10 coins, the 30 days of history Binance keeps, 1h data, 6,710 samples. That month fell an average of −124 bp per day.
+
+- **The whale rule was a permanent bullish vote.** The top-trader long/short ratio averaged 1.5–2.1 on 9 of 10 coins and was ≥1.35 almost all the time.
+  - "Accumulation" fired on 33% of samples. "Distribution" never fired.
+  - When it fired, returns were no better than the base rate: −112 bp at 24h vs −124 bp overall.
+  - The score boost (+0.6 to +1.2) and the "whale_agent" vote therefore pushed every setup toward longs.
+- **Higher top-trader long ratios came before weaker returns**: 9 of 10 coins, both halves (24h correlation −0.07 / −0.06). This is the opposite of what the rule assumes.
+- **The liquidation heatmap uses no real liquidations.** Its pools are fixed leverage-tier distances from the current price (0.8%, 1.8%, 3.8%, 9.5%), sized from open interest.
+  - The veto needs a pool within 0.35%, but the nearest modelled pool is always 0.8% away, so the veto can never fire.
+  - The crowded-side rule fired 27 times in 30 days, with no edge over the base rate.
+- **Taker ratio, OI change and the smart-vs-retail ratio** showed no stable sign.
+- **The mempool scanner** counts any transaction of 10 BTC or more, not just transfers to exchanges. Display only.
+- **Ledger:** of 88 trades with attribution, the 4 trades where the whale vote agreed won 25% (−$0.82). Too few to conclude anything, but no sign of value.
+
+Changes:
+- The whale and liquidation agents are now info only: no score change and no confirmation vote.
+- Added `top_ratio_z` and `whale_tilt` (contrarian, z-scored against each coin's own last 20 days) to the crypto fundamental read and to entry snapshots as `fr_whale_tilt`. It is telemetry for the win model, not a gate, because there are only 30 days of evidence.
+- Real liquidation data needs recording going forward from Binance's `!forceOrder@arr` stream, because no history is available. That is not built yet.

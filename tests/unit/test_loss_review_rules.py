@@ -42,6 +42,11 @@ def test_no_dollar_lock_before_one_r() -> None:
     assert compute_target_locked_profit_usd(0.30, peak_r=1.1) is not None
     # after the partial bank the runner keeps its own (looser) ladder
     assert compute_target_locked_profit_usd(0.30, peak_r=0.4, runner_mode=True) == 0.12
+    # owner rule: from +$0.40 net the lock always engages and trails $0.10 behind the peak
+    assert compute_target_locked_profit_usd(0.42, peak_r=0.4) == 0.32
+    assert compute_target_locked_profit_usd(0.52, peak_r=0.5) == 0.42
+    assert compute_target_locked_profit_usd(0.57, peak_r=0.6) == 0.47
+    assert compute_target_locked_profit_usd(2.00, peak_r=2.0) == 1.80
 
 
 def _swing(peak_pct: float, cur_pct: float) -> Any:

@@ -1,0 +1,172 @@
+{
+  "samples": 6710,
+  "days": 28.0,
+  "features": {
+    "top_pos_ratio": {
+      "4h": {
+        "ic_halves": [
+          -0.0211,
+          -0.0276
+        ],
+        "coins_pos": 1,
+        "coins_neg": 9
+      },
+      "24h": {
+        "ic_halves": [
+          -0.0717,
+          -0.0579
+        ],
+        "coins_pos": 1,
+        "coins_neg": 9
+      }
+    },
+    "global_ls_ratio": {
+      "4h": {
+        "ic_halves": [
+          -0.0344,
+          -0.0432
+        ],
+        "coins_pos": 1,
+        "coins_neg": 9
+      },
+      "24h": {
+        "ic_halves": [
+          -0.055,
+          -0.0763
+        ],
+        "coins_pos": 3,
+        "coins_neg": 7
+      }
+    },
+    "smart_vs_retail": {
+      "4h": {
+        "ic_halves": [
+          0.0158,
+          0.0062
+        ],
+        "coins_pos": 5,
+        "coins_neg": 5
+      },
+      "24h": {
+        "ic_halves": [
+          0.0014,
+          0.005
+        ],
+        "coins_pos": 3,
+        "coins_neg": 7
+      }
+    },
+    "taker_ratio": {
+      "4h": {
+        "ic_halves": [
+          0.0113,
+          -0.0162
+        ],
+        "coins_pos": 7,
+        "coins_neg": 3
+      },
+      "24h": {
+        "ic_halves": [
+          -0.0037,
+          -0.0257
+        ],
+        "coins_pos": 5,
+        "coins_neg": 5
+      }
+    },
+    "oi_chg_24h": {
+      "4h": {
+        "ic_halves": [
+          -0.0561,
+          0.0234
+        ],
+        "coins_pos": 3,
+        "coins_neg": 7
+      },
+      "24h": {
+        "ic_halves": [
+          0.0076,
+          -0.0935
+        ],
+        "coins_pos": 4,
+        "coins_neg": 6
+      }
+    },
+    "whale_rule": {
+      "4h": {
+        "ic_halves": [
+          0.0052,
+          -0.0131
+        ],
+        "coins_pos": 4,
+        "coins_neg": 5,
+        "fires_+1": {
+          "n": 2191,
+          "mean_fwd_bp": -17.4,
+          "hit_in_rule_direction": 0.415
+        },
+        "fires_-1": {
+          "n": 0,
+          "mean_fwd_bp": null,
+          "hit_in_rule_direction": null
+        }
+      },
+      "24h": {
+        "ic_halves": [
+          -0.0137,
+          0.0067
+        ],
+        "coins_pos": 4,
+        "coins_neg": 5,
+        "fires_+1": {
+          "n": 2191,
+          "mean_fwd_bp": -111.9,
+          "hit_in_rule_direction": 0.359
+        },
+        "fires_-1": {
+          "n": 0,
+          "mean_fwd_bp": null,
+          "hit_in_rule_direction": null
+        }
+      }
+    },
+    "heatmap_rule": {
+      "4h": {
+        "ic_halves": [
+          -0.0017,
+          0.0203
+        ],
+        "coins_pos": 2,
+        "coins_neg": 1,
+        "fires_+1": {
+          "n": 0,
+          "mean_fwd_bp": null,
+          "hit_in_rule_direction": null
+        },
+        "fires_-1": {
+          "n": 27,
+          "mean_fwd_bp": -45.2,
+          "hit_in_rule_direction": 0.593
+        }
+      },
+      "24h": {
+        "ic_halves": [
+          0.0201,
+          0.0538
+        ],
+        "coins_pos": 2,
+        "coins_neg": 1,
+        "fires_+1": {
+          "n": 0,
+          "mean_fwd_bp": null,
+          "hit_in_rule_direction": null
+        },
+        "fires_-1": {
+          "n": 27,
+          "mean_fwd_bp": -297.6,
+          "hit_in_rule_direction": 0.667
+        }
+      }
+    }
+  }
+}

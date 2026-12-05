@@ -6447,6 +6447,30 @@ def _chart_read_cached(inst_id: str, max_age: float = 900.0) -> dict[str, Any] |
     return res
 
 
+HIGH_CONF_SETUP = "HighConf_WinModel"
+HIGH_CONF_MIN_P = 0.60      # learned win probability needed when no named setup fired
+HIGH_CONF_SIZE_MULT = 0.5   # unproven lane: half size until the live ledger grades it
+
+
+def _high_confidence_entry(inst_id: str, analysis: dict[str, Any] | None, direction: str,
+                           regime: str) -> dict[str, Any] | None:
+    """Owner rule (Dec 5): never sit idle. When the agents agree on a direction but no named setup fired, enter if
+    the learned win model (walk-forward AUC 0.72) rates it a high-probability winner. Graded like any setup by the
+    live-ledger auto-disable via data/setup_policy.json."""
+    from trading_platform.agents import setup_policy as _sp
+
+    if _sp.is_disabled(HIGH_CONF_SETUP)[0]:
+        return None
+    doc = _win_model.load()
+    if not doc or not doc.get("active"):
+        return None
+    snap = _prediction_snapshot(inst_id, analysis, direction, HIGH_CONF_SETUP, regime)
+    _ok, p, _why = _win_model.evaluate(snap)
+    if p is None or p < HIGH_CONF_MIN_P:
+        return None
+    return {"triggered": True, "setup": HIGH_CONF_SETUP, "reason": f"win probability {p * 100:.0f}% >= {HIGH_CONF_MIN_P * 100:.0f}%"}
+
+
 def _prediction_snapshot(inst_id: str, analysis: dict[str, Any] | None, direction: str, setup_name: str,
                          regime: str) -> dict[str, Any] | None:
     """Entry-time feature snapshot (what the learned win model scores, and what it later learns from)."""
@@ -6786,6 +6810,11 @@ async def execute_autonomous_cycle() -> None:
                 continue
             is_long = action == "EXECUTE_LONG"
             is_short = action == "EXECUTE_SHORT"
+            hc_entry = None
+            if not entry_info.get("triggered", False) and (is_long or is_short):
+                hc_entry = _high_confidence_entry(inst_id, analysis, "LONG" if is_long else "SHORT", str(regime or ""))
+                if hc_entry:
+                    entry_info = {**entry_info, **hc_entry}
             if not entry_info.get("triggered", False) or not (is_long or is_short):
                 _note(inst_id, "NO_SETUP", f"No validated setup triggered in regime {regime or '?'}.")
                 continue
@@ -6878,6 +6907,9 @@ async def execute_autonomous_cycle() -> None:
 
             gate_mult *= float(consensus.get("kronos_size_mult") or 1.0)
             gate_mult *= float(loss_fix.get("size_mult") or 1.0)
+            if hc_entry:
+                gate_mult *= HIGH_CONF_SIZE_MULT
+                _note(inst_id, "ADVISORY", f"High-confidence lane: {hc_entry['reason']} (half size, no named setup).")
             if loss_fix["action"] == "HALF_SIZE":
                 _note(inst_id, "ADVISORY", f"Loss investigator: half size - {'; '.join(loss_fix['reasons'])[:200]}")
             if gate_meta.get("supervisor_advisory"):

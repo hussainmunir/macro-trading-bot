@@ -1,19 +1,5 @@
 [
   {
-    "instrument_id": "BNB-USDT",
-    "setup": "DailyTrend_MA10x50",
-    "pnl_usd": -1.49,
-    "facts": "NEVER_WORKED: best point only +0.00R: entry timing/direction was wrong from the start",
-    "lesson": "BNB-USDT (DailyTrend_MA10x50): Avoid shorting against strong daily uptrend without immediate momentum confirmation."
-  },
-  {
-    "instrument_id": "ETH-USDT",
-    "setup": "AI_Vision_5m_Reversal",
-    "pnl_usd": -0.95,
-    "facts": "no mechanical mistake found",
-    "lesson": "ETH-USDT (AI_Vision_5m_Reversal): Avoid shorting into strong support without confirmed bearish momentum reversal."
-  },
-  {
     "instrument_id": "XRP-USDT",
     "setup": "AI_Vision_5m_Trend",
     "pnl_usd": -0.42,
@@ -103,5 +89,19 @@
     "pnl_usd": -0.48,
     "facts": "NEVER_WORKED: best point only +0.00R: entry timing/direction was wrong from the start",
     "lesson": "XAG-SILVER (PA_NR7_InsideBreakoutShort): Avoid inside bar breakouts when Kronos forecast opposes direction and CVD shows exhaustion."
+  },
+  {
+    "instrument_id": "ETH-USDT",
+    "setup": "SniperScalp_OBICVD_Short",
+    "pnl_usd": -0.77,
+    "facts": "NEVER_WORKED: best point only +0.14R: entry timing/direction was wrong from the start",
+    "lesson": "ETH-USDT (SniperScalp_OBICVD_Short): Never short against bullish momentum when Kronos and CVD confirm upward reversal."
+  },
+  {
+    "instrument_id": "LINK-USDT",
+    "setup": "SniperScalp_OBICVD_Short",
+    "pnl_usd": -0.47,
+    "facts": "NEVER_WORKED: best point only +0.12R: entry timing/direction was wrong from the start",
+    "lesson": "LINK-USDT (SniperScalp_OBICVD_Short): Avoid shorting when EMA9 exceeds EMA21, indicating immediate bullish momentum reversal."
   }
 ]
